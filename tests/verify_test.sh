@@ -82,6 +82,21 @@ run_case 'ignored .env in a Git work tree passes' 0 \
 run_case 'whitespace error in an uncommitted change fails' 1 \
   'git -C "$d" init -q && echo "ok" >"$d/a.txt" && git -C "$d" add a.txt && echo "trailing " >"$d/a.txt"'
 
+# add_skill DIR FOLDER FRONTMATTER: write .claude/skills/FOLDER/SKILL.md with the given frontmatter lines.
+add_skill() {
+  mkdir -p "$1/.claude/skills/$2"
+  printf -- '---\n%b\n---\n\nBody.\n' "$3" >"$1/.claude/skills/$2/SKILL.md"
+}
+
+run_case 'a listed skill with a description passes' 0 \
+  'add_skill "$d" alpha "name: alpha\ndescription: Does a." && echo "| alpha | src |" >"$d/.claude/skills/SOURCES.md"'
+run_case 'a skill missing from SOURCES.md fails' 1 \
+  'add_skill "$d" alpha "name: alpha\ndescription: Does a." && echo "nothing" >"$d/.claude/skills/SOURCES.md"'
+run_case 'two skills with the same name fail' 1 \
+  'add_skill "$d" alpha "name: same\ndescription: A." && add_skill "$d" beta "name: same\ndescription: B." && echo "alpha beta" >"$d/.claude/skills/SOURCES.md"'
+run_case 'a skill without a description fails' 1 \
+  'add_skill "$d" alpha "name: alpha" && echo "alpha" >"$d/.claude/skills/SOURCES.md"'
+
 if [ "$failed" -gt 0 ]; then
   printf '\n%s test(s) failed.\n' "$failed"
   exit 1

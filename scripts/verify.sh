@@ -2,7 +2,7 @@
 # Single verification entry point. Exits 0 when every check passes, 1 otherwise.
 #
 #   ./scripts/verify.sh            fast checks, run after each meaningful change
-#   ./scripts/verify.sh --full     fast checks plus the verifier's own tests (what CI runs)
+#   ./scripts/verify.sh --full     fast checks plus the verifier's own tests, browser tests and Lighthouse (what CI runs)
 #   ./scripts/verify.sh --root DIR check DIR instead of this repository (the tests use this)
 #
 # Requires bash 4.4+, git, and python3 (to read JSON). Reports where a problem is, never a secret value.
@@ -133,6 +133,55 @@ check_diff_whitespace() {
   return 0
 }
 
+check_skills() {
+  python3 -I - "$root/.claude/skills" <<'PY'
+import os, re, sys
+
+skills = sys.argv[1]
+try:
+    with open(os.path.join(skills, "SOURCES.md"), encoding="utf-8") as f:
+        sources = f.read()
+except OSError:
+    print(".claude/skills/SOURCES.md is missing")
+    sources = ""
+seen = {}
+for folder in sorted(os.listdir(skills)):
+    path = os.path.join(skills, folder)
+    if not os.path.isdir(path):
+        continue
+    try:
+        with open(os.path.join(path, "SKILL.md"), encoding="utf-8") as f:
+            text = f.read()
+    except OSError:
+        print(f"{folder}: SKILL.md is missing")
+        continue
+    m = re.match(r"---\r?\n(.*?)\r?\n---", text, re.S)
+    if not m:
+        print(f"{folder}: SKILL.md has no frontmatter")
+        continue
+    fm = m.group(1)
+    if not re.search(r"^description:\s*\S", fm, re.M):
+        print(f"{folder}: frontmatter has no description")
+    n = re.search(r"^name:\s*['\"]?([^'\"\n]+?)['\"]?\s*$", fm, re.M)
+    name = n.group(1) if n else folder
+    if name in seen:
+        print(f"{folder}: skill name '{name}' is also used by {seen[name]}")
+    seen[name] = folder
+    if sources and not re.search(rf"(?<![\w-]){re.escape(folder)}(?![\w-])", sources):
+        print(f"{folder}: not listed in SOURCES.md (record its source and license)")
+PY
+}
+
+check_bundle() {
+  [ -f "$root/quality-budgets.json" ] || return 0
+  (cd "$root" && node scripts/check-bundle.mjs "$root")
+}
+
+check_lighthouse() {
+  [ -f "$root/quality-budgets.json" ] || return 0
+  (cd "$root" && node scripts/lighthouse.mjs "$root")
+}
+
 check_self_tests() {
   local out
   [ -f "$root/tests/verify_test.sh" ] || { echo "tests/verify_test.sh is missing"; return; }
@@ -146,12 +195,20 @@ check 'No secret-looking content' check_secret_content
 if [ "$in_repo" -eq 1 ]; then
   check 'No whitespace errors or conflict markers in uncommitted changes' check_diff_whitespace
 fi
+if [ -d "$root/.claude/skills" ]; then
+  check 'Skills: unique names, a description, and a source in SOURCES.md' check_skills
+fi
 
 # Site checks (Node). They run only where a package.json exists, so the verifier's own fixtures skip them.
-# run_npm SCRIPT: run an npm script quietly; on failure print the command to run for details.
+# run_npm SCRIPT: run an npm script quietly; on failure print the end of its output (where test
+# runners and linters put their summary) and the command to run for the rest.
 run_npm() {
+  local out
   [ -d "$root/node_modules" ] || { echo "node_modules is missing: run npm ci"; return; }
-  (cd "$root" && npm run --silent "$1" >/dev/null 2>&1) || echo "npm run $1 failed; run it for details"
+  if ! out="$(cd "$root" && npm run --silent "$1" 2>&1)"; then
+    printf '%s\n' "$out" | grep -v '^[[:space:]]*$' | tail -n 40
+    echo "npm run $1 failed; run it for the full output"
+  fi
 }
 check_format() { run_npm format:check; }
 check_lint() { run_npm lint; }
@@ -164,12 +221,14 @@ if [ "$has_site" -eq 1 ]; then
   check 'Formatting (prettier --check)' check_format
   check 'Lint (eslint)' check_lint
   check 'Build (vite build)' check_build
+  check 'Bundle within budget (quality-budgets.json)' check_bundle
 fi
 
 if [ "$full" -eq 1 ]; then
   check 'Verifier self-tests (tests/verify_test.sh)' check_self_tests
   if [ "$has_site" -eq 1 ]; then
-    check 'Browser and accessibility tests (playwright + axe)' check_e2e
+    check 'Browser, accessibility and reference-screenshot tests (playwright + axe)' check_e2e
+    check 'Lighthouse scores within budget (quality-budgets.json)' check_lighthouse
   fi
 fi
 

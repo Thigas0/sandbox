@@ -10,7 +10,8 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:visual:update": "playwright test tests/e2e/visual.spec.js --project=desktop --update-snapshots"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
@@ -20,6 +21,7 @@
     "eslint": "^10.12.0",
     "eslint-plugin-react-hooks": "7.1.1",
     "globals": "^17.13.0",
+    "lighthouse": "13.6.0",
     "prettier": "^3.9.10",
     "vite": "^8.3.4"
   },
@@ -27,6 +29,7 @@
     "node": ">=22"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "5.3.0",
     "@react-three/drei": "10.7.9",
     "@react-three/fiber": "9.8.2",
     "@shadergradient/react": "2.4.20",

@@ -38,7 +38,9 @@ window.addEventListener(
 window.addEventListener('resize', medir);
 medir();
 
-// A cena 3D só carrega com WebGL e sem preferência por menos movimento.
+// A cena 3D só carrega com WebGL e sem preferência por menos movimento, e só na primeira interação
+// (scroll, toque, mouse ou tecla). Até lá, a imagem estática da mesma cena cobre o hero, e a página
+// abre sem baixar nem compilar o three.js.
 function temWebGL() {
   try {
     const canvas = document.createElement('canvas');
@@ -50,14 +52,20 @@ function temWebGL() {
 
 const cena = document.querySelector('#cena');
 const menosMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const gatilhos = ['scroll', 'pointermove', 'touchstart', 'keydown'];
 
-if (cena && !menosMovimento && temWebGL()) {
+function carregarCena() {
+  gatilhos.forEach((evento) => window.removeEventListener(evento, carregarCena));
   import('./scene/mount.jsx')
     .then(({ mountScene }) => {
       mountScene(cena.querySelector('.cena__3d'));
       cena.classList.add('cena--3d');
     })
     .catch(() => {
-      // Sem a cena, as camadas em CSS continuam na tela.
+      // Sem a cena, a imagem estática continua na tela.
     });
+}
+
+if (cena && !menosMovimento && temWebGL()) {
+  gatilhos.forEach((evento) => window.addEventListener(evento, carregarCena, { passive: true }));
 }
