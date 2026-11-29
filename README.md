@@ -1,7 +1,8 @@
 # sandbox
 
 A starting point for building websites with Claude Code: a Vite site (plain HTML, CSS, and
-JavaScript) with browser and accessibility tests, plus the guardrails and workflow every change follows.
+JavaScript, with a React Three Fiber island for the 3D hero scene) with browser and accessibility
+tests, plus the guardrails and workflow every change follows.
 
 - [CONTRIBUTING.md](CONTRIBUTING.md): one-time setup (Windows + WSL 2), starting a session, and the daily loop.
 - [CLAUDE.md](CLAUDE.md): the instructions Claude follows in this repository.

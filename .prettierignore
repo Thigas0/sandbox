@@ -18,3 +18,5 @@ package-lock.json
 .vscode
 .zprofile
 .zshrc
+# Ferramentas vendorizadas seguem o estilo de origem.
+tools/

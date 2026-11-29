@@ -28,6 +28,16 @@ copy the folder again from a newer commit, read the diff, and update this table.
 | prisma-orm-setup, prisma-client-api, prisma-cli, prisma-postgres-setup | [prisma/skills](https://github.com/prisma/skills) | `a6f192959cf43b08aa330fe1ffca090267215812` | MIT |
 | stripe-best-practices, stripe-docs, stripe-implementation-planner | [stripe/ai](https://github.com/stripe/ai) (`skills/`) | `f10dc33c434e1daf5e001ec1c50594a6cde1bdbb` | MIT |
 | deploy-to-vercel, react-best-practices, composition-patterns, react-view-transitions | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | `5a37a6329fbad3666c3207392a6a7c0110e92efb` | MIT |
+| hallmark | [Nutlope/hallmark](https://github.com/Nutlope/hallmark) (`skills/hallmark`) | `04977e1` | MIT |
+| hue | [dominikmartn/hue](https://github.com/dominikmartn/hue) | `6bdb937` | MIT |
+| interface-design | [Dammyjay93/interface-design](https://github.com/Dammyjay93/interface-design) (`.claude/skills/interface-design`) | `2f9be32` | MIT |
+| better-typography | [boraoztunc/skills](https://github.com/boraoztunc/skills), vendored there from [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | `0c1752b` | MIT (Jakub Krehel) |
+| find-skills | [vercel-labs/skills](https://github.com/vercel-labs/skills) | `e7fd0e9` | MIT |
+| condom | [murphyaidanbusiness-ux/condom](https://github.com/murphyaidanbusiness-ux/condom) | `855995a` | MIT |
+| karpathy-guidelines | [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | `2c60614` | MIT (stated in the README; the repository has no LICENSE file) |
+| ponytail, ponytail-review, ponytail-audit, ponytail-help, ponytail-debt, ponytail-gain | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) (`skills/`) | `ebd8654` | MIT |
+| ask-matt, diagnosing-bugs, grill-with-docs, improve-codebase-architecture, setup-matt-pocock-skills, tdd, to-spec, to-tickets, wayfinder, implement, implement-spec, domain-modeling, codebase-design, pr, retro, wizard, grill-me, grilling, handoff, teach, to-questionnaire, wait-what, writing-for-agents | [mattpocock/skills](https://github.com/mattpocock/skills) plugin `mattpocock-skills` 1.3.2 | `255351f` | MIT |
+| depth-scene | Written for this repository | n/a | Same as the repository |
 
 Local changes to upstream files, kept on each update:
 
@@ -52,6 +62,17 @@ Checked and not taken (2026-11-24):
 - Some vendored skills point to sibling skills that are not copied (Cloudflare's
   `nextjs-on-cloudflare`, `gateway-workers`, `workers-profiling`; Prisma's upgrade skills). Copy
   them from the same commit if a task needs them.
+- From mattpocock/skills, `code-review`, `triage`, `research` and `prototype` are left out: their
+  names collide with commands this setup already has.
+- ponytail ships hooks that record each turn's cost and tokens under `~/.config/ponytail` and can
+  post them to a webhook. Only its skills are copied, not the hooks.
+- hallmark's optional `scripts/imagegen.mjs` calls api.together.xyz with `TOGETHER_API_KEY`;
+  `scripts/install.mjs` (which copies the skill into `~/.claude`) is not needed here.
+
+`tools/liquid-logo/` holds [collidingScopes/liquid-logo](https://github.com/collidingScopes/liquid-logo)
+at `c733c38` (MIT) with the built `mp4-muxer` (MIT). The Umami analytics script, the example image
+and the trademarked demo logos are removed; see `tools/liquid-logo/README-sandbox.md`.
+
 - awesome-design-md at `fcc70284932276d085f01ef9f83edde90b1258cb` has the same DESIGN.md files as the
   copy below; it only adds a README per folder.
 

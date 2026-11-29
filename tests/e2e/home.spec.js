@@ -5,6 +5,7 @@ test('a página inicial carrega com título e cabeçalho', async ({ page }) => {
   await page.goto('/');
   await expect(page).toHaveTitle('Meu site');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page.getByRole('navigation', { name: 'Principal' })).toBeVisible();
 });
 
 test('o contador soma um a cada clique', async ({ page }) => {
@@ -21,4 +22,47 @@ test('não há problemas de acessibilidade detectáveis (WCAG A/AA)', async ({ p
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
     .analyze();
   expect(resultado.violations).toEqual([]);
+});
+
+test.describe('sem JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('o header, o texto do hero e as camadas em CSS aparecem', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.getByRole('navigation', { name: 'Principal' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(page.locator('.camada--assunto')).toBeVisible();
+  });
+});
+
+test('com menos movimento, a cena 3D não carrega e as camadas em CSS ficam', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await expect(page.locator('.camada--assunto')).toBeVisible();
+  await expect(page.locator('#cena canvas')).toHaveCount(0);
+  await expect(page.locator('#cena')).not.toHaveClass(/cena--3d/);
+});
+
+test('com WebGL, a cena 3D monta atrás do hero', async ({ page }) => {
+  await page.goto('/');
+  const temWebGL = await page.evaluate(() => {
+    const canvas = document.createElement('canvas');
+    return Boolean(canvas.getContext('webgl2') || canvas.getContext('webgl'));
+  });
+  test.skip(!temWebGL, 'Este navegador não tem WebGL; as camadas em CSS cobrem esse caso.');
+  await expect(page.locator('#cena')).toHaveClass(/cena--3d/);
+  await expect(page.locator('#cena canvas').first()).toBeVisible();
+});
+
+test('o scroll move as camadas e compacta o header', async ({ page }) => {
+  await page.goto('/');
+  const antes = await page.evaluate(() =>
+    getComputedStyle(document.documentElement).getPropertyValue('--hero').trim(),
+  );
+  await page.mouse.wheel(0, 600);
+  await expect(page.locator('.site-header')).toHaveClass(/site-header--rolado/);
+  const depois = await page.evaluate(() =>
+    getComputedStyle(document.documentElement).getPropertyValue('--hero').trim(),
+  );
+  expect(Number(depois)).toBeGreaterThan(Number(antes));
 });

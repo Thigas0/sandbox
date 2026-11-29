@@ -9,16 +9,41 @@
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
     <header class="site-header">
-      <a class="brand" href="/">Meu site</a>
+      <nav class="site-header__barra" aria-label="Principal">
+        <a class="brand" href="/">Meu site</a>
+        <a href="#comece">Comece</a>
+        <a href="#contato">Contato</a>
+      </nav>
     </header>
     <main id="conteudo">
-      <h1>Olá, mundo!</h1>
-      <p>
-        Edite <code>index.html</code>, <code>src/style.css</code> e <code>src/main.js</code> para
-        começar.
-      </p>
-      <button type="button" id="contador">Cliques: 0</button>
+      <section class="hero" aria-labelledby="hero-titulo">
+        <!-- Cena: longe, meio, perto e o assunto. Sem JS ou sem WebGL, estas camadas em CSS ficam. -->
+        <div class="cena" id="cena" aria-hidden="true">
+          <div class="camada camada--longe"></div>
+          <div class="camada camada--meio"></div>
+          <div class="camada camada--assunto"></div>
+          <div class="camada camada--perto"></div>
+          <div class="cena__3d"></div>
+        </div>
+        <div class="hero__texto">
+          <h1 id="hero-titulo">Olá, mundo!</h1>
+          <p>
+            Edite <code>index.html</code>, <code>src/style.css</code> e
+            <code>src/scene/Scene.jsx</code> para começar.
+          </p>
+        </div>
+      </section>
+      <section class="secao" id="comece">
+        <h2>Comece aqui</h2>
+        <p>O texto da página é HTML estático. O React só monta a cena atrás do hero.</p>
+        <button type="button" id="contador">Cliques: 0</button>
+      </section>
+      <section class="secao" id="contato">
+        <h2>Contato</h2>
+        <p>Troque este bloco pelo conteúdo real do site.</p>
+      </section>
     </main>
     <footer class="site-footer">
       <p>Feito com Vite.</p>

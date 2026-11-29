@@ -1,20 +1,28 @@
 # Repository instructions
 
-A baseline for disciplined, AI-assisted development of websites. The site is a static Vite project
-(plain HTML, CSS, and JavaScript). When the stack changes, update the map and commands below in the
-same change.
+A baseline for disciplined, AI-assisted development of websites. The site is a static Vite project:
+plain HTML, CSS, and JavaScript, with one React island (React Three Fiber and ShaderGradient) for the
+3D scene behind the hero, loaded only when WebGL is available. When the stack changes, update the
+map and commands below in the same change.
 
 ## Map
 
 - `index.html`, `src/`, `public/`: the site. `public/` is served as is (favicon, images).
+  `src/main.js` handles scroll progress and lazy-loads `src/scene/` (the React island: `Scene.jsx`,
+  `mount.jsx`, `progress.js`). `vite.config.js` adds the React plugin.
+- `tools/liquid-logo/`: vendored browser tool that turns a logo into a liquid-metal animation
+  (exports PNG or MP4 for `public/`). Not part of the build.
 - `tests/e2e/`: Playwright browser tests, including an axe accessibility check (desktop and phone).
 - `playwright.config.js`, `eslint.config.js`, `.prettierrc.json`: test, lint, and format config.
 - `.claude/skills/`, `.claude/commands/`, `.claude/agents/`: third-party tooling, vendored so
   plugin-less sessions load them. Design and motion (taste-skill, impeccable, Emil Kowalski's
   skills, GSAP, frontend-design), SEO (searchfit-seo), testing and performance (webapp-testing,
   e2e and perf skills), security (Trail of Bits: differential-review, semgrep, sharp-edges,
-  supply-chain and Actions auditors), backend (Supabase, Cloudflare, Prisma, Stripe, Vercel),
-  and media (Higgsfield). Sources and licenses: `.claude/skills/SOURCES.md`.
+  supply-chain and Actions auditors, condom), backend (Supabase, Cloudflare, Prisma, Stripe,
+  Vercel), media (Higgsfield), design systems (hallmark, hue, interface-design,
+  better-typography), engineering habits (Matt Pocock's skills, ponytail, karpathy-guidelines,
+  find-skills), and this project's own `depth-scene`. Sources and licenses:
+  `.claude/skills/SOURCES.md`.
 - `.mcp.json`: project MCP servers. Browser and docs: Playwright, Chrome DevTools, Context7,
   Cloudflare docs. Design and media: Figma, Hugging Face, Pollinations (free-tier image generation).
   Backend: Supabase, Stripe, Vercel. Local ones are pinned to exact versions; remote ones sign in
@@ -45,6 +53,14 @@ same change.
 - A dev server you start inside the sandbox is private to that command. The user runs `npm run dev`
   in their terminal; the Playwright MCP browser (outside the sandbox) can then open
   http://localhost:5173.
+
+## Design defaults
+
+Public pages (landing pages, heroes, marketing and product pages) follow the `depth-scene` skill
+unless the user asks for something else: one real subject, depth behind it in three layers (far,
+mid, close), a single light source, a header that hugs its content and stays legible, and motion
+on every scroll, with static fallbacks for no JavaScript, no WebGL, and reduced motion. App screens
+and dashboards use `interface-design` instead.
 
 ## Development loop
 
