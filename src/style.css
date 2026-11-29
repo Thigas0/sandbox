@@ -1,3 +1,6 @@
+/* Só os subconjuntos usados pela página são baixados (unicode-range), com font-display: swap. */
+@import '@fontsource-variable/inter';
+
 :root {
   --bg: #f6f1ea;
   --text: #1a1a1a;
@@ -10,7 +13,10 @@
   --hero: 0;
   --pagina: 0;
   color-scheme: light dark;
+  /* A fonte vem com o site (Inter Variable, OFL), então o texto quebra igual em qualquer máquina,
+     nas telas dos visitantes e nas screenshots de referência. Troque pela fonte do projeto. */
   font-family:
+    'Inter Variable',
     system-ui,
     -apple-system,
     'Segoe UI',
