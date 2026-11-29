@@ -8,20 +8,27 @@ map and commands below in the same change.
 ## Map
 
 - `index.html`, `src/`, `public/`: the site. `public/` is served as is (favicon, images).
-  `src/main.js` handles scroll progress and lazy-loads `src/scene/` (the React island: `Scene.jsx`,
-  `mount.jsx`, `progress.js`). `vite.config.js` adds the React plugin.
+  `src/main.js` handles scroll progress and loads `src/scene/` (the React island: `Scene.jsx`,
+  `mount.jsx`, `progress.js`) on the first interaction. `public/cena/` holds the still render of the
+  scene (the fallback and the Open Graph image); `public/assets/assunto/` holds the real subject.
+  `vite.config.js` adds the React plugin and the SEO base (robots.txt, sitemap and absolute URLs from
+  `SITE_URL`; see `.env.example`).
+- `docs/templates/PRODUCT.md`: the brief every new project starts from.
+- `quality-budgets.json`: bundle and Lighthouse budgets that `verify.sh` enforces
+  (`scripts/check-bundle.mjs`, `scripts/lighthouse.mjs`).
 - `tools/liquid-logo/`: vendored browser tool that turns a logo into a liquid-metal animation
   (exports PNG or MP4 for `public/`). Not part of the build.
-- `tests/e2e/`: Playwright browser tests, including an axe accessibility check (desktop and phone).
+- `tests/e2e/`: Playwright browser tests, including an axe accessibility check (desktop and phone)
+  and reference screenshots at 1440 and 390 px (`visual.spec.js` and its `-snapshots/` folder).
 - `playwright.config.js`, `eslint.config.js`, `.prettierrc.json`: test, lint, and format config.
 - `.claude/skills/`, `.claude/commands/`, `.claude/agents/`: third-party tooling, vendored so
-  plugin-less sessions load them. Design and motion (taste-skill, impeccable, Emil Kowalski's
-  skills, GSAP, frontend-design), SEO (searchfit-seo), testing and performance (webapp-testing,
-  e2e and perf skills), security (Trail of Bits: differential-review, semgrep, sharp-edges,
-  supply-chain and Actions auditors, condom), backend (Supabase, Cloudflare, Prisma, Stripe,
-  Vercel), media (Higgsfield), design systems (hallmark, hue, interface-design,
-  better-typography), engineering habits (Matt Pocock's skills, ponytail, karpathy-guidelines,
-  find-skills), and this project's own `depth-scene`. Sources and licenses:
+  plugin-less sessions load them. Design and motion (impeccable, Emil Kowalski's skills, GSAP,
+  hallmark and other manual alternatives), SEO (searchfit-seo), testing and performance
+  (e2e-test-generator, tdd, web-perf), security (condom, Trail of Bits: differential-review,
+  semgrep, supply-chain and Actions auditors), backend (Supabase, Cloudflare, Prisma, Stripe,
+  Vercel), design systems (hue, interface-design, better-typography), engineering habits (Matt
+  Pocock's skills, ponytail, karpathy-guidelines, find-skills), and this project's own
+  `depth-scene`. Which one to use is in "Which skill for what" below. Sources and licenses:
   `.claude/skills/SOURCES.md`.
 - `.mcp.json`: project MCP servers. Browser and docs: Playwright, Chrome DevTools, Context7,
   Cloudflare docs. Design and media: Figma, Hugging Face, Pollinations (free-tier image generation).
@@ -42,7 +49,10 @@ map and commands below in the same change.
 - Install: `npm ci`, then `npx playwright install chromium` once.
 - Dev server: `npm run dev` (http://localhost:5173). Build: `npm run build` (to `dist/`).
 - Format: `npm run format`. Lint: `npm run lint`. Browser tests: `npm run test:e2e`.
-- `verify.sh` runs format check, lint, and build; `--full` adds the browser tests.
+- `verify.sh` runs the guardrail, skill, format, lint, build and bundle-budget checks; `--full` adds
+  the verifier's tests, the browser and reference-screenshot tests, and Lighthouse.
+- After an intended visual change: `npm run test:visual:update`, then review the new screenshots.
+- A production build with absolute URLs: `SITE_URL=https://... npm run build`.
 - Requirements: bash 4.4+, git, python3, and Node.js 22+. The intended environment is WSL 2
   (Ubuntu) on Windows, or any Linux.
 - In a cloud session with a preinstalled Chromium, set `PLAYWRIGHT_CHROMIUM_PATH` to it when the
@@ -58,9 +68,35 @@ map and commands below in the same change.
 
 Public pages (landing pages, heroes, marketing and product pages) follow the `depth-scene` skill
 unless the user asks for something else: one real subject, depth behind it in three layers (far,
-mid, close), a single light source, a header that hugs its content and stays legible, and motion
-on every scroll, with static fallbacks for no JavaScript, no WebGL, and reduced motion. App screens
-and dashboards use `interface-design` instead.
+mid, close), a single light source, a solid header that hugs its content, and one continuous
+scroll-linked depth motion, with a still render as the fallback for no JavaScript, no WebGL, and
+reduced motion. `impeccable` is the design engine for everything else (type, palette, spacing, copy,
+craft, audits). App screens and dashboards use `interface-design` instead of `depth-scene`.
+
+Every new project starts from a brief: copy `docs/templates/PRODUCT.md` to the project root and fill
+it in (or run `/impeccable init`), and generate `DESIGN.md` with `/impeccable document` once there is
+code. Real subject files go in `public/assets/assunto/`.
+
+## Which skill for what
+
+When two skills could apply, the earlier row wins. Skills marked *manual* load only when the user
+names them (`disable-model-invocation: true`); do not pull their rules in on your own.
+
+| Need | Use | Manual alternatives |
+| :- | :- | :- |
+| Composition and motion of a public page | `depth-scene` | |
+| Visual design, critique, audit, polish | `impeccable` | `hallmark`, `frontend-design`, `soft-skill`, `minimalist-skill`, `brutalist-skill`, `redesign-skill`, `design-critique`, `emil-design-eng` |
+| Quick UI checklist | `web-design-guidelines` | |
+| App screens and dashboards | `interface-design` | |
+| Type, brand systems | `better-typography`, `hue`, `extract-design-md`, `design-system` | |
+| Animation | CSS and WAAPI first (`animate`, `choreograph`, `gestures`); GSAP only for ScrollTrigger and timelines (`gsap-*`) | `animation-performance`, `gsap-performance` |
+| Performance | `web-perf` plus the Chrome DevTools MCP (Lighthouse, traces) | |
+| Tests | `tdd`, `e2e-test-generator` (Playwright in JS) | |
+| SEO | `seo-audit`, `schema-markup` | `on-page-seo`, `technical-seo`, `content-*`, `keyword-clustering`, `internal-linking`, `ai-visibility`, `broken-links` |
+| Security before launch | `condom`, `supply-chain-risk-auditor` | `semgrep` (needs the semgrep CLI), `agentic-actions-auditor` |
+| Code review | `ponytail-review`, `differential-review`, the built-in `/code-review` | |
+| Images and video | Pollinations or Hugging Face MCP | |
+| Backend | `supabase`, `cloudflare`, `prisma-*`, `stripe-*`, `deploy-to-vercel` | |
 
 ## Development loop
 

@@ -1,0 +1,14 @@
+{
+  "bundle": {
+    "entryJsGzipKB": 15,
+    "cssGzipKB": 15,
+    "lazyJsGzipKB": 360,
+    "imagesKB": 600
+  },
+  "lighthouse": {
+    "performance": 0.9,
+    "accessibility": 1,
+    "best-practices": 0.95,
+    "seo": 1
+  }
+}

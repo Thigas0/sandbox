@@ -5,6 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Ponto de partida para os meus sites." />
     <title>Meu site</title>
+    <!-- %SITE_URL% vira a URL do site no build (variável SITE_URL; veja vite.config.js). -->
+    <link rel="canonical" href="%SITE_URL%/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Meu site" />
+    <meta property="og:title" content="Meu site" />
+    <meta property="og:description" content="Ponto de partida para os meus sites." />
+    <meta property="og:url" content="%SITE_URL%/" />
+    <meta property="og:image" content="%SITE_URL%/cena/cena-1440.webp" />
+    <meta property="og:image:width" content="1440" />
+    <meta property="og:image:height" content="900" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#f6f1ea" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Meu site",
+        "description": "Ponto de partida para os meus sites.",
+        "inLanguage": "pt-BR",
+        "url": "%SITE_URL%/"
+      }
+    </script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/src/style.css" />
   </head>
@@ -19,12 +42,21 @@
     </header>
     <main id="conteudo">
       <section class="hero" aria-labelledby="hero-titulo">
-        <!-- Cena: longe, meio, perto e o assunto. Sem JS ou sem WebGL, estas camadas em CSS ficam. -->
+        <!-- Cena: uma imagem da cena 3D real (mesma luz e camadas). Sem JS, sem WebGL ou com menos
+             movimento, é ela que aparece. Gere de novo quando a cena mudar (skill depth-scene). -->
         <div class="cena" id="cena" aria-hidden="true">
-          <div class="camada camada--longe"></div>
-          <div class="camada camada--meio"></div>
-          <div class="camada camada--assunto"></div>
-          <div class="camada camada--perto"></div>
+          <picture>
+            <source media="(max-width: 600px)" srcset="/cena/cena-390.webp" />
+            <img
+              class="cena__still"
+              src="/cena/cena-1440.webp"
+              alt=""
+              width="1440"
+              height="900"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </picture>
           <div class="cena__3d"></div>
         </div>
         <div class="hero__texto">
