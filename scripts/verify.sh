@@ -200,10 +200,15 @@ if [ -d "$root/.claude/skills" ]; then
 fi
 
 # Site checks (Node). They run only where a package.json exists, so the verifier's own fixtures skip them.
-# run_npm SCRIPT: run an npm script quietly; on failure print the command to run for details.
+# run_npm SCRIPT: run an npm script quietly; on failure print the end of its output (where test
+# runners and linters put their summary) and the command to run for the rest.
 run_npm() {
+  local out
   [ -d "$root/node_modules" ] || { echo "node_modules is missing: run npm ci"; return; }
-  (cd "$root" && npm run --silent "$1" >/dev/null 2>&1) || echo "npm run $1 failed; run it for details"
+  if ! out="$(cd "$root" && npm run --silent "$1" 2>&1)"; then
+    printf '%s\n' "$out" | grep -v '^[[:space:]]*$' | tail -n 40
+    echo "npm run $1 failed; run it for the full output"
+  fi
 }
 check_format() { run_npm format:check; }
 check_lint() { run_npm lint; }
