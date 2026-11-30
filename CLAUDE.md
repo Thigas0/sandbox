@@ -7,12 +7,22 @@ map and commands below in the same change.
 
 ## Map
 
-- `index.html`, `src/`, `public/`: the site. `public/` is served as is (favicon, images).
-  `src/main.js` handles scroll progress and loads `src/scene/` (the React island: `Scene.jsx`,
-  `mount.jsx`, `progress.js`) on the first interaction. `public/cena/` holds the still render of the
-  scene (the fallback and the Open Graph image); `public/assets/assunto/` holds the real subject.
-  `vite.config.js` adds the React plugin and the SEO base (robots.txt, sitemap and absolute URLs from
-  `SITE_URL`; see `.env.example`).
+- `index.html`, `projetos/<slug>/index.html`, `src/`, `public/`: the site, a multi-page build (the
+  home and one case study per project: glaux, stroj, kineo, chase). `public/` is served as is
+  (favicon, images). The shared head, header and footer live in `src/partials/` and replace
+  `<!-- parcial:nome -->` at build time. `src/main.js` handles the theme toggle, scroll progress, the
+  title reveals and counters, and loads `src/scene/` (the React island: `Scene.jsx`, `mount.jsx`,
+  `progress.js`) on the first interaction; `src/interacoes.js` is the graphite cursor (mouse only);
+  `src/dados/glaux.js` holds the Glaux evaluation data drawn by the hero and the case study.
+  `public/cena/` holds the still render of the scene (the fallback and the Open Graph image);
+  `public/assets/assunto/` holds the real subject; `public/assets/projetos/` holds the project
+  screenshots, each with its provenance in a `.webp.json` sidecar. `vite.config.js` adds the React
+  plugin, the partials, the font preloads and the SEO base (robots.txt, sitemap and absolute URLs
+  from `SITE_URL`; see `.env.example`).
+- `PRODUCT.md`, `DESIGN.md`, `.impeccable/`: the product brief, the design system ("Gabarito") and
+  impeccable's direction contract and config.
+- `vercel.json`: Vercel settings (trailing slash, long cache for `/assets/`). Production is
+  https://thiago-v-cosmo.vercel.app (Vercel project `thiago-v-cosmo`).
 - `docs/templates/PRODUCT.md`: the brief every new project starts from.
 - `quality-budgets.json`: bundle and Lighthouse budgets that `verify.sh` enforces
   (`scripts/check-bundle.mjs`, `scripts/lighthouse.mjs`).
@@ -52,7 +62,7 @@ map and commands below in the same change.
 - `verify.sh` runs the guardrail, skill, format, lint, build and bundle-budget checks; `--full` adds
   the verifier's tests, the browser and reference-screenshot tests, and Lighthouse.
 - After an intended visual change: `npm run test:visual:update`, then review the new screenshots.
-- A production build with absolute URLs: `SITE_URL=https://... npm run build`.
+- A production build with absolute URLs: `SITE_URL=https://thiago-v-cosmo.vercel.app npm run build`.
 - Requirements: bash 4.4+, git, python3, and Node.js 22+. The intended environment is WSL 2
   (Ubuntu) on Windows, or any Linux.
 - In a cloud session with a preinstalled Chromium, set `PLAYWRIGHT_CHROMIUM_PATH` to it when the
