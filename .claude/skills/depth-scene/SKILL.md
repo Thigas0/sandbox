@@ -58,13 +58,16 @@ override these rules unless the user names them for this task.
   WebGL, or with reduced motion, and it drifts slowly with `--hero`, which `src/main.js` writes once
   per frame. Re-render it whenever the scene changes (see "Re-rendering the still").
 - **3D island.** `src/main.js` loads `src/scene/mount.jsx` only when WebGL exists and the visitor does
-  not prefer reduced motion. `src/scene/Scene.jsx` renders the far layer with `@shadergradient/react`
-  (`control="props"`, `lightType="3d"`, so no remote HDR files) and mid, subject and close with
-  `@react-three/fiber` under one `directionalLight` that casts shadows. Scroll reaches the scene
-  through `progress.hero` (`src/scene/progress.js`).
-- **Swap in the real subject.** Replace `Assunto` with the product model
-  (`useGLTF('/assets/assunto/modelo.glb')` from `@react-three/drei`) or, for a photograph, a plane
-  with the cut-out PNG as a texture. Keep its shadow on the mid panel.
+  not prefer reduced motion, on the first interaction. `src/scene/Scene.jsx` shows the far layer as
+  a pre-rendered image (`public/cena/longe-*.webp`, drifting with `--hero`) and draws mid, subject
+  and close in one `@react-three/fiber` canvas under one `directionalLight`. Models, baked light and
+  soft shadows come from Blender (`tools/cena-blender/`); each shadow is a textured quad that follows
+  its caster, so no shadow map runs per frame. The canvas renders on demand: scroll reaches the scene
+  through `progress.hero` and `progress.aoMudar` (`src/scene/progress.js`), and an idle page draws
+  nothing.
+- **Swap in the real subject.** Model it in `tools/cena-blender/gerar_cena.py` (or export a product
+  `.glb` to `public/assets/assunto/`) and load it with `GLTFLoader` in `Scene.jsx`; for a photograph,
+  use a plane with the cut-out PNG as a texture. Keep its shadow on the mid layer.
 - **Motion tools.** CSS and WAAPI first (the `animate` skill's rule: cheapest tool that works). Use
   GSAP only for ScrollTrigger pinning or multi-step timelines (`gsap-scrolltrigger`,
   `gsap-timeline`, `gsap-react`). Keep to transforms and opacity. Speeds relative to scroll: far 0.1
@@ -75,7 +78,8 @@ override these rules unless the user names them for this task.
 ## Re-rendering the still
 
 With the dev server or `npm run preview` running, open the page in a WebGL browser at 1440x900 and at
-390x844, hide `.site-header` and `.hero__texto`, wait two seconds, and screenshot `#cena`. Save them
+390x844 (device scale 2 for the phone), interact once so the scene mounts, wait for
+`.cena__camadas--pronta`, hide `.site-header` and `.hero__texto`, and screenshot `#cena`. Save them
 as WebP in `public/cena/` (the Playwright or Chrome DevTools MCP can do all of this). Then run
 `./scripts/verify.sh --full` and update the reference screenshots if the change is intended.
 

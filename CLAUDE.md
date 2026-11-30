@@ -1,8 +1,8 @@
 # Repository instructions
 
 A baseline for disciplined, AI-assisted development of websites. The site is a static Vite project:
-plain HTML, CSS, and JavaScript, with one React island (React Three Fiber and ShaderGradient) for the
-3D scene behind the hero, loaded only when WebGL is available. When the stack changes, update the
+plain HTML, CSS, and JavaScript, with one React island (React Three Fiber, with models, light and
+shadows made in Blender) for the 3D scene behind the hero, loaded only when WebGL is available. When the stack changes, update the
 map and commands below in the same change.
 
 ## Map
@@ -14,8 +14,9 @@ map and commands below in the same change.
   title reveals and counters, and loads `src/scene/` (the React island: `Scene.jsx`, `mount.jsx`,
   `progress.js`) on the first interaction; `src/interacoes.js` is the graphite cursor (mouse only);
   `src/dados/glaux.js` holds the Glaux evaluation data drawn by the hero and the case study.
-  `public/cena/` holds the still render of the scene (the fallback and the Open Graph image);
-  `public/assets/assunto/` holds the real subject; `public/assets/projetos/` holds the project
+  `public/cena/` holds the still render of the scene (the fallback and the Open Graph image) and
+  the far layer (`longe-*.webp`); `public/assets/assunto/` holds the real subject (the model, baked
+  light and shadows from `tools/cena-blender/`); `public/assets/projetos/` holds the project
   screenshots, each with its provenance in a `.webp.json` sidecar. `vite.config.js` adds the React
   plugin, the partials, the font preloads and the SEO base (robots.txt, sitemap and absolute URLs
   from `SITE_URL`; see `.env.example`).
@@ -28,6 +29,9 @@ map and commands below in the same change.
   (`scripts/check-bundle.mjs`, `scripts/lighthouse.mjs`).
 - `tools/liquid-logo/`: vendored browser tool that turns a logo into a liquid-metal animation
   (exports PNG or MP4 for `public/`). Not part of the build.
+- `tools/cena-blender/`: the script that models the hero scene in Blender (headless, `bpy`), bakes
+  its light and shadows, renders the far layer and writes the files above. Not part of the build;
+  how to run it and what must match `src/scene/Scene.jsx` are in its README.
 - `tests/e2e/`: Playwright browser tests, including an axe accessibility check (desktop and phone)
   and reference screenshots at 1440 and 390 px (`visual.spec.js` and its `-snapshots/` folder).
 - `playwright.config.js`, `eslint.config.js`, `.prettierrc.json`: test, lint, and format config.
@@ -47,6 +51,8 @@ map and commands below in the same change.
 - `docs/design-library/`: DESIGN.md references of well-known sites, to draw a visual direction from.
 - `.claude/settings.json`: enforced permission rules and sandbox settings, shared by everyone.
 - `scripts/verify.sh`: the single verification entry point. Stack checks get added here.
+- `scripts/medir-cena.mjs`: measures the hero scene's frame times while scrolling, in a browser with
+  a real GPU (run it on your own computer; in the cloud it falls back to SwiftShader and says so).
 - `scripts/setup-wsl.sh`: one-time WSL 2 setup (packages, sandbox check, full verification).
 - `tests/verify_test.sh`: tests for the verifier.
 - `.github/workflows/verify.yml`: CI. It runs the same script.
@@ -63,6 +69,8 @@ map and commands below in the same change.
   the verifier's tests, the browser and reference-screenshot tests, and Lighthouse.
 - After an intended visual change: `npm run test:visual:update`, then review the new screenshots.
 - A production build with absolute URLs: `SITE_URL=https://thiago-v-cosmo.vercel.app npm run build`.
+- Measure the 3D scene on a real GPU: `node scripts/medir-cena.mjs https://thiago-v-cosmo.vercel.app/`
+  (add `--cpu 4` for a slower processor; compare versions by passing more than one URL).
 - Requirements: bash 4.4+, git, python3, and Node.js 22+. The intended environment is WSL 2
   (Ubuntu) on Windows, or any Linux.
 - In a cloud session with a preinstalled Chromium, set `PLAYWRIGHT_CHROMIUM_PATH` to it when the

@@ -385,20 +385,43 @@ main {
   z-index: -1;
 }
 
+/* A imagem desce mais devagar que a página. A faixa que ela deixa no alto já saiu da tela, então
+   não precisa sobrar imagem: no topo, ela coincide quadro a quadro com a cena 3D. */
 .cena__still {
   position: absolute;
-  inset: -4% 0 0;
+  inset: 0;
   width: 100%;
-  height: 104%;
+  height: 100%;
   object-fit: cover;
   transform: translate3d(0, calc(var(--hero) * 4%), 0);
 }
 
 .cena__3d,
-.cena__longe,
+.cena__camadas,
 .cena__perto {
   position: absolute;
   inset: 0;
+}
+
+/* As camadas da cena 3D entram juntas por cima da imagem estática, quando tudo carregou. */
+.cena__camadas {
+  opacity: 0;
+  transition: opacity 0.5s ease-out;
+}
+
+.cena__camadas--pronta {
+  opacity: 1;
+}
+
+/* Longe: a mesa desfocada, a camada mais lenta. Desce com o scroll quase um terço do que a página
+   sobe, enquanto o cartão e o lápis sobem mais rápido que ela. */
+.cena__longe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: translate3d(0, calc(var(--hero) * 30%), 0);
 }
 
 .hero__texto {

@@ -76,6 +76,9 @@ este site é construído sobre o sandbox, em que cada mudança passa por uma ver
 - Sandbox (`github.com/Thigas0/sandbox`): `scripts/verify.sh`, testes e orçamentos deste site.
 - Imagens publicadas (a origem também está gravada em cada arquivo; `impeccable embed-prompt --read`):
   - `public/cena/cena-1440.webp`, `cena-390.webp`: render estático da cena 3D do próprio site.
+  - `public/cena/longe-1440.webp`, `longe-390.webp` e `public/assets/assunto/` (modelo, luz e
+    sombras): gerados no Blender por `tools/cena-blender/gerar_cena.py`; os modelos são do próprio
+    script.
   - `public/assets/projetos/stroj/{resultado,resultado-celular,entrada}.webp`: capturas do front do
     Stroj em modo de demonstração (resposta de exemplo do repositório, dados sintéticos).
   - `public/assets/projetos/kineo/{inicio,cadastro}.webp`: capturas do front estático do Kineo,

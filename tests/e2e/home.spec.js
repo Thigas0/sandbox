@@ -104,6 +104,27 @@ test('com WebGL, a cena 3D só monta depois da primeira interação', async ({ p
   await expect(page.locator('#cena canvas').first()).toBeVisible();
 });
 
+test('a cena 3D pede o modelo só depois da primeira interação e desenha num canvas só', async ({
+  page,
+}) => {
+  const pedidos = [];
+  page.on('request', (pedido) => pedidos.push(new URL(pedido.url()).pathname));
+  await page.goto('/', { waitUntil: 'networkidle' });
+  const temWebGL = await page.evaluate(() => {
+    const canvas = document.createElement('canvas');
+    return Boolean(canvas.getContext('webgl2') || canvas.getContext('webgl'));
+  });
+  test.skip(!temWebGL, 'Este navegador não tem WebGL; a imagem da cena cobre esse caso.');
+  const modelo = (caminho) => caminho.endsWith('/assets/assunto/cena.glb');
+  expect(pedidos.filter(modelo)).toHaveLength(0);
+
+  await page.mouse.wheel(0, 100);
+  // As camadas aparecem quando a mesa, o modelo e as texturas chegaram e o primeiro quadro saiu.
+  await expect(page.locator('.cena__camadas--pronta')).toHaveCount(1, { timeout: 20000 });
+  expect(pedidos.filter(modelo)).toHaveLength(1);
+  await expect(page.locator('#cena canvas')).toHaveCount(1);
+});
+
 test('o scroll move as camadas e compacta o header', async ({ page }) => {
   await page.goto('/');
   const antes = await page.evaluate(() =>

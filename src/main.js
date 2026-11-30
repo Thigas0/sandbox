@@ -41,8 +41,12 @@ function medir() {
   const maxScroll = Math.max(1, raiz.scrollHeight - window.innerHeight);
   if (hero) {
     const alturaHero = hero.offsetHeight || window.innerHeight;
-    progress.hero = Math.min(1, Math.max(0, window.scrollY / alturaHero));
-    raiz.style.setProperty('--hero', progress.hero.toFixed(4));
+    const novo = Math.min(1, Math.max(0, window.scrollY / alturaHero));
+    if (novo !== progress.hero) {
+      progress.hero = novo;
+      raiz.style.setProperty('--hero', novo.toFixed(4));
+      progress.aoMudar?.();
+    }
   }
   progress.page = Math.min(1, Math.max(0, window.scrollY / maxScroll));
   raiz.style.setProperty('--pagina', progress.page.toFixed(4));
