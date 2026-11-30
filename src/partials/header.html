@@ -1,0 +1,38 @@
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="site-header">
+  <nav class="site-header__barra" aria-label="Principal">
+    <a class="brand" href="/">Thiago V. Cosmo</a>
+    <a href="/#projetos">Projetos</a>
+    <a href="/#sobre">Sobre</a>
+    <a href="/#contato">Contato</a>
+    <!-- O botão só aparece com JavaScript; sem ele, vale o tema do sistema. -->
+    <button type="button" class="tema" aria-pressed="false" hidden>
+      <svg class="tema__icone" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5" />
+        <path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor" />
+      </svg>
+      <span class="visualmente-oculto">Tema escuro</span>
+    </button>
+  </nav>
+</header>
+<!-- Filtro do preenchimento a grafite: borda irregular e grão, como lápis no papel. -->
+<svg class="filtros" aria-hidden="true" focusable="false" width="0" height="0">
+  <filter id="grafite" x="-25%" y="-25%" width="150%" height="150%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" result="ruido" />
+    <feDisplacementMap
+      in="SourceGraphic"
+      in2="ruido"
+      scale="4"
+      xChannelSelector="R"
+      yChannelSelector="G"
+      result="borda"
+    />
+    <feColorMatrix
+      in="ruido"
+      type="matrix"
+      values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.9 1.25"
+      result="grao"
+    />
+    <feComposite in="borda" in2="grao" operator="in" />
+  </filter>
+</svg>

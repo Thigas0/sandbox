@@ -1,0 +1,302 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29T23:55:52.606Z",
+  "title": "Design System: Thiago V. Cosmo",
+  "extensions": {
+    "colorMeta": {
+      "papel": {
+        "role": "neutral",
+        "displayName": "Papel Frio",
+        "canonical": "oklch(0.985 0.004 165)",
+        "tonalRamp": [
+          "oklch(0.15 0.002 165)",
+          "oklch(0.27 0.002 165)",
+          "oklch(0.39 0.003 165)",
+          "oklch(0.51 0.004 165)",
+          "oklch(0.63 0.004 165)",
+          "oklch(0.75 0.003 165)",
+          "oklch(0.86 0.003 165)",
+          "oklch(0.95 0.002 165)"
+        ]
+      },
+      "faixa": {
+        "role": "neutral",
+        "displayName": "Faixa de Leitura",
+        "canonical": "oklch(0.955 0.03 160)",
+        "tonalRamp": [
+          "oklch(0.15 0.014 160)",
+          "oklch(0.27 0.018 160)",
+          "oklch(0.39 0.023 160)",
+          "oklch(0.51 0.027 160)",
+          "oklch(0.63 0.029 160)",
+          "oklch(0.75 0.025 160)",
+          "oklch(0.86 0.021 160)",
+          "oklch(0.95 0.018 160)"
+        ]
+      },
+      "tinta-leitura": {
+        "role": "primary",
+        "displayName": "Tinta de Leitura Óptica",
+        "canonical": "oklch(0.74 0.12 160)",
+        "tonalRamp": [
+          "oklch(0.15 0.057 160)",
+          "oklch(0.27 0.074 160)",
+          "oklch(0.39 0.091 160)",
+          "oklch(0.51 0.107 160)",
+          "oklch(0.63 0.116 160)",
+          "oklch(0.75 0.099 160)",
+          "oklch(0.86 0.084 160)",
+          "oklch(0.95 0.071 160)"
+        ]
+      },
+      "verde-form": {
+        "role": "primary",
+        "displayName": "Verde de Formulário",
+        "canonical": "oklch(0.42 0.09 162)",
+        "tonalRamp": [
+          "oklch(0.15 0.043 162)",
+          "oklch(0.27 0.055 162)",
+          "oklch(0.39 0.068 162)",
+          "oklch(0.51 0.081 162)",
+          "oklch(0.63 0.087 162)",
+          "oklch(0.75 0.074 162)",
+          "oklch(0.86 0.063 162)",
+          "oklch(0.95 0.053 162)"
+        ]
+      },
+      "grafite": {
+        "role": "neutral",
+        "displayName": "Grafite",
+        "canonical": "oklch(0.29 0.012 250)",
+        "tonalRamp": [
+          "oklch(0.15 0.006 250)",
+          "oklch(0.27 0.007 250)",
+          "oklch(0.39 0.009 250)",
+          "oklch(0.51 0.011 250)",
+          "oklch(0.63 0.012 250)",
+          "oklch(0.75 0.010 250)",
+          "oklch(0.86 0.008 250)",
+          "oklch(0.95 0.007 250)"
+        ]
+      },
+      "grafite-suave": {
+        "role": "neutral",
+        "displayName": "Grafite Suave",
+        "canonical": "oklch(0.45 0.012 250)",
+        "tonalRamp": [
+          "oklch(0.15 0.006 250)",
+          "oklch(0.27 0.007 250)",
+          "oklch(0.39 0.009 250)",
+          "oklch(0.51 0.011 250)",
+          "oklch(0.63 0.012 250)",
+          "oklch(0.75 0.010 250)",
+          "oklch(0.86 0.008 250)",
+          "oklch(0.95 0.007 250)"
+        ]
+      },
+      "marca": {
+        "role": "neutral",
+        "displayName": "Marca de Grafite",
+        "canonical": "oklch(0.22 0.01 250)",
+        "tonalRamp": [
+          "oklch(0.15 0.005 250)",
+          "oklch(0.27 0.006 250)",
+          "oklch(0.39 0.008 250)",
+          "oklch(0.51 0.009 250)",
+          "oklch(0.63 0.010 250)",
+          "oklch(0.75 0.008 250)",
+          "oklch(0.86 0.007 250)",
+          "oklch(0.95 0.006 250)"
+        ]
+      },
+      "barra": {
+        "role": "neutral",
+        "displayName": "Barra Branca",
+        "canonical": "oklch(1 0 0)",
+        "tonalRamp": [
+          "oklch(0.15 0.000 0)",
+          "oklch(0.27 0.000 0)",
+          "oklch(0.39 0.000 0)",
+          "oklch(0.51 0.000 0)",
+          "oklch(0.63 0.000 0)",
+          "oklch(0.75 0.000 0)",
+          "oklch(0.86 0.000 0)",
+          "oklch(0.95 0.000 0)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "O nome no hero e o nome do projeto no estudo de caso."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Títulos de seção, em caixa-alta."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Nome de cada questão na lista de projetos."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Frase do projeto, problema e textos de abertura."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texto corrido, até cerca de 65ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Rótulos de campo, contexto, navegação e botões, em caixa-alta."
+      },
+      "data": {
+        "displayName": "Data",
+        "purpose": "Números tabulares, letras A–D e caminhos de arquivo."
+      }
+    },
+    "shadows": [
+      {
+        "name": "barra-rolada",
+        "value": "0 8px 24px oklch(0.22 0.01 250 / 0.14)",
+        "purpose": "Única sombra da interface: a barra depois que a página rola."
+      }
+    ],
+    "motion": [
+      {
+        "name": "entrada",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Bolha preenchendo, traço dos links, títulos por palavra (520 ms), View Transitions (420 ms)."
+      },
+      {
+        "name": "estado",
+        "value": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "purpose": "Mudanças de estado de botões e barra (160–200 ms)."
+      },
+      {
+        "name": "trilha",
+        "value": "animation-timeline: view()",
+        "purpose": "Linha do tempo: trilha e marcas de sincronismo acompanham o scroll."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "estreito",
+        "value": "30rem"
+      },
+      {
+        "name": "grafico",
+        "value": "40rem"
+      },
+      {
+        "name": "midia",
+        "value": "48rem"
+      },
+      {
+        "name": "estudo",
+        "value": "60rem"
+      },
+      {
+        "name": "questao",
+        "value": "64rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botão principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "A ação principal: escrever e-mail, próxima questão.",
+      "html": "<a class=\"ds-botao ds-botao--primario\" href=\"#\">Escrever e-mail</a>",
+      "css": ".ds-botao { display: inline-flex; align-items: center; min-height: 2.875rem; padding: 0.25rem 1.25rem; border: 2px solid var(--grafite, #272c31); border-radius: 2px; color: var(--grafite, #272c31); font-family: 'Sofia Sans Extra Condensed Variable', sans-serif; font-size: 1.25rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; transition: background-color 160ms cubic-bezier(0.2, 0.8, 0.2, 1), transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1); } .ds-botao--primario { border-color: var(--marca, #171b1f); background: var(--marca, #171b1f); color: var(--papel, #f8fbf9); } .ds-botao--primario:hover { background: var(--grafite, #272c31); } .ds-botao:active { transform: translateY(1px); } .ds-botao:focus-visible { outline: 3px solid var(--grafite, #272c31); outline-offset: 3px; }"
+    },
+    {
+      "name": "Botão secundário",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Ações de apoio: ver projetos, LinkedIn, GitHub.",
+      "html": "<a class=\"ds-botao2\" href=\"#\">Ver projetos</a>",
+      "css": ".ds-botao2 { display: inline-flex; align-items: center; min-height: 2.875rem; padding: 0.25rem 1.25rem; border: 2px solid var(--grafite, #272c31); border-radius: 2px; background: var(--papel, #f8fbf9); color: var(--grafite, #272c31); font-family: 'Sofia Sans Extra Condensed Variable', sans-serif; font-size: 1.25rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; } .ds-botao2:hover { background: var(--faixa, #e0f7e9); } .ds-botao2:focus-visible { outline: 3px solid var(--grafite, #272c31); outline-offset: 3px; }"
+    },
+    {
+      "name": "Barra de navegação",
+      "kind": "nav",
+      "refersTo": "header-bar",
+      "description": "Barra sólida do tamanho do conteúdo, com traço de lápis no hover.",
+      "html": "<nav class=\"ds-barra\" aria-label=\"Principal\"><a class=\"ds-barra__nome\" href=\"#\">Thiago V. Cosmo</a><a href=\"#\">Projetos</a><a href=\"#\">Sobre</a><a href=\"#\">Contato</a></nav>",
+      "css": ".ds-barra { display: inline-flex; align-items: center; gap: 1.25rem; min-height: 2.75rem; padding: 0.25rem 1rem; border: 1px solid var(--tinta-leitura, #5dc291); border-radius: 2px; background: #fff; font-family: 'Sofia Sans Extra Condensed Variable', sans-serif; font-size: 1.125rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; } .ds-barra a { position: relative; color: var(--grafite, #272c31); text-decoration: none; } .ds-barra a:not(.ds-barra__nome)::after { content: ''; position: absolute; left: 0; right: 0; bottom: -0.15em; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-barra a:not(.ds-barra__nome):hover::after { transform: scaleX(1); } .ds-barra__nome { font-size: 1.3125rem; font-weight: 800; letter-spacing: 0; text-transform: none; }"
+    },
+    {
+      "name": "Linha de questão",
+      "kind": "custom",
+      "refersTo": "question-row",
+      "description": "Cada projeto é uma questão: número, bolha que enche de grafite, nome e resposta.",
+      "html": "<article class=\"ds-questao\"><span class=\"ds-questao__num\">01</span><span class=\"ds-questao__bolha\"></span><div><h3 class=\"ds-questao__nome\">Glaux</h3><p class=\"ds-questao__contexto\">Residência em IA · 2026</p></div></article>",
+      "css": ".ds-questao { display: grid; grid-template-columns: 2.75rem 2.25rem 1fr; align-items: center; gap: 0.75rem; padding: 1.5rem 1rem 1.5rem 0.5rem; background: var(--faixa, #e0f7e9); border-bottom: 1px solid var(--tinta-leitura, #5dc291); } .ds-questao__num { font-family: 'Martian Mono Variable', monospace; font-weight: 700; } .ds-questao__bolha { position: relative; width: 2rem; height: 2rem; border: 2px solid var(--tinta-leitura, #5dc291); border-radius: 50%; background: var(--papel, #f8fbf9); } .ds-questao__bolha::after { content: ''; position: absolute; inset: 3px; border-radius: 50%; background: var(--marca, #171b1f); transform: scale(0); transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-questao:hover .ds-questao__bolha { border-color: var(--marca, #171b1f); } .ds-questao:hover .ds-questao__bolha::after { transform: scale(1); } .ds-questao__nome { margin: 0; font-family: 'Sofia Sans Extra Condensed Variable', sans-serif; font-size: 2rem; font-weight: 800; text-transform: uppercase; } .ds-questao__contexto { margin: 0.5rem 0 0; color: var(--verde-form, #055c3e); font-family: 'Sofia Sans Extra Condensed Variable', sans-serif; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }"
+    },
+    {
+      "name": "Campo de identificação",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Rótulo condensado em cima, valor embaixo, bordas de tinta.",
+      "html": "<dl class=\"ds-campo\"><dt>Curso</dt><dd>Engenharia de Software, PUC-Campinas</dd></dl>",
+      "css": ".ds-campo { margin: 0; padding: 0.75rem 1rem 1rem; border: 1px solid var(--tinta-leitura, #5dc291); background: var(--papel, #f8fbf9); } .ds-campo dt { color: var(--verde-form, #055c3e); font-family: 'Sofia Sans Extra Condensed Variable', sans-serif; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; } .ds-campo dd { margin: 0.25rem 0 0; color: var(--grafite, #272c31); font-family: 'Sofia Sans Variable', sans-serif; font-weight: 600; }"
+    },
+    {
+      "name": "Etiqueta marcada",
+      "kind": "chip",
+      "refersTo": "bubble-marked",
+      "description": "Item de stack: quadrado preenchido a grafite e o nome.",
+      "html": "<ul class=\"ds-etiquetas\"><li>Python</li><li>LangGraph</li></ul>",
+      "css": ".ds-etiquetas { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin: 0; padding: 0; list-style: none; font-family: 'Sofia Sans Variable', sans-serif; font-weight: 600; } .ds-etiquetas li { display: inline-flex; align-items: center; gap: 0.5rem; } .ds-etiquetas li::before { content: ''; width: 0.7em; height: 0.7em; border: 1.5px solid var(--grafite, #272c31); background: var(--marca, #171b1f); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "O Gabarito Conferido",
+    "overview": "O site inteiro é um cartão-resposta de prova, desses que todo estudante brasileiro já preencheu: papel\nfrio, réguas e bolhas impressas em tinta verde de leitura óptica, marcas de sincronismo pretas na\nmargem e respostas preenchidas a grafite. Cada projeto é uma questão numerada; cada estudo de caso é o\ngabarito comentado dela, com problema, decisão e resultado. O mundo existe para provar uma tese, a de\nque a IA destes projetos é conferida e não só usada, e por isso o primeiro elemento da página é o\ngabarito real do Glaux se corrigindo com o scroll.\n\nA densidade é de formulário: campos com rótulo em caixa-alta condensada em cima e valor embaixo, linhas\nalternadas em faixa verde-clara, regras finas de tinta separando tudo. A cor é comprometida, não\ndecorativa: a tinta verde e as faixas ocupam boa parte da superfície, e o grafite carrega todo o texto\ne toda ação. O tema escuro é a \"folha carbono\": o mesmo formulário com fundo quase preto e tinta clara.\n\nRejeições confirmadas na direção: o portfólio genérico de IA (fundo escuro com rede neural brilhando),\ngradiente em texto, botões ou cards, vidro e desfoque na barra, rótulos em mono espaçado.",
+    "keyCharacteristics": [
+      "Papel frio, tinta verde de leitura óptica, grafite.",
+      "Tipografia condensada em caixa-alta para títulos e rótulos; mono só para dados.",
+      "Cantos de 2px, bolhas perfeitamente redondas.",
+      "Profundidade só na cena 3D do hero; o resto é papel plano.",
+      "Movimento de \"marcar e conferir\": preencher, varrer, nunca quicar."
+    ],
+    "rules": [
+      {
+        "name": "The Reading-Ink Rule",
+        "body": "A tinta verde de leitura desenha a estrutura (réguas, bolhas, bordas, trilhas) e nunca carrega texto; texto em verde usa o Verde de Formulário.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Graphite Rule",
+        "body": "Preenchido em grafite significa marcado: uma bolha cheia, uma marca de sincronismo, a ação principal. Não use a Marca de Grafite como decoração.",
+        "section": "colors"
+      },
+      {
+        "name": "The Condensed Voice Rule",
+        "body": "Títulos e rótulos falam em condensada caixa-alta; nada de mono espaçado como rótulo. A mono só aparece onde há dado.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Paper Rule",
+        "body": "Superfícies são planas. Profundidade vem das faixas e das réguas; sombra só na barra rolada e na cena do hero.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** usar a tinta de leitura só em réguas, bolhas, bordas e trilhas, e o Verde de Formulário para texto verde.",
+      "**Do** marcar estado com preenchimento de grafite (bolha cheia), não com cor nova.",
+      "**Do** manter títulos e rótulos em Sofia Sans Extra Condensed caixa-alta e números em Martian Mono tabular.",
+      "**Do** manter cantos em 2px e reservar o círculo para bolhas.",
+      "**Do** citar a fonte de todo número exibido logo abaixo dele."
+    ],
+    "donts": [
+      "**Don't** usar gradiente em texto, botões ou cards.",
+      "**Don't** pôr vidro ou desfoque na barra; ela é sólida.",
+      "**Don't** usar mono espaçado como rótulo ou enfeite \"técnico\".",
+      "**Don't** pôr um rótulo acima de um título.",
+      "**Don't** acrescentar uma segunda luz à cena 3D."
+    ]
+  }
+}

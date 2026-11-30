@@ -3,43 +3,91 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Ponto de partida para os meus sites." />
-    <title>Meu site</title>
+    <title>Thiago V. Cosmo · Engenharia de Software e IA</title>
+    <meta
+      name="description"
+      content="Portfólio de Thiago V. Cosmo, estudante de Engenharia de Software na PUC-Campinas e residente em IA no Instituto Eldorado: IA aplicada, sistemas multiagentes e desenvolvimento web."
+    />
     <!-- %SITE_URL% vira a URL do site no build (variável SITE_URL; veja vite.config.js). -->
     <link rel="canonical" href="%SITE_URL%/" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
-    <meta property="og:site_name" content="Meu site" />
-    <meta property="og:title" content="Meu site" />
-    <meta property="og:description" content="Ponto de partida para os meus sites." />
+    <meta property="og:site_name" content="Thiago V. Cosmo" />
+    <meta property="og:title" content="Thiago V. Cosmo · Engenharia de Software e IA" />
+    <meta
+      property="og:description"
+      content="IA aplicada, sistemas multiagentes e desenvolvimento web. Projetos da Residência em IA (PUC-Campinas e Instituto Eldorado) e do curso de Engenharia de Software."
+    />
     <meta property="og:url" content="%SITE_URL%/" />
     <meta property="og:image" content="%SITE_URL%/cena/cena-1440.webp" />
     <meta property="og:image:width" content="1440" />
     <meta property="og:image:height" content="900" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#f6f1ea" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "Meu site",
-        "description": "Ponto de partida para os meus sites.",
-        "inLanguage": "pt-BR",
-        "url": "%SITE_URL%/"
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "#site",
+            "name": "Thiago V. Cosmo",
+            "description": "Portfólio de Thiago V. Cosmo: IA aplicada, sistemas multiagentes e desenvolvimento web.",
+            "inLanguage": "pt-BR",
+            "author": {
+              "@id": "#thiago"
+            },
+            "url": "%SITE_URL%/"
+          },
+          {
+            "@type": "Person",
+            "@id": "#thiago",
+            "name": "Thiago V. Cosmo",
+            "jobTitle": "Estudante de Engenharia de Software e residente em IA",
+            "email": "mailto:Thicosmo0705@gmail.com",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Campinas",
+              "addressRegion": "SP",
+              "addressCountry": "BR"
+            },
+            "affiliation": [
+              {
+                "@type": "CollegeOrUniversity",
+                "name": "Pontifícia Universidade Católica de Campinas"
+              },
+              {
+                "@type": "ResearchOrganization",
+                "name": "Instituto de Pesquisas Eldorado"
+              }
+            ],
+            "knowsAbout": [
+              "Inteligência artificial aplicada",
+              "Sistemas multiagentes",
+              "Desenvolvimento web",
+              "Python",
+              "Processamento de linguagem natural (NLP)",
+              "Machine learning",
+              "Modelos de linguagem (LLMs)",
+              "Agentes de IA"
+            ],
+            "sameAs": ["https://github.com/Thigas0", "https://www.linkedin.com/in/thiagocosmo"],
+            "knowsLanguage": [
+              {
+                "@type": "Language",
+                "name": "Inglês",
+                "alternateName": "en"
+              }
+            ],
+            "url": "%SITE_URL%/"
+          }
+        ]
       }
     </script>
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/src/style.css" />
+    <!-- parcial:head -->
   </head>
   <body>
-    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-    <header class="site-header">
-      <nav class="site-header__barra" aria-label="Principal">
-        <a class="brand" href="/">Meu site</a>
-        <a href="#comece">Comece</a>
-        <a href="#contato">Contato</a>
-      </nav>
-    </header>
+    <!-- parcial:header -->
     <main id="conteudo">
       <section class="hero" aria-labelledby="hero-titulo">
         <!-- Cena: uma imagem da cena 3D real (mesma luz e camadas). Sem JS, sem WebGL ou com menos
@@ -60,23 +108,252 @@
           <div class="cena__3d"></div>
         </div>
         <div class="hero__texto">
-          <h1 id="hero-titulo">Olá, mundo!</h1>
-          <p>Edite <code>index.html</code> e <code>src/scene/Scene.jsx</code> para começar.</p>
+          <h1 id="hero-titulo">Thiago V. Cosmo</h1>
+          <p class="hero__contexto">
+            <span>Engenharia de Software · PUC-Campinas</span>
+            <span>Residente em IA · Instituto Eldorado</span>
+          </p>
+          <p class="hero__linha">IA aplicada, sistemas multiagentes e desenvolvimento web.</p>
+          <p class="hero__legenda">
+            No cartão, o gabarito das 15 questões de múltipla escolha geradas no Glaux: antes do
+            embaralhamento, todas com a resposta certa em B ou C; depois, espalhadas de A a D.
+          </p>
+          <div class="hero__acoes">
+            <a class="botao botao--primario" href="mailto:Thicosmo0705@gmail.com"
+              >Escrever e-mail</a
+            >
+            <a class="botao" href="#projetos">Ver projetos</a>
+          </div>
+          <p class="hero__status">
+            Aberto a estágio · Campinas, SP · presencial, híbrido ou remoto
+          </p>
         </div>
       </section>
-      <section class="secao" id="comece">
-        <h2>Comece aqui</h2>
-        <p>O texto da página é HTML estático. O React só monta a cena atrás do hero.</p>
-        <button type="button" id="contador">Cliques: 0</button>
+
+      <section class="secao secao--sobre" id="sobre" aria-labelledby="sobre-titulo">
+        <h2 id="sobre-titulo">Sobre</h2>
+        <dl class="identificacao">
+          <div class="campo">
+            <dt>Nome</dt>
+            <dd>Thiago V. Cosmo</dd>
+          </div>
+          <div class="campo">
+            <dt>Curso</dt>
+            <dd>Engenharia de Software, PUC-Campinas · formatura prevista para 2028</dd>
+          </div>
+          <div class="campo">
+            <dt>Residência</dt>
+            <dd>
+              Residente em IA no Instituto de Pesquisas Eldorado, no programa da PUC-Campinas com o
+              Instituto Eldorado, desde agosto de 2026
+            </dd>
+          </div>
+          <div class="campo">
+            <dt>Foco</dt>
+            <dd>IA aplicada, sistemas multiagentes e desenvolvimento web</dd>
+          </div>
+          <div class="campo">
+            <dt>Local</dt>
+            <dd>Campinas, SP</dd>
+          </div>
+          <div class="campo">
+            <dt>Disponibilidade</dt>
+            <dd>Estágio presencial, híbrido ou remoto</dd>
+          </div>
+          <div class="campo">
+            <dt>Idiomas</dt>
+            <dd>Inglês fluente; intercâmbio de 6 meses em Melbourne (Austrália), em 2023</dd>
+          </div>
+        </dl>
+        <div class="sobre__texto">
+          <p>
+            Sou estudante de Engenharia de Software na PUC-Campinas e residente em Inteligência
+            Artificial no Instituto Eldorado, onde desenvolvo soluções de IA em equipe: de um
+            sistema que incentiva o pensamento crítico diante da desinformação a agentes
+            inteligentes que ajudam estudantes a organizar a rotina de estudos.
+          </p>
+          <p>
+            Gosto de transitar entre código, dados e design. Já trabalhei da prototipação de
+            interfaces no Figma à construção de agentes de IA e de sites para clientes reais, e essa
+            visão de ponta a ponta me ajuda a pensar no produto como um todo, não só em uma parte
+            dele.
+          </p>
+          <p>Fiz intercâmbio de 6 meses em Melbourne, na Austrália, e sou fluente em inglês.</p>
+          <p>Estou aberto a oportunidades de estágio em IA e desenvolvimento de software.</p>
+        </div>
       </section>
-      <section class="secao" id="contato">
-        <h2>Contato</h2>
-        <p>Troque este bloco pelo conteúdo real do site.</p>
+
+      <section class="secao" id="projetos" aria-labelledby="projetos-titulo">
+        <h2 id="projetos-titulo">Projetos</h2>
+        <p class="secao__intro">
+          Quatro questões, da mais recente para a mais antiga. Cada uma abre o problema, as decisões
+          e o resultado, com os números tirados dos repositórios.
+        </p>
+        <ol class="questoes">
+          <li class="questao" id="questao-glaux">
+            <span class="questao__numero">01</span>
+            <span class="questao__bolha" aria-hidden="true"></span>
+            <h3 class="questao__nome"><a href="/projetos/glaux/">Glaux</a></h3>
+            <p class="questao__frase">
+              Agentes de IA que sincronizam as disciplinas do Canvas, resumem o material com citação
+              de página e geram questões de prova a partir dele.
+            </p>
+            <p class="questao__contexto">
+              Residência em IA · PUC-Campinas e Instituto Eldorado · 2026
+            </p>
+            <p class="questao__resposta">
+              <data value="6">6</data> de 6 temas de fora da disciplina recusados, sem questão
+              inventada
+            </p>
+          </li>
+          <li class="questao" id="questao-stroj">
+            <span class="questao__numero">02</span>
+            <span class="questao__bolha" aria-hidden="true"></span>
+            <h3 class="questao__nome"><a href="/projetos/stroj/">Stroj</a></h3>
+            <p class="questao__frase">
+              Aponta se uma notícia em português se parece com desinformação e traz outras
+              coberturas do mesmo assunto, para o leitor pensar em vez de receber um veredito
+              pronto.
+            </p>
+            <p class="questao__contexto">
+              Residência em IA · PUC-Campinas e Instituto Eldorado · 2026
+            </p>
+            <p class="questao__resposta">
+              F1 de <data value="0.897">0,897</data> no teste interno com 8.716 notícias
+            </p>
+          </li>
+          <li class="questao" id="questao-kineo">
+            <span class="questao__numero">03</span>
+            <span class="questao__bolha" aria-hidden="true"></span>
+            <h3 class="questao__nome"><a href="/projetos/kineo/">Kineo</a></h3>
+            <p class="questao__frase">
+              Guia de treino que recomenda a próxima carga com uma rede neural e monta o plano com
+              um modelo de linguagem local.
+            </p>
+            <p class="questao__contexto">Projeto Integrador V · PUC-Campinas · 2026</p>
+            <p class="questao__resposta">
+              <data value="873">873</data> exercícios na biblioteca do app
+            </p>
+          </li>
+          <li class="questao" id="questao-chase">
+            <span class="questao__numero">04</span>
+            <span class="questao__bolha" aria-hidden="true"></span>
+            <h3 class="questao__nome"><a href="/projetos/chase/">Chase</a></h3>
+            <p class="questao__frase">
+              Aplicativo Android de corrida em que as rotas criadas pelos corredores viram arenas
+              com ranking e conquistas.
+            </p>
+            <p class="questao__contexto">Projeto Integrador IV · PUC-Campinas · 2025</p>
+            <p class="questao__resposta">
+              Apresentado à banca final em <time datetime="2025-12-02">02/12/2025</time>
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="secao" id="stack" aria-labelledby="stack-titulo">
+        <h2 id="stack-titulo">Stack</h2>
+        <div class="stack">
+          <section class="stack__grupo" aria-labelledby="stack-ia">
+            <h3 id="stack-ia">IA e dados</h3>
+            <ul class="etiquetas">
+              <li>Python</li>
+              <li>LangGraph</li>
+              <li>LangChain</li>
+              <li>Groq</li>
+              <li>BERT (BERTimbau)</li>
+              <li>Pydantic</li>
+              <li>FastAPI</li>
+              <li>pytest</li>
+            </ul>
+          </section>
+          <section class="stack__grupo" aria-labelledby="stack-web">
+            <h3 id="stack-web">Web</h3>
+            <ul class="etiquetas">
+              <li>TypeScript</li>
+              <li>React</li>
+              <li>Vite</li>
+              <li>Vitest</li>
+              <li>Node.js</li>
+              <li>Express</li>
+              <li>HTML, CSS e JavaScript</li>
+              <li>React Three Fiber</li>
+            </ul>
+          </section>
+          <section class="stack__grupo" aria-labelledby="stack-qualidade">
+            <h3 id="stack-qualidade">Qualidade</h3>
+            <ul class="etiquetas">
+              <li>Playwright</li>
+              <li>axe</li>
+              <li>Lighthouse</li>
+              <li>ESLint</li>
+              <li>Prettier</li>
+              <li>GitHub Actions</li>
+              <li>bash</li>
+            </ul>
+          </section>
+        </div>
+      </section>
+
+      <section class="secao" id="linha-do-tempo" aria-labelledby="tempo-titulo">
+        <h2 id="tempo-titulo">Linha do tempo</h2>
+        <ol class="tempo">
+          <li class="tempo__marco">
+            <span class="tempo__quando">2023</span>
+            <span class="tempo__o-que">
+              Intercâmbio de 6 meses em Melbourne, Austrália: curso de inglês na ILSC, concluído no
+              nível mais alto oferecido pela escola
+            </span>
+          </li>
+          <li class="tempo__marco">
+            <span class="tempo__quando">2024</span>
+            <span class="tempo__o-que">
+              Ingresso em Engenharia de Software na PUC-Campinas, com formatura prevista para 2028
+            </span>
+          </li>
+          <li class="tempo__marco">
+            <span class="tempo__quando">2025, 2º semestre</span>
+            <span class="tempo__o-que">
+              Projeto Integrador IV: Chase, apresentado à banca final em
+              <time datetime="2025-12-02">02/12/2025</time>
+            </span>
+          </li>
+          <li class="tempo__marco">
+            <span class="tempo__quando">2026, 1º semestre</span>
+            <span class="tempo__o-que">Projeto Integrador V: Kineo</span>
+          </li>
+          <li class="tempo__marco">
+            <span class="tempo__quando">2026, agosto</span>
+            <span class="tempo__o-que">
+              Início da Residência em IA na PUC-Campinas e no Instituto Eldorado: Stroj (agosto a
+              outubro) e Glaux (outubro e novembro)
+            </span>
+          </li>
+          <li class="tempo__marco">
+            <span class="tempo__quando">2026, outubro e novembro</span>
+            <span class="tempo__o-que">Sandbox, a base em que este site foi construído</span>
+          </li>
+        </ol>
+      </section>
+
+      <section class="secao secao--contato" id="contato" aria-labelledby="contato-titulo">
+        <h2 id="contato-titulo">Contato</h2>
+        <p>
+          Aberto a estágio em IA e desenvolvimento de software, em Campinas (SP), presencial,
+          híbrido ou remoto.
+        </p>
+        <ul class="contato">
+          <li>
+            <a class="botao botao--primario" href="mailto:Thicosmo0705@gmail.com"
+              >Thicosmo0705@gmail.com</a
+            >
+          </li>
+          <li><a class="botao" href="https://www.linkedin.com/in/thiagocosmo">LinkedIn</a></li>
+          <li><a class="botao" href="https://github.com/Thigas0">GitHub</a></li>
+        </ul>
       </section>
     </main>
-    <footer class="site-footer">
-      <p>Feito com Vite.</p>
-    </footer>
+    <!-- parcial:footer -->
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

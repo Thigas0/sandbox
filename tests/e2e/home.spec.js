@@ -1,19 +1,66 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-test('a página inicial carrega com título e cabeçalho', async ({ page }) => {
+// A ordem é a da página: da questão mais recente para a mais antiga.
+const PROJETOS = [
+  { slug: 'glaux', nome: 'Glaux' },
+  { slug: 'stroj', nome: 'Stroj' },
+  { slug: 'kineo', nome: 'Kineo' },
+  { slug: 'chase', nome: 'Chase' },
+];
+
+test('a página inicial apresenta Thiago V. Cosmo com cabeçalho e navegação', async ({ page }) => {
   await page.goto('/');
-  await expect(page).toHaveTitle('Meu site');
-  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-  await expect(page.getByRole('navigation', { name: 'Principal' })).toBeVisible();
+  await expect(page).toHaveTitle(/^Thiago V\. Cosmo/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Thiago V. Cosmo');
+  const nav = page.getByRole('navigation', { name: 'Principal' });
+  await expect(nav).toBeVisible();
+  for (const nome of ['Projetos', 'Sobre', 'Contato']) {
+    await expect(nav.getByRole('link', { name: nome, exact: true })).toBeVisible();
+  }
 });
 
-test('o contador soma um a cada clique', async ({ page }) => {
+test('as seções da página inicial seguem o mapa do site', async ({ page }) => {
   await page.goto('/');
-  const botao = page.getByRole('button', { name: /Cliques/ });
-  await botao.click();
-  await botao.click();
-  await expect(botao).toHaveText('Cliques: 2');
+  const titulos = (await page.locator('main h2').allTextContents()).map((t) => t.trim());
+  expect(titulos).toEqual(['Sobre', 'Projetos', 'Stack', 'Linha do tempo', 'Contato']);
+});
+
+test('os quatro projetos aparecem em ordem e levam aos estudos de caso', async ({ page }) => {
+  await page.goto('/');
+  const questoes = page.locator('#projetos ol.questoes > li');
+  await expect(questoes).toHaveCount(PROJETOS.length);
+  for (const [i, { slug, nome }] of PROJETOS.entries()) {
+    const link = questoes.nth(i).getByRole('link', { name: nome, exact: true });
+    await expect(link).toHaveAttribute('href', `/projetos/${slug}/`);
+  }
+});
+
+test('o contato tem e-mail, LinkedIn e GitHub', async ({ page }) => {
+  await page.goto('/');
+  const contato = page.locator('#contato');
+  await expect(contato.getByRole('link', { name: 'Thicosmo0705@gmail.com' })).toHaveAttribute(
+    'href',
+    'mailto:Thicosmo0705@gmail.com',
+  );
+  await expect(contato.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute(
+    'href',
+    'https://www.linkedin.com/in/thiagocosmo',
+  );
+  await expect(contato.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
+    'href',
+    'https://github.com/Thigas0',
+  );
+});
+
+test('o colofão conta como o site foi verificado e aponta para o sandbox', async ({ page }) => {
+  await page.goto('/');
+  const rodape = page.locator('footer.site-footer');
+  await expect(rodape.getByRole('heading', { name: 'Conferência' })).toBeVisible();
+  await expect(rodape.getByRole('link', { name: /sandbox/ })).toHaveAttribute(
+    'href',
+    'https://github.com/Thigas0/sandbox',
+  );
 });
 
 test('não há problemas de acessibilidade detectáveis (WCAG A/AA)', async ({ page }) => {
@@ -27,11 +74,12 @@ test('não há problemas de acessibilidade detectáveis (WCAG A/AA)', async ({ p
 test.describe('sem JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 
-  test('o header, o texto do hero e a imagem da cena aparecem', async ({ page }) => {
+  test('o header, o texto do hero, a imagem da cena e os projetos aparecem', async ({ page }) => {
     await page.goto('/');
     await expect(page.getByRole('navigation', { name: 'Principal' })).toBeVisible();
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(page.locator('.cena__still')).toBeVisible();
+    await expect(page.locator('#projetos ol.questoes > li')).toHaveCount(PROJETOS.length);
   });
 });
 
@@ -85,11 +133,21 @@ test('a base de SEO está no build: robots.txt, Open Graph e JSON-LD', async ({ 
   expect(robots.ok()).toBe(true);
   expect(await robots.text()).toContain('User-agent: *');
   await page.goto('/');
-  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'Meu site');
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
+    'content',
+    /^Thiago V\. Cosmo/,
+  );
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
     'content',
     /\/cena\/cena-1440\.webp$/,
   );
-  const jsonLd = await page.locator('script[type="application/ld+json"]').textContent();
-  expect(JSON.parse(jsonLd)['@type']).toBe('WebSite');
+  const jsonLd = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+  const tipos = jsonLd['@graph'].map((no) => no['@type']);
+  expect(tipos).toEqual(['WebSite', 'Person']);
+  const pessoa = jsonLd['@graph'][1];
+  expect(pessoa.name).toBe('Thiago V. Cosmo');
+  expect(pessoa.sameAs).toEqual([
+    'https://github.com/Thigas0',
+    'https://www.linkedin.com/in/thiagocosmo',
+  ]);
 });

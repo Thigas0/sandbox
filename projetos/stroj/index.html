@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stroj · Thiago V. Cosmo</title>
+    <meta
+      name="description"
+      content="Stroj: aponta sinais de desinformação em notícias em português, com BERTimbau e cinco classificadores comparados no mesmo teste, pensado para incentivar o pensamento crítico. Residência em IA, PUC-Campinas e Instituto Eldorado, 2026."
+    />
+    <link rel="canonical" href="%SITE_URL%/projetos/stroj/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Thiago V. Cosmo" />
+    <meta property="og:title" content="Stroj · Thiago V. Cosmo" />
+    <meta
+      property="og:description"
+      content="Stroj: aponta sinais de desinformação em notícias em português, com BERTimbau e cinco classificadores comparados no mesmo teste, pensado para incentivar o pensamento crítico. Residência em IA, PUC-Campinas e Instituto Eldorado, 2026."
+    />
+    <meta property="og:url" content="%SITE_URL%/projetos/stroj/" />
+    <meta property="og:image" content="%SITE_URL%/assets/projetos/stroj/resultado.webp" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="450" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        "name": "Stroj",
+        "description": "Stroj: aponta sinais de desinformação em notícias em português, com BERTimbau e cinco classificadores comparados no mesmo teste, pensado para incentivar o pensamento crítico. Residência em IA, PUC-Campinas e Instituto Eldorado, 2026.",
+        "codeRepository": "https://github.com/GuiGuedes10/Stroj---Resindecia-IA-Puc-Eldorado",
+        "programmingLanguage": ["Python", "TypeScript"],
+        "dateCreated": "2026-08-26",
+        "dateModified": "2026-10-08",
+        "inLanguage": "pt-BR",
+        "contributor": {
+          "@type": "Person",
+          "name": "Thiago V. Cosmo",
+          "url": "%SITE_URL%/",
+          "sameAs": ["https://github.com/Thigas0", "https://www.linkedin.com/in/thiagocosmo"]
+        },
+        "sourceOrganization": [
+          {
+            "@type": "CollegeOrUniversity",
+            "name": "Pontifícia Universidade Católica de Campinas"
+          },
+          {
+            "@type": "ResearchOrganization",
+            "name": "Instituto de Pesquisas Eldorado"
+          }
+        ],
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Thiago V. Cosmo",
+          "url": "%SITE_URL%/"
+        },
+        "url": "%SITE_URL%/projetos/stroj/"
+      }
+    </script>
+    <link rel="stylesheet" href="/src/style.css" />
+    <!-- parcial:head -->
+  </head>
+  <body>
+    <!-- parcial:header -->
+    <main id="conteudo">
+      <article class="estudo" data-projeto="stroj" aria-labelledby="estudo-titulo">
+        <header class="estudo__cabecalho">
+          <span class="estudo__marca" aria-hidden="true">02</span>
+          <h1 id="estudo-titulo">Stroj</h1>
+          <p class="estudo__frase">
+            Aponta se uma notícia em português se parece com desinformação e traz outras coberturas
+            do mesmo assunto, para o leitor pensar em vez de receber um veredito pronto.
+          </p>
+          <p class="estudo__contexto">
+            Questão 02 de 04 · Residência em IA · PUC-Campinas e Instituto Eldorado · 2026
+          </p>
+          <p class="estudo__links">
+            <a href="https://github.com/GuiGuedes10/Stroj---Resindecia-IA-Puc-Eldorado"
+              >Repositório no GitHub</a
+            >
+          </p>
+        </header>
+
+        <figure class="estudo__midia midia-par">
+          <img
+            src="/assets/projetos/stroj/resultado.webp"
+            width="1200"
+            height="450"
+            alt="Tela de resultado do Stroj no desktop: a classificação diz que o texto se parece mais com notícias verdadeiras, com a barra de 91% verdadeira e 9% falsa, o aviso de que o modelo não confere fatos e o texto analisado."
+            fetchpriority="high"
+            decoding="async"
+          />
+          <img
+            src="/assets/projetos/stroj/resultado-celular.webp"
+            width="480"
+            height="886"
+            alt="A mesma tela de resultado do Stroj no celular, com a classificação, a barra de probabilidades e o texto analisado recolhido."
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>
+            Tela de resultado do front no modo de demonstração, com a resposta de exemplo que o
+            próprio repositório traz (dados sintéticos). Capturas feitas para este site.
+          </figcaption>
+        </figure>
+
+        <section class="estudo__parte" aria-labelledby="problema-titulo">
+          <h2 id="problema-titulo">Problema</h2>
+          <p>
+            Quem recebe uma notícia duvidosa quer saber se ela se parece com notícias falsas e onde
+            mais o assunto foi coberto. A notícia chega como texto colado ou só como um link, e o
+            link pode apontar para qualquer lugar. E um veredito pronto ensina pouco: a ideia era
+            incentivar o pensamento crítico de quem lê.
+          </p>
+        </section>
+
+        <section class="estudo__parte" aria-labelledby="decisao-titulo">
+          <h2 id="decisao-titulo">Decisão</h2>
+          <ol class="decisoes">
+            <li>
+              <strong>O texto vira 768 números.</strong> O BERTimbau, modelo de linguagem treinado
+              em português, transforma a notícia em embeddings, e um classificador clássico decide a
+              partir deles se ela se parece mais com as falsas ou com as verdadeiras do conjunto de
+              dados.
+            </li>
+            <li>
+              <strong>Cinco classificadores no mesmo teste.</strong> Regressão Logística, Random
+              Forest, SVM, XGBoost e LightGBM foram medidos no mesmo teste interno. O backend usa a
+              Regressão Logística por padrão.
+            </li>
+            <li>
+              <strong>Um campo para texto ou link, com limites.</strong> Links só para endereços
+              públicos (localhost, rede privada e metadados da nuvem ficam bloqueados), texto
+              cortado em 20.000 caracteres e até 5 pedidos por minuto por IP.
+            </li>
+            <li>
+              <strong>Falha parcial não derruba a resposta.</strong> Se a busca de outras coberturas
+              falhar, a resposta sai com a lista vazia em vez de erro.
+            </li>
+            <li>
+              <strong>Front e API presos a um contrato.</strong> O front tem um modo de demonstração
+              com respostas de exemplo, e testes conferem o contrato da API sem rede e sem baixar o
+              modelo.
+            </li>
+          </ol>
+          <figure class="figura">
+            <img
+              class="figura__tela"
+              src="/assets/projetos/stroj/entrada.webp"
+              width="1200"
+              height="480"
+              alt="Tela de entrada do Stroj: o título pede para colar o texto ou o link da notícia, há um campo de texto, o botão Analisar texto e três passos explicando que o sistema lê, classifica e relaciona."
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>Tela de entrada: um campo só, para texto ou link.</figcaption>
+          </figure>
+        </section>
+
+        <section class="estudo__parte" aria-labelledby="resultado-titulo">
+          <h2 id="resultado-titulo">Resultado</h2>
+          <ul class="numeros">
+            <li><data value="8716">8.716</data> notícias no teste interno de 06/10/2026.</li>
+            <li>
+              F1 de <data value="0.897">0,897</data> e acurácia de 0,919 na Regressão Logística, o
+              classificador padrão.
+            </li>
+            <li>
+              O SVM teve o maior F1 (0,906) e a maior precisão (0,985), com tempo mediano registrado
+              de 37,3 s, contra 6 ms da Regressão Logística.
+            </li>
+          </ul>
+          <figure class="figura">
+            <div
+              class="tabela-rolagem"
+              tabindex="0"
+              role="region"
+              aria-label="Tabela de métricas dos classificadores"
+            >
+              <table class="metricas">
+                <caption>
+                  Cinco classificadores sobre os embeddings do BERTimbau, no mesmo teste interno
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Classificador</th>
+                    <th scope="col">Acurácia</th>
+                    <th scope="col">F1</th>
+                    <th scope="col">Precisão</th>
+                    <th scope="col">Recall</th>
+                    <th scope="col">Tempo mediano</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Regressão Logística</th>
+                    <td>0,919</td>
+                    <td>0,897</td>
+                    <td>0,929</td>
+                    <td>0,867</td>
+                    <td>6,0 ms</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Random Forest</th>
+                    <td>0,904</td>
+                    <td>0,874</td>
+                    <td>0,943</td>
+                    <td>0,814</td>
+                    <td>302,6 ms</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">SVM (RBF)</th>
+                    <td>0,929</td>
+                    <td>0,906</td>
+                    <td>0,985</td>
+                    <td>0,838</td>
+                    <td>37.256,7 ms</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">XGBoost</th>
+                    <td>0,915</td>
+                    <td>0,890</td>
+                    <td>0,935</td>
+                    <td>0,850</td>
+                    <td>10,1 ms</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">LightGBM</th>
+                    <td>0,917</td>
+                    <td>0,892</td>
+                    <td>0,944</td>
+                    <td>0,846</td>
+                    <td>19,5 ms</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <figcaption>
+              Rodada de 06/10/2026. Na Regressão Logística, 4.923 falsas e 3.085 verdadeiras
+              classificadas corretamente; 234 falsas marcadas como verdadeiras e 474 verdadeiras
+              como falsas. Fonte:
+              <code>model/supervised/results/results_06-10-2026_13-39-12.csv</code>.
+            </figcaption>
+          </figure>
+        </section>
+
+        <section class="estudo__parte" aria-labelledby="stack-projeto-titulo">
+          <h2 id="stack-projeto-titulo">Stack do projeto</h2>
+          <ul class="etiquetas">
+            <li>Python</li>
+            <li>FastAPI</li>
+            <li>BERTimbau (Transformers)</li>
+            <li>scikit-learn</li>
+            <li>XGBoost</li>
+            <li>LightGBM</li>
+            <li>slowapi</li>
+            <li>trafilatura</li>
+            <li>React 19</li>
+            <li>TypeScript</li>
+            <li>Vite</li>
+            <li>Vitest</li>
+          </ul>
+        </section>
+
+        <nav class="estudo__nav" aria-label="Questões">
+          <a href="/#projetos">Todas as questões</a>
+          <a href="/projetos/kineo/" rel="next">Próxima: Kineo</a>
+        </nav>
+      </article>
+    </main>
+    <!-- parcial:footer -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,44 +1,134 @@
-/* Só os subconjuntos usados pela página são baixados (unicode-range), com font-display: swap. */
-@import '@fontsource-variable/inter';
+/* Direção "Gabarito": o site como um cartão-resposta de prova. Papel frio, tinta verde de leitura
+   óptica nas réguas e bolhas, grafite no texto e nas marcas. Detalhes no surface brief
+   (.impeccable/surfaces/index-html.md). */
+
+/* As fontes vêm com o site (OFL, pacotes @fontsource-variable), então o texto quebra igual em
+   qualquer máquina, nas telas dos visitantes e nas screenshots de referência. O site é só em
+   português, que cabe no subconjunto latino; os outros subconjuntos ficam de fora do CSS. */
+@font-face {
+  font-family: 'Sofia Sans Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 1 1000;
+  src: url('../node_modules/@fontsource-variable/sofia-sans/files/sofia-sans-latin-wght-normal.woff2')
+    format('woff2-variations');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Sofia Sans Extra Condensed Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 1 1000;
+  src: url('../node_modules/@fontsource-variable/sofia-sans-extra-condensed/files/sofia-sans-extra-condensed-latin-wght-normal.woff2')
+    format('woff2-variations');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Martian Mono Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url('../node_modules/@fontsource-variable/martian-mono/files/martian-mono-latin-wght-normal.woff2')
+    format('woff2-variations');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
 :root {
-  --bg: #f6f1ea;
-  --text: #1a1a1a;
-  --muted: #4d4d4d;
-  --accent: #1d4ed8;
-  --accent-text: #ffffff;
-  --header-bg: #ffffff;
-  --header-borda: rgb(0 0 0 / 0.1);
+  /* Paleta clara: papel, faixa, tinta de leitura (só decoração), verde de formulário, grafite. */
+  --papel: oklch(0.985 0.004 165);
+  --faixa: oklch(0.955 0.03 160);
+  --tinta-leitura: oklch(0.74 0.12 160);
+  --verde-form: oklch(0.42 0.09 162);
+  --grafite: oklch(0.29 0.012 250);
+  --grafite-suave: oklch(0.45 0.012 250);
+  --marca: oklch(0.22 0.01 250);
+  --sobre-marca: oklch(0.985 0.004 165);
+  --header-bg: oklch(1 0 0);
+  --sombra: oklch(0.22 0.01 250 / 0.14);
+  color-scheme: light;
+
+  /* Tipos */
+  --fonte-texto: 'Sofia Sans Variable', system-ui, sans-serif;
+  --fonte-titulo:
+    'Sofia Sans Extra Condensed Variable', 'Sofia Sans Variable', system-ui, sans-serif;
+  --fonte-dado: 'Martian Mono Variable', ui-monospace, monospace;
+
+  /* Escala fluida */
+  --t-pequeno: 0.875rem;
+  --t-texto: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --t-destaque: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --t-h3: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+  --t-h2: clamp(2.75rem, 1.9rem + 3.6vw, 5.25rem);
+  --t-h1: clamp(4.25rem, 2.2rem + 8.4vw, 9rem);
+
+  /* Espaços */
+  --e1: 0.25rem;
+  --e2: 0.5rem;
+  --e3: 0.75rem;
+  --e4: 1rem;
+  --e5: 1.5rem;
+  --e6: 2rem;
+  --e7: 3rem;
+  --e8: 4.5rem;
+  --e9: 7rem;
+  --margem: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
+  --largura: 76rem;
+
   /* Progresso do scroll, escrito por src/main.js (0 a 1). */
   --hero: 0;
   --pagina: 0;
-  color-scheme: light dark;
-  /* A fonte vem com o site (Inter Variable, OFL), então o texto quebra igual em qualquer máquina,
-     nas telas dos visitantes e nas screenshots de referência. Troque pela fonte do projeto. */
-  font-family:
-    'Inter Variable',
-    system-ui,
-    -apple-system,
-    'Segoe UI',
-    Roboto,
-    sans-serif;
-  line-height: 1.6;
 }
 
+/* Tema escuro, "folha carbono": pelo sistema, a menos que o visitante tenha escolhido o claro. */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #14110e;
-    --text: #f2f2f2;
-    --muted: #c4c4c4;
-    --accent: #93b4ff;
-    --accent-text: #0b1530;
-    --header-bg: #1d1915;
-    --header-borda: rgb(255 255 255 / 0.14);
+  :root:not([data-tema='claro']) {
+    --papel: oklch(0.2 0.012 200);
+    --faixa: oklch(0.25 0.02 170);
+    --tinta-leitura: oklch(0.5 0.08 160);
+    --verde-form: oklch(0.8 0.1 160);
+    --grafite: oklch(0.93 0.01 160);
+    --grafite-suave: oklch(0.78 0.012 160);
+    --marca: oklch(0.88 0.02 160);
+    --sobre-marca: oklch(0.2 0.012 200);
+    --header-bg: oklch(0.24 0.012 200);
+    --sombra: oklch(0 0 0 / 0.4);
+    color-scheme: dark;
   }
 }
 
-* {
+:root[data-tema='escuro'] {
+  --papel: oklch(0.2 0.012 200);
+  --faixa: oklch(0.25 0.02 170);
+  --tinta-leitura: oklch(0.5 0.08 160);
+  --verde-form: oklch(0.8 0.1 160);
+  --grafite: oklch(0.93 0.01 160);
+  --grafite-suave: oklch(0.78 0.012 160);
+  --marca: oklch(0.88 0.02 160);
+  --sobre-marca: oklch(0.2 0.012 200);
+  --header-bg: oklch(0.24 0.012 200);
+  --sombra: oklch(0 0 0 / 0.4);
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
+}
+
+html {
+  background: var(--papel);
+  scrollbar-color: var(--tinta-leitura) var(--faixa);
+  scroll-padding-top: 5.5rem;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -46,31 +136,97 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: var(--bg);
-  color: var(--text);
+  background: var(--papel);
+  color: var(--grafite);
+  font-family: var(--fonte-texto);
+  font-size: var(--t-texto);
+  line-height: 1.55;
+  caret-color: var(--verde-form);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--tinta-leitura);
+  color: var(--marca);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--verde-form);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--grafite);
+  outline-offset: 3px;
+}
+
+code {
+  font-family: var(--fonte-dado);
+  font-size: 0.8em;
+  overflow-wrap: anywhere;
+}
+
+data,
+time {
+  font-variant-numeric: tabular-nums;
+}
+
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 .pular {
   position: absolute;
-  left: 1rem;
-  top: -3rem;
+  left: var(--e4);
+  top: -4rem;
   z-index: 20;
-  padding: 0.5rem 1rem;
-  background: var(--bg);
-  color: var(--text);
+  padding: var(--e2) var(--e4);
+  background: var(--marca);
+  color: var(--sobre-marca);
+  font-weight: 700;
 }
 
 .pular:focus {
-  top: 1rem;
+  top: var(--e4);
 }
 
 /* Header: uma barra sólida do tamanho do conteúdo, legível sobre qualquer parte da cena. */
 .site-header {
   position: fixed;
-  inset: 1rem 0 auto;
+  inset: var(--e4) 0 auto;
   z-index: 10;
   display: flex;
   justify-content: center;
+  padding-inline: var(--e2);
   pointer-events: none;
 }
 
@@ -78,37 +234,139 @@ body {
   pointer-events: auto;
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  gap: clamp(0.75rem, 0.4rem + 1.2vw, 1.5rem);
   width: fit-content;
-  padding: 0.5rem 1.1rem;
-  border: 1px solid var(--header-borda);
-  border-radius: 0.75rem;
+  max-width: 100%;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.5rem 0.25rem 1rem;
+  border: 1px solid var(--tinta-leitura);
+  border-radius: 2px;
   background: var(--header-bg);
+  font-family: var(--fonte-titulo);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   transition:
-    padding 200ms ease-out,
-    box-shadow 200ms ease-out;
+    padding 200ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .site-header--rolado .site-header__barra {
-  padding: 0.35rem 0.9rem;
-  box-shadow: 0 6px 24px rgb(0 0 0 / 0.12);
+  box-shadow: 0 8px 24px var(--sombra);
 }
 
 .site-header a {
-  color: var(--text);
+  color: var(--grafite);
   text-decoration: none;
+  white-space: nowrap;
 }
 
-.site-header a:hover {
+/* Os links da barra ganham um traço de lápis por baixo, varrido da esquerda. */
+.site-header__barra a:not(.brand) {
+  position: relative;
+}
+
+.site-header__barra a:not(.brand)::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.15em;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.site-header__barra a:not(.brand):hover::after {
+  transform: scaleX(1);
+}
+
+.site-header .brand:hover {
   text-decoration: underline;
 }
 
-.brand {
-  font-weight: 700;
+.site-header .brand {
+  font-size: 1.3125rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.tema {
+  display: inline-grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid var(--tinta-leitura);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--grafite);
+  cursor: pointer;
+}
+
+/* Sem JavaScript o botão não funciona, então fica invisível; mas guarda o lugar, para a barra não
+   mudar de largura quando o script o mostra. */
+.tema[hidden] {
+  display: inline-grid;
+  visibility: hidden;
+}
+
+.tema__icone {
+  width: 1.25rem;
+  height: 1.25rem;
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tema[aria-pressed='true'] .tema__icone {
+  transform: rotate(180deg);
 }
 
 main {
   flex: 1;
+}
+
+/* Botões: retângulos de grafite, como os campos impressos do cartão. */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.875rem;
+  padding: 0.25rem 1.25rem;
+  border: 2px solid var(--grafite);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--grafite);
+  font-family: var(--fonte-titulo);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    background-color 160ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.botao:hover {
+  background: var(--faixa);
+}
+
+.botao:active {
+  transform: translateY(1px);
+}
+
+.botao--primario {
+  border-color: var(--marca);
+  background: var(--marca);
+  color: var(--sobre-marca);
+}
+
+.botao--primario:hover {
+  background: var(--grafite);
 }
 
 /* Hero: a cena fica atrás do texto. A imagem estática se move devagar; a cena 3D move cada camada. */
@@ -144,66 +402,1128 @@ main {
 }
 
 .hero__texto {
-  width: 100%;
-  max-width: 60rem;
-  margin: 0 auto;
-  padding: 6rem 1rem 3rem;
+  width: min(100% - 2 * var(--margem), var(--largura));
+  margin: 0 auto var(--e7);
+  padding-top: 6rem;
   transform: translate3d(0, calc(var(--hero) * -8vh), 0);
 }
 
+.hero__texto > * {
+  width: fit-content;
+  max-width: min(100%, 38rem);
+}
+
+/* Cada linha do painel é um campo do cartão: fundo sólido, borda de tinta. */
 .hero__texto h1 {
-  /* A cena é clara nos dois temas, então o título sobre ela é sempre escuro. */
-  color: #1a1a1a;
-  margin: 0 0 0.5rem;
-  font-size: clamp(2.5rem, 7vw, 5rem);
-  line-height: 1.05;
+  max-width: 100%;
+  /* A margem de baixo guarda as descendentes (o "g") dentro do campo. */
+  padding: 0.12em 0.14em 0.14em;
+  background: var(--papel);
+  border: 1px solid var(--tinta-leitura);
+  font-size: var(--t-h1);
+  line-height: 0.86;
 }
 
-.hero__texto p {
-  max-width: 34rem;
-  margin: 0;
-  padding: 0.75rem 1rem;
-  border-radius: 0.75rem;
-  background: var(--header-bg);
+.hero__contexto {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--e4);
+  margin-top: -1px;
+  padding: var(--e2) var(--e4);
+  background: var(--faixa);
+  border: 1px solid var(--tinta-leitura);
+  color: var(--verde-form);
+  font-family: var(--fonte-titulo);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
-.secao,
-.site-footer {
-  width: 100%;
-  max-width: 60rem;
+.hero__linha,
+.hero__legenda,
+.hero__status {
+  margin-top: -1px;
+  padding: var(--e3) var(--e4);
+  background: var(--papel);
+  border: 1px solid var(--tinta-leitura);
+}
+
+.hero__linha {
+  font-size: var(--t-destaque);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.hero__legenda {
+  color: var(--grafite-suave);
+  font-size: var(--t-pequeno);
+  line-height: 1.45;
+}
+
+.hero__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e2);
+  margin-top: var(--e4);
+}
+
+.hero__acoes .botao:not(.botao--primario) {
+  background: var(--papel);
+}
+
+.hero__acoes .botao:not(.botao--primario):hover {
+  background: var(--faixa);
+}
+
+.hero__status {
+  display: flex;
+  align-items: center;
+  gap: var(--e2);
+  margin-top: var(--e4);
+  color: var(--verde-form);
+  font-family: var(--fonte-titulo);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.hero__status::before {
+  content: '';
+  flex: none;
+  width: 0.8em;
+  height: 0.8em;
+  border-radius: 50%;
+  background: var(--verde-form);
+}
+
+/* Seções: cada uma abre com uma régua de tinta e as marcas de sincronismo na margem. */
+.secao {
+  position: relative;
+  width: min(100% - 2 * var(--margem), var(--largura));
   margin: 0 auto;
-  padding: 4rem 1rem;
+  padding-block: var(--e9) var(--e8);
 }
 
+.secao > h2 {
+  padding-top: var(--e5);
+  border-top: 3px solid var(--tinta-leitura);
+  color: var(--verde-form);
+  font-size: var(--t-h2);
+  text-transform: uppercase;
+}
+
+.secao > h2 + * {
+  margin-top: var(--e6);
+}
+
+.secao__intro {
+  max-width: 62ch;
+  color: var(--grafite-suave);
+  font-size: var(--t-destaque);
+  line-height: 1.4;
+}
+
+/* Sobre: campos de identificação do candidato. */
+.identificacao {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  margin: var(--e6) 0 0;
+  border-top: 1px solid var(--tinta-leitura);
+  border-left: 1px solid var(--tinta-leitura);
+}
+
+.campo {
+  padding: var(--e3) var(--e4) var(--e4);
+  border-right: 1px solid var(--tinta-leitura);
+  border-bottom: 1px solid var(--tinta-leitura);
+}
+
+.campo dt {
+  color: var(--verde-form);
+  font-family: var(--fonte-titulo);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.campo dd {
+  margin: var(--e1) 0 0;
+  font-size: var(--t-texto);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.sobre__texto {
+  max-width: 65ch;
+  margin-top: var(--e6);
+  font-size: var(--t-destaque);
+  line-height: 1.45;
+}
+
+.sobre__texto p + p {
+  margin-top: var(--e4);
+}
+
+/* Projetos: cada projeto é uma linha de questão, com número, bolha e resposta. */
+.questoes {
+  margin: var(--e6) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--grafite);
+}
+
+.questao {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.75rem 2.25rem minmax(0, 1fr);
+  grid-template-areas:
+    'num bolha nome'
+    '. . frase'
+    '. . contexto'
+    '. . resposta';
+  column-gap: var(--e3);
+  padding: var(--e5) var(--e4) var(--e5) var(--e2);
+  border-bottom: 1px solid var(--tinta-leitura);
+}
+
+.questao:nth-child(odd) {
+  background: var(--faixa);
+}
+
+.questao:has(a:focus-visible) {
+  outline: 3px solid var(--grafite);
+  outline-offset: -3px;
+}
+
+.questao__numero {
+  grid-area: num;
+  align-self: center;
+  font-family: var(--fonte-dado);
+  font-size: 1rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.questao__bolha {
+  position: relative;
+  grid-area: bolha;
+  align-self: center;
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid var(--tinta-leitura);
+  border-radius: 50%;
+  background: var(--papel);
+  transition: border-color 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* O preenchimento a lápis: grafite com borda irregular e grão (filtro #grafite), que cresce do
+   centro quando a questão é marcada pelo mouse ou pelo teclado. */
+.questao__bolha::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: var(--marca);
+  filter: url(#grafite);
+  transform: scale(0);
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.questao:hover .questao__bolha,
+.questao:has(a:focus-visible) .questao__bolha {
+  border-color: var(--marca);
+}
+
+.questao:hover .questao__bolha::after,
+.questao:has(a:focus-visible) .questao__bolha::after {
+  transform: scale(1);
+}
+
+.questao__nome {
+  grid-area: nome;
+  align-self: center;
+  font-size: var(--t-h3);
+  text-transform: uppercase;
+}
+
+.questao__nome a {
+  color: var(--grafite);
+  text-decoration: none;
+}
+
+/* A linha inteira é clicável; o nome do projeto continua sendo o texto do link. */
+.questao__nome a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.questao__nome a:focus-visible {
+  outline: none;
+}
+
+.questao__frase {
+  grid-area: frase;
+  max-width: 60ch;
+  margin-top: var(--e3);
+  font-size: var(--t-destaque);
+  line-height: 1.35;
+}
+
+.questao__contexto {
+  grid-area: contexto;
+  margin-top: var(--e3);
+  color: var(--verde-form);
+  font-family: var(--fonte-titulo);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.questao__resposta {
+  grid-area: resposta;
+  margin-top: var(--e2);
+  color: var(--grafite-suave);
+}
+
+.questao__resposta data,
+.numeros data {
+  color: var(--grafite);
+  font-family: var(--fonte-dado);
+  font-weight: 700;
+}
+
+/* Stack: três blocos de marcação, cada item com seu quadrado preenchido. */
+.stack {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: var(--e6) var(--e7);
+}
+
+.stack__grupo h3 {
+  padding-bottom: var(--e2);
+  border-bottom: 1px solid var(--tinta-leitura);
+  color: var(--verde-form);
+  font-size: 1.5rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e2) var(--e4);
+  margin: var(--e4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.etiquetas li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e2);
+  font-weight: 600;
+}
+
+.etiquetas li::before {
+  content: '';
+  flex: none;
+  width: 0.7em;
+  height: 0.7em;
+  border: 1.5px solid var(--grafite);
+  background: var(--marca);
+}
+
+/* Linha do tempo: a coluna de marcas de sincronismo do cartão. */
+.tempo {
+  margin: var(--e6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tempo__marco {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(9rem, 14rem) minmax(0, 1fr);
+  gap: var(--e2) var(--e5);
+  padding: var(--e4) 0 var(--e4) var(--e6);
+  border-top: 1px solid var(--tinta-leitura);
+}
+
+.tempo__marco:last-child {
+  border-bottom: 1px solid var(--tinta-leitura);
+}
+
+.tempo__marco::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: calc(var(--e4) + 0.2em);
+  width: 0.875rem;
+  height: 0.4375rem;
+  background: var(--marca);
+}
+
+.tempo__quando {
+  color: var(--verde-form);
+  font-family: var(--fonte-titulo);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.tempo__o-que {
+  max-width: 60ch;
+}
+
+/* Contato */
+.secao--contato > p {
+  max-width: 48ch;
+  font-size: var(--t-destaque);
+  line-height: 1.4;
+}
+
+.contato {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e3);
+  margin: var(--e5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contato .botao--primario {
+  text-transform: none;
+  letter-spacing: 0.01em;
+}
+
+/* Rodapé: a conferência, como a faixa final do cartão. */
 .site-footer {
-  padding-block: 2rem;
-  color: var(--muted);
+  margin-top: var(--e8);
+  padding: var(--e7) max(var(--margem), (100% - var(--largura)) / 2) var(--e6);
+  background: var(--faixa);
+  border-top: 3px solid var(--tinta-leitura);
 }
 
-/* Código usa a fonte do site, não a monoespaçada do sistema, para o texto quebrar igual em toda
-   máquina. Se o projeto precisar de monoespaçada, embuta uma fonte como a Inter. */
-code {
-  font-family: inherit;
-  font-size: 0.92em;
-  padding: 0.05em 0.3em;
-  border-radius: 0.3em;
-  background: rgb(0 0 0 / 0.06);
+.site-footer h2 {
+  color: var(--verde-form);
+  font-size: 2.25rem;
+  text-transform: uppercase;
 }
 
-button {
-  font: inherit;
-  padding: 0.6rem 1.2rem;
-  border: 0;
-  border-radius: 0.5rem;
-  background: var(--accent);
-  color: var(--accent-text);
+.site-footer p {
+  max-width: 70ch;
+  margin-top: var(--e4);
+}
+
+.site-footer__fim {
+  color: var(--grafite-suave);
+  font-family: var(--fonte-titulo);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Estudo de caso: o "gabarito comentado" de uma questão. */
+.estudo {
+  width: min(100% - 2 * var(--margem), var(--largura));
+  margin: 0 auto;
+  padding-top: 7.5rem;
+}
+
+.estudo__cabecalho {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--e5);
+  align-items: end;
+  padding-bottom: var(--e7);
+}
+
+.estudo__marca {
+  grid-row: 1;
+  display: grid;
+  place-items: center;
+  width: 1.6em;
+  height: 1.6em;
+  border: 3px solid var(--grafite);
+  border-radius: 50%;
+  color: var(--grafite);
+  font-family: var(--fonte-dado);
+  font-size: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.estudo__cabecalho h1 {
+  grid-row: 1;
+  font-size: var(--t-h1);
+  line-height: 0.86;
+  text-transform: uppercase;
+}
+
+.estudo__frase,
+.estudo__contexto,
+.estudo__links {
+  grid-column: 1 / -1;
+}
+
+.estudo__frase {
+  max-width: 44ch;
+  margin-top: var(--e5);
+  font-size: var(--t-destaque);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.estudo__contexto {
+  margin-top: var(--e4);
+  color: var(--verde-form);
+  font-family: var(--fonte-titulo);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.estudo__links {
+  margin-top: var(--e5);
+}
+
+.estudo__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.875rem;
+  padding: 0.25rem 1.25rem;
+  border: 2px solid var(--grafite);
+  border-radius: 2px;
+  color: var(--grafite);
+  font-family: var(--fonte-titulo);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.estudo__links a:hover {
+  background: var(--faixa);
+}
+
+/* Cada parte do estudo tem o título na margem, como o rótulo de um bloco do cartão. */
+.estudo__parte {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--e4) var(--e7);
+  padding-top: var(--e7);
+  padding-bottom: var(--e7);
+  border-top: 3px solid var(--tinta-leitura);
+}
+
+.estudo__parte > h2 {
+  color: var(--verde-form);
+  font-size: clamp(2.25rem, 1.8rem + 1.8vw, 3.5rem);
+  text-transform: uppercase;
+}
+
+.estudo__parte > :not(h2) {
+  max-width: 68ch;
+}
+
+.estudo__parte > p:not(.estudo__nota) {
+  font-size: var(--t-destaque);
+  line-height: 1.45;
+}
+
+.estudo__nota {
+  margin-top: var(--e5);
+}
+
+@media (min-width: 60rem) {
+  .estudo__parte {
+    grid-template-columns: 16rem minmax(0, 1fr);
+  }
+
+  .estudo__parte > h2 {
+    grid-row: 1 / span 8;
+  }
+
+  .estudo__parte > :not(h2) {
+    grid-column: 2;
+  }
+}
+
+/* Decisões: lista numerada em bolhas. */
+.decisoes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: decisao;
+}
+
+.decisoes li {
+  position: relative;
+  padding: 0 0 var(--e5) 3.25rem;
+  counter-increment: decisao;
+}
+
+.decisoes li::before {
+  content: counter(decisao);
+  position: absolute;
+  left: 0;
+  top: -0.15rem;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 2px solid var(--grafite);
+  border-radius: 50%;
+  font-family: var(--fonte-dado);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.decisoes strong {
+  font-weight: 750;
+}
+
+/* Resultado: frases com o número em destaque, nunca o número sozinho. */
+.numeros {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.numeros li {
+  padding: var(--e3) 0;
+  border-bottom: 1px solid var(--tinta-leitura);
+}
+
+.numeros li:first-child {
+  border-top: 1px solid var(--tinta-leitura);
+}
+
+.numeros data {
+  font-size: 1.15em;
+}
+
+.figura {
+  margin: var(--e5) 0 0;
+}
+
+.figura figcaption {
+  margin-top: var(--e3);
+  color: var(--grafite-suave);
+  font-size: var(--t-pequeno);
+  line-height: 1.45;
+}
+
+.tabela-rolagem {
+  overflow-x: auto;
+}
+
+.tabela-rolagem:focus-visible {
+  outline-offset: 2px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+caption {
+  padding-bottom: var(--e3);
+  color: var(--verde-form);
+  font-family: var(--fonte-titulo);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+/* Numa tabela que rola de lado no celular, a legenda fica parada e quebra dentro da tela. */
+.tabela-rolagem caption {
+  position: sticky;
+  left: 0;
+  max-width: calc(100vw - 2 * var(--margem));
+}
+
+th,
+td {
+  padding: var(--e2) var(--e3);
+  border-bottom: 1px solid var(--tinta-leitura);
+  text-align: left;
+  vertical-align: top;
+}
+
+thead th {
+  border-bottom: 2px solid var(--grafite);
+  color: var(--verde-form);
+  font-family: var(--fonte-titulo);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+tbody th {
+  font-weight: 600;
+}
+
+tbody tr:nth-child(odd) {
+  background: var(--faixa);
+}
+
+td {
+  font-family: var(--fonte-dado);
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+.gabarito td {
+  width: 3.5rem;
+  text-align: center;
+}
+
+.tabela-dados {
+  margin-top: var(--e4);
+}
+
+.tabela-dados summary {
+  width: fit-content;
+  min-height: 2.75rem;
+  padding: var(--e2) 0;
+  color: var(--verde-form);
+  font-family: var(--fonte-titulo);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   cursor: pointer;
 }
 
-button:focus-visible,
-a:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 3px;
+.tabela-dados[open] summary {
+  margin-bottom: var(--e3);
+}
+
+/* Gráfico de unidades do gabarito: uma bolha de grafite por questão. Os dois painéis ficam lado a
+   lado no desktop e empilham no celular, para os rótulos não encolherem. */
+.grafico-par {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--e5) var(--e6);
+  max-width: 44rem;
+}
+
+@media (min-width: 40rem) {
+  .grafico-par {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.grafico {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.grafico__titulo {
+  fill: var(--verde-form);
+  font-family: var(--fonte-titulo);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.grafico__base {
+  stroke: var(--grafite);
+  stroke-width: 2;
+}
+
+.grafico__marca {
+  fill: var(--marca);
+}
+
+.grafico__marca:hover {
+  fill: var(--verde-form);
+}
+
+.grafico__letra {
+  fill: var(--verde-form);
+  font-family: var(--fonte-dado);
+  font-size: 15px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.grafico__conta {
+  fill: var(--grafite);
+  font-family: var(--fonte-dado);
+  font-size: 13px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+/* Grafo de agentes: caixas de formulário ligadas por setas de grafite. */
+.grafo {
+  display: block;
+  width: 100%;
+  max-width: 44rem;
+  height: auto;
+}
+
+.grafo rect {
+  fill: var(--papel);
+  stroke: var(--tinta-leitura);
+  stroke-width: 1.5;
+}
+
+.grafo text {
+  fill: var(--grafite);
+  font-family: var(--fonte-titulo);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-anchor: middle;
+}
+
+.grafo__terminal rect {
+  fill: var(--faixa);
+}
+
+.grafo__centro rect {
+  fill: var(--marca);
+  stroke: var(--marca);
+}
+
+.grafo__centro text {
+  fill: var(--sobre-marca);
+  font-size: 19px;
+}
+
+.grafo__aresta {
+  stroke: var(--grafite);
+  stroke-width: 1.75;
+}
+
+.grafo__ponta {
+  fill: var(--grafite);
+}
+
+/* Telas reais dos projetos. */
+.estudo__midia {
+  margin: 0 0 var(--e7);
+}
+
+.estudo__midia img,
+.figura__tela {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--tinta-leitura);
+  background: var(--faixa);
+}
+
+.estudo__midia > figcaption {
+  margin-top: var(--e3);
+  color: var(--grafite-suave);
+  font-size: var(--t-pequeno);
+  line-height: 1.45;
+}
+
+.midia-par {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--e4);
+  align-items: start;
+}
+
+.midia-par > figcaption {
+  grid-column: 1 / -1;
+  margin-top: 0;
+}
+
+.midia-celulares {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--e5) var(--e4);
+}
+
+.midia-celulares figure {
+  margin: 0;
+}
+
+.midia-celulares figcaption {
+  margin-top: var(--e2);
+  font-size: var(--t-pequeno);
+  line-height: 1.4;
+}
+
+@media (min-width: 48rem) {
+  .midia-par {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  }
+
+  .midia-celulares {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Navegação entre questões */
+.estudo__nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--e3);
+  padding-block: var(--e6);
+  border-top: 2px solid var(--grafite);
+}
+
+.estudo__nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.875rem;
+  padding: 0.25rem 1.25rem;
+  border: 2px solid var(--grafite);
+  border-radius: 2px;
+  color: var(--grafite);
+  font-family: var(--fonte-titulo);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.estudo__nav a[rel='next'] {
+  border-color: var(--marca);
+  background: var(--marca);
+  color: var(--sobre-marca);
+}
+
+.estudo__nav a:hover {
+  background: var(--faixa);
+}
+
+.estudo__nav a[rel='next']:hover {
+  background: var(--grafite);
+}
+
+/* Telas largas: o painel do hero fica à esquerda e a linha de questão ganha uma coluna de resposta. */
+@media (min-width: 64rem) {
+  .questao {
+    grid-template-columns: 3.25rem 2.5rem minmax(0, 1fr) minmax(14rem, 20rem);
+    grid-template-areas:
+      'num bolha nome resposta'
+      '. . frase resposta'
+      '. . contexto resposta';
+    padding-inline: var(--e3) var(--e5);
+  }
+
+  .questao__resposta {
+    align-self: center;
+    margin-top: 0;
+    padding-left: var(--e5);
+    border-left: 1px solid var(--tinta-leitura);
+  }
+}
+
+/* Telas estreitas: o header aperta e o painel do hero ocupa a largura. */
+@media (max-width: 30rem) {
+  .site-header__barra {
+    gap: 0.625rem;
+    padding-left: 0.75rem;
+    font-size: 1rem;
+  }
+
+  .site-header .brand {
+    font-size: 1.125rem;
+  }
+
+  .hero__texto > * {
+    max-width: 100%;
+  }
+
+  .questao {
+    grid-template-columns: 2.25rem 2rem minmax(0, 1fr);
+    column-gap: var(--e2);
+  }
+
+  .tempo__marco {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Filtros SVG do preenchimento a grafite: presentes na página, sem ocupar espaço. */
+.filtros {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* Títulos revelados palavra por palavra (o script só esconde o que ainda está abaixo da tela). */
+.palavra {
+  display: inline-block;
+}
+
+.revelar .palavra {
+  opacity: 0;
+}
+
+/* Cursor de grafite (src/interacoes.js): um ponto que vira anel em volta do alvo. */
+.cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 40;
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--marca);
+  border-radius: 50%;
+  background: var(--marca);
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 160ms ease-out,
+    background-color 160ms ease-out;
+}
+
+.cursor--visivel {
+  opacity: 0.85;
+}
+
+.cursor--preso {
+  background: transparent;
+}
+
+/* Linha do tempo: a trilha de sincronismo e as marcas acompanham o scroll. */
+.tempo {
+  position: relative;
+}
+
+.tempo::before {
+  content: '';
+  position: absolute;
+  left: calc(0.4375rem - 1px);
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--tinta-leitura);
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .tempo::after {
+      content: '';
+      position: absolute;
+      left: calc(0.4375rem - 1px);
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--marca);
+      transform-origin: top center;
+      animation: preencher-trilha linear both;
+      animation-timeline: view();
+      animation-range: cover 10% cover 65%;
+    }
+
+    .tempo__marco::before {
+      transform-origin: left center;
+      animation: marcar linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 40%;
+    }
+  }
+}
+
+@keyframes preencher-trilha {
+  from {
+    transform: scaleY(0);
+  }
+
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes marcar {
+  from {
+    transform: scaleX(0.2);
+    opacity: 0.3;
+  }
+
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* Troca de página: a bolha da questão vira o círculo do estudo de caso, e o nome vira o título.
+   Com menos movimento, as páginas só trocam por um esmaecimento curto. */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #questao-glaux .questao__bolha,
+  [data-projeto='glaux'] .estudo__marca {
+    view-transition-name: bolha-glaux;
+  }
+
+  #questao-stroj .questao__bolha,
+  [data-projeto='stroj'] .estudo__marca {
+    view-transition-name: bolha-stroj;
+  }
+
+  #questao-kineo .questao__bolha,
+  [data-projeto='kineo'] .estudo__marca {
+    view-transition-name: bolha-kineo;
+  }
+
+  #questao-chase .questao__bolha,
+  [data-projeto='chase'] .estudo__marca {
+    view-transition-name: bolha-chase;
+  }
+
+  #questao-glaux .questao__nome,
+  [data-projeto='glaux'] .estudo__cabecalho h1 {
+    view-transition-name: titulo-glaux;
+  }
+
+  #questao-stroj .questao__nome,
+  [data-projeto='stroj'] .estudo__cabecalho h1 {
+    view-transition-name: titulo-stroj;
+  }
+
+  #questao-kineo .questao__nome,
+  [data-projeto='kineo'] .estudo__cabecalho h1 {
+    view-transition-name: titulo-kineo;
+  }
+
+  #questao-chase .questao__nome,
+  [data-projeto='chase'] .estudo__cabecalho h1 {
+    view-transition-name: titulo-chase;
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: 420ms;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -212,7 +1532,41 @@ a:focus-visible {
     transform: none;
   }
 
-  .site-header__barra {
-    transition: none;
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
+
+/* Impressão: sem cena, sem cursor e sem barra fixa; o que esperava o scroll já aparece pronto. */
+@media print {
+  .site-header {
+    position: static;
+  }
+
+  .cena__3d,
+  .cursor,
+  .tema,
+  .pular {
+    display: none;
+  }
+
+  .revelar .palavra {
+    opacity: 1;
+  }
+
+  data[data-final] > [aria-hidden='true'] {
+    display: none;
+  }
+
+  data[data-final] > .visualmente-oculto {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
   }
 }

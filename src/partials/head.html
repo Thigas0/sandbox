@@ -1,0 +1,13 @@
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#f8fbf9" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#101818" media="(prefers-color-scheme: dark)" />
+<!-- Aplica o tema escolhido antes da primeira pintura, para não piscar o tema do sistema. -->
+<script>
+  try {
+    const tema = localStorage.getItem('tema');
+    if (tema === 'claro' || tema === 'escuro') document.documentElement.dataset.tema = tema;
+  } catch {
+    // Sem acesso ao armazenamento, vale o tema do sistema.
+  }
+</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
