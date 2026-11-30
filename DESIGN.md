@@ -177,6 +177,6 @@ Do:
 - Do usar o verde-limão só no fato com fonte de cada seção, na ação principal, no foco e no item
 - Do alternar sódio e mercúrio, sódio primeiro, em números, fios, séries e marcadores.
 - Do escrever títulos em Anybody 800, caixa-alta, largura 150 (125 nos títulos pequenos).
-- Do usar algarismos tabulares em todo número e pôr a fonte logo abaixo de todo fato.
+- Do usar algarismos tabulares em todo número e registrar a origem de todo fato no PRODUCT.md.
 - (+2 more)
 Full: .impeccable/design-full.md (read a section when you need its detail)

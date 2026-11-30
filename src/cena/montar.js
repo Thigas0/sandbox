@@ -54,7 +54,6 @@ export function montarCena(host) {
   // A home abre com metade do nó já exposta; os estudos de caso, com um quarto.
   const { inicio } = exposicao;
   const pequeno = window.matchMedia('(max-width: 40rem)').matches;
-  const mouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   const renderer = new WebGLRenderer({ antialias: false, alpha: false });
   const dpr = Math.min(window.devicePixelRatio || 1, ajuste.dpr ?? (pequeno ? 1.5 : 1.75));
@@ -244,8 +243,6 @@ export function montarCena(host) {
   let revelado = inicio;
   let leitura = leituraAlvo();
   let flash = 0;
-  let puxao = 0;
-  let puxaoAlvo = 0;
   let pedido = 0;
   let ultimo = 0;
   let pronto = false;
@@ -261,14 +258,11 @@ export function montarCena(host) {
     leitura += (alvoLeitura - leitura) * (1 - Math.exp(-dt * 5));
     if (Math.abs(alvoLeitura - leitura) < 1e-3) leitura = alvoLeitura;
     flash = flash < 0.01 ? 0 : flash * Math.exp(-dt * 4.5);
-    puxao += (puxaoAlvo - puxao) * (1 - Math.exp(-dt * 6));
-    if (Math.abs(puxaoAlvo - puxao) < 0.005) puxao = puxaoAlvo;
 
     const luz = 1 - (1 - (pequeno ? LUZ_LEITURA_CELULAR : LUZ_LEITURA)) * leitura;
     const u = rastros.material.uniforms;
     u.uRevelado.value = revelado;
     u.uFlash.value = flash;
-    u.uPuxao.value = puxao;
     u.uIntensidade.value = luz;
     pontos.material.uniforms.uIntensidade.value = luz;
     pontos.material.uniforms.uRevelado.value = revelado;
@@ -286,7 +280,7 @@ export function montarCena(host) {
       host.classList.add('cena--pronta');
       document.documentElement.classList.add('cena-viva');
     }
-    if (revelado !== meta || leitura !== alvoLeitura || flash > 0 || puxao !== puxaoAlvo) pedir();
+    if (revelado !== meta || leitura !== alvoLeitura || flash > 0) pedir();
     else ultimo = 0;
   }
 
@@ -299,23 +293,6 @@ export function montarCena(host) {
     flash = 1;
     pedir();
   };
-
-  const u0 = rastros.material.uniforms.uPonteiro.value;
-  if (mouse) {
-    window.addEventListener(
-      'pointermove',
-      (evento) => {
-        u0.set((evento.clientX / largura) * 2 - 1, 1 - (evento.clientY / altura) * 2);
-        puxaoAlvo = 1;
-        pedir();
-      },
-      { passive: true },
-    );
-    document.documentElement.addEventListener('pointerleave', () => {
-      puxaoAlvo = 0;
-      pedir();
-    });
-  }
 
   window.addEventListener('resize', medir);
   medir();

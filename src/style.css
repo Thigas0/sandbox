@@ -386,10 +386,6 @@ img {
   line-height: 1.4;
 }
 
-.hero .fato {
-  margin-top: var(--e6);
-}
-
 .hero__acoes {
   display: flex;
   flex-wrap: wrap;
@@ -403,22 +399,13 @@ img {
   font-size: var(--t-pequeno);
 }
 
-/* O fato da seção: a linha marcada pelo flash, com a fonte embaixo. */
+/* O fato da seção: a linha marcada pelo flash. */
 .fato {
   max-width: 42ch;
   color: var(--flash);
   font-size: var(--t-destaque);
   font-weight: 650;
   line-height: 1.35;
-}
-
-.fato__fonte {
-  display: block;
-  margin-top: var(--e2);
-  color: var(--tinta-3);
-  font-size: 0.8125rem;
-  font-weight: 400;
-  line-height: 1.45;
 }
 
 /* Seções da home: título largo como letreiro, conteúdo numa coluna à esquerda; a luz passa à direita. */
@@ -492,10 +479,37 @@ img {
 }
 
 .quadro {
+  position: relative;
   display: grid;
   gap: var(--e6);
   padding-top: var(--e6);
   border-top: 1px solid var(--linha);
+}
+
+/* Lanterna: com mouse, um foco de luz de sódio segue o ponteiro dentro do quadro (o script escreve
+   --lx e --ly). Só a opacidade anima, ao entrar e sair; com menos movimento, ela não existe. */
+.quadro::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    26rem circle at var(--lx, 50%) var(--ly, 50%),
+    oklch(0.69 0.2 40 / 0.13),
+    transparent 70%
+  );
+  opacity: 0;
+  pointer-events: none;
+}
+
+.quadro.lanterna::before {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .quadro::before {
+    transition: opacity 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
 }
 
 .quadro__nome {
@@ -516,6 +530,17 @@ img {
   margin-top: var(--e5);
   font-size: var(--t-destaque);
   line-height: 1.4;
+}
+
+.quadro__problema {
+  max-width: 60ch;
+  margin-top: var(--e4);
+  color: var(--tinta-2);
+  line-height: 1.55;
+}
+
+.quadro__pilha {
+  margin-top: var(--e4);
 }
 
 .quadro__contexto {
@@ -707,7 +732,6 @@ img {
   width: min(100% - 2 * var(--margem), var(--largura));
   margin: 0 auto;
   padding-block: var(--e7) calc(var(--e8) + env(safe-area-inset-bottom, 0px));
-  border-top: 1px solid var(--linha);
   color: var(--tinta-2);
   font-size: var(--t-pequeno);
 }

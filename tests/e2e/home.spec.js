@@ -270,3 +270,66 @@ test('a base de SEO está no build: robots.txt, Open Graph e JSON-LD', async ({ 
     'https://www.linkedin.com/in/thiagocosmo',
   ]);
 });
+
+test('o botão de e-mail copia o endereço e avisa', async ({ page, context }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'Uma execução basta.');
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/');
+  // Localiza pelo atributo, não pelo nome: o nome muda para "E-mail copiado" depois do clique.
+  const botao = page.locator('.hero [data-copiar]');
+  await expect(botao).toHaveText('Escrever e-mail');
+  await botao.click();
+  await expect(botao).toHaveText('E-mail copiado');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('Thicosmo0705@gmail.com');
+  await expect(page.locator('[aria-live="polite"]')).toContainText('Thicosmo0705@gmail.com');
+  await expect(botao).toHaveText('Escrever e-mail', { timeout: 5000 });
+});
+
+test('com mouse, a lanterna acende no quadro sob o ponteiro', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'Lanterna só com mouse.');
+  await page.goto('/');
+  const quadro = page.locator('#quadro-stroj');
+  await quadro.scrollIntoViewIfNeeded();
+  const caixa = await quadro.boundingBox();
+  await page.mouse.move(caixa.x + 40, caixa.y + 40);
+  await page.mouse.move(caixa.x + 120, caixa.y + 80, { steps: 3 });
+  await expect(quadro).toHaveClass(/lanterna/);
+  expect(await quadro.evaluate((el) => el.style.getPropertyValue('--lx'))).toBe('120px');
+  await page.mouse.move(2, 2);
+  await expect(quadro).not.toHaveClass(/lanterna/);
+});
+
+test.describe('com menos movimento', () => {
+  test.use({ reducedMotion: 'reduce' });
+
+  test('a lanterna não acende', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'Lanterna só com mouse.');
+    await page.goto('/');
+    const quadro = page.locator('#quadro-stroj');
+    await quadro.scrollIntoViewIfNeeded();
+    const caixa = await quadro.boundingBox();
+    await page.mouse.move(caixa.x + 60, caixa.y + 60, { steps: 3 });
+    await expect(quadro).not.toHaveClass(/lanterna/);
+  });
+});
+
+test('o conteúdo segue o que o dono pediu', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.fato__fonte')).toHaveCount(0);
+  await expect(page.locator('.hero .fato')).toHaveText(
+    'IA aplicada, sistemas multiagentes e desenvolvimento web.',
+  );
+  await expect(page.locator('.ficha__linha', { hasText: 'Residência' })).toContainText(
+    'Residente em IA no programa da PUC-Campinas com o Instituto Eldorado, desde agosto de 2026',
+  );
+  const stack = page.locator('#stack');
+  await expect(stack.getByText('Pydantic', { exact: true })).toHaveCount(0);
+  await expect(stack.getByText('pytest', { exact: true })).toHaveCount(0);
+  const tempo = page.locator('.tempo');
+  await expect(tempo).toContainText('nível mais alto oferecido pela escola (C1)');
+  await expect(tempo).toContainText('Projeto Integrador IV: Chase, no 4º semestre');
+  await expect(tempo).toContainText('Projeto Integrador V: Kineo, no 5º semestre');
+  await expect(tempo).not.toContainText('banca');
+  await expect(page.locator('.site-footer')).not.toContainText('30/11/2026');
+  await expect(page.locator('.quadro__pilha')).toHaveCount(4);
+});

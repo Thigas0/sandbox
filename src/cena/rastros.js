@@ -19,8 +19,6 @@ const VERTICE = /* glsl */ `
   uniform float uRevelado;
   uniform vec2 uResolucao;
   uniform float uLargura;
-  uniform vec2 uPonteiro;
-  uniform float uPuxao;
   attribute vec3 anterior;
   attribute vec3 seguinte;
   attribute float lado;
@@ -46,10 +44,6 @@ const VERTICE = /* glsl */ `
     vec2 tela = p.xy / p.w;
     vec2 direcao = normalize((s.xy / s.w - a.xy / a.w) * uResolucao + 1e-6);
     vec2 normal = vec2(-direcao.y, direcao.x);
-    // A ponta da luz entorta na direção do ponteiro, só no trecho mais novo.
-    float limite = uRevelado - atraso;
-    float perto = (1.0 - smoothstep(0.0, 0.03, limite - u)) * step(u, limite);
-    tela += (uPonteiro - tela) * 0.08 * perto * uPuxao;
     tela += normal * lado * uLargura / uResolucao * 2.0;
     gl_Position = vec4(tela * p.w, p.z, p.w);
     vLado = lado;
@@ -186,8 +180,6 @@ export function criarRastros(fios, cores, brilhos, atrasos, texto) {
       uRevelado: { value: 0 },
       uResolucao: { value: new Vector2(1, 1) },
       uLargura: { value: 8 },
-      uPonteiro: { value: new Vector2(0, 0) },
-      uPuxao: { value: 0 },
       uFlash: { value: 0 },
       uIntensidade: { value: 1 },
       uVeu: { value: new Vector4(0.3, 0.62, 0, 0.3) },

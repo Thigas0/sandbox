@@ -155,8 +155,8 @@ components:
 O site é uma fotografia de longa exposição feita pelo scroll do visitante. O chão é o preto levemente
 azulado de uma câmara escura; atrás de tudo, uma cena WebGL fixa desenha rastros de luz em laranja de
 sódio e ciano de mercúrio que avançam conforme a página rola, e um grão de filme parado cobre a cena.
-Em cada seção, um flash verde-limão congela, nítido, uma única frase conferida, com a fonte logo
-abaixo. Cada projeto é um quadro numerado da exposição, com três passos mostrados como fotogramas
+Em cada seção, um flash verde-limão congela, nítido, uma única frase conferida (a origem
+fica no PRODUCT.md, não na página). Cada projeto é um quadro numerado da exposição, com três passos mostrados como fotogramas
 ligados por um fio de avanço. Atrás dos blocos de texto a cena baixa a própria luz, e a leitura
 acontece numa exposição mais baixa que a do hero e a do fechamento.
 
@@ -217,7 +217,7 @@ se trocam.
 - **Tinta** (`tinta`): texto principal e títulos.
 - **Tinta 2** (`tinta-2`): texto de apoio (contexto do hero, introduções, rodapé, cabeçalhos de
   tabela) e o contorno do botão secundário.
-- **Tinta 3** (`tinta-3`): rótulos, legendas, a linha de fonte do fato, o contador do painel.
+- **Tinta 3** (`tinta-3`): rótulos, legendas, o contador do painel.
 
 ### Named Rules
 
@@ -262,7 +262,7 @@ com `text-wrap: balance`; parágrafos, itens de lista, valores da ficha e legend
 - **Fact** (650, mesmo tamanho do lead, 1.35): o fato em verde-limão, até 42ch.
 - **Body** (400, `clamp(1rem, 0.96rem + 0.2vw, 1.125rem)`, 1.6): texto corrido, até 62 a 68ch.
 - **Label** (500, 0.875rem): rótulos da ficha, legendas, contexto dos quadros.
-- **Data** (400, 0.8125rem, números tabulares): a linha de fonte do fato e o contador do painel.
+- **Data** (400, 0.8125rem, números tabulares): o contador do painel.
 
 ### Named Rules
 
@@ -271,7 +271,7 @@ com `text-wrap: balance`; parágrafos, itens de lista, valores da ficha e legend
 nunca usa Anybody.
 
 **The Exposure Data Rule.** Números são dados de exposição: `data`, `time`, tabelas e o contador usam
-algarismos tabulares, e todo número exibido traz a fonte logo abaixo.
+algarismos tabulares; a origem de cada número fica registrada no PRODUCT.md.
 
 ## Layout
 
@@ -357,15 +357,19 @@ Dois chips fixos no pé da tela, só a partir de 48rem, sólidos como o header:
 
 ### Fato
 
-A frase que o flash congela: Hanken 650 em verde-limão, até 42ch, com a linha de fonte embaixo em
-0.8125rem `tinta-3`. Um por seção (hero, sobre, cada quadro, stack, linha do tempo). Ao entrar na tela,
+A frase que o flash congela: Hanken 650 em verde-limão, até 42ch, sem linha de fonte. Um por seção
+(sobre, cada quadro, stack, linha do tempo); no hero, o verde-limão marca a linha de foco ("IA
+aplicada, sistemas multiagentes e desenvolvimento web."). Ao entrar na tela,
 acende com o flash (1100ms: brilho 2.4 e leve desfoque, assenta nítido).
 
 ### Quadros e passos
 
 Cada projeto é um item de lista aberto por um fio de 1px: nome em Frame Title (link para o estudo),
-frase em lead, linha de contexto em `tinta-3` ("Quadro 1 de 4 · programa · instituição · ano"), três
-passos e o fato. Cada passo é um quadro de exposição: o número grande em sódio ou mercúrio e, ao lado,
+frase em lead, um parágrafo do problema em `tinta-2`, a pilha principal em etiquetas, linha de contexto
+em `tinta-3` ("Quadro 1 de 4 · programa · instituição · ano"), três passos e o fato. Com mouse, uma
+lanterna (gradiente radial de sódio a 13%, 26rem) segue o ponteiro dentro do quadro; só a opacidade
+anima, ao entrar e sair, e com menos movimento ela não existe. É a única interação de ponteiro do site:
+a cena não reage ao mouse. Cada passo é um quadro de exposição: o número grande em sódio ou mercúrio e, ao lado,
 um fio de avanço apagado (`linha`) sobre o qual o fio aceso (`::after`, `scaleX`) se enche na linha do
 tempo de vista do próprio passo; o texto sai do desfoque para o nítido no mesmo intervalo, e no fim o
 número dispara um flash de brilho. Os passos 2 e 3 vêm defasados. Em três colunas a partir de 48rem.
@@ -408,8 +412,8 @@ texto `tinta-2` em 0.875rem até 70ch, assinatura final em `tinta-3`.
   do estudo.
 - Só `transform`, `opacity` e `filter` animam, sem exceção: no hover dos botões a cor muda na hora e
   só o toque (`translateY`) tem transição. Nada de layout se move (o header aperta sem transição), e o
-  que já aparece no carregamento fica parado. A cena desenha só quando algo muda (scroll, ponteiro,
-  flash, tamanho).
+  que já aparece no carregamento fica parado. A cena desenha só quando algo muda (scroll, flash,
+  tamanho).
 
 ## Do's and Don'ts
 
@@ -419,7 +423,7 @@ texto `tinta-2` em 0.875rem até 70ch, assinatura final em `tinta-3`.
   ativo do índice.
 - **Do** alternar sódio e mercúrio, sódio primeiro, em números, fios, séries e marcadores.
 - **Do** escrever títulos em Anybody 800, caixa-alta, largura 150 (125 nos títulos pequenos).
-- **Do** usar algarismos tabulares em todo número e pôr a fonte logo abaixo de todo fato.
+- **Do** usar algarismos tabulares em todo número e registrar a origem de todo fato no PRODUCT.md.
 - **Do** separar blocos com fios de 1px em `linha` e manter superfícies fixas sólidas em `noite-alta`.
 - **Do** deixar tudo parado e pronto com `prefers-reduced-motion: reduce`, com a foto estática no
   lugar da cena.

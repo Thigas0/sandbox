@@ -208,3 +208,53 @@ if (podeAnimar) {
     });
   });
 }
+
+// Lanterna nos quadros: com mouse, um foco de luz segue o ponteiro dentro de cada projeto. O CSS
+// desenha o foco; aqui só se escreve a posição.
+const comMouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+if (comMouse && !menosMovimento) {
+  quadros.forEach((quadro) => {
+    quadro.addEventListener(
+      'pointermove',
+      (evento) => {
+        if (evento.pointerType !== 'mouse') return;
+        const caixa = quadro.getBoundingClientRect();
+        quadro.style.setProperty('--lx', `${evento.clientX - caixa.left}px`);
+        quadro.style.setProperty('--ly', `${evento.clientY - caixa.top}px`);
+        quadro.classList.add('lanterna');
+      },
+      { passive: true },
+    );
+    quadro.addEventListener('pointerleave', () => quadro.classList.remove('lanterna'));
+  });
+}
+
+// Botões de e-mail: o link mailto só funciona com um app de e-mail configurado. Com a área de
+// transferência disponível, o clique copia o endereço e avisa; sem ela, vale o mailto.
+const aviso = document.createElement('p');
+aviso.className = 'visualmente-oculto';
+aviso.setAttribute('aria-live', 'polite');
+document.body.append(aviso);
+
+document.querySelectorAll('[data-copiar]').forEach((botao) => {
+  const textoOriginal = botao.textContent;
+  let volta = 0;
+  botao.addEventListener('click', async (evento) => {
+    if (!navigator.clipboard?.writeText) return;
+    evento.preventDefault();
+    try {
+      await navigator.clipboard.writeText(botao.dataset.copiar);
+    } catch {
+      window.location.href = botao.href;
+      return;
+    }
+    botao.style.minWidth = `${botao.offsetWidth}px`;
+    botao.textContent = 'E-mail copiado';
+    aviso.textContent = `E-mail ${botao.dataset.copiar} copiado.`;
+    clearTimeout(volta);
+    volta = setTimeout(() => {
+      botao.textContent = textoOriginal;
+      botao.style.minWidth = '';
+    }, 2500);
+  });
+});

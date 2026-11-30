@@ -47,7 +47,7 @@ alto; nome, fato e botões na primeira tela.
 FORM: fotografia de longa exposição com flash múltiplo, 5º de 7 da lista; seed:31ecad0ca29fa887. Elevações:
 uma linha marcada por seção (zine); uma verdade com fonte por seção (painel de voo); três quadros de como
 cada projeto funciona (menagerie); o rastro fica, com mapa do percurso (cidade dobrada); índice fechado dos
-quatro projetos (capa de disco). Assinatura: o scroll é o obturador; no desktop o ponteiro entorta a ponta da
-luz. Gramática de movimento: expor, rastrear, congelar; nada quica.
+quatro projetos (capa de disco). Assinatura: o scroll é o obturador; no desktop, uma lanterna segue o mouse dentro de cada
+quadro de projeto. Gramática de movimento: expor, rastrear, congelar; nada quica.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

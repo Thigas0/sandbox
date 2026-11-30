@@ -319,8 +319,8 @@
       "kind": "custom",
       "refersTo": "fact",
       "description": "A frase que o flash congela, com a fonte embaixo. Uma por seção.",
-      "html": "<p class=\"ds-fato\"><data value=\"6\">6</data> de 6 temas de fora da disciplina recusados, sem questão inventada<span class=\"ds-fato__fonte\">Fonte: avaliacao/gerador_resultados.md</span></p>",
-      "css": ".ds-fato { max-width: 42ch; margin: 0; color: var(--flash); font-family: var(--fonte-texto); font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem); font-weight: 650; line-height: 1.35; } .ds-fato data { font-variant-numeric: tabular-nums; } .ds-fato__fonte { display: block; margin-top: 0.5rem; color: var(--tinta-3); font-size: 0.8125rem; font-weight: 400; line-height: 1.45; }"
+      "html": "<p class=\"ds-fato\"><data value=\"6\">6</data> de 6 temas de fora da disciplina recusados, sem questão inventada</p>",
+      "css": ".ds-fato { max-width: 42ch; margin: 0; color: var(--flash); font-family: var(--fonte-texto); font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem); font-weight: 650; line-height: 1.35; } .ds-fato data { font-variant-numeric: tabular-nums; }"
     },
     {
       "name": "Passos do quadro",
@@ -357,7 +357,7 @@
   ],
   "narrative": {
     "northStar": "A Longa Exposição",
-    "overview": "O site é uma fotografia de longa exposição feita pelo scroll do visitante. O chão é o preto levemente azulado de uma câmara escura; atrás de tudo, uma cena WebGL fixa desenha rastros de luz em laranja de sódio e ciano de mercúrio que avançam conforme a página rola, e um grão de filme parado cobre a cena. Em cada seção, um flash verde-limão congela, nítido, uma única frase conferida, com a fonte logo abaixo. Cada projeto é um quadro numerado da exposição, com três passos mostrados como fotogramas ligados por um fio de avanço. Atrás dos blocos de texto a cena baixa a própria luz, e a leitura acontece numa exposição mais baixa que a do hero e a do fechamento.\n\nA luz pertence à cena; a interface é chapada. Barras, chips e botões são retângulos sólidos sem brilho, sem vidro e sem sombra, com fio fino de 1px quando precisam de contorno. Os títulos falam em Anybody na largura máxima, caixa-alta, como letreiro de abertura de filme; o texto corre em Hanken Grotesk. O tom é de laboratório fotográfico: preciso, escuro, com cor só onde há luz.\n\nO movimento tem uma gramática de três verbos: expor (o texto sai do desfoque para o nítido), rastrear (uma linha se traça presa ao scroll) e congelar (o flash dispara e assenta). Nada quica. Com `prefers-reduced-motion`, tudo aparece pronto e parado, e a cena dá lugar à foto estática do primeiro quadro.",
+    "overview": "O site é uma fotografia de longa exposição feita pelo scroll do visitante. O chão é o preto levemente azulado de uma câmara escura; atrás de tudo, uma cena WebGL fixa desenha rastros de luz em laranja de sódio e ciano de mercúrio que avançam conforme a página rola, e um grão de filme parado cobre a cena. Em cada seção, um flash verde-limão congela, nítido, uma única frase conferida (a origem fica no PRODUCT.md, não na página). Cada projeto é um quadro numerado da exposição, com três passos mostrados como fotogramas ligados por um fio de avanço. Atrás dos blocos de texto a cena baixa a própria luz, e a leitura acontece numa exposição mais baixa que a do hero e a do fechamento.\n\nA luz pertence à cena; a interface é chapada. Barras, chips e botões são retângulos sólidos sem brilho, sem vidro e sem sombra, com fio fino de 1px quando precisam de contorno. Os títulos falam em Anybody na largura máxima, caixa-alta, como letreiro de abertura de filme; o texto corre em Hanken Grotesk. O tom é de laboratório fotográfico: preciso, escuro, com cor só onde há luz.\n\nO movimento tem uma gramática de três verbos: expor (o texto sai do desfoque para o nítido), rastrear (uma linha se traça presa ao scroll) e congelar (o flash dispara e assenta). Nada quica. Com `prefers-reduced-motion`, tudo aparece pronto e parado, e a cena dá lugar à foto estática do primeiro quadro.",
     "keyCharacteristics": [
       "Só tema escuro: preto de câmara escura, branco quente em três degraus.",
       "Par complementar de luz (sódio e mercúrio) para rastros, números, fios e mapas; verde-limão só para o que foi conferido ou se aciona.",
@@ -388,7 +388,7 @@
       },
       {
         "name": "The Exposure Data Rule",
-        "body": "Números são dados de exposição: `data`, `time`, tabelas e o contador usam algarismos tabulares, e todo número exibido traz a fonte logo abaixo.",
+        "body": "Números são dados de exposição: `data`, `time`, tabelas e o contador usam algarismos tabulares, e a origem de cada número fica registrada no PRODUCT.md.",
         "section": "typography"
       },
       {
@@ -406,7 +406,7 @@
       "Do usar o verde-limão só no fato com fonte de cada seção, na ação principal, no foco e no item ativo do índice.",
       "Do alternar sódio e mercúrio, sódio primeiro, em números, fios, séries e marcadores.",
       "Do escrever títulos em Anybody 800, caixa-alta, largura 150 (125 nos títulos pequenos).",
-      "Do usar algarismos tabulares em todo número e pôr a fonte logo abaixo de todo fato.",
+      "Do usar algarismos tabulares em todo número e registrar a origem de todo fato no PRODUCT.md.",
       "Do separar blocos com fios de 1px em `linha` e manter superfícies fixas sólidas em `noite-alta`.",
       "Do deixar tudo parado e pronto com `prefers-reduced-motion: reduce`, com a foto estática no lugar da cena."
     ],

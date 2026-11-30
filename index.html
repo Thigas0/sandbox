@@ -111,14 +111,12 @@
           <p class="hero__contexto">
             Engenharia de Software na PUC-Campinas e residente em IA no Instituto Eldorado.
           </p>
-          <p class="hero__linha">IA aplicada, sistemas multiagentes e desenvolvimento web.</p>
-          <p class="fato" data-fato="hero">
-            No Glaux, a resposta certa caía em B ou C em <data value="15">15</data> de 15 questões,
-            antes do embaralhamento no código.
-            <span class="fato__fonte">Fonte: avaliação de 26/11/2026 no repositório do Glaux</span>
-          </p>
+          <p class="hero__linha fato">IA aplicada, sistemas multiagentes e desenvolvimento web.</p>
           <div class="hero__acoes">
-            <a class="botao botao--primario" href="mailto:Thicosmo0705@gmail.com"
+            <a
+              class="botao botao--primario"
+              href="mailto:Thicosmo0705@gmail.com"
+              data-copiar="Thicosmo0705@gmail.com"
               >Escrever e-mail</a
             >
             <a class="botao" href="#projetos">Ver projetos</a>
@@ -144,8 +142,8 @@
             <div class="ficha__linha">
               <dt>Residência</dt>
               <dd>
-                Residente em IA no Instituto de Pesquisas Eldorado, no programa da PUC-Campinas com
-                o Instituto Eldorado, desde agosto de 2026
+                Residente em IA no programa da PUC-Campinas com o Instituto Eldorado, desde agosto
+                de 2026
               </dd>
             </div>
             <div class="ficha__linha">
@@ -181,7 +179,6 @@
             <p>Fiz intercâmbio de 6 meses em Melbourne, na Austrália, e sou fluente em inglês.</p>
             <p class="fato" data-fato="sobre">
               Estou aberto a oportunidades de estágio em IA e desenvolvimento de software.
-              <span class="fato__fonte">Fonte: título do perfil no LinkedIn</span>
             </p>
           </div>
         </div>
@@ -201,6 +198,20 @@
                 Agentes de IA que sincronizam as disciplinas do Canvas, resumem o material com
                 citação de página e geram questões de prova a partir dele.
               </p>
+              <p class="quadro__problema">
+                Um modelo de linguagem escreve com a mesma segurança sobre o que a disciplina
+                ensinou e sobre o que nunca apareceu nela. O Glaux trabalha só com o material
+                baixado do Canvas, mostra de onde tirou cada afirmação e diz quando o material não
+                basta.
+              </p>
+              <ul class="etiquetas quadro__pilha" aria-label="Pilha do Glaux">
+                <li>Python</li>
+                <li>LangGraph</li>
+                <li>LangChain</li>
+                <li>Groq</li>
+                <li>ChromaDB</li>
+                <li>Streamlit</li>
+              </ul>
               <p class="quadro__contexto">
                 Quadro 1 de 4 · Residência em IA · PUC-Campinas e Instituto Eldorado · 2026
               </p>
@@ -216,7 +227,6 @@
             <p class="fato quadro__fato" data-fato="glaux">
               <data value="6">6</data> de 6 temas de fora da disciplina recusados, sem questão
               inventada
-              <span class="fato__fonte">Fonte: avaliacao/gerador_resultados.md</span>
             </p>
           </li>
           <li class="quadro" id="quadro-stroj" data-projeto="stroj">
@@ -227,6 +237,19 @@
                 coberturas do mesmo assunto, para o leitor pensar em vez de receber um veredito
                 pronto.
               </p>
+              <p class="quadro__problema">
+                A notícia chega como texto colado ou só como um link, e um veredito pronto ensina
+                pouco. Cinco classificadores foram medidos no mesmo teste; a Regressão Logística
+                ficou como padrão por responder em 6 ms.
+              </p>
+              <ul class="etiquetas quadro__pilha" aria-label="Pilha do Stroj">
+                <li>Python</li>
+                <li>FastAPI</li>
+                <li>BERTimbau</li>
+                <li>scikit-learn</li>
+                <li>React 19</li>
+                <li>TypeScript</li>
+              </ul>
               <p class="quadro__contexto">
                 Quadro 2 de 4 · Residência em IA · PUC-Campinas e Instituto Eldorado · 2026
               </p>
@@ -240,7 +263,6 @@
             </ol>
             <p class="fato quadro__fato" data-fato="stroj">
               F1 de <data value="0.897">0,897</data> no teste interno com 8.716 notícias
-              <span class="fato__fonte">Fonte: model/supervised/results, regressão logística</span>
             </p>
           </li>
           <li class="quadro" id="quadro-kineo" data-projeto="kineo">
@@ -250,6 +272,19 @@
                 Guia de treino que recomenda a próxima carga com uma rede neural e monta o plano com
                 um modelo de linguagem local.
               </p>
+              <p class="quadro__problema">
+                Planos de treino genéricos ignoram idade, peso e limitações físicas, e o
+                acompanhamento individual custa caro. São 8 telas no front e uma API em Java
+                documentada no Swagger.
+              </p>
+              <ul class="etiquetas quadro__pilha" aria-label="Pilha do Kineo">
+                <li>Java 17</li>
+                <li>Spring Boot</li>
+                <li>PostgreSQL</li>
+                <li>PyTorch</li>
+                <li>FastAPI</li>
+                <li>Ollama</li>
+              </ul>
               <p class="quadro__contexto">
                 Quadro 3 de 4 · Projeto Integrador V · PUC-Campinas · 2026
               </p>
@@ -261,7 +296,6 @@
             </ol>
             <p class="fato quadro__fato" data-fato="kineo">
               <data value="873">873</data> exercícios na biblioteca do app
-              <span class="fato__fonte">Fonte: backend/src/main/resources/exercicios.json</span>
             </p>
           </li>
           <li class="quadro" id="quadro-chase" data-projeto="chase">
@@ -271,6 +305,18 @@
                 Aplicativo Android de corrida em que as rotas criadas pelos corredores viram arenas
                 com ranking e conquistas.
               </p>
+              <p class="quadro__problema">
+                Monotonia e falta de motivação afastam muita gente da corrida, sobretudo iniciantes
+                e corredores ocasionais. O app transforma cada rota criada num desafio com ranking.
+              </p>
+              <ul class="etiquetas quadro__pilha" aria-label="Pilha do Chase">
+                <li>Kotlin</li>
+                <li>Jetpack Compose</li>
+                <li>Spring Boot</li>
+                <li>MongoDB</li>
+                <li>Google Maps SDK</li>
+                <li>Firebase Auth</li>
+              </ul>
               <p class="quadro__contexto">
                 Quadro 4 de 4 · Projeto Integrador IV · PUC-Campinas · 2025
               </p>
@@ -281,8 +327,8 @@
               <li>Pontuação, badges e territórios mostram o progresso.</li>
             </ol>
             <p class="fato quadro__fato" data-fato="chase">
-              Apresentado à banca final em <time datetime="2025-12-02">02/12/2025</time>
-              <span class="fato__fonte">Fonte: issue #25 do repositório</span>
+              <data value="3">3</data> coleções no banco: usuários, rotas com ranking e histórico de
+              corridas
             </p>
           </li>
         </ol>
@@ -299,9 +345,7 @@
               <li>LangChain</li>
               <li>Groq</li>
               <li>BERT (BERTimbau)</li>
-              <li>Pydantic</li>
               <li>FastAPI</li>
-              <li>pytest</li>
             </ul>
           </section>
           <section class="stack__grupo" aria-labelledby="stack-web">
@@ -332,7 +376,6 @@
         </div>
         <p class="fato" data-fato="stack">
           Cada mudança deste site passa por <data value="13">13</data> checagens antes do commit
-          <span class="fato__fonte">Fonte: scripts/verify.sh --full</span>
         </p>
       </section>
 
@@ -343,7 +386,7 @@
             <span class="tempo__quando">2023</span>
             <span class="tempo__o-que">
               Intercâmbio de 6 meses em Melbourne, Austrália: curso de inglês na ILSC, concluído no
-              nível mais alto oferecido pela escola
+              nível mais alto oferecido pela escola (C1)
             </span>
           </li>
           <li class="tempo__marco">
@@ -354,14 +397,11 @@
           </li>
           <li class="tempo__marco">
             <span class="tempo__quando">2025, 2º semestre</span>
-            <span class="tempo__o-que">
-              Projeto Integrador IV: Chase, apresentado à banca final em
-              <time datetime="2025-12-02">02/12/2025</time>
-            </span>
+            <span class="tempo__o-que"> Projeto Integrador IV: Chase, no 4º semestre </span>
           </li>
           <li class="tempo__marco">
             <span class="tempo__quando">2026, 1º semestre</span>
-            <span class="tempo__o-que">Projeto Integrador V: Kineo</span>
+            <span class="tempo__o-que">Projeto Integrador V: Kineo, no 5º semestre</span>
           </li>
           <li class="tempo__marco tempo__marco--fato" data-fato="tempo">
             <span class="tempo__quando">2026, agosto</span>
@@ -385,7 +425,10 @@
         </p>
         <ul class="contato">
           <li>
-            <a class="botao botao--primario" href="mailto:Thicosmo0705@gmail.com"
+            <a
+              class="botao botao--primario"
+              href="mailto:Thicosmo0705@gmail.com"
+              data-copiar="Thicosmo0705@gmail.com"
               >Thicosmo0705@gmail.com</a
             >
           </li>
