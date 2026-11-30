@@ -167,66 +167,6 @@ test('o scroll avança a exposição e compacta o header', async ({ page }) => {
   await expect.poll(pagina).toBeGreaterThan(antes);
 });
 
-test('no fim da página, o contador do painel chega aos 30 segundos', async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== 'desktop', 'O painel só aparece em telas largas.');
-  await page.goto('/');
-  const segundos = page.locator('[data-expo]');
-  await expect(segundos).toHaveText('0,0');
-  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-  await expect(segundos).toHaveText('30,0');
-});
-
-test('o mapa do percurso acende o trecho exposto e o ponto anda com o scroll', async ({
-  page,
-}, testInfo) => {
-  test.skip(testInfo.project.name !== 'desktop', 'O painel só aparece em telas largas.');
-  await page.goto('/');
-  const exposto = page.locator('.painel__exposto');
-  const ponta = page.locator('.painel__ponta');
-  const falta = () => exposto.evaluate((el) => parseFloat(getComputedStyle(el).strokeDashoffset));
-  const onde = () => ponta.evaluate((el) => `${el.getAttribute('cx')},${el.getAttribute('cy')}`);
-  // A home abre com metade do nó exposta; no fim da página, o percurso inteiro.
-  await expect.poll(falta).toBeCloseTo(0.5, 2);
-  const antes = await onde();
-  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-  await expect.poll(falta).toBeCloseTo(0, 2);
-  expect(await onde()).not.toBe(antes);
-});
-
-test('no desenho do mapa, o trecho exposto é laranja e o que falta é cinza', async ({
-  page,
-}, testInfo) => {
-  test.skip(testInfo.project.name !== 'desktop', 'O painel só aparece em telas largas.');
-  await page.goto('/');
-  // Conta, na imagem do mapa, os pixels da cor do trecho exposto e os da cor do percurso que falta.
-  const contar = async () => {
-    const imagem = await page.locator('.painel__mapa').screenshot();
-    return page.evaluate(async (base64) => {
-      const img = new Image();
-      img.src = `data:image/png;base64,${base64}`;
-      await img.decode();
-      const tela = document.createElement('canvas');
-      [tela.width, tela.height] = [img.width, img.height];
-      const ctx = tela.getContext('2d');
-      ctx.drawImage(img, 0, 0);
-      const { data } = ctx.getImageData(0, 0, tela.width, tela.height);
-      let laranja = 0;
-      let cinza = 0;
-      for (let i = 0; i < data.length; i += 4) {
-        const [r, g, b] = [data[i], data[i + 1], data[i + 2]];
-        if (r > 150 && g < 140 && b < 90) laranja += 1;
-        else if (r > 40 && r < 120 && Math.abs(r - g) < 12 && Math.abs(g - b) < 16) cinza += 1;
-      }
-      return { laranja, cinza };
-    }, imagem.toString('base64'));
-  };
-  const comeco = await contar();
-  expect(comeco.laranja).toBeGreaterThan(10);
-  expect(comeco.cinza).toBeGreaterThan(10);
-  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-  await expect.poll(async () => (await contar()).cinza).toBeLessThan(comeco.cinza / 3);
-});
-
 test('o índice do painel acende o quadro que está no meio da tela', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'O painel só aparece em telas largas.');
   await page.goto('/');
@@ -288,34 +228,6 @@ test('o botão de e-mail copia o endereço e avisa', async ({ page, context }, t
   await expect(botao).toHaveText('Escrever e-mail', { timeout: 5000 });
 });
 
-test('com mouse, a lanterna acende no quadro sob o ponteiro', async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== 'desktop', 'Lanterna só com mouse.');
-  await page.goto('/');
-  const quadro = page.locator('#quadro-stroj');
-  await quadro.scrollIntoViewIfNeeded();
-  const caixa = await quadro.boundingBox();
-  await page.mouse.move(caixa.x + 40, caixa.y + 40);
-  await page.mouse.move(caixa.x + 120, caixa.y + 80, { steps: 3 });
-  await expect(quadro).toHaveClass(/lanterna/);
-  expect(await quadro.evaluate((el) => el.style.getPropertyValue('--lx'))).toBe('120px');
-  await page.mouse.move(2, 2);
-  await expect(quadro).not.toHaveClass(/lanterna/);
-});
-
-test.describe('com menos movimento', () => {
-  test.use({ reducedMotion: 'reduce' });
-
-  test('a lanterna não acende', async ({ page }, testInfo) => {
-    test.skip(testInfo.project.name !== 'desktop', 'Lanterna só com mouse.');
-    await page.goto('/');
-    const quadro = page.locator('#quadro-stroj');
-    await quadro.scrollIntoViewIfNeeded();
-    const caixa = await quadro.boundingBox();
-    await page.mouse.move(caixa.x + 60, caixa.y + 60, { steps: 3 });
-    await expect(quadro).not.toHaveClass(/lanterna/);
-  });
-});
-
 test('o conteúdo segue o que o dono pediu', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.fato__fonte')).toHaveCount(0);
@@ -335,4 +247,54 @@ test('o conteúdo segue o que o dono pediu', async ({ page }) => {
   await expect(tempo).not.toContainText('banca');
   await expect(page.locator('.site-footer')).not.toContainText('30/11/2026');
   await expect(page.locator('.quadro__pilha')).toHaveCount(4);
+});
+
+// Conta os pixels acesos do canvas da pintura de luz (zero quando ele não existe).
+const pixelsAcesos = (page) =>
+  page.evaluate(() => {
+    const tela = document.querySelector('.pintura');
+    if (!tela) return 0;
+    const { data } = tela.getContext('2d').getImageData(0, 0, tela.width, tela.height);
+    let acesos = 0;
+    for (let i = 3; i < data.length; i += 4) if (data[i] > 20) acesos += 1;
+    return acesos;
+  });
+
+test('com mouse, o cursor pinta luz sobre o quadro e ela apaga sozinha', async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'Pintura de luz só com mouse.');
+  await page.goto('/');
+  const quadro = page.locator('#quadro-stroj');
+  await quadro.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+  const caixa = await quadro.boundingBox();
+  await page.mouse.move(caixa.x + 60, caixa.y + 120);
+  await expect(page.locator('.pintura')).toHaveCount(1);
+  await page.mouse.move(caixa.x + 420, caixa.y + 220, { steps: 12 });
+  expect(await pixelsAcesos(page)).toBeGreaterThan(200);
+  // Com o mouse parado, a luz apaga em pouco mais de um segundo e o canvas fica limpo.
+  await expect.poll(() => pixelsAcesos(page), { timeout: 4000 }).toBe(0);
+});
+
+test('sem mouse, não há pintura de luz', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'celular', 'Só no celular.');
+  await page.goto('/');
+  await page.locator('#quadro-stroj').tap();
+  await page.waitForTimeout(300);
+  await expect(page.locator('.pintura')).toHaveCount(0);
+});
+
+test.describe('com menos movimento', () => {
+  test.use({ reducedMotion: 'reduce' });
+
+  test('não há pintura de luz', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'Pintura de luz só com mouse.');
+    await page.goto('/');
+    const quadro = page.locator('#quadro-stroj');
+    await quadro.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+    const caixa = await quadro.boundingBox();
+    await page.mouse.move(caixa.x + 60, caixa.y + 60, { steps: 6 });
+    await page.waitForTimeout(300);
+    await expect(page.locator('.pintura')).toHaveCount(0);
+  });
 });

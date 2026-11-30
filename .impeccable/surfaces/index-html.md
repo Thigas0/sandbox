@@ -31,23 +31,23 @@ OWN-WORLD: preto de câmara escura (oklch ~0.11 0.012 275); rastros em laranja d
 mercúrio (#1fb8ff), complementares; verde-limão de flash (#ccff2e) só no fato conferido de cada seção e na
 ação principal; texto branco quente (#f2f1ea). Luz com queda e grão de filme; interface chapada, sem brilho
 nem vidro. Anybody larga (wdth 150) nos títulos, Hanken Grotesk no texto, números tabulares como dados de
-exposição. Componentes: quadros numerados com três exposições, índice fechado dos quatro projetos, contador
-de exposição, mapa do percurso.
+exposição. Componentes: quadros numerados com três exposições, índice fechado dos quatro projetos e a
+pintura de luz do cursor nos quadros (o contador de exposição e o mapa do percurso saíram a pedido do dono).
 
 STORY: quem rola vê a luz seguir o próprio caminho; em cada seção um flash fixa um fato com fonte; entende
 que o estudante mede o que a IA produz, abre um quadro (estudo de caso) e escreve. No contato, a exposição
 fecha na foto do percurso inteiro.
 
 FIRST VIEWPORT: 1440: rastros laranja e ciano nos dois terços da direita, ainda sendo desenhados, ponta
-acesa; à esquerda "THIAGO V. COSMO" em Anybody larga em duas linhas, a linha de contexto, a linha do Glaux em
+acesa; à esquerda "THIAGO V. COSMO" em Anybody larga em duas linhas, a linha de contexto, a linha de foco em
 verde-limão, "Escrever e-mail" (verde-limão, ação principal) e "Ver projetos"; header sólido justo ao
-conteúdo; no pé, contador de exposição à esquerda e índice dos quatro projetos à direita. 390: rastros no
+conteúdo; no pé, o índice dos quatro projetos à direita. 390: rastros no
 alto; nome, fato e botões na primeira tela.
 
 FORM: fotografia de longa exposição com flash múltiplo, 5º de 7 da lista; seed:31ecad0ca29fa887. Elevações:
 uma linha marcada por seção (zine); uma verdade com fonte por seção (painel de voo); três quadros de como
-cada projeto funciona (menagerie); o rastro fica, com mapa do percurso (cidade dobrada); índice fechado dos
-quatro projetos (capa de disco). Assinatura: o scroll é o obturador; no desktop, uma lanterna segue o mouse dentro de cada
-quadro de projeto. Gramática de movimento: expor, rastrear, congelar; nada quica.
+cada projeto funciona (menagerie); o rastro fica (cidade dobrada); índice fechado dos
+quatro projetos (capa de disco). Assinatura: o scroll é o obturador; no desktop, o cursor pinta luz dentro de cada quadro
+de projeto. Gramática de movimento: expor, rastrear, congelar; nada quica.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

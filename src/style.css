@@ -479,37 +479,10 @@ img {
 }
 
 .quadro {
-  position: relative;
   display: grid;
   gap: var(--e6);
   padding-top: var(--e6);
   border-top: 1px solid var(--linha);
-}
-
-/* Lanterna: com mouse, um foco de luz de sódio segue o ponteiro dentro do quadro (o script escreve
-   --lx e --ly). Só a opacidade anima, ao entrar e sair; com menos movimento, ela não existe. */
-.quadro::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: radial-gradient(
-    26rem circle at var(--lx, 50%) var(--ly, 50%),
-    oklch(0.69 0.2 40 / 0.13),
-    transparent 70%
-  );
-  opacity: 0;
-  pointer-events: none;
-}
-
-.quadro.lanterna::before {
-  opacity: 1;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .quadro::before {
-    transition: opacity 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
 }
 
 .quadro__nome {
@@ -761,35 +734,24 @@ img {
   color: var(--tinta-3);
 }
 
-/* Painel da exposição: o tempo à esquerda, os quatro projetos à direita, o mapa do percurso na borda. */
+/* Painel: o índice dos quatro projetos, fixo no canto direito (só em telas largas). */
 .painel {
   display: none;
 }
 
-/* Os dois ficam em chips sólidos, como o header: o texto que rola por baixo não se mistura com eles. */
-.painel__expo {
+/* A pintura de luz (src/pintura.js): o canvas fixo onde o cursor desenha sobre os quadros. Fica acima
+   da cena e do grão e abaixo do texto; soma a luz com o que está embaixo, como na cena. */
+.pintura {
   position: fixed;
-  left: var(--margem);
-  bottom: calc(var(--e3) + env(safe-area-inset-bottom, 0px));
-  z-index: 5;
-  display: flex;
-  align-items: center;
-  gap: var(--e4);
-  padding: 0.45rem 0.8rem;
-  border: 1px solid var(--linha);
-  background: var(--noite-alta);
-  color: var(--tinta-3);
-  font-size: 0.8125rem;
-  font-variant-numeric: tabular-nums;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: screen;
 }
 
-.painel__segundos {
-  display: inline-block;
-  min-width: 3.2ch;
-  color: var(--tinta-2);
-  text-align: right;
-}
-
+/* O índice fica num chip sólido, como o header: o texto que rola por baixo não se mistura com ele. */
 .painel__indice {
   position: fixed;
   right: calc(var(--margem) + 1.25rem);
@@ -817,40 +779,6 @@ img {
 .painel__indice a.aceso,
 .painel__indice a[aria-current='page'] {
   color: var(--flash);
-}
-
-/* O mapa do percurso: o nó inteiro visto de cima, em traço apagado; o trecho já exposto aceso em laranja
-   de sódio; o ponto branco é onde a luz está agora. */
-.painel__mapa {
-  flex: none;
-  width: 2.25rem;
-  height: 2.25rem;
-  overflow: visible;
-}
-
-/* Traços em unidades do viewBox (0 a 100, desenhado em 2,25rem): com pathLength="1", o tracejado mede
-   a fração do percurso. Sem vector-effect, que trocaria essa medida por pixels. */
-.painel__percurso,
-.painel__exposto {
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.painel__percurso {
-  stroke: var(--linha);
-  stroke-width: 4;
-}
-
-.painel__exposto {
-  stroke: var(--sodio);
-  stroke-width: 6;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-}
-
-.painel__ponta {
-  fill: var(--tinta);
 }
 
 /* Estudo de caso: o mesmo mundo, com mais texto e figuras. */
@@ -1510,6 +1438,7 @@ td {
 
   body::before,
   .cena,
+  .pintura,
   .painel,
   .pular,
   .hero__foto {

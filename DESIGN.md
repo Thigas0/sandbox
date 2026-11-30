@@ -160,7 +160,7 @@ Rules:
 - The Complementary Pair Rule. Sódio e mercúrio andam juntos e se alternam em ordem: sódio primeiro,
 - The Darkroom Rule. Só existe o tema escuro (`color-scheme: dark`).
 - The Marquee Rule. Todo título é Anybody 800 em caixa-alta, na largura 150; só os títulos pequenos
-- The Exposure Data Rule. Números são dados de exposição: `data`, `time`, tabelas e o contador usam
+- The Exposure Data Rule. Números são dados de exposição: `data`, `time` e tabelas usam
 - The Flat Print Rule. A interface é impressa sobre a noite: sem sombra, sem vidro, sem desfoque de
 - The Halo Rule. O único efeito de sombra é o halo escuro de legibilidade sobre a cena; nunca um
 Elevation:

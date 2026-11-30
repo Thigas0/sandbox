@@ -217,7 +217,7 @@ se trocam.
 - **Tinta** (`tinta`): texto principal e títulos.
 - **Tinta 2** (`tinta-2`): texto de apoio (contexto do hero, introduções, rodapé, cabeçalhos de
   tabela) e o contorno do botão secundário.
-- **Tinta 3** (`tinta-3`): rótulos, legendas, o contador do painel.
+- **Tinta 3** (`tinta-3`): rótulos, legendas, o índice do painel.
 
 ### Named Rules
 
@@ -262,7 +262,7 @@ com `text-wrap: balance`; parágrafos, itens de lista, valores da ficha e legend
 - **Fact** (650, mesmo tamanho do lead, 1.35): o fato em verde-limão, até 42ch.
 - **Body** (400, `clamp(1rem, 0.96rem + 0.2vw, 1.125rem)`, 1.6): texto corrido, até 62 a 68ch.
 - **Label** (500, 0.875rem): rótulos da ficha, legendas, contexto dos quadros.
-- **Data** (400, 0.8125rem, números tabulares): o contador do painel.
+- **Data** (400, algarismos tabulares): números em `data`, `time` e tabelas.
 
 ### Named Rules
 
@@ -270,7 +270,7 @@ com `text-wrap: balance`; parágrafos, itens de lista, valores da ficha e legend
 (partes do estudo, marca, datas da linha do tempo, títulos de gráfico) descem para 125. O texto corrido
 nunca usa Anybody.
 
-**The Exposure Data Rule.** Números são dados de exposição: `data`, `time`, tabelas e o contador usam
+**The Exposure Data Rule.** Números são dados de exposição: `data`, `time` e tabelas usam
 algarismos tabulares; a origem de cada número fica registrada no PRODUCT.md.
 
 ## Layout
@@ -316,10 +316,8 @@ brilho colorido.
 ## Shapes
 
 Cantos retos em tudo: botões, barra, chips, imagens, tabelas e nós de grafo. O círculo aparece só no
-marco da linha do tempo (anel de 2px em mercúrio, cheio em verde-limão quando marca um fato) e no ponto
-que mostra onde a luz está no mapa. Linhas são fios de 1px; os fios de luz (avanço dos passos, linha
-do tempo, traço da stack) têm 1 ou 2px. O mapa do percurso usa pontas e junções arredondadas porque é
-um traço de luz, não uma forma.
+marco da linha do tempo (anel de 2px em mercúrio, cheio em verde-limão quando marca um fato). Linhas
+são fios de 1px; os fios de luz (avanço dos passos, linha do tempo, traço da stack) têm 1 ou 2px.
 
 ## Components
 
@@ -344,16 +342,10 @@ Retângulos chapados, firmes, sem enfeite.
 - **Link de pular:** verde-limão, escondido acima da tela até receber foco.
 - **Links de texto:** sublinhado de 1px em sódio, 0.22em abaixo; no hover, mercúrio e 2px.
 
-### Painel da exposição (componente-assinatura)
+### Painel
 
-Dois chips fixos no pé da tela, só a partir de 48rem, sólidos como o header:
-
-- **Exposição** (esquerda): o mapa do percurso (2.25rem, viewBox de 0 a 100 com traços em unidades
-  do viewBox, sem `vector-effect`: o percurso restante em traço 4 de `linha`, o trecho exposto em traço
-  6 de sódio medido por `pathLength="1"`, o ponto branco em `tinta` onde a luz está), o tempo de exposição em segundos e "f/8 · ISO 100", em
-  0.8125rem tabular `tinta-3`. É enfeite (`aria-hidden`).
-- **Índice** (direita): os quatro projetos em 0.8125rem `tinta-3`; o projeto em vista ou a página atual
-  acende em verde-limão.
+Um chip fixo no canto inferior direito, só a partir de 48rem, sólido como o header: o índice dos quatro
+projetos em 0.8125rem `tinta-3`; o projeto em vista ou a página atual acende em verde-limão.
 
 ### Fato
 
@@ -366,10 +358,12 @@ acende com o flash (1100ms: brilho 2.4 e leve desfoque, assenta nítido).
 
 Cada projeto é um item de lista aberto por um fio de 1px: nome em Frame Title (link para o estudo),
 frase em lead, um parágrafo do problema em `tinta-2`, a pilha principal em etiquetas, linha de contexto
-em `tinta-3` ("Quadro 1 de 4 · programa · instituição · ano"), três passos e o fato. Com mouse, uma
-lanterna (gradiente radial de sódio a 13%, 26rem) segue o ponteiro dentro do quadro; só a opacidade
-anima, ao entrar e sair, e com menos movimento ela não existe. É a única interação de ponteiro do site:
-a cena não reage ao mouse. Cada passo é um quadro de exposição: o número grande em sódio ou mercúrio e, ao lado,
+em `tinta-3` ("Quadro 1 de 4 · programa · instituição · ano"), três passos, o fato e o botão "Saiba
+mais →" para o estudo de caso. Com mouse, o cursor pinta luz sobre o quadro (`src/pintura.js`, num
+canvas fixo com `mix-blend-mode: screen`): um feixe de cinco fios (sódio, âmbar, quase branco, gelo e
+mercúrio) que se trança como os rastros da cena, flashes verde-limão com brilho em cruz a cada 150px e
+uma ponta quente; tudo apaga em 1,6 s e, parado, o canvas fica limpo e não desenha. Só com mouse e sem
+preferência por menos movimento. É a única interação de ponteiro do site: a cena não reage ao mouse. Cada passo é um quadro de exposição: o número grande em sódio ou mercúrio e, ao lado,
 um fio de avanço apagado (`linha`) sobre o qual o fio aceso (`::after`, `scaleX`) se enche na linha do
 tempo de vista do próprio passo; o texto sai do desfoque para o nítido no mesmo intervalo, e no fim o
 número dispara um flash de brilho. Os passos 2 e 3 vêm defasados. Em três colunas a partir de 48rem.

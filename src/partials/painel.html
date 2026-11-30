@@ -1,14 +1,5 @@
-<!-- Painel da exposição, fixo nos cantos: o mapa do percurso com o tempo de exposição, e os quatro
-     projetos. O mapa e o contador são enfeite (aria-hidden); o índice é navegação de verdade. -->
+<!-- Painel, fixo no canto direito: o índice dos quatro projetos (navegação de verdade). -->
 <div class="painel">
-  <p class="painel__expo" aria-hidden="true">
-    <svg class="painel__mapa" viewBox="0 0 100 100" focusable="false">
-      <path class="painel__percurso" pathLength="1" />
-      <path class="painel__exposto" pathLength="1" />
-      <circle class="painel__ponta" r="7" cx="50" cy="50" />
-    </svg>
-    <span class="painel__segundos" data-expo>0,0</span> s <span>f/8</span> <span>ISO 100</span>
-  </p>
   <nav class="painel__indice" aria-label="Os quatro projetos">
     <a href="/projetos/glaux/" data-projeto="glaux">Glaux</a>
     <a href="/projetos/stroj/" data-projeto="stroj">Stroj</a>

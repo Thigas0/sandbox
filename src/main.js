@@ -1,4 +1,3 @@
-import { exposicaoDa, mapaDoNo } from './cena/forma.js';
 import { progresso } from './cena/progresso.js';
 
 // Scroll: atualiza o progresso uma vez por quadro. O CSS lê --hero e --pagina; a cena lê `progresso`.
@@ -6,33 +5,7 @@ import { progresso } from './cena/progresso.js';
 const raiz = document.documentElement;
 const header = document.querySelector('.site-header');
 const hero = document.querySelector('.hero');
-const segundos = document.querySelector('[data-expo]');
-// A página inteira vale uma exposição de 30 s: o contador do painel só traduz o scroll em tempo.
-const EXPOSICAO = 30;
 let agendado = false;
-
-// O mapa do percurso (só aparece em telas largas): o nó desta página visto de cima. O trecho exposto e
-// o ponto da luz seguem o mesmo progresso que a cena, a partir do quanto o nó já abre exposto.
-const estudoDaPagina = document.querySelector('.estudo[data-projeto]')?.dataset.projeto;
-const exposicao = exposicaoDa(estudoDaPagina);
-const mapa = document.querySelector('.painel__mapa');
-const exposto = mapa?.querySelector('.painel__exposto');
-const ponta = mapa?.querySelector('.painel__ponta');
-const mapaVisivel = window.matchMedia('(min-width: 48rem)');
-if (mapa) {
-  const pontos = mapaDoNo(exposicao).map(([x, z]) => `${x.toFixed(1)} ${z.toFixed(1)}`);
-  const d = `M${pontos.join('L')}`;
-  mapa.querySelectorAll('path').forEach((caminho) => caminho.setAttribute('d', d));
-}
-
-function desenharMapa(pagina) {
-  if (!mapa || !mapaVisivel.matches) return;
-  const revelado = exposicao.inicio + (1 - exposicao.inicio) * pagina;
-  exposto.style.strokeDashoffset = String(1 - revelado);
-  const ponto = exposto.getPointAtLength(exposto.getTotalLength() * revelado);
-  ponta.setAttribute('cx', ponto.x.toFixed(1));
-  ponta.setAttribute('cy', ponto.y.toFixed(1));
-}
 
 const formatar = (valor, casas) =>
   valor.toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas });
@@ -48,8 +21,6 @@ function medir() {
     progresso.hero = noHero;
     raiz.style.setProperty('--pagina', pagina.toFixed(4));
     raiz.style.setProperty('--hero', noHero.toFixed(4));
-    if (segundos) segundos.textContent = formatar(pagina * EXPOSICAO, 1);
-    desenharMapa(pagina);
     progresso.aoMudar?.();
   }
   header?.classList.toggle('site-header--rolado', window.scrollY > 8);
@@ -66,8 +37,6 @@ window.addEventListener(
   { passive: true },
 );
 window.addEventListener('resize', medir);
-mapaVisivel.addEventListener('change', () => desenharMapa(progresso.pagina));
-desenharMapa(0);
 medir();
 
 // A cena dos rastros só carrega com WebGL e sem preferência por menos movimento, e só na primeira
@@ -209,24 +178,20 @@ if (podeAnimar) {
   });
 }
 
-// Lanterna nos quadros: com mouse, um foco de luz segue o ponteiro dentro de cada projeto. O CSS
-// desenha o foco; aqui só se escreve a posição.
+// Pintura de luz nos quadros: com mouse, o cursor desenha um rastro de luz que apaga sozinho. O
+// módulo só é baixado quando o mouse entra num quadro pela primeira vez.
 const comMouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-if (comMouse && !menosMovimento) {
-  quadros.forEach((quadro) => {
-    quadro.addEventListener(
-      'pointermove',
-      (evento) => {
-        if (evento.pointerType !== 'mouse') return;
-        const caixa = quadro.getBoundingClientRect();
-        quadro.style.setProperty('--lx', `${evento.clientX - caixa.left}px`);
-        quadro.style.setProperty('--ly', `${evento.clientY - caixa.top}px`);
-        quadro.classList.add('lanterna');
-      },
-      { passive: true },
-    );
-    quadro.addEventListener('pointerleave', () => quadro.classList.remove('lanterna'));
-  });
+if (comMouse && !menosMovimento && quadros.length) {
+  const carregar = (evento) => {
+    if (evento.pointerType !== 'mouse') return;
+    quadros.forEach((quadro) => quadro.removeEventListener('pointerenter', carregar));
+    import('./pintura.js')
+      .then(({ ligarPintura }) => ligarPintura(quadros, evento))
+      .catch(() => {
+        // Sem a pintura, os quadros continuam como estão.
+      });
+  };
+  quadros.forEach((quadro) => quadro.addEventListener('pointerenter', carregar));
 }
 
 // Botões de e-mail: o link mailto só funciona com um app de e-mail configurado. Com a área de

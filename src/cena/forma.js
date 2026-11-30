@@ -1,5 +1,5 @@
-// A forma da exposição, sem depender do three.js: a página (main.js) usa para o mapa do percurso, e a
-// cena (percurso.js), para os fios.
+// A forma da exposição, sem depender do three.js: a cena (percurso.js) usa para os fios, e o teste do
+// nó fechado, para conferir a volta.
 
 // Cada página tem a sua exposição. A semente muda a forma do nó; a fase escolhe onde a luz começa; o
 // azimute, de que lado a câmera olha no começo; o início, quanto do nó já abre exposto.
@@ -22,22 +22,4 @@ export function pontoDoNo(t, semente) {
     0.95 * Math.sin(3 * t + 0.4 + semente) + 0.4 * Math.sin(t + semente) + 0.2 * Math.sin(4 * t),
     0.62 * r * Math.sin(2 * t) + 0.22 * Math.cos(7 * t + 0.7 + semente),
   ];
-}
-
-// O mapa do percurso: o nó inteiro visto de cima, a partir do ponto em que a luz começa, como pontos
-// (x, z) numa caixa de 0 a 100.
-export function mapaDoNo({ semente, fase }, pontos = 160) {
-  const brutos = Array.from({ length: pontos }, (_, i) => {
-    const [x, , z] = pontoDoNo(fase + (i / (pontos - 1)) * Math.PI * 2, semente);
-    return [x, z];
-  });
-  const xs = brutos.map(([x]) => x);
-  const zs = brutos.map(([, z]) => z);
-  const [x0, z0] = [Math.min(...xs), Math.min(...zs)];
-  const escala = 88 / Math.max(Math.max(...xs) - x0, Math.max(...zs) - z0);
-  const [mx, mz] = [
-    (100 - (Math.max(...xs) - x0) * escala) / 2,
-    (100 - (Math.max(...zs) - z0) * escala) / 2,
-  ];
-  return brutos.map(([x, z]) => [mx + (x - x0) * escala, mz + (z - z0) * escala]);
 }

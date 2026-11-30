@@ -9,14 +9,16 @@ map and commands below in the same change.
 
 - `index.html`, `projetos/<slug>/index.html`, `src/`, `public/`: the site, a multi-page build (the
   home and one case study per project: glaux, stroj, kineo, chase). `public/` is served as is
-  (favicon, images). The shared head, header, panel (`painel`: exposure counter, project index and
-  path map) and footer live in `src/partials/` and replace `<!-- parcial:nome -->` at build time.
-  `src/main.js` handles scroll progress, the exposure counter, the project index, the fact flashes
-  and counters, and loads `src/cena/` on the first real interaction: plain three.js, with
-  `percurso.js` (the knot and its strands), `rastros.js` (the ribbon and point shaders), `montar.js`
-  (camera, framing, on-demand rendering) and `progresso.js` (the scroll state it shares with
-  `main.js`). `src/dados/glaux.js` holds the Glaux evaluation data behind the case study's charts
-  (checked by `tests/e2e/dados.spec.js`). `public/cena/` holds the still of the scene's first frame
+  (favicon, images). The shared head, header, panel (`painel`: the fixed index of the four projects)
+  and footer live in `src/partials/` and replace `<!-- parcial:nome -->` at build time.
+  `src/main.js` handles scroll progress, the project index, the fact flashes and counters, the e-mail
+  copy buttons, loads `src/pintura.js` (the light painting the mouse draws over the project blocks)
+  on the first mouse hover of a project, and loads `src/cena/` on the first real interaction: plain
+  three.js, with `forma.js` (the knot formula and each page's exposure), `percurso.js` (the knot and
+  its strands), `rastros.js` (the ribbon and point shaders), `montar.js` (camera, framing, text mask,
+  on-demand rendering) and `progresso.js` (the scroll state it shares with `main.js`).
+  `src/dados/glaux.js` holds the Glaux evaluation data behind the case study's charts (checked by
+  `tests/e2e/dados.spec.js`). `public/cena/` holds the still of the scene's first frame
   (the fallback and the Open Graph image); `public/assets/assunto/` is where a real subject's files
   go (this site's subject is procedural, so it holds only its README); `public/assets/projetos/`
   holds the project screenshots, each with its provenance in a `.webp.json` sidecar.

@@ -202,7 +202,7 @@
       },
       "data": {
         "displayName": "Data",
-        "purpose": "Linha de fonte do fato e contador do painel, em algarismos tabulares."
+        "purpose": "Números em data, time e tabelas, em algarismos tabulares."
       }
     },
     "shadows": [
@@ -388,7 +388,7 @@
       },
       {
         "name": "The Exposure Data Rule",
-        "body": "Números são dados de exposição: `data`, `time`, tabelas e o contador usam algarismos tabulares, e a origem de cada número fica registrada no PRODUCT.md.",
+        "body": "Números são dados de exposição: `data`, `time` e tabelas usam algarismos tabulares, e a origem de cada número fica registrada no PRODUCT.md.",
         "section": "typography"
       },
       {
