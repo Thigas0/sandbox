@@ -260,21 +260,22 @@ const pixelsAcesos = (page) =>
     return acesos;
   });
 
-test('com mouse, o cursor pinta luz sobre o quadro e ela apaga sozinha', async ({
-  page,
-}, testInfo) => {
-  test.skip(testInfo.project.name !== 'desktop', 'Pintura de luz só com mouse.');
-  await page.goto('/');
-  const quadro = page.locator('#quadro-stroj');
-  await quadro.evaluate((el) => el.scrollIntoView({ block: 'center' }));
-  const caixa = await quadro.boundingBox();
-  await page.mouse.move(caixa.x + 60, caixa.y + 120);
-  await expect(page.locator('.pintura')).toHaveCount(1);
-  await page.mouse.move(caixa.x + 420, caixa.y + 220, { steps: 12 });
-  expect(await pixelsAcesos(page)).toBeGreaterThan(200);
-  // Com o mouse parado, a luz apaga em pouco mais de um segundo e o canvas fica limpo.
-  await expect.poll(() => pixelsAcesos(page), { timeout: 4000 }).toBe(0);
-});
+for (const caminho of ['/', '/projetos/stroj/']) {
+  test(`com mouse, o cursor pinta luz em qualquer parte da tela e ela apaga sozinha: ${caminho}`, async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'Pintura de luz só com mouse.');
+    await page.goto(caminho);
+    // Fora de qualquer bloco de projeto: no alto da página, sobre o título.
+    await page.mouse.move(200, 300);
+    await page.mouse.move(260, 320, { steps: 4 });
+    await expect(page.locator('.pintura')).toHaveCount(1);
+    await page.mouse.move(900, 520, { steps: 16 });
+    expect(await pixelsAcesos(page)).toBeGreaterThan(200);
+    // Com o mouse parado, a luz apaga em pouco mais de um segundo e o canvas fica limpo.
+    await expect.poll(() => pixelsAcesos(page), { timeout: 4000 }).toBe(0);
+  });
+}
 
 test('sem mouse, não há pintura de luz', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'celular', 'Só no celular.');

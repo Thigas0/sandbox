@@ -1,6 +1,6 @@
-// Pintura de luz: com mouse, o cursor desenha dentro dos quadros de projeto um feixe de luz que gira e
-// se trança como os rastros da cena, deixa flashes verde-limão pelo caminho e apaga aos poucos, como
-// numa foto de longa exposição. Um canvas só, fixo e transparente, acima da cena e abaixo do texto. O
+// Pintura de luz: com mouse, o cursor desenha pela tela toda um feixe de luz que gira e se trança como
+// os rastros da cena, deixa flashes verde-limão pelo caminho e apaga aos poucos, como numa foto de longa
+// exposição. Um canvas só, fixo e transparente, acima da cena e abaixo do texto. O
 // laço de desenho roda enquanto há luz viva e para sozinho: com o mouse parado, não gasta nada.
 
 const VIDA = 1600; // milissegundos até um ponto do rastro apagar
@@ -21,7 +21,7 @@ const FIOS = [
 ];
 const FLASH = '203, 255, 75';
 
-export function ligarPintura(quadros, primeiro) {
+export function ligarPintura(primeiro) {
   const tela = document.createElement('canvas');
   tela.className = 'pintura';
   tela.setAttribute('aria-hidden', 'true');
@@ -29,9 +29,9 @@ export function ligarPintura(quadros, primeiro) {
   const ctx = tela.getContext('2d');
   const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
-  // Cada ponto guarda a posição na página (não na tela), para o rastro rolar junto com o conteúdo, o
-  // caminho percorrido até ele (para o giro do feixe) e a normal do trajeto. `novo` marca o começo de um
-  // traço, que não se liga ao ponto anterior.
+  // Cada ponto guarda a posição na tela (a luz fica onde o cursor a desenhou, como no vidro da lente;
+  // rolar a página não arrasta o rastro), o caminho percorrido até ele (para o giro do feixe) e a normal
+  // do trajeto. `novo` marca o começo de um traço, que não se liga ao ponto anterior.
   let pontos = [];
   let flashes = [];
   let quebrar = true;
@@ -87,8 +87,7 @@ export function ligarPintura(quadros, primeiro) {
     ctx.clearRect(0, 0, tela.width, tela.height);
     if (!pontos.length && !flashes.length) return;
 
-    // Da página para a tela: desconta o scroll.
-    ctx.setTransform(dpr, 0, 0, dpr, 0, -window.scrollY * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.globalCompositeOperation = 'lighter';
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
@@ -154,25 +153,28 @@ export function ligarPintura(quadros, primeiro) {
     pedir();
   }
 
-  quadros.forEach((quadro) => {
-    quadro.addEventListener(
-      'pointermove',
-      (evento) => {
-        if (evento.pointerType !== 'mouse') return;
-        // Os eventos agrupados pelo navegador deixam a curva lisa mesmo com o mouse rápido.
-        const eventos = evento.getCoalescedEvents?.() ?? [];
-        for (const e of eventos.length ? eventos : [evento]) {
-          guardar(e.clientX, e.clientY + window.scrollY);
-        }
-        pedir();
-      },
-      { passive: true },
-    );
-    quadro.addEventListener('pointerleave', () => {
-      quebrar = true;
-    });
+  window.addEventListener(
+    'pointermove',
+    (evento) => {
+      if (evento.pointerType !== 'mouse') return;
+      // O navegador também dispara pointermove sem movimento (quando o layout muda sob o mouse parado):
+      // esse não pinta.
+      if (evento.movementX === 0 && evento.movementY === 0) return;
+      // Os eventos agrupados pelo navegador deixam a curva lisa mesmo com o mouse rápido.
+      const eventos = evento.getCoalescedEvents?.() ?? [];
+      for (const e of eventos.length ? eventos : [evento]) guardar(e.clientX, e.clientY);
+      pedir();
+    },
+    { passive: true },
+  );
+  // Quando o mouse sai da janela, o próximo traço começa de novo onde ele voltar.
+  document.documentElement.addEventListener('pointerleave', () => {
+    quebrar = true;
+  });
+  window.addEventListener('blur', () => {
+    quebrar = true;
   });
   window.addEventListener('resize', medir);
   medir();
-  if (primeiro) guardar(primeiro.clientX, primeiro.clientY + window.scrollY);
+  if (primeiro) guardar(primeiro.clientX, primeiro.clientY);
 }

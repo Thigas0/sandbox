@@ -178,20 +178,20 @@ if (podeAnimar) {
   });
 }
 
-// Pintura de luz nos quadros: com mouse, o cursor desenha um rastro de luz que apaga sozinho. O
-// módulo só é baixado quando o mouse entra num quadro pela primeira vez.
+// Pintura de luz: com mouse, o cursor desenha pela tela toda um rastro de luz que apaga sozinho. O
+// módulo só é baixado no primeiro movimento de verdade do mouse (o pointermove parado não conta).
 const comMouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-if (comMouse && !menosMovimento && quadros.length) {
+if (comMouse && !menosMovimento) {
   const carregar = (evento) => {
-    if (evento.pointerType !== 'mouse') return;
-    quadros.forEach((quadro) => quadro.removeEventListener('pointerenter', carregar));
+    if (evento.pointerType !== 'mouse' || !interagiu(evento)) return;
+    window.removeEventListener('pointermove', carregar);
     import('./pintura.js')
-      .then(({ ligarPintura }) => ligarPintura(quadros, evento))
+      .then(({ ligarPintura }) => ligarPintura(evento))
       .catch(() => {
-        // Sem a pintura, os quadros continuam como estão.
+        // Sem a pintura, a página continua como está.
       });
   };
-  quadros.forEach((quadro) => quadro.addEventListener('pointerenter', carregar));
+  window.addEventListener('pointermove', carregar, { passive: true });
 }
 
 // Botões de e-mail: o link mailto só funciona com um app de e-mail configurado. Com a área de

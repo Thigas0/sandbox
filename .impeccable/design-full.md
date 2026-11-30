@@ -359,11 +359,7 @@ acende com o flash (1100ms: brilho 2.4 e leve desfoque, assenta nítido).
 Cada projeto é um item de lista aberto por um fio de 1px: nome em Frame Title (link para o estudo),
 frase em lead, um parágrafo do problema em `tinta-2`, a pilha principal em etiquetas, linha de contexto
 em `tinta-3` ("Quadro 1 de 4 · programa · instituição · ano"), três passos, o fato e o botão "Saiba
-mais →" para o estudo de caso. Com mouse, o cursor pinta luz sobre o quadro (`src/pintura.js`, num
-canvas fixo com `mix-blend-mode: screen`): um feixe de cinco fios (sódio, âmbar, quase branco, gelo e
-mercúrio) que se trança como os rastros da cena, flashes verde-limão com brilho em cruz a cada 150px e
-uma ponta quente; tudo apaga em 1,6 s e, parado, o canvas fica limpo e não desenha. Só com mouse e sem
-preferência por menos movimento. É a única interação de ponteiro do site: a cena não reage ao mouse. Cada passo é um quadro de exposição: o número grande em sódio ou mercúrio e, ao lado,
+mais →" para o estudo de caso. Cada passo é um quadro de exposição: o número grande em sódio ou mercúrio e, ao lado,
 um fio de avanço apagado (`linha`) sobre o qual o fio aceso (`::after`, `scaleX`) se enche na linha do
 tempo de vista do próprio passo; o texto sai do desfoque para o nítido no mesmo intervalo, e no fim o
 número dispara um flash de brilho. Os passos 2 e 3 vêm defasados. Em três colunas a partir de 48rem.
@@ -404,6 +400,13 @@ texto `tinta-2` em 0.875rem até 70ch, assinatura final em `tinta-3`.
 - **Transições:** a cena entra numa fusão de 900ms em `cubic-bezier(0.16, 1, 0.3, 1)` e a foto
   estática sai; entre páginas, View Transitions de 420ms levam o nome do projeto do quadro ao título
   do estudo.
+- **Pintura de luz:** com mouse, o cursor pinta luz pela tela toda, em todas as páginas
+  (`src/pintura.js`, num canvas fixo acima da cena e abaixo do texto, com `mix-blend-mode: screen`):
+  um feixe de cinco fios (sódio, âmbar, quase branco, gelo e mercúrio) que se trança como os rastros
+  da cena, flashes verde-limão com brilho em cruz a cada 150px e uma ponta quente. A luz fica onde foi
+  desenhada na tela (rolar não a arrasta) e apaga em 1,6 s; parado, o canvas fica limpo e não desenha.
+  Só com mouse e sem preferência por menos movimento. É a única interação de ponteiro do site: a cena
+  não reage ao mouse.
 - Só `transform`, `opacity` e `filter` animam, sem exceção: no hover dos botões a cor muda na hora e
   só o toque (`translateY`) tem transição. Nada de layout se move (o header aperta sem transição), e o
   que já aparece no carregamento fica parado. A cena desenha só quando algo muda (scroll, flash,

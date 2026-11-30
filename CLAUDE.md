@@ -12,8 +12,8 @@ map and commands below in the same change.
   (favicon, images). The shared head, header, panel (`painel`: the fixed index of the four projects)
   and footer live in `src/partials/` and replace `<!-- parcial:nome -->` at build time.
   `src/main.js` handles scroll progress, the project index, the fact flashes and counters, the e-mail
-  copy buttons, loads `src/pintura.js` (the light painting the mouse draws over the project blocks)
-  on the first mouse hover of a project, and loads `src/cena/` on the first real interaction: plain
+  copy buttons, loads `src/pintura.js` (the light painting the mouse draws across the whole screen)
+  on the first real mouse move, and loads `src/cena/` on the first real interaction: plain
   three.js, with `forma.js` (the knot formula and each page's exposure), `percurso.js` (the knot and
   its strands), `rastros.js` (the ribbon and point shaders), `montar.js` (camera, framing, text mask,
   on-demand rendering) and `progresso.js` (the scroll state it shares with `main.js`).
