@@ -33,6 +33,9 @@ test('os quatro projetos aparecem em ordem e levam aos estudos de caso', async (
   for (const [i, { slug, nome }] of PROJETOS.entries()) {
     const link = quadros.nth(i).getByRole('link', { name: nome, exact: true });
     await expect(link).toHaveAttribute('href', `/projetos/${slug}/`);
+    // No pé do quadro, um "Saiba mais" leva ao mesmo estudo de caso.
+    const mais = quadros.nth(i).getByRole('link', { name: `Saiba mais sobre o ${nome}` });
+    await expect(mais).toHaveAttribute('href', `/projetos/${slug}/`);
   }
 });
 

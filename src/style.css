@@ -543,6 +543,12 @@ img {
   margin-top: var(--e4);
 }
 
+/* Saiba mais: a saída do quadro para o estudo de caso, no pé do bloco. */
+.quadro__mais {
+  justify-self: start;
+  gap: var(--e2);
+}
+
 .quadro__contexto {
   margin-top: var(--e3);
   color: var(--tinta-3);
