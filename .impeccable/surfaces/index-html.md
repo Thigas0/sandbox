@@ -15,37 +15,39 @@ Escopo: `index.html` e `projetos/{glaux,stroj,kineo,chase}/index.html`. Modo do 
 - Trabalho do visitante: entender quem é Thiago V. Cosmo, abrir um projeto e decidir se escreve.
 - Ação: "Escrever e-mail" (mailto) e LinkedIn.
 - Prova: dados reais dos repositórios (avaliação do Glaux, métricas do Stroj, READMEs do Kineo e do Chase).
-- Restrições: voz neutra sem atribuição individual; rótulo só com contexto; sem foto; `{{PREENCHER}}` onde
-  faltar dado; depth-scene no hero; Lighthouse ≥ 90 de performance e 100 nas outras categorias no celular.
-- Momento memorável: as 15 marcas do gabarito saindo de B/C e se espalhando por A–D conforme o scroll.
-- Decisões em aberto: texto do Sobre, ano de ingresso e datas da residência (o dono fornece).
+- Restrições: voz neutra sem atribuição individual; rótulo só com contexto; sem foto; só tema escuro;
+  Lighthouse ≥ 90 de performance e 100 nas outras categorias no celular; axe limpo em 1440 e 390 px.
+- Exceções pedidas pelo dono à depth-scene: o assunto é uma escultura abstrata (rastros de luz) e há movimento
+  por seção além do movimento contínuo da cena, que agora cobre a página inteira.
+- Momento memorável: a luz seguindo o scroll pela página toda e, no contato, a foto do percurso inteiro.
 
 ## Direction contract
 
-THESIS: o site é um cartão-resposta conferido. Cada projeto é uma questão, e a página mostra a conferência
-com dados reais. Recusa a grade de cards de repositório sobre fundo escuro com rede neural brilhante.
+THESIS: o site é uma fotografia de longa exposição feita pelo scroll do visitante; o movimento desenha
+rastros de luz pela página toda e o flash congela, nítido, o que foi conferido. Recusa a bolha cromada sobre
+fundo escuro com grade de cards.
 
-OWN-WORLD: papel frio (oklch 0.985 0.004 165) com faixas em verde pálido (0.955 0.030 160), tinta verde de
-leitura óptica (0.74 0.12 160) só em réguas, bolhas e marcas de sincronismo, verde de formulário
-(0.42 0.09 162) em títulos e rótulos, grafite (0.29 0.012 250) no texto e nas marcas preenchidas. Escuro:
-"folha carbono" (0.20 0.012 200) com tinta clara. Sofia Sans Extra Condensed em títulos e rótulos de
-formulário, Sofia Sans no texto, Martian Mono só em letras A–D e números. Componentes: linhas de questão
-numeradas com bolha, campos de identificação, coluna de marcas de sincronismo, botões de grafite
-retangulares. Sem gradiente em texto, botões ou cards; sem vidro.
+OWN-WORLD: preto de câmara escura (oklch ~0.11 0.012 275); rastros em laranja de sódio (#ff5a14) e ciano de
+mercúrio (#1fb8ff), complementares; verde-limão de flash (#ccff2e) só no fato conferido de cada seção e na
+ação principal; texto branco quente (#f2f1ea). Luz com queda e grão de filme; interface chapada, sem brilho
+nem vidro. Anybody larga (wdth 150) nos títulos, Hanken Grotesk no texto, números tabulares como dados de
+exposição. Componentes: quadros numerados com três exposições, índice fechado dos quatro projetos, contador
+de exposição, mapa do percurso.
 
-STORY: o visitante vê o gabarito do Glaux se corrigir, entende que este estudante mede o que a IA produz,
-abre uma questão, lê problema, decisão e resultado com números citados e escreve.
+STORY: quem rola vê a luz seguir o próprio caminho; em cada seção um flash fixa um fato com fonte; entende
+que o estudante mede o que a IA produz, abre um quadro (estudo de caso) e escreve. No contato, a exposição
+fecha na foto do percurso inteiro.
 
-FIRST VIEWPORT: 1440: cartão-resposta 3D inclinado à direita (cerca de 60% da largura), lápis entrando pela
-direita alta, luz única no canto superior direito; à esquerda, painel sólido com a linha de contexto, o h1
-"Thiago V. Cosmo" grande em Sofia Sans Extra Condensed, a linha do LinkedIn, a legenda real do gabarito e os
-botões "Escrever e-mail" (ação principal) e "Ver projetos". 390: o cartão atrás, o painel embaixo com fundo
-próprio. Header sólido justo ao conteúdo.
+FIRST VIEWPORT: 1440: rastros laranja e ciano nos dois terços da direita, ainda sendo desenhados, ponta
+acesa; à esquerda "THIAGO V. COSMO" em Anybody larga em duas linhas, a linha de contexto, a linha do Glaux em
+verde-limão, "Escrever e-mail" (verde-limão, ação principal) e "Ver projetos"; header sólido justo ao
+conteúdo; no pé, contador de exposição à esquerda e índice dos quatro projetos à direita. 390: rastros no
+alto; nome, fato e botões na primeira tela.
 
-FORM: cartão-resposta de prova (ENEM, vestibular), primeira e única direção apresentada ao lado de "B ·
-Pôster"; escolhida pelo dono. seed: none (pinned) "A · Gabarito (Recomendado)". Assinatura: as marcas do
-hero se redistribuem com o scroll; a bolha da questão enche de grafite no hover e vira o cabeçalho do
-estudo de caso por View Transition. Gramática de movimento: marcar e conferir; preencher, varrer, nunca
-quicar.
+FORM: fotografia de longa exposição com flash múltiplo, 5º de 7 da lista; seed:31ecad0ca29fa887. Elevações:
+uma linha marcada por seção (zine); uma verdade com fonte por seção (painel de voo); três quadros de como
+cada projeto funciona (menagerie); o rastro fica, com mapa do percurso (cidade dobrada); índice fechado dos
+quatro projetos (capa de disco). Assinatura: o scroll é o obturador; no desktop o ponteiro entorta a ponta da
+luz. Gramática de movimento: expor, rastrear, congelar; nada quica.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

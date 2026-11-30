@@ -1,27 +1,29 @@
 # Repository instructions
 
 A baseline for disciplined, AI-assisted development of websites. The site is a static Vite project:
-plain HTML, CSS, and JavaScript, with one React island (React Three Fiber, with models, light and
-shadows made in Blender) for the 3D scene behind the hero, loaded only when WebGL is available. When the stack changes, update the
+plain HTML, CSS, and JavaScript, with one plain three.js scene (light trails that the scroll draws)
+fixed behind the whole page, loaded only when WebGL is available. When the stack changes, update the
 map and commands below in the same change.
 
 ## Map
 
 - `index.html`, `projetos/<slug>/index.html`, `src/`, `public/`: the site, a multi-page build (the
   home and one case study per project: glaux, stroj, kineo, chase). `public/` is served as is
-  (favicon, images). The shared head, header and footer live in `src/partials/` and replace
-  `<!-- parcial:nome -->` at build time. `src/main.js` handles the theme toggle, scroll progress, the
-  title reveals and counters, and loads `src/scene/` (the React island: `Scene.jsx`, `mount.jsx`,
-  `progress.js`) on the first interaction; `src/interacoes.js` is the graphite cursor (mouse only);
-  `src/dados/glaux.js` holds the Glaux evaluation data drawn by the hero and the case study.
-  `public/cena/` holds the still render of the scene (the fallback and the Open Graph image) and
-  the far layer (`longe-*.webp`); `public/assets/assunto/` holds the real subject (the model, baked
-  light and shadows from `tools/cena-blender/`); `public/assets/projetos/` holds the project
-  screenshots, each with its provenance in a `.webp.json` sidecar. `vite.config.js` adds the React
-  plugin, the partials, the font preloads and the SEO base (robots.txt, sitemap and absolute URLs
-  from `SITE_URL`; see `.env.example`).
-- `PRODUCT.md`, `DESIGN.md`, `.impeccable/`: the product brief, the design system ("Gabarito") and
-  impeccable's direction contract and config.
+  (favicon, images). The shared head, header, panel (`painel`: exposure counter, project index and
+  path map) and footer live in `src/partials/` and replace `<!-- parcial:nome -->` at build time.
+  `src/main.js` handles scroll progress, the exposure counter, the project index, the fact flashes
+  and counters, and loads `src/cena/` on the first real interaction: plain three.js, with
+  `percurso.js` (the knot and its strands), `rastros.js` (the ribbon and point shaders), `montar.js`
+  (camera, framing, on-demand rendering) and `progresso.js` (the scroll state it shares with
+  `main.js`). `src/dados/glaux.js` holds the Glaux evaluation data behind the case study's charts
+  (checked by `tests/e2e/dados.spec.js`). `public/cena/` holds the still of the scene's first frame
+  (the fallback and the Open Graph image); `public/assets/assunto/` is where a real subject's files
+  go (this site's subject is procedural, so it holds only its README); `public/assets/projetos/`
+  holds the project screenshots, each with its provenance in a `.webp.json` sidecar.
+  `vite.config.js` adds the partials, the font preloads and the SEO base (robots.txt, sitemap and
+  absolute URLs from `SITE_URL`; see `.env.example`).
+- `PRODUCT.md`, `DESIGN.md`, `.impeccable/`: the product brief, the design system ("Longa
+  exposição") and impeccable's direction contract and config.
 - `vercel.json`: Vercel settings (trailing slash, long cache for `/assets/`). Production is
   https://thiago-v-cosmo.vercel.app (Vercel project `thiago-v-cosmo`).
 - `docs/templates/PRODUCT.md`: the brief every new project starts from.
@@ -29,9 +31,6 @@ map and commands below in the same change.
   (`scripts/check-bundle.mjs`, `scripts/lighthouse.mjs`).
 - `tools/liquid-logo/`: vendored browser tool that turns a logo into a liquid-metal animation
   (exports PNG or MP4 for `public/`). Not part of the build.
-- `tools/cena-blender/`: the script that models the hero scene in Blender (headless, `bpy`), bakes
-  its light and shadows, renders the far layer and writes the files above. Not part of the build;
-  how to run it and what must match `src/scene/Scene.jsx` are in its README.
 - `tests/e2e/`: Playwright browser tests, including an axe accessibility check (desktop and phone)
   and reference screenshots at 1440 and 390 px (`visual.spec.js` and its `-snapshots/` folder).
 - `playwright.config.js`, `eslint.config.js`, `.prettierrc.json`: test, lint, and format config.

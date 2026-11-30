@@ -1,302 +1,423 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-30T04:12:34.446Z",
+  "generatedAt": "2026-11-30T17:34:40Z",
   "title": "Design System: Thiago V. Cosmo",
   "extensions": {
     "colorMeta": {
-      "papel": {
+      "noite": {
         "role": "neutral",
-        "displayName": "Papel Frio",
-        "canonical": "oklch(0.985 0.004 165)",
+        "displayName": "Noite de Câmara Escura",
+        "canonical": "oklch(0.11 0.012 275)",
         "tonalRamp": [
-          "oklch(0.15 0.002 165)",
-          "oklch(0.27 0.002 165)",
-          "oklch(0.39 0.003 165)",
-          "oklch(0.51 0.004 165)",
-          "oklch(0.63 0.004 165)",
-          "oklch(0.75 0.003 165)",
-          "oklch(0.86 0.003 165)",
-          "oklch(0.95 0.002 165)"
+          "oklch(0.15 0.007 275)",
+          "oklch(0.27 0.008 275)",
+          "oklch(0.39 0.010 275)",
+          "oklch(0.51 0.011 275)",
+          "oklch(0.63 0.012 275)",
+          "oklch(0.75 0.010 275)",
+          "oklch(0.86 0.009 275)",
+          "oklch(0.95 0.008 275)"
+        ],
+        "sceneSrgb": "#040408 (cor de limpeza do renderer)"
+      },
+      "noite-alta": {
+        "role": "neutral",
+        "displayName": "Noite Alta",
+        "canonical": "oklch(0.18 0.012 275)",
+        "tonalRamp": [
+          "oklch(0.15 0.007 275)",
+          "oklch(0.27 0.008 275)",
+          "oklch(0.39 0.010 275)",
+          "oklch(0.51 0.011 275)",
+          "oklch(0.63 0.012 275)",
+          "oklch(0.75 0.010 275)",
+          "oklch(0.86 0.009 275)",
+          "oklch(0.95 0.008 275)"
         ]
       },
-      "faixa": {
+      "linha": {
         "role": "neutral",
-        "displayName": "Faixa de Leitura",
-        "canonical": "oklch(0.955 0.03 160)",
+        "displayName": "Fio",
+        "canonical": "oklch(0.34 0.014 275)",
         "tonalRamp": [
-          "oklch(0.15 0.014 160)",
-          "oklch(0.27 0.018 160)",
-          "oklch(0.39 0.023 160)",
-          "oklch(0.51 0.027 160)",
-          "oklch(0.63 0.029 160)",
-          "oklch(0.75 0.025 160)",
-          "oklch(0.86 0.021 160)",
-          "oklch(0.95 0.018 160)"
+          "oklch(0.15 0.008 275)",
+          "oklch(0.27 0.010 275)",
+          "oklch(0.39 0.011 275)",
+          "oklch(0.51 0.013 275)",
+          "oklch(0.63 0.014 275)",
+          "oklch(0.75 0.012 275)",
+          "oklch(0.86 0.011 275)",
+          "oklch(0.95 0.010 275)"
         ]
       },
-      "tinta-leitura": {
+      "tinta": {
+        "role": "neutral",
+        "displayName": "Tinta Branca Quente",
+        "canonical": "oklch(0.955 0.008 95)",
+        "tonalRamp": [
+          "oklch(0.15 0.005 95)",
+          "oklch(0.27 0.006 95)",
+          "oklch(0.39 0.006 95)",
+          "oklch(0.51 0.007 95)",
+          "oklch(0.63 0.008 95)",
+          "oklch(0.75 0.007 95)",
+          "oklch(0.86 0.006 95)",
+          "oklch(0.95 0.005 95)"
+        ]
+      },
+      "tinta-2": {
+        "role": "neutral",
+        "displayName": "Tinta 2",
+        "canonical": "oklch(0.8 0.01 95)",
+        "tonalRamp": [
+          "oklch(0.15 0.006 95)",
+          "oklch(0.27 0.007 95)",
+          "oklch(0.39 0.008 95)",
+          "oklch(0.51 0.009 95)",
+          "oklch(0.63 0.010 95)",
+          "oklch(0.75 0.009 95)",
+          "oklch(0.86 0.008 95)",
+          "oklch(0.95 0.007 95)"
+        ]
+      },
+      "tinta-3": {
+        "role": "neutral",
+        "displayName": "Tinta 3",
+        "canonical": "oklch(0.68 0.012 95)",
+        "tonalRamp": [
+          "oklch(0.15 0.007 95)",
+          "oklch(0.27 0.008 95)",
+          "oklch(0.39 0.010 95)",
+          "oklch(0.51 0.011 95)",
+          "oklch(0.63 0.012 95)",
+          "oklch(0.75 0.010 95)",
+          "oklch(0.86 0.009 95)",
+          "oklch(0.95 0.008 95)"
+        ]
+      },
+      "sodio": {
         "role": "primary",
-        "displayName": "Tinta de Leitura Óptica",
-        "canonical": "oklch(0.74 0.12 160)",
+        "displayName": "Laranja de Sódio",
+        "canonical": "oklch(0.69 0.2 40)",
         "tonalRamp": [
-          "oklch(0.15 0.057 160)",
-          "oklch(0.27 0.074 160)",
-          "oklch(0.39 0.091 160)",
-          "oklch(0.51 0.107 160)",
-          "oklch(0.63 0.116 160)",
-          "oklch(0.75 0.099 160)",
-          "oklch(0.86 0.084 160)",
-          "oklch(0.95 0.071 160)"
-        ]
+          "oklch(0.15 0.117 40)",
+          "oklch(0.27 0.140 40)",
+          "oklch(0.39 0.162 40)",
+          "oklch(0.51 0.183 40)",
+          "oklch(0.63 0.195 40)",
+          "oklch(0.75 0.172 40)",
+          "oklch(0.86 0.152 40)",
+          "oklch(0.95 0.136 40)"
+        ],
+        "sceneSrgb": "#fd6324 (o token convertido para sRGB em src/cena/montar.js; o tom claro âmbar #ff9933 dos fios alternados é só da cena)"
       },
-      "verde-form": {
-        "role": "primary",
-        "displayName": "Verde de Formulário",
-        "canonical": "oklch(0.42 0.09 162)",
+      "mercurio": {
+        "role": "secondary",
+        "displayName": "Ciano de Mercúrio",
+        "canonical": "oklch(0.76 0.14 232)",
         "tonalRamp": [
-          "oklch(0.15 0.043 162)",
-          "oklch(0.27 0.055 162)",
-          "oklch(0.39 0.068 162)",
-          "oklch(0.51 0.081 162)",
-          "oklch(0.63 0.087 162)",
-          "oklch(0.75 0.074 162)",
-          "oklch(0.86 0.063 162)",
-          "oklch(0.95 0.053 162)"
-        ]
+          "oklch(0.15 0.082 232)",
+          "oklch(0.27 0.098 232)",
+          "oklch(0.39 0.113 232)",
+          "oklch(0.51 0.128 232)",
+          "oklch(0.63 0.136 232)",
+          "oklch(0.75 0.121 232)",
+          "oklch(0.86 0.107 232)",
+          "oklch(0.95 0.095 232)"
+        ],
+        "sceneSrgb": "#37bffa (o token convertido para sRGB em src/cena/montar.js; o tom claro gelo #73dbff dos fios alternados é só da cena)"
       },
-      "grafite": {
-        "role": "neutral",
-        "displayName": "Grafite",
-        "canonical": "oklch(0.29 0.012 250)",
+      "flash": {
+        "role": "tertiary",
+        "displayName": "Verde-Limão de Flash",
+        "canonical": "oklch(0.94 0.21 125)",
         "tonalRamp": [
-          "oklch(0.15 0.006 250)",
-          "oklch(0.27 0.007 250)",
-          "oklch(0.39 0.009 250)",
-          "oklch(0.51 0.011 250)",
-          "oklch(0.63 0.012 250)",
-          "oklch(0.75 0.010 250)",
-          "oklch(0.86 0.008 250)",
-          "oklch(0.95 0.007 250)"
-        ]
+          "oklch(0.15 0.123 125)",
+          "oklch(0.27 0.146 125)",
+          "oklch(0.39 0.170 125)",
+          "oklch(0.51 0.193 125)",
+          "oklch(0.63 0.204 125)",
+          "oklch(0.75 0.181 125)",
+          "oklch(0.86 0.160 125)",
+          "oklch(0.95 0.143 125)"
+        ],
+        "sceneSrgb": "#cbff4b (o token convertido para sRGB; pontos de flash na cena)"
       },
-      "grafite-suave": {
-        "role": "neutral",
-        "displayName": "Grafite Suave",
-        "canonical": "oklch(0.45 0.012 250)",
+      "sobre-flash": {
+        "role": "tertiary",
+        "displayName": "Tinta Sobre o Flash",
+        "canonical": "oklch(0.13 0.012 275)",
         "tonalRamp": [
-          "oklch(0.15 0.006 250)",
-          "oklch(0.27 0.007 250)",
-          "oklch(0.39 0.009 250)",
-          "oklch(0.51 0.011 250)",
-          "oklch(0.63 0.012 250)",
-          "oklch(0.75 0.010 250)",
-          "oklch(0.86 0.008 250)",
-          "oklch(0.95 0.007 250)"
-        ]
-      },
-      "marca": {
-        "role": "neutral",
-        "displayName": "Marca de Grafite",
-        "canonical": "oklch(0.22 0.01 250)",
-        "tonalRamp": [
-          "oklch(0.15 0.005 250)",
-          "oklch(0.27 0.006 250)",
-          "oklch(0.39 0.008 250)",
-          "oklch(0.51 0.009 250)",
-          "oklch(0.63 0.010 250)",
-          "oklch(0.75 0.008 250)",
-          "oklch(0.86 0.007 250)",
-          "oklch(0.95 0.006 250)"
-        ]
-      },
-      "barra": {
-        "role": "neutral",
-        "displayName": "Barra Branca",
-        "canonical": "oklch(1 0 0)",
-        "tonalRamp": [
-          "oklch(0.15 0.000 0)",
-          "oklch(0.27 0.000 0)",
-          "oklch(0.39 0.000 0)",
-          "oklch(0.51 0.000 0)",
-          "oklch(0.63 0.000 0)",
-          "oklch(0.75 0.000 0)",
-          "oklch(0.86 0.000 0)",
-          "oklch(0.95 0.000 0)"
+          "oklch(0.15 0.007 275)",
+          "oklch(0.27 0.008 275)",
+          "oklch(0.39 0.010 275)",
+          "oklch(0.51 0.011 275)",
+          "oklch(0.63 0.012 275)",
+          "oklch(0.75 0.010 275)",
+          "oklch(0.86 0.009 275)",
+          "oklch(0.95 0.008 275)"
         ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "O nome no hero e o nome do projeto no estudo de caso."
+        "purpose": "O nome no hero e o título de cada estudo de caso."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Títulos de seção, em caixa-alta."
+        "purpose": "Título de cada seção da home."
+      },
+      "frame-title": {
+        "displayName": "Frame Title",
+        "purpose": "Nome de cada projeto no seu quadro (link para o estudo)."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Nome de cada questão na lista de projetos."
+        "purpose": "Grupos da stack."
+      },
+      "part-title": {
+        "displayName": "Part Title",
+        "purpose": "Partes do estudo de caso; a marca do header usa a mesma largura 125."
+      },
+      "frame-number": {
+        "displayName": "Frame Number",
+        "purpose": "Número de cada passo, em sódio ou mercúrio."
       },
       "lead": {
         "displayName": "Lead",
-        "purpose": "Frase do projeto, problema e textos de abertura."
+        "purpose": "Contexto do hero, introduções, frase do quadro, parágrafos principais dos estudos."
+      },
+      "fact": {
+        "displayName": "Fact",
+        "purpose": "O fato em verde-limão, um por seção."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Texto corrido, até cerca de 65ch."
+        "purpose": "Texto corrido."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Rótulos de campo, contexto, navegação e botões, em caixa-alta."
+        "purpose": "Rótulos da ficha, legendas, contexto dos quadros."
       },
       "data": {
         "displayName": "Data",
-        "purpose": "Números tabulares, letras A–D e caminhos de arquivo."
+        "purpose": "Linha de fonte do fato e contador do painel, em algarismos tabulares."
       }
     },
     "shadows": [
       {
-        "name": "barra-rolada",
-        "value": "0 8px 24px oklch(0.22 0.01 250 / 0.14)",
-        "purpose": "Única sombra da interface: a barra depois que a página rola."
+        "name": "halo-de-leitura",
+        "value": "text-shadow: 0 0 0.4em var(--noite), 0 0 0.15em var(--noite)",
+        "purpose": "Só com a cena viva, em main e no rodapé, para separar as letras dos rastros; o botão primário fica sem halo."
+      },
+      {
+        "name": "grao-de-filme",
+        "value": "body::before fixo, z-index -1, opacity 0.05, ruído feTurbulence (baseFrequency 0.9, 2 oitavas) em SVG inline",
+        "purpose": "Grão de filme parado sobre a cena e sob o texto."
+      },
+      {
+        "name": "mascara-de-texto",
+        "value": "canvas 96 × 60 com os blocos de texto da tela (main: h1–h3, p, dt, dd, figcaption, th, td, .botao, itens de passos, etiquetas, tempo, decisões e números; rodapé: h2, p) como textura; luz de leitura 0.5 no desktop, 0.4 no celular",
+        "purpose": "A cena baixa a luz atrás do texto e durante a leitura; luz cheia no hero e no fechamento."
       }
     ],
     "motion": [
       {
-        "name": "entrada",
+        "name": "ease-saida",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Bolha preenchendo, traço dos links, títulos por palavra (520 ms), View Transitions (420 ms)."
+        "purpose": "Fusão da cena e da foto estática (900ms), View Transitions entre páginas (420ms) e o flash do fato (1100ms)."
       },
       {
-        "name": "estado",
+        "name": "ease-estado",
         "value": "cubic-bezier(0.2, 0.8, 0.2, 1)",
-        "purpose": "Mudanças de estado de botões e barra (160–200 ms)."
+        "purpose": "Mudança de estado dos botões: translateY(1px) no active, em 160ms; a cor do hover muda na hora. O header aperta ao rolar sem transição."
       },
       {
-        "name": "trilha",
-        "value": "animation-timeline: view()",
-        "purpose": "Linha do tempo: trilha e marcas de sincronismo acompanham o scroll."
+        "name": "expor",
+        "value": "@keyframes expor { from { filter: blur(6px); transform: translateX(-0.75rem); } to { filter: blur(0); transform: none; } }; animation-timeline: view(); animation-range: entry 0% cover 18% (passos 2 e 3 defasados: entry 15% cover 22%, entry 30% cover 26%)",
+        "purpose": "Foco puxado da ficha e dos passos, preso ao scroll."
+      },
+      {
+        "name": "avancar",
+        "value": "@keyframes avancar { from { transform: scaleX(0); } to { transform: scaleX(1); } }; no ::after do passo, animation-timeline: --quadro (view-timeline do próprio passo), com os mesmos intervalos do expor",
+        "purpose": "Fio de avanço de cada passo se enchendo na linha do tempo de vista do próprio passo."
+      },
+      {
+        "name": "disparar",
+        "value": "@keyframes disparar { 0%, 80% { filter: brightness(0.55); } 90% { filter: brightness(2.4); } to { filter: none; } }; no ::before (número), animation-timeline: --quadro",
+        "purpose": "O número do passo dispara como flash no fim do avanço."
+      },
+      {
+        "name": "flash",
+        "value": "@keyframes flash { 0% { opacity: 0.35; filter: brightness(2.4) blur(1.5px); } 14% { opacity: 1; filter: brightness(1.9) blur(0); } 100% { opacity: 1; filter: none; } } 1100ms",
+        "purpose": "O fato acende de uma vez e assenta quando entra na tela."
+      },
+      {
+        "name": "acender",
+        "value": "@keyframes acender { from { filter: brightness(0.35); } 60% { filter: brightness(1.8); } to { filter: none; } }; animation-range: entry 0% entry 100%",
+        "purpose": "Cada nome da stack acende como uma lâmpada."
+      },
+      {
+        "name": "tracar",
+        "value": "@keyframes tracar { from { transform: scaleY(0); } to { transform: scaleY(1); } }; animation-range: entry 20% cover 70%",
+        "purpose": "A linha do tempo se traça enquanto a seção passa."
+      },
+      {
+        "name": "reduzido",
+        "value": "@media (prefers-reduced-motion: reduce) { transition: none; animation: none }",
+        "purpose": "Tudo parado e pronto; a cena dá lugar à foto estática."
       }
     ],
     "breakpoints": [
       {
         "name": "estreito",
-        "value": "30rem"
+        "value": "22.5rem",
+        "direction": "max"
       },
       {
-        "name": "grafico",
+        "name": "celular",
         "value": "40rem"
       },
       {
-        "name": "midia",
+        "name": "tablet",
         "value": "48rem"
       },
       {
-        "name": "estudo",
-        "value": "60rem"
-      },
-      {
-        "name": "questao",
+        "name": "desktop",
         "value": "64rem"
       }
     ]
   },
   "components": [
     {
-      "name": "Botão principal",
+      "name": "Botão primário",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "A ação principal: escrever e-mail, próxima questão.",
+      "description": "A ação principal, em verde-limão: Escrever e-mail, próximo projeto.",
       "html": "<a class=\"ds-botao ds-botao--primario\" href=\"#\">Escrever e-mail</a>",
-      "css": ".ds-botao { display: inline-flex; align-items: center; min-height: 2.875rem; padding: 0.25rem 1.25rem; border: 2px solid var(--grafite, #272c31); border-radius: 2px; color: var(--grafite, #272c31); font-family: 'Sofia Sans Extra Condensed Variable', sans-serif; font-size: 1.25rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; transition: background-color 160ms cubic-bezier(0.2, 0.8, 0.2, 1), transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1); } .ds-botao--primario { border-color: var(--marca, #171b1f); background: var(--marca, #171b1f); color: var(--papel, #f8fbf9); } .ds-botao--primario:hover { background: var(--grafite, #272c31); } .ds-botao:active { transform: translateY(1px); } .ds-botao:focus-visible { outline: 3px solid var(--grafite, #272c31); outline-offset: 3px; }"
+      "css": ".ds-botao--primario { display: inline-flex; align-items: center; min-height: 2.875rem; padding: 0.6rem 1.3rem; border: 1px solid var(--flash); background: var(--flash); color: var(--sobre-flash); font-family: var(--fonte-texto); font-size: 1rem; font-weight: 600; line-height: 1.2; text-decoration: none; transition: transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1); } .ds-botao--primario:hover { background: var(--tinta); border-color: var(--tinta); } .ds-botao--primario:active { transform: translateY(1px); } .ds-botao--primario:focus-visible { outline: 2px solid var(--flash); outline-offset: 3px; }"
     },
     {
       "name": "Botão secundário",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "Ações de apoio: ver projetos, LinkedIn, GitHub.",
-      "html": "<a class=\"ds-botao2\" href=\"#\">Ver projetos</a>",
-      "css": ".ds-botao2 { display: inline-flex; align-items: center; min-height: 2.875rem; padding: 0.25rem 1.25rem; border: 2px solid var(--grafite, #272c31); border-radius: 2px; background: var(--papel, #f8fbf9); color: var(--grafite, #272c31); font-family: 'Sofia Sans Extra Condensed Variable', sans-serif; font-size: 1.25rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; } .ds-botao2:hover { background: var(--faixa, #e0f7e9); } .ds-botao2:focus-visible { outline: 3px solid var(--grafite, #272c31); outline-offset: 3px; }"
+      "description": "Contorno de luz branca para ações de apoio: Ver projetos, links do estudo, projeto anterior.",
+      "html": "<a class=\"ds-botao\" href=\"#\">Ver projetos</a>",
+      "css": ".ds-botao { display: inline-flex; align-items: center; min-height: 2.875rem; padding: 0.6rem 1.3rem; border: 1px solid var(--tinta-2); background: transparent; color: var(--tinta); font-family: var(--fonte-texto); font-size: 1rem; font-weight: 600; line-height: 1.2; text-decoration: none; transition: transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1); } .ds-botao:hover { background: var(--noite-alta); } .ds-botao:active { transform: translateY(1px); } .ds-botao:focus-visible { outline: 2px solid var(--flash); outline-offset: 3px; }"
     },
     {
-      "name": "Barra de navegação",
+      "name": "Barra do header",
       "kind": "nav",
       "refersTo": "header-bar",
-      "description": "Barra sólida do tamanho do conteúdo, com traço de lápis no hover.",
-      "html": "<nav class=\"ds-barra\" aria-label=\"Principal\"><a class=\"ds-barra__nome\" href=\"#\">Thiago V. Cosmo</a><a href=\"#\">Projetos</a><a href=\"#\">Sobre</a><a href=\"#\">Contato</a></nav>",
-      "css": ".ds-barra { display: inline-flex; align-items: center; gap: 1.25rem; min-height: 2.75rem; padding: 0.25rem 1rem; border: 1px solid var(--tinta-leitura, #5dc291); border-radius: 2px; background: #fff; font-family: 'Sofia Sans Extra Condensed Variable', sans-serif; font-size: 1.125rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; } .ds-barra a { position: relative; color: var(--grafite, #272c31); text-decoration: none; } .ds-barra a:not(.ds-barra__nome)::after { content: ''; position: absolute; left: 0; right: 0; bottom: -0.15em; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-barra a:not(.ds-barra__nome):hover::after { transform: scaleX(1); } .ds-barra__nome { font-size: 1.3125rem; font-weight: 800; letter-spacing: 0; text-transform: none; }"
+      "description": "Barra sólida do tamanho do conteúdo, centrada no alto.",
+      "html": "<nav class=\"ds-barra\" aria-label=\"Principal\"><a class=\"ds-barra__marca\" href=\"#\">Thiago V. Cosmo</a><a href=\"#\">Projetos</a><a href=\"#\">Sobre</a><a href=\"#\">Contato</a></nav>",
+      "css": ".ds-barra { display: flex; align-items: center; gap: 1.25rem; width: fit-content; padding: 0.55rem 1.1rem; border: 1px solid var(--linha); background: var(--noite-alta); } .ds-barra a { color: var(--tinta); font-family: var(--fonte-texto); font-size: 0.9375rem; font-weight: 500; text-decoration: none; white-space: nowrap; } .ds-barra a:hover { color: var(--mercurio); } .ds-barra a:focus-visible { outline: 2px solid var(--flash); outline-offset: 3px; } .ds-barra__marca { margin-right: auto; font-family: var(--fonte-titulo) !important; font-stretch: 125%; font-weight: 800 !important; }"
     },
     {
-      "name": "Linha de questão",
+      "name": "Fato",
       "kind": "custom",
-      "refersTo": "question-row",
-      "description": "Cada projeto é uma questão: número, bolha que enche de grafite, nome e resposta.",
-      "html": "<article class=\"ds-questao\"><span class=\"ds-questao__num\">01</span><span class=\"ds-questao__bolha\"></span><div><h3 class=\"ds-questao__nome\">Glaux</h3><p class=\"ds-questao__contexto\">Residência em IA · 2026</p></div></article>",
-      "css": ".ds-questao { display: grid; grid-template-columns: 2.75rem 2.25rem 1fr; align-items: center; gap: 0.75rem; padding: 1.5rem 1rem 1.5rem 0.5rem; background: var(--faixa, #e0f7e9); border-bottom: 1px solid var(--tinta-leitura, #5dc291); } .ds-questao__num { font-family: 'Martian Mono Variable', monospace; font-weight: 700; } .ds-questao__bolha { position: relative; width: 2rem; height: 2rem; border: 2px solid var(--tinta-leitura, #5dc291); border-radius: 50%; background: var(--papel, #f8fbf9); } .ds-questao__bolha::after { content: ''; position: absolute; inset: 3px; border-radius: 50%; background: var(--marca, #171b1f); transform: scale(0); transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-questao:hover .ds-questao__bolha { border-color: var(--marca, #171b1f); } .ds-questao:hover .ds-questao__bolha::after { transform: scale(1); } .ds-questao__nome { margin: 0; font-family: 'Sofia Sans Extra Condensed Variable', sans-serif; font-size: 2rem; font-weight: 800; text-transform: uppercase; } .ds-questao__contexto { margin: 0.5rem 0 0; color: var(--verde-form, #055c3e); font-family: 'Sofia Sans Extra Condensed Variable', sans-serif; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }"
+      "refersTo": "fact",
+      "description": "A frase que o flash congela, com a fonte embaixo. Uma por seção.",
+      "html": "<p class=\"ds-fato\"><data value=\"6\">6</data> de 6 temas de fora da disciplina recusados, sem questão inventada<span class=\"ds-fato__fonte\">Fonte: avaliacao/gerador_resultados.md</span></p>",
+      "css": ".ds-fato { max-width: 42ch; margin: 0; color: var(--flash); font-family: var(--fonte-texto); font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem); font-weight: 650; line-height: 1.35; } .ds-fato data { font-variant-numeric: tabular-nums; } .ds-fato__fonte { display: block; margin-top: 0.5rem; color: var(--tinta-3); font-size: 0.8125rem; font-weight: 400; line-height: 1.45; }"
     },
     {
-      "name": "Campo de identificação",
-      "kind": "input",
-      "refersTo": "field",
-      "description": "Rótulo condensado em cima, valor embaixo, bordas de tinta.",
-      "html": "<dl class=\"ds-campo\"><dt>Curso</dt><dd>Engenharia de Software, PUC-Campinas</dd></dl>",
-      "css": ".ds-campo { margin: 0; padding: 0.75rem 1rem 1rem; border: 1px solid var(--tinta-leitura, #5dc291); background: var(--papel, #f8fbf9); } .ds-campo dt { color: var(--verde-form, #055c3e); font-family: 'Sofia Sans Extra Condensed Variable', sans-serif; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; } .ds-campo dd { margin: 0.25rem 0 0; color: var(--grafite, #272c31); font-family: 'Sofia Sans Variable', sans-serif; font-weight: 600; }"
+      "name": "Passos do quadro",
+      "kind": "custom",
+      "refersTo": "frame-number",
+      "description": "Três passos como fotogramas: número em sódio ou mercúrio e fio de avanço.",
+      "html": "<ol class=\"ds-passos\"><li>O orquestrador monta o menor plano para cada ação.</li><li>O gerador busca só no material da disciplina.</li><li>O código valida a saída num esquema.</li></ol>",
+      "css": ".ds-passos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin: 0; padding: 0; list-style: none; counter-reset: passo; color: var(--tinta); font-family: var(--fonte-texto); } .ds-passos li { position: relative; padding-top: 3.25rem; counter-increment: passo; line-height: 1.5; background: linear-gradient(var(--linha), var(--linha)) no-repeat 3rem 1.05rem / calc(100% - 3rem) 1px; } .ds-passos li::before { content: counter(passo); position: absolute; top: 0; left: 0; color: var(--sodio); font-family: var(--fonte-titulo); font-stretch: 150%; font-size: 2.25rem; font-weight: 800; line-height: 1; } .ds-passos li:nth-child(2)::before { color: var(--mercurio); } .ds-passos li::after { content: ''; position: absolute; top: 1.05rem; left: 3rem; right: 0; height: 1px; background: var(--sodio); } .ds-passos li:nth-child(2)::after { background: var(--mercurio); }"
     },
     {
-      "name": "Etiqueta marcada",
+      "name": "Chip do painel",
       "kind": "chip",
-      "refersTo": "bubble-marked",
-      "description": "Item de stack: quadrado preenchido a grafite e o nome.",
-      "html": "<ul class=\"ds-etiquetas\"><li>Python</li><li>LangGraph</li></ul>",
-      "css": ".ds-etiquetas { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin: 0; padding: 0; list-style: none; font-family: 'Sofia Sans Variable', sans-serif; font-weight: 600; } .ds-etiquetas li { display: inline-flex; align-items: center; gap: 0.5rem; } .ds-etiquetas li::before { content: ''; width: 0.7em; height: 0.7em; border: 1.5px solid var(--grafite, #272c31); background: var(--marca, #171b1f); }"
+      "refersTo": "panel-chip",
+      "description": "Índice fixo dos quatro projetos; o projeto em vista acende em verde-limão.",
+      "html": "<nav class=\"ds-indice\" aria-label=\"Projetos\"><a href=\"#\" aria-current=\"page\">Glaux</a><a href=\"#\">Stroj</a><a href=\"#\">Kineo</a><a href=\"#\">Chase</a></nav>",
+      "css": ".ds-indice { display: inline-flex; gap: 0.25rem; padding: 0.1rem 0.3rem; border: 1px solid var(--linha); background: var(--noite-alta); } .ds-indice a { padding: 0.25rem 0.5rem; color: var(--tinta-3); font-family: var(--fonte-texto); font-size: 0.8125rem; font-weight: 500; text-decoration: none; } .ds-indice a:hover { color: var(--tinta); } .ds-indice a[aria-current='page'] { color: var(--flash); } .ds-indice a:focus-visible { outline: 2px solid var(--flash); outline-offset: 3px; }"
+    },
+    {
+      "name": "Ficha",
+      "kind": "card",
+      "refersTo": "",
+      "description": "Ficha técnica do Sobre: rótulo e valor separados por fios.",
+      "html": "<dl class=\"ds-ficha\"><div><dt>Curso</dt><dd>Engenharia de Software, PUC-Campinas</dd></div><div><dt>Local</dt><dd>Campinas, SP</dd></div></dl>",
+      "css": ".ds-ficha { margin: 0; color: var(--tinta); font-family: var(--fonte-texto); } .ds-ficha > div { display: grid; grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr); gap: 1rem; padding-block: 0.75rem; border-top: 1px solid var(--linha); } .ds-ficha > div:last-child { border-bottom: 1px solid var(--linha); } .ds-ficha dt { color: var(--tinta-3); font-size: 0.875rem; font-weight: 500; } .ds-ficha dd { margin: 0; line-height: 1.5; }"
+    },
+    {
+      "name": "Linha do tempo",
+      "kind": "custom",
+      "refersTo": "timeline-marker",
+      "description": "Rastro vertical em sódio com anéis em mercúrio; o marco do fato fica cheio de verde-limão.",
+      "html": "<ol class=\"ds-tempo\"><li><span class=\"ds-tempo__quando\">2024</span><p>Início em Engenharia de Software.</p></li><li class=\"ds-tempo--fato\"><span class=\"ds-tempo__quando\">2026</span><p>Residente em IA no Instituto Eldorado.</p></li></ol>",
+      "css": ".ds-tempo { position: relative; display: grid; gap: 2rem; margin: 0; padding: 0 0 0 2.25rem; list-style: none; color: var(--tinta); font-family: var(--fonte-texto); } .ds-tempo::before { content: ''; position: absolute; top: 0.55rem; bottom: 0.55rem; left: 0.4rem; width: 2px; background: var(--sodio); } .ds-tempo li { position: relative; } .ds-tempo li::before { content: ''; position: absolute; top: 0.4rem; left: -2.25rem; width: 0.95rem; height: 0.95rem; border: 2px solid var(--mercurio); border-radius: 50%; background: var(--noite); box-sizing: border-box; } .ds-tempo p { margin: 0.25rem 0 0; color: var(--tinta-2); } .ds-tempo__quando { font-family: var(--fonte-titulo); font-stretch: 125%; font-weight: 700; font-size: 1.125rem; font-variant-numeric: tabular-nums; } .ds-tempo--fato::before { border-color: var(--flash) !important; background: var(--flash) !important; } .ds-tempo--fato p { color: var(--flash); font-weight: 600; }"
     }
   ],
   "narrative": {
-    "northStar": "O Gabarito Conferido",
-    "overview": "O site inteiro é um cartão-resposta de prova, desses que todo estudante brasileiro já preencheu: papel\nfrio, réguas e bolhas impressas em tinta verde de leitura óptica, marcas de sincronismo pretas na\nmargem e respostas preenchidas a grafite. Cada projeto é uma questão numerada; cada estudo de caso é o\ngabarito comentado dela, com problema, decisão e resultado. O mundo existe para provar uma tese, a de\nque a IA destes projetos é conferida e não só usada, e por isso o primeiro elemento da página é o\ngabarito real do Glaux se corrigindo com o scroll.\n\nA densidade é de formulário: campos com rótulo em caixa-alta condensada em cima e valor embaixo, linhas\nalternadas em faixa verde-clara, regras finas de tinta separando tudo. A cor é comprometida, não\ndecorativa: a tinta verde e as faixas ocupam boa parte da superfície, e o grafite carrega todo o texto\ne toda ação. O tema escuro é a \"folha carbono\": o mesmo formulário com fundo quase preto e tinta clara.\n\nRejeições confirmadas na direção: o portfólio genérico de IA (fundo escuro com rede neural brilhando),\ngradiente em texto, botões ou cards, vidro e desfoque na barra, rótulos em mono espaçado.",
+    "northStar": "A Longa Exposição",
+    "overview": "O site é uma fotografia de longa exposição feita pelo scroll do visitante. O chão é o preto levemente azulado de uma câmara escura; atrás de tudo, uma cena WebGL fixa desenha rastros de luz em laranja de sódio e ciano de mercúrio que avançam conforme a página rola, e um grão de filme parado cobre a cena. Em cada seção, um flash verde-limão congela, nítido, uma única frase conferida, com a fonte logo abaixo. Cada projeto é um quadro numerado da exposição, com três passos mostrados como fotogramas ligados por um fio de avanço. Atrás dos blocos de texto a cena baixa a própria luz, e a leitura acontece numa exposição mais baixa que a do hero e a do fechamento.\n\nA luz pertence à cena; a interface é chapada. Barras, chips e botões são retângulos sólidos sem brilho, sem vidro e sem sombra, com fio fino de 1px quando precisam de contorno. Os títulos falam em Anybody na largura máxima, caixa-alta, como letreiro de abertura de filme; o texto corre em Hanken Grotesk. O tom é de laboratório fotográfico: preciso, escuro, com cor só onde há luz.\n\nO movimento tem uma gramática de três verbos: expor (o texto sai do desfoque para o nítido), rastrear (uma linha se traça presa ao scroll) e congelar (o flash dispara e assenta). Nada quica. Com `prefers-reduced-motion`, tudo aparece pronto e parado, e a cena dá lugar à foto estática do primeiro quadro.",
     "keyCharacteristics": [
-      "Papel frio, tinta verde de leitura óptica, grafite.",
-      "Tipografia condensada em caixa-alta para títulos e rótulos; mono só para dados.",
-      "Cantos de 2px, bolhas perfeitamente redondas.",
-      "Profundidade só na cena 3D do hero; o resto é papel plano.",
-      "Movimento de \"marcar e conferir\": preencher, varrer, nunca quicar."
+      "Só tema escuro: preto de câmara escura, branco quente em três degraus.",
+      "Par complementar de luz (sódio e mercúrio) para rastros, números, fios e mapas; verde-limão só para o que foi conferido ou se aciona.",
+      "Anybody larga (wdth 150, 800) em caixa-alta para títulos; Hanken Grotesk para o texto; números tabulares como dados de exposição.",
+      "Interface plana e de cantos retos; profundidade vem só da cena atrás da página.",
+      "Movimento em três verbos, quase todo preso ao scroll: expor, rastrear, congelar; nada quica."
     ],
     "rules": [
       {
-        "name": "The Reading-Ink Rule",
-        "body": "A tinta verde de leitura desenha a estrutura (réguas, bolhas, bordas, trilhas) e nunca carrega texto; texto em verde usa o Verde de Formulário.",
+        "name": "The Flash Rule",
+        "body": "O verde-limão marca só o que foi conferido ou o que se aciona: um fato com fonte por seção, a ação principal, o foco e o lugar onde o visitante está. Nunca decora.",
         "section": "colors"
       },
       {
-        "name": "The One Graphite Rule",
-        "body": "Preenchido em grafite significa marcado: uma bolha cheia, uma marca de sincronismo, a ação principal. Não use a Marca de Grafite como decoração.",
+        "name": "The Complementary Pair Rule",
+        "body": "Sódio e mercúrio andam juntos e se alternam em ordem: sódio primeiro, mercúrio depois (passo 1 sódio, passo 2 mercúrio, passo 3 sódio; primeira série sódio, segunda mercúrio). São luz em traço, número ou linha, não fundo de superfície.",
         "section": "colors"
       },
       {
-        "name": "The Condensed Voice Rule",
-        "body": "Títulos e rótulos falam em condensada caixa-alta; nada de mono espaçado como rótulo. A mono só aparece onde há dado.",
+        "name": "The Darkroom Rule",
+        "body": "Só existe o tema escuro (`color-scheme: dark`). A única versão clara é a de impressão, que tira a cena, o painel e as cores.",
+        "section": "colors"
+      },
+      {
+        "name": "The Marquee Rule",
+        "body": "Todo título é Anybody 800 em caixa-alta, na largura 150; só os títulos pequenos (partes do estudo, marca, datas da linha do tempo, títulos de gráfico) descem para 125. O texto corrido nunca usa Anybody.",
         "section": "typography"
       },
       {
-        "name": "The Flat Paper Rule",
-        "body": "Superfícies são planas. Profundidade vem das faixas e das réguas; sombra só na barra rolada e na cena do hero.",
+        "name": "The Exposure Data Rule",
+        "body": "Números são dados de exposição: `data`, `time`, tabelas e o contador usam algarismos tabulares, e todo número exibido traz a fonte logo abaixo.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Print Rule",
+        "body": "A interface é impressa sobre a noite: sem sombra, sem vidro, sem desfoque de fundo, sem gradiente. A luz é da cena.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Halo Rule",
+        "body": "O único efeito de sombra é o halo escuro de legibilidade sobre a cena; nunca um brilho colorido.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "**Do** usar a tinta de leitura só em réguas, bolhas, bordas e trilhas, e o Verde de Formulário para texto verde.",
-      "**Do** marcar estado com preenchimento de grafite (bolha cheia), não com cor nova.",
-      "**Do** manter títulos e rótulos em Sofia Sans Extra Condensed caixa-alta e números em Martian Mono tabular.",
-      "**Do** manter cantos em 2px e reservar o círculo para bolhas.",
-      "**Do** citar a fonte de todo número exibido logo abaixo dele."
+      "Do usar o verde-limão só no fato com fonte de cada seção, na ação principal, no foco e no item ativo do índice.",
+      "Do alternar sódio e mercúrio, sódio primeiro, em números, fios, séries e marcadores.",
+      "Do escrever títulos em Anybody 800, caixa-alta, largura 150 (125 nos títulos pequenos).",
+      "Do usar algarismos tabulares em todo número e pôr a fonte logo abaixo de todo fato.",
+      "Do separar blocos com fios de 1px em `linha` e manter superfícies fixas sólidas em `noite-alta`.",
+      "Do deixar tudo parado e pronto com `prefers-reduced-motion: reduce`, com a foto estática no lugar da cena."
     ],
     "donts": [
-      "**Don't** usar gradiente em texto, botões ou cards.",
-      "**Don't** pôr vidro ou desfoque na barra; ela é sólida.",
-      "**Don't** usar mono espaçado como rótulo ou enfeite \"técnico\".",
-      "**Don't** pôr um rótulo acima de um título.",
-      "**Don't** acrescentar uma segunda luz à cena 3D."
+      "Don't pôr brilho, vidro, desfoque de fundo ou gradiente em elementos da interface; a luz é da cena.",
+      "Don't usar `box-shadow`; o único efeito é o halo escuro de leitura sobre a cena.",
+      "Don't arredondar cantos de botões, barras, chips ou imagens; o círculo é só do marco da linha do tempo.",
+      "Don't criar tema claro.",
+      "Don't usar o verde-limão em enfeite, em mais de um fato por seção ou como fundo de superfície grande.",
+      "Don't fazer nada quicar; nada de mola ou overshoot de posição.",
+      "Don't pôr um rótulo pequeno acima de um título."
     ]
   }
 }

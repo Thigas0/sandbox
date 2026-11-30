@@ -56,8 +56,10 @@ este site é construído sobre o sandbox, em que cada mudança passa por uma ver
 - Linha do LinkedIn: "Engenharia de Software @ PUC-Campinas | Residente em IA @ Instituto Eldorado | IA
   aplicada, Sistemas Multiagentes e Desenvolvimento Web | Aberto a estágio".
 - Disponibilidade: aberto a estágio presencial, híbrido ou remoto, em Campinas (SP).
-- Direção visual escolhida pelo dono: "A · Gabarito" (o site como um cartão-resposta). O detalhe fica no
-  surface brief em `.impeccable/surfaces/` e, depois do build, em `DESIGN.md`.
+- Direção visual escolhida pelo dono em 30/11/2026: "Longa exposição" (o site como uma fotografia de
+  longa exposição feita pelo scroll; substitui a direção anterior, "Gabarito"). Escuro, com laranja de
+  sódio e ciano de mercúrio nos rastros e verde-limão só no fato conferido e na ação principal. O
+  detalhe fica no surface brief em `.impeccable/surfaces/` e, depois do build, em `DESIGN.md`.
 - Idioma do site: português do Brasil.
 
 ## Evidence on Hand
@@ -75,10 +77,8 @@ este site é construído sobre o sandbox, em que cada mudança passa por uma ver
   `docs/imgs/` (Login, Route, Profile, Feed). Banca final em 02/12/2025 (issue #25).
 - Sandbox (`github.com/Thigas0/sandbox`): `scripts/verify.sh`, testes e orçamentos deste site.
 - Imagens publicadas (a origem também está gravada em cada arquivo; `impeccable embed-prompt --read`):
-  - `public/cena/cena-1440.webp`, `cena-390.webp`: render estático da cena 3D do próprio site.
-  - `public/cena/longe-1440.webp`, `longe-390.webp` e `public/assets/assunto/` (modelo, luz e
-    sombras): gerados no Blender por `tools/cena-blender/gerar_cena.py`; os modelos são do próprio
-    script.
+  - `public/cena/cena-1440.webp`, `cena-390.webp`: o primeiro quadro da cena de rastros de luz do
+    próprio site (`src/cena/`), renderizado no navegador sem texto.
   - `public/assets/projetos/stroj/{resultado,resultado-celular,entrada}.webp`: capturas do front do
     Stroj em modo de demonstração (resposta de exemplo do repositório, dados sintéticos).
   - `public/assets/projetos/kineo/{inicio,cadastro}.webp`: capturas do front estático do Kineo,
