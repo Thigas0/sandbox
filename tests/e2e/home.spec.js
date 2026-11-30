@@ -125,6 +125,32 @@ test('a cena 3D pede o modelo só depois da primeira interação e desenha num c
   await expect(page.locator('#cena canvas')).toHaveCount(1);
 });
 
+test('um pointermove sem movimento não carrega a cena 3D; um scroll de verdade carrega', async ({
+  page,
+}) => {
+  const pedidos = [];
+  page.on('request', (pedido) => pedidos.push(new URL(pedido.url()).pathname));
+  await page.goto('/', { waitUntil: 'networkidle' });
+  const temWebGL = await page.evaluate(() => {
+    const canvas = document.createElement('canvas');
+    return Boolean(canvas.getContext('webgl2') || canvas.getContext('webgl'));
+  });
+  test.skip(!temWebGL, 'Este navegador não tem WebGL; a imagem da cena cobre esse caso.');
+  const cena = (caminho) => /\/assets\/mount-[^/]+\.js$/.test(caminho);
+
+  // O mesmo evento que o Chromium dispara quando o layout muda sob o mouse parado.
+  await page.evaluate(() =>
+    window.dispatchEvent(new PointerEvent('pointermove', { pointerType: 'mouse' })),
+  );
+  // Espera o tempo de a importação começar, se fosse começar.
+  await page.waitForTimeout(500);
+  expect(pedidos.filter(cena)).toHaveLength(0);
+  await expect(page.locator('#cena')).not.toHaveClass(/cena--3d/);
+
+  await page.mouse.wheel(0, 100);
+  await expect(page.locator('#cena')).toHaveClass(/cena--3d/);
+});
+
 test('o scroll move as camadas e compacta o header', async ({ page }) => {
   await page.goto('/');
   const antes = await page.evaluate(() =>

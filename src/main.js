@@ -82,8 +82,14 @@ const cena = document.querySelector('#cena');
 const menosMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const gatilhos = ['scroll', 'pointermove', 'touchstart', 'keydown'];
 
-function carregarCena() {
-  gatilhos.forEach((evento) => window.removeEventListener(evento, carregarCena));
+// O Chromium dispara um pointermove sem movimento quando o layout muda sob o mouse parado, inclusive
+// durante o carregamento. Ponteiro que não andou não é interação.
+const interagiu = (evento) =>
+  evento.type !== 'pointermove' || evento.movementX !== 0 || evento.movementY !== 0;
+
+function carregarCena(evento) {
+  if (!interagiu(evento)) return;
+  gatilhos.forEach((tipo) => window.removeEventListener(tipo, carregarCena));
   import('./scene/mount.jsx')
     .then(({ mountScene }) => {
       mountScene(cena.querySelector('.cena__3d'));
