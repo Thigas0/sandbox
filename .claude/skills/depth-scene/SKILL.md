@@ -50,33 +50,56 @@ override these rules unless the user names them for this task.
    different speeds (close fastest, far slowest), the camera dollies, the subject turns. It is tied to
    scroll position, never a timer, and it is the page's single authored motion.
 
+## This site's exceptions ("Longa exposição", 30/11/2026)
+
+The owner chose these on purpose for this portfolio. They apply to this site only; new pages and new
+projects start from the five rules above.
+
+- **Abstract subject.** The subject is light, not an object: a bundle of light trails along a closed
+  knot, drawn by the scroll like a long-exposure photograph. There is no file in
+  `public/assets/assunto/`.
+- **No separate far, mid and close layers.** Depth comes from the trails themselves: perspective,
+  a camera that orbits as the page scrolls, older light dimmer than the fresh head.
+- **The trails are the light.** There is no lit subject, so rule 3 has nothing to agree with. The
+  header and the panel stay solid and flat.
+- **Motion on every section, on top of the continuous one.** The page scroll still drives the scene
+  from top to bottom. Each section also has its own small moment: the fact of the section flashes when
+  it enters, the steps and the profile rows come into focus with the scroll, the timeline line traces
+  itself. All of it is CSS on transform, opacity and filter, and none of it runs with reduced motion.
+
 ## How it is built here
 
-- **Static first.** The header, the hero text and all content live in `index.html`. Behind the hero,
-  `.cena__still` is a still render of the real scene (`public/cena/cena-1440.webp` and
-  `cena-390.webp`, the same light and layers). It is what visitors see without JavaScript, without
-  WebGL, or with reduced motion, and it drifts slowly with `--hero`, which `src/main.js` writes once
-  per frame. Re-render it whenever the scene changes (see "Re-rendering the still").
-- **3D island.** `src/main.js` loads `src/scene/mount.jsx` only when WebGL exists and the visitor does
-  not prefer reduced motion. `src/scene/Scene.jsx` renders the far layer with `@shadergradient/react`
-  (`control="props"`, `lightType="3d"`, so no remote HDR files) and mid, subject and close with
-  `@react-three/fiber` under one `directionalLight` that casts shadows. Scroll reaches the scene
-  through `progress.hero` (`src/scene/progress.js`).
-- **Swap in the real subject.** Replace `Assunto` with the product model
-  (`useGLTF('/assets/assunto/modelo.glb')` from `@react-three/drei`) or, for a photograph, a plane
-  with the cut-out PNG as a texture. Keep its shadow on the mid panel.
+- **Static first.** The header, the hero text and all content live in the HTML. Behind the hero,
+  `.cena__still` shows the scene's first frame (`public/cena/cena-1440.webp` and `cena-390.webp`).
+  It is what visitors see without JavaScript, without WebGL, or with reduced motion. Re-render it
+  whenever the scene changes (see "Re-rendering the still").
+- **The scene.** `src/main.js` loads `src/cena/montar.js` only when WebGL exists and the visitor does
+  not prefer reduced motion, on the first real interaction (a pointer that did not move does not
+  count). It is plain three.js in one fixed canvas behind the page:
+  - `percurso.js` builds the path (a twisted (2, 3) torus knot; each page has its own seed, start
+    phase and starting azimuth in `EXPOSICOES`) and the strands around it.
+  - `rastros.js` draws each strand as a camera-facing ribbon with its own shader: a core and a halo,
+    revealed only up to the scroll, a hot tapered head, additive blending. Points mark the head and
+    the facts frozen by the flash.
+  - `montar.js` frames only the part already drawn (centre and radius of the revealed stretch,
+    measured once), keeps the light on the side opposite the text (`setViewOffset`), dims it while
+    the visitor reads and brings it back for the whole picture at the end.
+  - It renders on demand: scroll reaches it through `progresso.pagina`, `progresso.hero` and
+    `progresso.aoMudar` (`src/cena/progresso.js`), and an idle page draws nothing.
 - **Motion tools.** CSS and WAAPI first (the `animate` skill's rule: cheapest tool that works). Use
   GSAP only for ScrollTrigger pinning or multi-step timelines (`gsap-scrolltrigger`,
-  `gsap-timeline`, `gsap-react`). Keep to transforms and opacity. Speeds relative to scroll: far 0.1
-  to 0.2, mid 0.4 to 0.6, subject 0.8 to 1, close 1.5 to 2.5.
+  `gsap-timeline`). Keep to transform, opacity and filter.
 - **Logo in motion.** For a liquid-metal logo, use `tools/liquid-logo` and ship the exported MP4 or
   PNG from `public/`; do not run the tool's shader on the live page.
 
 ## Re-rendering the still
 
-With the dev server or `npm run preview` running, open the page in a WebGL browser at 1440x900 and at
-390x844, hide `.site-header` and `.hero__texto`, wait two seconds, and screenshot `#cena`. Save them
-as WebP in `public/cena/` (the Playwright or Chrome DevTools MCP can do all of this). Then run
+With the dev server running (`npm run dev`), open the home in a WebGL browser at 1440x900 and at
+390x844 (device scale 2 for the phone, with `window.__ajusteCena = { dpr: 2 }` set before the page
+loads), interact once so the scene mounts, and wait for `#cena.cena--pronta`. Call
+`window.__cena.em(0, 0)` (dev only: draws the first frame without easing), hide `main`,
+`.site-header`, `.painel`, `.site-footer` and the grain (`body::before`), and screenshot the page.
+Save the shots as WebP in `public/cena/`, record their origin with `impeccable embed-prompt`, then run
 `./scripts/verify.sh --full` and update the reference screenshots if the change is intended.
 
 ## Fallbacks (required)
@@ -84,10 +107,12 @@ as WebP in `public/cena/` (the Playwright or Chrome DevTools MCP can do all of t
 - `prefers-reduced-motion: reduce`: no 3D, the still stays put, the header tightens without transition.
 - No WebGL, or the import fails: the still stays.
 - No JavaScript: the page reads and navigates over the still.
-- Phones: the subject scales with the viewport (`escala` in `Assunto`), close elements stay at the
-  edges, the hero text keeps its own panel for contrast.
+- Phones: fewer strands, a lower pixel ratio, the light at the top and the text below; on case
+  studies the light stays dim from the start, because the title sits under it.
 
 ## Checklist before calling a page done
+
+On this site, read the first three items through the exceptions above.
 
 - [ ] One real subject, recognisable in a 390px screenshot.
 - [ ] Far, mid and close layers present and moving at different speeds.

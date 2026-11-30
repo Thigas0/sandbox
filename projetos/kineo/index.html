@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kineo · Thiago V. Cosmo</title>
+    <meta
+      name="description"
+      content="Kineo: guia de treino que recomenda a próxima carga com uma rede neural e monta o plano com um modelo de linguagem local. Projeto Integrador V, PUC-Campinas, 2026."
+    />
+    <link rel="canonical" href="%SITE_URL%/projetos/kineo/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Thiago V. Cosmo" />
+    <meta property="og:title" content="Kineo · Thiago V. Cosmo" />
+    <meta
+      property="og:description"
+      content="Kineo: guia de treino que recomenda a próxima carga com uma rede neural e monta o plano com um modelo de linguagem local. Projeto Integrador V, PUC-Campinas, 2026."
+    />
+    <meta property="og:url" content="%SITE_URL%/projetos/kineo/" />
+    <meta property="og:image" content="%SITE_URL%/assets/projetos/kineo/inicio.webp" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="576" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        "name": "Kineo",
+        "description": "Kineo: guia de treino que recomenda a próxima carga com uma rede neural e monta o plano com um modelo de linguagem local. Projeto Integrador V, PUC-Campinas, 2026.",
+        "codeRepository": "https://github.com/FlavioDario0/PIV---Grupo-12",
+        "programmingLanguage": ["Java", "Python", "JavaScript"],
+        "dateCreated": "2026-03-24",
+        "dateModified": "2026-06-09",
+        "inLanguage": "pt-BR",
+        "contributor": {
+          "@type": "Person",
+          "name": "Thiago V. Cosmo",
+          "url": "%SITE_URL%/",
+          "sameAs": ["https://github.com/Thigas0", "https://www.linkedin.com/in/thiagocosmo"]
+        },
+        "sourceOrganization": [
+          {
+            "@type": "CollegeOrUniversity",
+            "name": "Pontifícia Universidade Católica de Campinas"
+          }
+        ],
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Thiago V. Cosmo",
+          "url": "%SITE_URL%/"
+        },
+        "url": "%SITE_URL%/projetos/kineo/"
+      }
+    </script>
+    <link rel="stylesheet" href="/src/style.css" />
+    <!-- parcial:head -->
+  </head>
+  <body>
+    <!-- parcial:header -->
+    <div class="cena" id="cena" aria-hidden="true"></div>
+    <main id="conteudo">
+      <article class="estudo" data-projeto="kineo" aria-labelledby="estudo-titulo">
+        <header class="estudo__cabecalho">
+          <h1 id="estudo-titulo">Kineo</h1>
+          <p class="estudo__frase">
+            Guia de treino que recomenda a próxima carga com uma rede neural e monta o plano com um
+            modelo de linguagem local.
+          </p>
+          <p class="estudo__contexto">Quadro 3 de 4 · Projeto Integrador V · PUC-Campinas · 2026</p>
+          <p class="estudo__links">
+            <a href="https://github.com/FlavioDario0/PIV---Grupo-12">Repositório no GitHub</a>
+          </p>
+        </header>
+
+        <ol class="passos passos--estudo" aria-label="Como funciona">
+          <li>Uma rede neural recebe cinco números do treino.</li>
+          <li>Recomenda a próxima carga, em passos de 2 kg e nunca abaixo de 5 kg.</li>
+          <li>Um modelo de linguagem local monta o plano de treino em JSON.</li>
+        </ol>
+
+        <figure class="estudo__midia">
+          <img
+            src="/assets/projetos/kineo/inicio.webp"
+            width="1200"
+            height="576"
+            alt="Página inicial do Kineo: a marca em laranja e branco sobre fundo escuro, o lema Treinos personalizados com inteligência artificial e três quadros sobre IA, acompanhamento do progresso e biblioteca de exercícios, com os botões Criar conta e Entrar."
+            fetchpriority="high"
+            decoding="async"
+          />
+          <figcaption>
+            Página inicial do front, em HTML, CSS e JavaScript. Captura feita para este site a
+            partir do repositório, sem o backend.
+          </figcaption>
+        </figure>
+
+        <section class="estudo__parte" aria-labelledby="problema-titulo">
+          <h2 id="problema-titulo">Problema</h2>
+          <p>
+            Planos de treino genéricos ignoram idade, peso e limitações físicas, o que leva a
+            frustração, estagnação e, nos casos graves, a lesões. O acompanhamento profissional
+            individual resolve, mas custa caro para muita gente.
+          </p>
+        </section>
+
+        <section class="estudo__parte" aria-labelledby="decisao-titulo">
+          <h2 id="decisao-titulo">Decisão</h2>
+          <ol class="decisoes">
+            <li>
+              <strong>Uma rede pequena para a carga.</strong> Uma rede neural em PyTorch recebe
+              cinco números (carga atual, dias treinados, meta de repetições, repetições feitas e
+              falhas seguidas) e recomenda a próxima carga, arredondada para passos de 2 kg e nunca
+              abaixo de 5 kg.
+            </li>
+            <li>
+              <strong>Um modelo de linguagem local para o plano.</strong> O backend pede ao Ollama o
+              plano de treino em JSON e respostas no papel de personal trainer. Se a IA não
+              responde, a API devolve 503 em vez de um plano pela metade.
+            </li>
+            <li>
+              <strong>Exercícios de verdade.</strong> A biblioteca traz 873 exercícios com músculos
+              trabalhados, equipamento, nível e instruções.
+            </li>
+            <li>
+              <strong>Validação fora da sala.</strong> O projeto segue Scrum e envolve a comunidade
+              externa, pela Curricularização da Extensão, para validar os requisitos e a IA.
+            </li>
+          </ol>
+          <figure class="figura">
+            <img
+              class="figura__tela"
+              src="/assets/projetos/kineo/cadastro.webp"
+              width="1200"
+              height="576"
+              alt="Tela de cadastro do Kineo com nome, data de nascimento, e-mail e senha, e os campos de personalização: objetivo, nível, altura, peso e frequência de treinos."
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>
+              Cadastro: objetivo, nível, altura, peso e frequência de treinos alimentam a
+              personalização.
+            </figcaption>
+          </figure>
+        </section>
+
+        <section class="estudo__parte" aria-labelledby="resultado-titulo">
+          <h2 id="resultado-titulo">Resultado</h2>
+          <ul class="numeros" data-fato="resultado">
+            <li>
+              Front em HTML, CSS e JavaScript com <data value="8">8</data> telas: início, login,
+              cadastro, página principal, ficha, biblioteca, chat e perfil.
+            </li>
+            <li>
+              API em Java com Spring Boot e PostgreSQL, documentada no Swagger, e o serviço da rede
+              neural em FastAPI.
+            </li>
+            <li><data value="873">873</data> exercícios importados para a biblioteca.</li>
+          </ul>
+        </section>
+
+        <section class="estudo__parte" aria-labelledby="stack-projeto-titulo">
+          <h2 id="stack-projeto-titulo">Stack do projeto</h2>
+          <ul class="etiquetas">
+            <li>Java 17</li>
+            <li>Spring Boot</li>
+            <li>PostgreSQL</li>
+            <li>Ollama</li>
+            <li>PyTorch</li>
+            <li>FastAPI</li>
+            <li>HTML, CSS e JavaScript</li>
+          </ul>
+        </section>
+
+        <nav class="estudo__nav" aria-label="Quadros">
+          <a href="/#projetos">Todos os quadros</a>
+          <a href="/projetos/chase/" rel="next">Próximo: Chase</a>
+        </nav>
+      </article>
+    </main>
+    <!-- parcial:painel -->
+    <!-- parcial:footer -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

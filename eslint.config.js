@@ -1,6 +1,5 @@
 import js from '@eslint/js';
 import globals from 'globals';
-import reactHooks from 'eslint-plugin-react-hooks';
 
 export default [
   // .claude/ holds third-party skills; they follow their own style. tools/ holds vendored tools.
@@ -9,16 +8,8 @@ export default [
   },
   js.configs.recommended,
   {
-    files: ['src/**/*.{js,jsx}'],
-    languageOptions: {
-      globals: globals.browser,
-      parserOptions: { ecmaFeatures: { jsx: true } },
-    },
-  },
-  {
-    files: ['src/**/*.jsx'],
-    plugins: { 'react-hooks': reactHooks },
-    rules: reactHooks.configs.recommended.rules,
+    files: ['src/**/*.js'],
+    languageOptions: { globals: globals.browser },
   },
   {
     files: ['*.config.js', 'scripts/**/*.mjs'],
