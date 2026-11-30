@@ -65,9 +65,10 @@ for (const url of urls) {
   // A cena monta na primeira interação; a versão nova avisa quando o primeiro quadro saiu.
   await pagina.keyboard.press('Shift');
   await pagina.waitForSelector('#cena.cena--3d canvas', { timeout: 30000 });
+  // `.cena--pronta` é o marcador da cena atual; `.cena__camadas--pronta`, o da versão anterior (para
+  // comparar as duas).
   await pagina.waitForFunction(
-    () =>
-      !document.querySelector('.cena__camadas') || document.querySelector('.cena__camadas--pronta'),
+    () => document.querySelector('.cena--pronta, .cena__camadas--pronta'),
     null,
     { timeout: 30000 },
   );

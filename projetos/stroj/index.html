@@ -62,17 +62,17 @@
   </head>
   <body>
     <!-- parcial:header -->
+    <div class="cena" id="cena" aria-hidden="true"></div>
     <main id="conteudo">
       <article class="estudo" data-projeto="stroj" aria-labelledby="estudo-titulo">
         <header class="estudo__cabecalho">
-          <span class="estudo__marca" aria-hidden="true">02</span>
           <h1 id="estudo-titulo">Stroj</h1>
           <p class="estudo__frase">
             Aponta se uma notícia em português se parece com desinformação e traz outras coberturas
             do mesmo assunto, para o leitor pensar em vez de receber um veredito pronto.
           </p>
           <p class="estudo__contexto">
-            Questão 02 de 04 · Residência em IA · PUC-Campinas e Instituto Eldorado · 2026
+            Quadro 2 de 4 · Residência em IA · PUC-Campinas e Instituto Eldorado · 2026
           </p>
           <p class="estudo__links">
             <a href="https://github.com/GuiGuedes10/Stroj---Resindecia-IA-Puc-Eldorado"
@@ -80,6 +80,14 @@
             >
           </p>
         </header>
+
+        <ol class="passos passos--estudo" aria-label="Como funciona">
+          <li>O BERTimbau transforma a notícia em 768 números.</li>
+          <li>
+            Um classificador decide se ela se parece mais com as falsas ou com as verdadeiras.
+          </li>
+          <li>O leitor recebe outras coberturas do mesmo assunto para comparar.</li>
+        </ol>
 
         <figure class="estudo__midia midia-par">
           <img
@@ -159,7 +167,7 @@
 
         <section class="estudo__parte" aria-labelledby="resultado-titulo">
           <h2 id="resultado-titulo">Resultado</h2>
-          <ul class="numeros">
+          <ul class="numeros" data-fato="resultado">
             <li><data value="8716">8.716</data> notícias no teste interno de 06/10/2026.</li>
             <li>
               F1 de <data value="0.897">0,897</data> e acurácia de 0,919 na Regressão Logística, o
@@ -262,12 +270,13 @@
           </ul>
         </section>
 
-        <nav class="estudo__nav" aria-label="Questões">
-          <a href="/#projetos">Todas as questões</a>
-          <a href="/projetos/kineo/" rel="next">Próxima: Kineo</a>
+        <nav class="estudo__nav" aria-label="Quadros">
+          <a href="/#projetos">Todos os quadros</a>
+          <a href="/projetos/kineo/" rel="next">Próximo: Kineo</a>
         </nav>
       </article>
     </main>
+    <!-- parcial:painel -->
     <!-- parcial:footer -->
     <script type="module" src="/src/main.js"></script>
   </body>

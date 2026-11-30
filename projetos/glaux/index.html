@@ -63,22 +63,31 @@
   </head>
   <body>
     <!-- parcial:header -->
+    <div class="cena" id="cena" aria-hidden="true"></div>
     <main id="conteudo">
       <article class="estudo" data-projeto="glaux" aria-labelledby="estudo-titulo">
         <header class="estudo__cabecalho">
-          <span class="estudo__marca" aria-hidden="true">01</span>
           <h1 id="estudo-titulo">Glaux</h1>
           <p class="estudo__frase">
             Agentes de IA que sincronizam as disciplinas do Canvas, resumem o material com citação
             de página e geram questões de prova a partir dele.
           </p>
           <p class="estudo__contexto">
-            Questão 01 de 04 · Residência em IA · PUC-Campinas e Instituto Eldorado · 2026
+            Quadro 1 de 4 · Residência em IA · PUC-Campinas e Instituto Eldorado · 2026
           </p>
           <p class="estudo__links">
             <a href="https://github.com/minneh8/Residence_AI_Challenge-2">Repositório no GitHub</a>
           </p>
         </header>
+
+        <ol class="passos passos--estudo" aria-label="Como funciona">
+          <li>O orquestrador monta o menor plano para cada ação e chama o agente certo.</li>
+          <li>
+            O gerador busca só em listas, slides e livros e, sem material suficiente, responde que
+            não há material.
+          </li>
+          <li>O código valida a saída num esquema e embaralha as alternativas.</li>
+        </ol>
 
         <section class="estudo__parte" aria-labelledby="problema-titulo">
           <h2 id="problema-titulo">Problema</h2>
@@ -237,7 +246,7 @@
 
         <section class="estudo__parte" aria-labelledby="resultado-titulo">
           <h2 id="resultado-titulo">Resultado</h2>
-          <ul class="numeros">
+          <ul class="numeros" data-fato="resultado">
             <li>
               <data value="8">8</data> de 10 temas da disciplina com questões geradas. Os outros 2
               terminaram em erro depois da nova tentativa (quantidade errada de questões e, em um
@@ -395,7 +404,7 @@
               </svg>
             </div>
             <figcaption>
-              Cada bolha é uma das 15 questões de múltipla escolha, na letra da resposta certa.
+              Cada ponto é uma das 15 questões de múltipla escolha, na letra da resposta certa.
               Avaliação automática de 26/11/2026 no curso 94256: 3 questões pedidas por tema, uma
               geração por tema. Fonte: <code>avaliacao/gerador_resultados.md</code>.
             </figcaption>
@@ -456,12 +465,13 @@
           </ul>
         </section>
 
-        <nav class="estudo__nav" aria-label="Questões">
-          <a href="/#projetos">Todas as questões</a>
-          <a href="/projetos/stroj/" rel="next">Próxima: Stroj</a>
+        <nav class="estudo__nav" aria-label="Quadros">
+          <a href="/#projetos">Todos os quadros</a>
+          <a href="/projetos/stroj/" rel="next">Próximo: Stroj</a>
         </nav>
       </article>
     </main>
+    <!-- parcial:painel -->
     <!-- parcial:footer -->
     <script type="module" src="/src/main.js"></script>
   </body>

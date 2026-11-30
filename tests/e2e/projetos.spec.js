@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-// Os quatro estudos de caso, na ordem das questões. A última aponta de volta para a primeira.
+// Os quatro estudos de caso, na ordem dos quadros. O último aponta de volta para o primeiro.
 const PROJETOS = [
   { slug: 'glaux', nome: 'Glaux', repo: 'https://github.com/minneh8/Residence_AI_Challenge-2' },
   {
@@ -25,16 +25,23 @@ for (const [i, { slug, nome, repo }] of PROJETOS.entries()) {
         'href',
         repo,
       );
-      const questoes = page.getByRole('navigation', { name: 'Questões' });
-      await expect(questoes.getByRole('link', { name: 'Todas as questões' })).toHaveAttribute(
+      const quadros = page.getByRole('navigation', { name: 'Quadros' });
+      await expect(quadros.getByRole('link', { name: 'Todos os quadros' })).toHaveAttribute(
         'href',
         '/#projetos',
       );
       const proximo = PROJETOS[(i + 1) % PROJETOS.length];
-      await expect(questoes.locator('a[rel="next"]')).toHaveAttribute(
+      await expect(quadros.locator('a[rel="next"]')).toHaveAttribute(
         'href',
         `/projetos/${proximo.slug}/`,
       );
+    });
+
+    test('o índice do painel marca o projeto da página', async ({ page }, testInfo) => {
+      test.skip(testInfo.project.name !== 'desktop', 'O painel só aparece em telas largas.');
+      await page.goto(`/projetos/${slug}/`);
+      const indice = page.getByRole('navigation', { name: 'Os quatro projetos' });
+      await expect(indice.locator('[aria-current="page"]')).toHaveText(nome);
     });
 
     test('tem Open Graph e JSON-LD de código-fonte com o repositório', async ({ page }) => {

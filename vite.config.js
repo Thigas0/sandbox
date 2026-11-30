@@ -1,7 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, loadEnv } from 'vite';
-import react from '@vitejs/plugin-react';
 
 const raiz = fileURLToPath(new URL('.', import.meta.url));
 
@@ -71,13 +70,13 @@ ${urls}
   };
 }
 
-// As duas fontes da Sofia (títulos e texto) são pedidas logo no <head>, para chegarem antes da
-// primeira pintura e o nome do hero não trocar de fonte (e de quebra de linha) na frente do visitante.
-// Só no build: os nomes dos arquivos têm hash.
+// As duas fontes (Anybody nos títulos, com os eixos de largura e peso, e Hanken Grotesk no texto) são
+// pedidas logo no <head>, para chegarem antes da primeira pintura e o nome do hero não trocar de fonte (e
+// de quebra de linha) na frente do visitante. Só no build: os nomes dos arquivos têm hash.
 function preloadFontes() {
   const fontes = [
-    /sofia-sans-extra-condensed-latin-wght-normal-.*\.woff2$/,
-    /sofia-sans-latin-wght-normal-.*\.woff2$/,
+    /anybody-latin-standard-normal-.*\.woff2$/,
+    /hanken-grotesk-latin-wght-normal-.*\.woff2$/,
   ];
   return {
     name: 'preload-fontes',
@@ -97,16 +96,11 @@ function preloadFontes() {
   };
 }
 
-// The site is static HTML. React only mounts the 3D scene island (src/scene/), loaded on demand.
+// The site is static HTML. The light-trail scene (src/cena/, plain three.js) loads on demand.
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
   return {
-    plugins: [
-      parciais(),
-      react(),
-      seoBase(process.env.SITE_URL || env.SITE_URL || ''),
-      preloadFontes(),
-    ],
+    plugins: [parciais(), seoBase(process.env.SITE_URL || env.SITE_URL || ''), preloadFontes()],
     build: { rolldownOptions: { input: paginas } },
   };
 });

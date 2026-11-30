@@ -6,15 +6,18 @@ import { test, expect } from '@playwright/test';
 test.describe('com menos movimento', () => {
   test.use({ reducedMotion: 'reduce' });
 
-  test('os números e os títulos aparecem prontos, sem animação nem cursor', async ({ page }) => {
+  test('os números aparecem prontos e nada anima com o scroll', async ({ page }) => {
     await page.goto('/projetos/stroj/');
-    const f1 = page.locator('.numeros data[value="0.897"]');
-    await expect(f1).toHaveText('0,897');
-    await expect(page.locator('.revelar')).toHaveCount(0);
-    await expect(page.locator('.palavra')).toHaveCount(0);
-    await page.mouse.move(300, 300);
-    await page.mouse.move(320, 320);
-    await expect(page.locator('.cursor')).toHaveCount(0);
+    await expect(page.locator('.numeros data[value="0.897"]')).toHaveText('0,897');
+    const passo = page.locator('.passos li').first();
+    await passo.scrollIntoViewIfNeeded();
+    expect(await passo.evaluate((el) => getComputedStyle(el).animationName)).toBe('none');
+    // O fio de avanço já está cheio, sem animação.
+    expect(await passo.evaluate((el) => getComputedStyle(el, '::after').transform)).toBe('none');
+    const fato = page.locator('[data-fato="resultado"]');
+    await fato.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(300);
+    await expect(fato).not.toHaveClass(/fato--flash/);
   });
 });
 
@@ -28,41 +31,39 @@ test('um contador abaixo da tela sobe até o número real quando entra nela', as
   await expect(total.locator('[aria-hidden="true"]')).toHaveCount(0);
 });
 
-test('um título abaixo da tela entra palavra por palavra e termina visível', async ({ page }) => {
+test('o fato de uma seção acende quando entra na tela', async ({ page }) => {
   await page.goto('/');
-  const titulo = page.locator('#linha-do-tempo > h2');
-  await expect(titulo).toHaveText('Linha do tempo');
-  await titulo.scrollIntoViewIfNeeded();
-  await expect(titulo).not.toHaveClass(/revelar/);
-  await page.waitForTimeout(1000);
-  const opacidades = await titulo
-    .locator('.palavra')
-    .evaluateAll((palavras) => palavras.map((p) => getComputedStyle(p).opacity));
-  expect(opacidades.length).toBeGreaterThan(0);
-  expect(opacidades.every((o) => o === '1')).toBe(true);
-  await expect(titulo).toHaveText('Linha do tempo');
+  const fato = page.locator('[data-fato="stack"]');
+  await expect(fato).not.toHaveClass(/fato--flash/);
+  await fato.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+  await expect(fato).toHaveClass(/fato--flash/);
 });
 
-test('com mouse, o cursor de grafite aparece e gruda na bolha da questão', async ({
+test('os quadros de um projeto se expõem um a um e terminam expostos no meio da tela', async ({
   page,
-}, testInfo) => {
-  test.skip(testInfo.project.name !== 'desktop', 'Cursor só com mouse.');
+}) => {
   await page.goto('/');
-  await page.mouse.move(200, 200);
-  const cursor = page.locator('.cursor');
-  await expect(cursor).toHaveAttribute('aria-hidden', 'true');
-  const questao = page.locator('#questao-glaux');
-  await questao.scrollIntoViewIfNeeded();
-  const caixa = await questao.boundingBox();
-  await page.mouse.move(caixa.x + caixa.width / 2, caixa.y + caixa.height / 2, { steps: 4 });
-  await expect(cursor).toHaveClass(/cursor--preso/);
-});
-
-test('no toque, o cursor de grafite não é criado', async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== 'celular', 'Só no celular.');
-  await page.goto('/');
-  await page.locator('#projetos .secao__intro').tap();
-  await page.touchscreen.tap(120, 400);
-  await page.waitForTimeout(300);
-  await expect(page.locator('.cursor')).toHaveCount(0);
+  const passos = page.locator('#quadro-glaux .passos li');
+  const fios = () =>
+    passos.evaluateAll((lis) => lis.map((li) => getComputedStyle(li, '::after').transform));
+  // Abaixo da tela, o fio de avanço ainda está vazio.
+  expect(await fios()).toEqual(Array(3).fill('matrix(0, 0, 0, 1, 0, 0)'));
+  await passos.last().evaluate((el) => el.scrollIntoView({ block: 'center' }));
+  // No meio da tela: foco puxado até o fim, fio cheio e número aceso, nos três quadros.
+  await expect
+    .poll(() =>
+      passos.evaluateAll((lis) =>
+        lis.every((li) => {
+          const corpo = getComputedStyle(li).filter;
+          const fio = getComputedStyle(li, '::after').transform;
+          const numero = getComputedStyle(li, '::before').filter;
+          return (
+            /^(none|blur\(0px\))$/.test(corpo) &&
+            /^(none|matrix\(1, 0, 0, 1, 0, 0\))$/.test(fio) &&
+            /^(none|brightness\(1\))$/.test(numero)
+          );
+        }),
+      ),
+    )
+    .toBe(true);
 });

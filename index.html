@@ -88,35 +88,34 @@
   </head>
   <body>
     <!-- parcial:header -->
+    <!-- A exposição: o canvas fixo dos rastros de luz entra aqui na primeira interação (src/cena/). -->
+    <div class="cena" id="cena" aria-hidden="true"></div>
     <main id="conteudo">
       <section class="hero" aria-labelledby="hero-titulo">
-        <!-- Cena: uma imagem da cena 3D real (mesma luz e camadas). Sem JS, sem WebGL ou com menos
-             movimento, é ela que aparece. Gere de novo quando a cena mudar (skill depth-scene). -->
-        <div class="cena" id="cena" aria-hidden="true">
-          <picture>
-            <source media="(max-width: 600px)" srcset="/cena/cena-390.webp" />
-            <img
-              class="cena__still"
-              src="/cena/cena-1440.webp"
-              alt=""
-              width="1440"
-              height="900"
-              fetchpriority="high"
-              decoding="async"
-            />
-          </picture>
-          <div class="cena__3d"></div>
-        </div>
+        <!-- A mesma exposição parada, no início do percurso. Sem JS, sem WebGL ou com menos movimento,
+             é ela que aparece. Gere de novo quando a cena mudar (skill depth-scene). -->
+        <picture class="hero__foto">
+          <source media="(max-width: 600px)" srcset="/cena/cena-390.webp" />
+          <img
+            class="cena__still"
+            src="/cena/cena-1440.webp"
+            alt=""
+            width="1440"
+            height="900"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </picture>
         <div class="hero__texto">
           <h1 id="hero-titulo">Thiago V. Cosmo</h1>
           <p class="hero__contexto">
-            <span>Engenharia de Software · PUC-Campinas</span>
-            <span>Residente em IA · Instituto Eldorado</span>
+            Engenharia de Software na PUC-Campinas e residente em IA no Instituto Eldorado.
           </p>
           <p class="hero__linha">IA aplicada, sistemas multiagentes e desenvolvimento web.</p>
-          <p class="hero__legenda">
-            No cartão, o gabarito das 15 questões de múltipla escolha geradas no Glaux: antes do
-            embaralhamento, todas com a resposta certa em B ou C; depois, espalhadas de A a D.
+          <p class="fato" data-fato="hero">
+            No Glaux, a resposta certa caía em B ou C em <data value="15">15</data> de 15 questões,
+            antes do embaralhamento no código.
+            <span class="fato__fonte">Fonte: avaliação de 26/11/2026 no repositório do Glaux</span>
           </p>
           <div class="hero__acoes">
             <a class="botao botao--primario" href="mailto:Thicosmo0705@gmail.com"
@@ -125,127 +124,165 @@
             <a class="botao" href="#projetos">Ver projetos</a>
           </div>
           <p class="hero__status">
-            Aberto a estágio · Campinas, SP · presencial, híbrido ou remoto
+            Aberto a estágio em Campinas, SP: presencial, híbrido ou remoto
           </p>
         </div>
       </section>
 
       <section class="secao secao--sobre" id="sobre" aria-labelledby="sobre-titulo">
         <h2 id="sobre-titulo">Sobre</h2>
-        <dl class="identificacao">
-          <div class="campo">
-            <dt>Nome</dt>
-            <dd>Thiago V. Cosmo</dd>
+        <div class="sobre">
+          <dl class="ficha">
+            <div class="ficha__linha">
+              <dt>Nome</dt>
+              <dd>Thiago V. Cosmo</dd>
+            </div>
+            <div class="ficha__linha">
+              <dt>Curso</dt>
+              <dd>Engenharia de Software, PUC-Campinas · formatura prevista para 2028</dd>
+            </div>
+            <div class="ficha__linha">
+              <dt>Residência</dt>
+              <dd>
+                Residente em IA no Instituto de Pesquisas Eldorado, no programa da PUC-Campinas com
+                o Instituto Eldorado, desde agosto de 2026
+              </dd>
+            </div>
+            <div class="ficha__linha">
+              <dt>Foco</dt>
+              <dd>IA aplicada, sistemas multiagentes e desenvolvimento web</dd>
+            </div>
+            <div class="ficha__linha">
+              <dt>Local</dt>
+              <dd>Campinas, SP</dd>
+            </div>
+            <div class="ficha__linha">
+              <dt>Disponibilidade</dt>
+              <dd>Estágio presencial, híbrido ou remoto</dd>
+            </div>
+            <div class="ficha__linha">
+              <dt>Idiomas</dt>
+              <dd>Inglês fluente; intercâmbio de 6 meses em Melbourne (Austrália), em 2023</dd>
+            </div>
+          </dl>
+          <div class="sobre__texto">
+            <p>
+              Sou estudante de Engenharia de Software na PUC-Campinas e residente em Inteligência
+              Artificial no Instituto Eldorado, onde desenvolvo soluções de IA em equipe: de um
+              sistema que incentiva o pensamento crítico diante da desinformação a agentes
+              inteligentes que ajudam estudantes a organizar a rotina de estudos.
+            </p>
+            <p>
+              Gosto de transitar entre código, dados e design. Já trabalhei da prototipação de
+              interfaces no Figma à construção de agentes de IA e de sites para clientes reais, e
+              essa visão de ponta a ponta me ajuda a pensar no produto como um todo, não só em uma
+              parte dele.
+            </p>
+            <p>Fiz intercâmbio de 6 meses em Melbourne, na Austrália, e sou fluente em inglês.</p>
+            <p class="fato" data-fato="sobre">
+              Estou aberto a oportunidades de estágio em IA e desenvolvimento de software.
+              <span class="fato__fonte">Fonte: título do perfil no LinkedIn</span>
+            </p>
           </div>
-          <div class="campo">
-            <dt>Curso</dt>
-            <dd>Engenharia de Software, PUC-Campinas · formatura prevista para 2028</dd>
-          </div>
-          <div class="campo">
-            <dt>Residência</dt>
-            <dd>
-              Residente em IA no Instituto de Pesquisas Eldorado, no programa da PUC-Campinas com o
-              Instituto Eldorado, desde agosto de 2026
-            </dd>
-          </div>
-          <div class="campo">
-            <dt>Foco</dt>
-            <dd>IA aplicada, sistemas multiagentes e desenvolvimento web</dd>
-          </div>
-          <div class="campo">
-            <dt>Local</dt>
-            <dd>Campinas, SP</dd>
-          </div>
-          <div class="campo">
-            <dt>Disponibilidade</dt>
-            <dd>Estágio presencial, híbrido ou remoto</dd>
-          </div>
-          <div class="campo">
-            <dt>Idiomas</dt>
-            <dd>Inglês fluente; intercâmbio de 6 meses em Melbourne (Austrália), em 2023</dd>
-          </div>
-        </dl>
-        <div class="sobre__texto">
-          <p>
-            Sou estudante de Engenharia de Software na PUC-Campinas e residente em Inteligência
-            Artificial no Instituto Eldorado, onde desenvolvo soluções de IA em equipe: de um
-            sistema que incentiva o pensamento crítico diante da desinformação a agentes
-            inteligentes que ajudam estudantes a organizar a rotina de estudos.
-          </p>
-          <p>
-            Gosto de transitar entre código, dados e design. Já trabalhei da prototipação de
-            interfaces no Figma à construção de agentes de IA e de sites para clientes reais, e essa
-            visão de ponta a ponta me ajuda a pensar no produto como um todo, não só em uma parte
-            dele.
-          </p>
-          <p>Fiz intercâmbio de 6 meses em Melbourne, na Austrália, e sou fluente em inglês.</p>
-          <p>Estou aberto a oportunidades de estágio em IA e desenvolvimento de software.</p>
         </div>
       </section>
 
       <section class="secao" id="projetos" aria-labelledby="projetos-titulo">
         <h2 id="projetos-titulo">Projetos</h2>
         <p class="secao__intro">
-          Quatro questões, da mais recente para a mais antiga. Cada uma abre o problema, as decisões
-          e o resultado, com os números tirados dos repositórios.
+          Quatro quadros, do mais recente para o mais antigo. Cada um mostra como o projeto funciona
+          em três passos e o número que importa, tirado do repositório.
         </p>
-        <ol class="questoes">
-          <li class="questao" id="questao-glaux">
-            <span class="questao__numero">01</span>
-            <span class="questao__bolha" aria-hidden="true"></span>
-            <h3 class="questao__nome"><a href="/projetos/glaux/">Glaux</a></h3>
-            <p class="questao__frase">
-              Agentes de IA que sincronizam as disciplinas do Canvas, resumem o material com citação
-              de página e geram questões de prova a partir dele.
-            </p>
-            <p class="questao__contexto">
-              Residência em IA · PUC-Campinas e Instituto Eldorado · 2026
-            </p>
-            <p class="questao__resposta">
+        <ol class="quadros">
+          <li class="quadro" id="quadro-glaux" data-projeto="glaux">
+            <div class="quadro__cabeca">
+              <h3 class="quadro__nome"><a href="/projetos/glaux/">Glaux</a></h3>
+              <p class="quadro__frase">
+                Agentes de IA que sincronizam as disciplinas do Canvas, resumem o material com
+                citação de página e geram questões de prova a partir dele.
+              </p>
+              <p class="quadro__contexto">
+                Quadro 1 de 4 · Residência em IA · PUC-Campinas e Instituto Eldorado · 2026
+              </p>
+            </div>
+            <ol class="passos" aria-label="Como funciona">
+              <li>O orquestrador monta o menor plano para cada ação e chama o agente certo.</li>
+              <li>
+                O gerador busca só em listas, slides e livros e, sem material suficiente, responde
+                que não há material.
+              </li>
+              <li>O código valida a saída num esquema e embaralha as alternativas.</li>
+            </ol>
+            <p class="fato quadro__fato" data-fato="glaux">
               <data value="6">6</data> de 6 temas de fora da disciplina recusados, sem questão
               inventada
+              <span class="fato__fonte">Fonte: avaliacao/gerador_resultados.md</span>
             </p>
           </li>
-          <li class="questao" id="questao-stroj">
-            <span class="questao__numero">02</span>
-            <span class="questao__bolha" aria-hidden="true"></span>
-            <h3 class="questao__nome"><a href="/projetos/stroj/">Stroj</a></h3>
-            <p class="questao__frase">
-              Aponta se uma notícia em português se parece com desinformação e traz outras
-              coberturas do mesmo assunto, para o leitor pensar em vez de receber um veredito
-              pronto.
-            </p>
-            <p class="questao__contexto">
-              Residência em IA · PUC-Campinas e Instituto Eldorado · 2026
-            </p>
-            <p class="questao__resposta">
+          <li class="quadro" id="quadro-stroj" data-projeto="stroj">
+            <div class="quadro__cabeca">
+              <h3 class="quadro__nome"><a href="/projetos/stroj/">Stroj</a></h3>
+              <p class="quadro__frase">
+                Aponta se uma notícia em português se parece com desinformação e traz outras
+                coberturas do mesmo assunto, para o leitor pensar em vez de receber um veredito
+                pronto.
+              </p>
+              <p class="quadro__contexto">
+                Quadro 2 de 4 · Residência em IA · PUC-Campinas e Instituto Eldorado · 2026
+              </p>
+            </div>
+            <ol class="passos" aria-label="Como funciona">
+              <li>O BERTimbau transforma a notícia em 768 números.</li>
+              <li>
+                Um classificador decide se ela se parece mais com as falsas ou com as verdadeiras.
+              </li>
+              <li>O leitor recebe outras coberturas do mesmo assunto para comparar.</li>
+            </ol>
+            <p class="fato quadro__fato" data-fato="stroj">
               F1 de <data value="0.897">0,897</data> no teste interno com 8.716 notícias
+              <span class="fato__fonte">Fonte: model/supervised/results, regressão logística</span>
             </p>
           </li>
-          <li class="questao" id="questao-kineo">
-            <span class="questao__numero">03</span>
-            <span class="questao__bolha" aria-hidden="true"></span>
-            <h3 class="questao__nome"><a href="/projetos/kineo/">Kineo</a></h3>
-            <p class="questao__frase">
-              Guia de treino que recomenda a próxima carga com uma rede neural e monta o plano com
-              um modelo de linguagem local.
-            </p>
-            <p class="questao__contexto">Projeto Integrador V · PUC-Campinas · 2026</p>
-            <p class="questao__resposta">
+          <li class="quadro" id="quadro-kineo" data-projeto="kineo">
+            <div class="quadro__cabeca">
+              <h3 class="quadro__nome"><a href="/projetos/kineo/">Kineo</a></h3>
+              <p class="quadro__frase">
+                Guia de treino que recomenda a próxima carga com uma rede neural e monta o plano com
+                um modelo de linguagem local.
+              </p>
+              <p class="quadro__contexto">
+                Quadro 3 de 4 · Projeto Integrador V · PUC-Campinas · 2026
+              </p>
+            </div>
+            <ol class="passos" aria-label="Como funciona">
+              <li>Uma rede neural recebe cinco números do treino.</li>
+              <li>Recomenda a próxima carga, em passos de 2 kg e nunca abaixo de 5 kg.</li>
+              <li>Um modelo de linguagem local monta o plano de treino em JSON.</li>
+            </ol>
+            <p class="fato quadro__fato" data-fato="kineo">
               <data value="873">873</data> exercícios na biblioteca do app
+              <span class="fato__fonte">Fonte: backend/src/main/resources/exercicios.json</span>
             </p>
           </li>
-          <li class="questao" id="questao-chase">
-            <span class="questao__numero">04</span>
-            <span class="questao__bolha" aria-hidden="true"></span>
-            <h3 class="questao__nome"><a href="/projetos/chase/">Chase</a></h3>
-            <p class="questao__frase">
-              Aplicativo Android de corrida em que as rotas criadas pelos corredores viram arenas
-              com ranking e conquistas.
-            </p>
-            <p class="questao__contexto">Projeto Integrador IV · PUC-Campinas · 2025</p>
-            <p class="questao__resposta">
+          <li class="quadro" id="quadro-chase" data-projeto="chase">
+            <div class="quadro__cabeca">
+              <h3 class="quadro__nome"><a href="/projetos/chase/">Chase</a></h3>
+              <p class="quadro__frase">
+                Aplicativo Android de corrida em que as rotas criadas pelos corredores viram arenas
+                com ranking e conquistas.
+              </p>
+              <p class="quadro__contexto">
+                Quadro 4 de 4 · Projeto Integrador IV · PUC-Campinas · 2025
+              </p>
+            </div>
+            <ol class="passos" aria-label="Como funciona">
+              <li>O corredor cria uma rota pelo GPS.</li>
+              <li>Outros corredores competem nela e entram num ranking por segmento.</li>
+              <li>Pontuação, badges e territórios mostram o progresso.</li>
+            </ol>
+            <p class="fato quadro__fato" data-fato="chase">
               Apresentado à banca final em <time datetime="2025-12-02">02/12/2025</time>
+              <span class="fato__fonte">Fonte: issue #25 do repositório</span>
             </p>
           </li>
         </ol>
@@ -277,7 +314,7 @@
               <li>Node.js</li>
               <li>Express</li>
               <li>HTML, CSS e JavaScript</li>
-              <li>React Three Fiber</li>
+              <li>three.js</li>
             </ul>
           </section>
           <section class="stack__grupo" aria-labelledby="stack-qualidade">
@@ -293,6 +330,10 @@
             </ul>
           </section>
         </div>
+        <p class="fato" data-fato="stack">
+          Cada mudança deste site passa por <data value="13">13</data> checagens antes do commit
+          <span class="fato__fonte">Fonte: scripts/verify.sh --full</span>
+        </p>
       </section>
 
       <section class="secao" id="linha-do-tempo" aria-labelledby="tempo-titulo">
@@ -322,7 +363,7 @@
             <span class="tempo__quando">2026, 1º semestre</span>
             <span class="tempo__o-que">Projeto Integrador V: Kineo</span>
           </li>
-          <li class="tempo__marco">
+          <li class="tempo__marco tempo__marco--fato" data-fato="tempo">
             <span class="tempo__quando">2026, agosto</span>
             <span class="tempo__o-que">
               Início da Residência em IA na PUC-Campinas e no Instituto Eldorado: Stroj (agosto a
@@ -338,7 +379,7 @@
 
       <section class="secao secao--contato" id="contato" aria-labelledby="contato-titulo">
         <h2 id="contato-titulo">Contato</h2>
-        <p>
+        <p class="contato__texto">
           Aberto a estágio em IA e desenvolvimento de software, em Campinas (SP), presencial,
           híbrido ou remoto.
         </p>
@@ -353,6 +394,7 @@
         </ul>
       </section>
     </main>
+    <!-- parcial:painel -->
     <!-- parcial:footer -->
     <script type="module" src="/src/main.js"></script>
   </body>

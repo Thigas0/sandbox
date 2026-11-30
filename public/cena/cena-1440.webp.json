@@ -1,4 +1,4 @@
 {
-  "prompt": "Origem: render estático da cena 3D do próprio site (src/scene/Scene.jsx, com os modelos, a luz e as sombras de tools/cena-blender), capturado com Playwright em 30/11/2026 sem header nem texto, e convertido para WebP.",
-  "createdAt": "2026-11-30T04:06:43.496Z"
+  "prompt": "Origem: quadro inicial (p = 0) da cena de rastros de luz do próprio site (src/cena/, three.js), renderizado no Chromium com Playwright em 30/11/2026 sem header, texto nem grão, e convertido para WebP (qualidade 80).",
+  "createdAt": "2026-11-30T17:31:46.533Z"
 }

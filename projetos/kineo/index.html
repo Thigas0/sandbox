@@ -58,22 +58,26 @@
   </head>
   <body>
     <!-- parcial:header -->
+    <div class="cena" id="cena" aria-hidden="true"></div>
     <main id="conteudo">
       <article class="estudo" data-projeto="kineo" aria-labelledby="estudo-titulo">
         <header class="estudo__cabecalho">
-          <span class="estudo__marca" aria-hidden="true">03</span>
           <h1 id="estudo-titulo">Kineo</h1>
           <p class="estudo__frase">
             Guia de treino que recomenda a próxima carga com uma rede neural e monta o plano com um
             modelo de linguagem local.
           </p>
-          <p class="estudo__contexto">
-            Questão 03 de 04 · Projeto Integrador V · PUC-Campinas · 2026
-          </p>
+          <p class="estudo__contexto">Quadro 3 de 4 · Projeto Integrador V · PUC-Campinas · 2026</p>
           <p class="estudo__links">
             <a href="https://github.com/FlavioDario0/PIV---Grupo-12">Repositório no GitHub</a>
           </p>
         </header>
+
+        <ol class="passos passos--estudo" aria-label="Como funciona">
+          <li>Uma rede neural recebe cinco números do treino.</li>
+          <li>Recomenda a próxima carga, em passos de 2 kg e nunca abaixo de 5 kg.</li>
+          <li>Um modelo de linguagem local monta o plano de treino em JSON.</li>
+        </ol>
 
         <figure class="estudo__midia">
           <img
@@ -141,7 +145,7 @@
 
         <section class="estudo__parte" aria-labelledby="resultado-titulo">
           <h2 id="resultado-titulo">Resultado</h2>
-          <ul class="numeros">
+          <ul class="numeros" data-fato="resultado">
             <li>
               Front em HTML, CSS e JavaScript com <data value="8">8</data> telas: início, login,
               cadastro, página principal, ficha, biblioteca, chat e perfil.
@@ -167,12 +171,13 @@
           </ul>
         </section>
 
-        <nav class="estudo__nav" aria-label="Questões">
-          <a href="/#projetos">Todas as questões</a>
-          <a href="/projetos/chase/" rel="next">Próxima: Chase</a>
+        <nav class="estudo__nav" aria-label="Quadros">
+          <a href="/#projetos">Todos os quadros</a>
+          <a href="/projetos/chase/" rel="next">Próximo: Chase</a>
         </nav>
       </article>
     </main>
+    <!-- parcial:painel -->
     <!-- parcial:footer -->
     <script type="module" src="/src/main.js"></script>
   </body>

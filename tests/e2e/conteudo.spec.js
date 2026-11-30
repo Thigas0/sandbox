@@ -22,6 +22,8 @@ test('o Sobre tem formatura, residência e idiomas do LinkedIn', async ({ page }
   const sobre = page.locator('#sobre');
   await expect(sobre).toContainText('formatura prevista para 2028');
   await expect(sobre).toContainText('desde agosto de 2026');
-  await expect(sobre.locator('.campo', { hasText: 'Idiomas' })).toContainText('Inglês fluente');
+  await expect(sobre.locator('.ficha__linha', { hasText: 'Idiomas' })).toContainText(
+    'Inglês fluente',
+  );
   await expect(sobre.locator('.sobre__texto p')).toHaveCount(4);
 });

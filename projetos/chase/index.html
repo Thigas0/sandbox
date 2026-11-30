@@ -58,22 +58,28 @@
   </head>
   <body>
     <!-- parcial:header -->
+    <div class="cena" id="cena" aria-hidden="true"></div>
     <main id="conteudo">
       <article class="estudo" data-projeto="chase" aria-labelledby="estudo-titulo">
         <header class="estudo__cabecalho">
-          <span class="estudo__marca" aria-hidden="true">04</span>
           <h1 id="estudo-titulo">Chase</h1>
           <p class="estudo__frase">
             Aplicativo Android de corrida em que as rotas criadas pelos corredores viram arenas com
             ranking e conquistas.
           </p>
           <p class="estudo__contexto">
-            Questão 04 de 04 · Projeto Integrador IV · PUC-Campinas · 2025
+            Quadro 4 de 4 · Projeto Integrador IV · PUC-Campinas · 2025
           </p>
           <p class="estudo__links">
             <a href="https://github.com/JoaoGiatti/PI_IV_ES_TIME12">Repositório no GitHub</a>
           </p>
         </header>
+
+        <ol class="passos passos--estudo" aria-label="Como funciona">
+          <li>O corredor cria uma rota pelo GPS.</li>
+          <li>Outros corredores competem nela e entram num ranking por segmento.</li>
+          <li>Pontuação, badges e territórios mostram o progresso.</li>
+        </ol>
 
         <figure class="estudo__midia">
           <div class="midia-celulares">
@@ -155,7 +161,7 @@
 
         <section class="estudo__parte" aria-labelledby="resultado-titulo">
           <h2 id="resultado-titulo">Resultado</h2>
-          <ul class="numeros">
+          <ul class="numeros" data-fato="resultado">
             <li>Apresentado à banca final em <time datetime="2025-12-02">02/12/2025</time>.</li>
             <li>
               <data value="3">3</data> coleções no banco: usuários com estatísticas e medalhas,
@@ -178,12 +184,13 @@
           </ul>
         </section>
 
-        <nav class="estudo__nav" aria-label="Questões">
-          <a href="/#projetos">Todas as questões</a>
+        <nav class="estudo__nav" aria-label="Quadros">
+          <a href="/#projetos">Todos os quadros</a>
           <a href="/projetos/glaux/" rel="next">Recomeçar: Glaux</a>
         </nav>
       </article>
     </main>
+    <!-- parcial:painel -->
     <!-- parcial:footer -->
     <script type="module" src="/src/main.js"></script>
   </body>
