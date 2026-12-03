@@ -22,20 +22,23 @@ map and commands below in the same change.
   and reference screenshots at 1440 and 390 px (`visual.spec.js` and its `-snapshots/` folder).
 - `playwright.config.js`, `eslint.config.js`, `.prettierrc.json`: test, lint, and format config.
 - `.claude/skills/`, `.claude/commands/`, `.claude/agents/`: third-party tooling, vendored so
-  plugin-less sessions load them. Design and motion (impeccable, Emil Kowalski's skills, GSAP,
-  hallmark and other manual alternatives), SEO (searchfit-seo), testing and performance
-  (e2e-test-generator, tdd, web-perf), security (condom, Trail of Bits: differential-review,
-  semgrep, supply-chain and Actions auditors), backend (Supabase, Cloudflare, Prisma, Stripe,
-  Vercel), design systems (hue, interface-design, better-typography), engineering habits (Matt
-  Pocock's skills, ponytail, karpathy-guidelines, find-skills), and this project's own
-  `depth-scene`. Which one to use is in "Which skill for what" below. Sources and licenses:
+  plugin-less sessions load them. Design and motion (impeccable, liquid glass, Emil Kowalski's
+  skills, GSAP, hallmark and other manual alternatives), SEO (searchfit-seo), testing and
+  performance (e2e-test-generator, tdd, browser-qa, web-perf), security (Cloudflare's
+  security-audit, condom, Trail of Bits, OWASP perimeter audit), backend and stack patterns
+  (Supabase, Cloudflare, Prisma, Stripe, Vercel, and a web subset of ECC), design systems (hue,
+  interface-design, better-typography), engineering habits (Matt Pocock's skills, ponytail,
+  karpathy-guidelines), Claude Code setup (claude-automation-recommender, find-skills), and this
+  project's own `depth-scene`. Which one to use is in "Which skill for what" below. Sources and licenses:
   `.claude/skills/SOURCES.md`.
 - `.mcp.json`: project MCP servers. Browser and docs: Playwright, Chrome DevTools, Context7,
-  Cloudflare docs. Design and media: Figma, Hugging Face, Pollinations (free-tier image generation).
-  Backend: Supabase, Stripe, Vercel. Local ones are pinned to exact versions; remote ones sign in
+  Cloudflare docs. Design and media: Figma, 21st (React components), Hugging Face (image
+  generation and image-to-3D on free Spaces), Pollinations, BlendRelay (Blender). Backend: Supabase,
+  Stripe, Vercel. Local ones are pinned to exact versions; remote ones sign in
   with OAuth. Each session asks once to enable them.
 - `docs/design-library/`: DESIGN.md references of well-known sites, to draw a visual direction from.
-- `.claude/settings.json`: enforced permission rules and sandbox settings, shared by everyone.
+- `.claude/settings.json`: enforced permission rules and sandbox settings, shared by everyone. It
+  also declares the gstack plugin (on) and the MotionSites plugin (off).
 - `scripts/verify.sh`: the single verification entry point. Stack checks get added here.
 - `scripts/setup-wsl.sh`: one-time WSL 2 setup (packages, sandbox check, full verification).
 - `tests/verify_test.sh`: tests for the verifier.
@@ -70,8 +73,9 @@ Public pages (landing pages, heroes, marketing and product pages) follow the `de
 unless the user asks for something else: one real subject, depth behind it in three layers (far,
 mid, close), a single light source, a solid header that hugs its content, and one continuous
 scroll-linked depth motion, with a still render as the fallback for no JavaScript, no WebGL, and
-reduced motion. `impeccable` is the design engine for everything else (type, palette, spacing, copy,
-craft, audits). App screens and dashboards use `interface-design` instead of `depth-scene`.
+reduced motion. Liquid glass is allowed on surfaces over the scene when the design calls for it
+(`liquid-glass`). `impeccable` is the design engine for everything else (type, palette, spacing,
+copy, craft, audits). App screens and dashboards use `interface-design` instead of `depth-scene`.
 
 Every new project starts from a brief: copy `docs/templates/PRODUCT.md` to the project root and fill
 it in (or run `/impeccable init`), and generate `DESIGN.md` with `/impeccable document` once there is
@@ -79,24 +83,47 @@ code. Real subject files go in `public/assets/assunto/`.
 
 ## Which skill for what
 
-When two skills could apply, the earlier row wins. Skills marked *manual* load only when the user
-names them (`disable-model-invocation: true`); do not pull their rules in on your own.
+Find the row for the task. Start with **Use**, add **Also** when the task needs it, and load a
+**Manual** skill only when the user names it (they carry `disable-model-invocation: true`). When two
+rows could apply, the earlier row wins. Every automatic skill in `.claude/skills/` appears in this
+table, and `./scripts/verify.sh` fails if one is missing, so add a row whenever you add a skill.
 
-| Need | Use | Manual alternatives |
-| :- | :- | :- |
-| Composition and motion of a public page | `depth-scene` | |
-| Visual design, critique, audit, polish | `impeccable` | `hallmark`, `frontend-design`, `soft-skill`, `minimalist-skill`, `brutalist-skill`, `redesign-skill`, `design-critique`, `emil-design-eng` |
-| Quick UI checklist | `web-design-guidelines` | |
-| App screens and dashboards | `interface-design` | |
-| Type, brand systems | `better-typography`, `hue`, `extract-design-md`, `design-system` | |
-| Animation | CSS and WAAPI first (`animate`, `choreograph`, `gestures`); GSAP only for ScrollTrigger and timelines (`gsap-*`) | `animation-performance`, `gsap-performance` |
-| Performance | `web-perf` plus the Chrome DevTools MCP (Lighthouse, traces) | |
-| Tests | `tdd`, `e2e-test-generator` (Playwright in JS) | |
-| SEO | `seo-audit`, `schema-markup` | `on-page-seo`, `technical-seo`, `content-*`, `keyword-clustering`, `internal-linking`, `ai-visibility`, `broken-links` |
-| Security before launch | `condom`, `supply-chain-risk-auditor` | `semgrep` (needs the semgrep CLI), `agentic-actions-auditor` |
-| Code review | `ponytail-review`, `differential-review`, the built-in `/code-review` | |
-| Images and video | Pollinations or Hugging Face MCP | |
-| Backend | `supabase`, `cloudflare`, `prisma-*`, `stripe-*`, `deploy-to-vercel` | |
+| Task | Use | Also | Manual |
+| :- | :- | :- | :- |
+| Start a project, write the brief | `/impeccable init` (writes `PRODUCT.md` from `docs/templates/PRODUCT.md`) | `grilling`, `user-research`, `research-synthesis` | `grill-with-docs`, `to-spec`, `to-tickets`, `wayfinder` |
+| Public page: composition, hero, scroll motion | `depth-scene` | `liquid-glass` for glass surfaces over the scene, when the design calls for it | MotionSites plugin (`/plugin`), `hallmark` |
+| Visual design, critique, audit, polish | `impeccable` | `web-design-guidelines` (checklist), `accessibility-review`, `break-ui` (worst-case data), `mobile-native`, `apple-design` | `frontend-design`, `soft-skill`, `minimalist-skill`, `brutalist-skill`, `redesign-skill`, `design-critique`, `emil-design-eng` |
+| Glass effects | `liquid-glass` | `liquid-glass-optics` (refraction, WebGL), `liquid-glass-debug` (Safari and iPhone bugs) | |
+| App screens and dashboards | `interface-design` | `design-system`, `design-handoff` | |
+| Type, brand, tokens | `better-typography`, `hue` | `extract-design-md`, `design-system` | |
+| Interface copy | `ux-copy` | | |
+| Animation | `animate` (CSS and WAAPI first) | `choreograph`, `gestures`, `remove-animations`, `improve-animations`, `find-animation-opportunities`, `animation-vocabulary` | `review-animations`, `animation-performance` |
+| Scroll and timelines with GSAP | `gsap-scrolltrigger`, `gsap-timeline` | `gsap-core`, `gsap-plugins`, `gsap-utils`, `gsap-react` | `gsap-performance` |
+| 3D assets | BlendRelay MCP (Blender scenes and edits); Hugging Face MCP Spaces for image-to-3D (TRELLIS.2, Hunyuan3D) | | |
+| Images and video | Pollinations MCP or Hugging Face MCP | | |
+| React components | `composition-patterns`, `frontend-patterns` | 21st MCP (component catalog), `react-view-transitions` | `pick-ui-library` |
+| Code in this stack (Vite, TypeScript, React island) | `vite-patterns`, `typescript-patterns`, `react-patterns` | `react-best-practices`, `error-handling` | |
+| How to write code here | `karpathy-guidelines`, `ponytail` | `codebase-design`, `domain-modeling` | `improve-codebase-architecture` |
+| Tests | `tdd` | `e2e-test-generator` (Playwright in JS), `browser-qa` (deployed preview), gstack `/qa` | |
+| Bugs | `diagnosing-bugs` | | |
+| Performance | `web-perf` plus the Chrome DevTools MCP | | `animation-performance` |
+| SEO | `seo-audit`, `schema-markup` | | `on-page-seo`, `technical-seo`, `content-brief`, `content-strategy`, `content-translation`, `keyword-clustering`, `internal-linking`, `ai-visibility`, `broken-links` |
+| Database | `supabase`, `supabase-postgres-best-practices` | `prisma-orm-setup`, `prisma-postgres-setup`, `prisma-client-api`, `prisma-cli` | |
+| APIs and server code | `api-design`, `backend-patterns` | `error-handling` | |
+| Payments | `stripe-best-practices` | `stripe-implementation-planner`, `stripe-docs` | |
+| Hosting and deploy | `deploy-to-vercel` or `cloudflare` | `frameworks-on-cloudflare`, `workers-best-practices`, `wrangler`, `deployment-patterns`, `turnstile-spin` (bot protection) | |
+| Code review | `ponytail-review`, the built-in `/code-review` | `differential-review` (security), `mp-code-review` (against a spec), gstack `/review` | |
+| Security | `security-audit` (full audit before launch) | `condom` (hacked and sued), `web-perimeter-owasp-2025-audit` (live domain), `supply-chain-risk-auditor`, `semgrep` (needs the semgrep CLI), `agentic-actions-auditor` (AI agents in CI) | |
+| Ship | `production-audit`, then `pr` | gstack `/ship`, `deploy-to-vercel` | `retro` |
+| Repository health | `ponytail-audit` | `ponytail-debt`, `ponytail-gain`, `ponytail-help` | |
+| Throwaway prototype | `mp-prototype` | | |
+| Research and library docs | `mp-research` | Context7 MCP | `mp-triage`, `to-questionnaire` |
+| Claude Code itself | `claude-automation-recommender` | `find-skills`, `skill-creator`, `writing-for-agents`, `wizard` | `ask-matt`, `setup-matt-pocock-skills`, `handoff`, `teach`, `wait-what`, `implement`, `implement-spec` |
+
+Agents in `.claude/agents/`: `react-reviewer`, `typescript-reviewer`, `a11y-architect`,
+`performance-optimizer`, `build-error-resolver`, `adversarial-modeler` (used by
+`differential-review`), and the SEO agents. Plugins declared in `.claude/settings.json`: gstack (on)
+and MotionSites (off); see `CONTRIBUTING.md` for what each machine needs.
 
 ## Development loop
 

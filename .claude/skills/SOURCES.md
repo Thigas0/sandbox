@@ -36,6 +36,11 @@ copy the folder again from a newer commit, read the diff, and update this table.
 | karpathy-guidelines | [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | `2c60614` | MIT (stated in the README; the repository has no LICENSE file) |
 | ponytail, ponytail-review, ponytail-audit, ponytail-help, ponytail-debt, ponytail-gain | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) (`skills/`) | `ebd8654` | MIT |
 | ask-matt, diagnosing-bugs, grill-with-docs, improve-codebase-architecture, setup-matt-pocock-skills, tdd, to-spec, to-tickets, wayfinder, implement, implement-spec, domain-modeling, codebase-design, pr, retro, wizard, grilling, handoff, teach, to-questionnaire, wait-what, writing-for-agents | [mattpocock/skills](https://github.com/mattpocock/skills) plugin `mattpocock-skills` 1.3.2 | `255351f` | MIT |
+| liquid-glass (with the suite's `shared/` folder inside it), liquid-glass-debug, liquid-glass-optics | [admos98/liquid-glass-suite](https://github.com/admos98/liquid-glass-suite) | `898a595` | MIT (`NOTICE` in `liquid-glass/`) |
+| claude-automation-recommender | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) plugin `claude-code-setup` | `e599fbc` | Apache-2.0 |
+| mp-code-review, mp-triage, mp-research, mp-prototype | [mattpocock/skills](https://github.com/mattpocock/skills) plugin `mattpocock-skills` 1.3.2 (`code-review`, `triage`, `research`, `prototype`) | `fe3b143` | MIT |
+| security-audit | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | `c1c8a8c` | MIT |
+| vite-patterns, frontend-patterns, react-patterns, typescript-patterns, backend-patterns, api-design, error-handling, deployment-patterns, web-perimeter-owasp-2025-audit, browser-qa, production-audit (+ agents `react-reviewer`, `typescript-reviewer`, `a11y-architect`, `build-error-resolver`, `performance-optimizer` in `.claude/agents/`) | [affaan-m/ECC](https://github.com/affaan-m/ECC), a web subset; no hooks, rules or commands | `4adeee6` | MIT |
 | depth-scene | Written for this repository | n/a | Same as the repository |
 
 Local changes to upstream files, kept on each update:
@@ -48,6 +53,15 @@ Local changes to upstream files, kept on each update:
   broken-links.
 - `gsap-react/SKILL.md`: no longer points to `gsap-frameworks`, which is not vendored.
 - `ask-matt/SKILL.md`: points to `/grilling` where upstream points to `/grill-me`, which is not vendored.
+- The four Matt Pocock skills whose names collide with built-in or other commands are renamed with an
+  `mp-` prefix (`name` and folder), and `ask-matt`, `setup-matt-pocock-skills` and the renamed skills
+  call them by the new names.
+- `liquid-glass*`: the suite keeps its references and assets in a top-level `shared/` folder. Here it
+  lives in `liquid-glass/shared/`, and the links in `liquid-glass-debug` and `liquid-glass-optics`
+  point there.
+- ECC skills mention ECC's own rules (`rules/ecc/...`) and sibling skills that are not copied
+  (`react-testing`, `react-performance`, `accessibility`, `angular-developer`); use
+  `accessibility-review` and `react-best-practices` instead.
 
 - `extract-design-md/SKILL.md`: `name` is `extract-design-md` (upstream: `stitch::extract-design-md`, a
   plugin-namespaced name that a project skill cannot use).
@@ -61,6 +75,28 @@ gsap-frameworks (Vue and Svelte, not used), perf-profiler and its `/perf-audit` 
 commands (covered by `web-perf` and the Chrome DevTools MCP), sharp-edges and its agent (aimed at
 library and API authors), webapp-testing (writes Python Playwright; this project tests in JavaScript),
 and grill-me (same interview as `grilling`). The commits and licenses above still apply to what remains.
+
+Plugins declared in `.claude/settings.json` instead of copied (each machine installs them from the
+upstream marketplace):
+
+- gstack ([garrytan/gstack](https://github.com/garrytan/gstack), MIT), enabled. It is an installer
+  plugin: a `SessionStart` hook and `/gstack:gstack-setup`, which clones gstack into
+  `~/.claude/skills/gstack` and builds its tools with Bun. Copying its skills would not work, since
+  they call those compiled tools from that path.
+- MotionSites ([Motionsites-AI/claude-skill](https://github.com/Motionsites-AI/claude-skill)),
+  disabled. Its instructions are MIT, but the `examples/` and `media/` it depends on are © MotionSites
+  and may not be redistributed, so this public repository does not copy them.
+
+Checked and not taken (2026-12-03):
+
+- `liquid-glass-native` (SwiftUI and native Apple guidance): this project is web.
+- MCP servers for TripoSR and Nerfstudio do not exist, and the community servers for TRELLIS.2 and
+  Hunyuan3D run the models on a local NVIDIA GPU. Without one, the Hugging Face MCP reaches the same
+  models on free Spaces.
+- ShaderAgent ([VAST-AI-Research/ShaderAgent](https://github.com/VAST-AI-Research/ShaderAgent)) is a
+  research pipeline, not an MCP server: it needs Blender, an 8B vision model on a GPU, and LLM API keys.
+- The rest of ECC (about 320 skills, 70 agents, hooks and rules): most target other stacks or overlap
+  skills already here.
 
 Checked and not taken (2026-11-24):
 
@@ -100,6 +136,11 @@ MIT) generates images, video and audio with a key from enter.pollinations.ai rea
 `POLLINATIONS_API_KEY` environment variable; it uploads results unlisted to media.pollinations.ai,
 so do not send private material. Both are the free-tier way to generate images and video here.
 
+`blendrelay` (`blendrelay-mcp@0.7.9` from PyPI, MIT with a GPL-3.0 Blender add-on) drives an open
+Blender 4.5+ with its add-on connected. `21st` is 21st.dev's remote MCP (`https://21st.dev/api/mcp`,
+key from `TWENTYFIRST_API_KEY`; search is free, code retrieval and generation use the free plan's
+monthly credits).
+
 MCP servers in `.mcp.json` are pinned: `@playwright/mcp@0.0.86` (Apache-2.0),
 `chrome-devtools-mcp@1.13.0` (Apache-2.0, run with `--isolated` so it uses a temporary profile) and
 `@upstash/context7-mcp@4.7.3` (MIT). Newer releases of the last two came out the day of the update
@@ -115,3 +156,6 @@ Network use: `web-design-guidelines` now reads a bundled, hash-pinned copy of it
 it against the sha256 in its own `scripts/engine-checksums.txt`.
 `context7` sends library names and queries to context7.com. `skill-creator`'s eval viewer loads
 Google Fonts and SheetJS from a CDN.
+`security-audit` writes its reports to `~/security-audit-skill/<repo>/` and runs parallel subagents,
+so a full audit costs model usage in proportion to the codebase. `browser-qa` and
+`web-perimeter-owasp-2025-audit` make passive requests to the site or domain under test.

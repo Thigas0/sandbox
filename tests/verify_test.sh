@@ -97,6 +97,13 @@ run_case 'two skills with the same name fail' 1 \
 run_case 'a skill without a description fails' 1 \
   'add_skill "$d" alpha "name: alpha" && echo "alpha" >"$d/.claude/skills/SOURCES.md"'
 
+run_case 'an automatic skill missing from CLAUDE.md fails' 1 \
+  'add_skill "$d" alpha "name: alpha\ndescription: Does a." && echo "alpha" >"$d/.claude/skills/SOURCES.md" && echo "# Rules" >"$d/CLAUDE.md"'
+run_case 'an automatic skill routed in CLAUDE.md passes' 0 \
+  'add_skill "$d" alpha "name: alpha\ndescription: Does a." && echo "alpha" >"$d/.claude/skills/SOURCES.md" && echo "| Task | \`alpha\` |" >"$d/CLAUDE.md"'
+run_case 'a manual skill needs no route in CLAUDE.md' 0 \
+  'add_skill "$d" alpha "name: alpha\ndisable-model-invocation: true\ndescription: Does a." && echo "alpha" >"$d/.claude/skills/SOURCES.md" && echo "# Rules" >"$d/CLAUDE.md"'
+
 if [ "$failed" -gt 0 ]; then
   printf '\n%s test(s) failed.\n' "$failed"
   exit 1
