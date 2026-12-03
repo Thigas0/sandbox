@@ -3,80 +3,458 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Ponto de partida para os meus sites." />
-    <title>Meu site</title>
+    <title>Thiago V. Cosmo · Engenharia de Software e IA</title>
+    <meta
+      name="description"
+      content="Portfólio de Thiago V. Cosmo, estudante de Engenharia de Software na PUC-Campinas e residente em IA no Instituto Eldorado: IA aplicada, sistemas multiagentes e desenvolvimento web."
+    />
     <!-- %SITE_URL% vira a URL do site no build (variável SITE_URL; veja vite.config.js). -->
     <link rel="canonical" href="%SITE_URL%/" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
-    <meta property="og:site_name" content="Meu site" />
-    <meta property="og:title" content="Meu site" />
-    <meta property="og:description" content="Ponto de partida para os meus sites." />
+    <meta property="og:site_name" content="Thiago V. Cosmo" />
+    <meta property="og:title" content="Thiago V. Cosmo · Engenharia de Software e IA" />
+    <meta
+      property="og:description"
+      content="IA aplicada, sistemas multiagentes e desenvolvimento web. Projetos da Residência em IA (PUC-Campinas e Instituto Eldorado) e do curso de Engenharia de Software."
+    />
     <meta property="og:url" content="%SITE_URL%/" />
     <meta property="og:image" content="%SITE_URL%/cena/cena-1440.webp" />
     <meta property="og:image:width" content="1440" />
     <meta property="og:image:height" content="900" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#f6f1ea" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "Meu site",
-        "description": "Ponto de partida para os meus sites.",
-        "inLanguage": "pt-BR",
-        "url": "%SITE_URL%/"
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "#site",
+            "name": "Thiago V. Cosmo",
+            "description": "Portfólio de Thiago V. Cosmo: IA aplicada, sistemas multiagentes e desenvolvimento web.",
+            "inLanguage": "pt-BR",
+            "author": {
+              "@id": "#thiago"
+            },
+            "url": "%SITE_URL%/"
+          },
+          {
+            "@type": "Person",
+            "@id": "#thiago",
+            "name": "Thiago V. Cosmo",
+            "jobTitle": "Estudante de Engenharia de Software e residente em IA",
+            "email": "mailto:Thicosmo0705@gmail.com",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Campinas",
+              "addressRegion": "SP",
+              "addressCountry": "BR"
+            },
+            "affiliation": [
+              {
+                "@type": "CollegeOrUniversity",
+                "name": "Pontifícia Universidade Católica de Campinas"
+              },
+              {
+                "@type": "ResearchOrganization",
+                "name": "Instituto de Pesquisas Eldorado"
+              }
+            ],
+            "knowsAbout": [
+              "Inteligência artificial aplicada",
+              "Sistemas multiagentes",
+              "Desenvolvimento web",
+              "Python",
+              "Processamento de linguagem natural (NLP)",
+              "Machine learning",
+              "Modelos de linguagem (LLMs)",
+              "Agentes de IA"
+            ],
+            "sameAs": ["https://github.com/Thigas0", "https://www.linkedin.com/in/thiagocosmo"],
+            "knowsLanguage": [
+              {
+                "@type": "Language",
+                "name": "Inglês",
+                "alternateName": "en"
+              }
+            ],
+            "url": "%SITE_URL%/"
+          }
+        ]
       }
     </script>
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/src/style.css" />
+    <!-- parcial:head -->
   </head>
   <body>
-    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-    <header class="site-header">
-      <nav class="site-header__barra" aria-label="Principal">
-        <a class="brand" href="/">Meu site</a>
-        <a href="#comece">Comece</a>
-        <a href="#contato">Contato</a>
-      </nav>
-    </header>
+    <!-- parcial:header -->
+    <!-- A exposição: o canvas fixo dos rastros de luz entra aqui na primeira interação (src/cena/). -->
+    <div class="cena" id="cena" aria-hidden="true"></div>
     <main id="conteudo">
       <section class="hero" aria-labelledby="hero-titulo">
-        <!-- Cena: uma imagem da cena 3D real (mesma luz e camadas). Sem JS, sem WebGL ou com menos
-             movimento, é ela que aparece. Gere de novo quando a cena mudar (skill depth-scene). -->
-        <div class="cena" id="cena" aria-hidden="true">
-          <picture>
-            <source media="(max-width: 600px)" srcset="/cena/cena-390.webp" />
-            <img
-              class="cena__still"
-              src="/cena/cena-1440.webp"
-              alt=""
-              width="1440"
-              height="900"
-              fetchpriority="high"
-              decoding="async"
-            />
-          </picture>
-          <div class="cena__3d"></div>
-        </div>
+        <!-- A mesma exposição parada, no início do percurso. Sem JS, sem WebGL ou com menos movimento,
+             é ela que aparece. Gere de novo quando a cena mudar (skill depth-scene). -->
+        <picture class="hero__foto">
+          <source media="(max-width: 600px)" srcset="/cena/cena-390.webp" />
+          <img
+            class="cena__still"
+            src="/cena/cena-1440.webp"
+            alt=""
+            width="1440"
+            height="900"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </picture>
         <div class="hero__texto">
-          <h1 id="hero-titulo">Olá, mundo!</h1>
-          <p>Edite <code>index.html</code> e <code>src/scene/Scene.jsx</code> para começar.</p>
+          <h1 id="hero-titulo">Thiago V. Cosmo</h1>
+          <p class="hero__contexto">
+            Engenharia de Software na PUC-Campinas e residente em IA no Instituto Eldorado.
+          </p>
+          <p class="hero__linha fato">IA aplicada, sistemas multiagentes e desenvolvimento web.</p>
+          <div class="hero__acoes">
+            <a
+              class="botao botao--primario"
+              href="mailto:Thicosmo0705@gmail.com"
+              data-copiar="Thicosmo0705@gmail.com"
+              >Escrever e-mail</a
+            >
+            <a class="botao" href="#projetos">Ver projetos</a>
+          </div>
+          <p class="hero__status">
+            Aberto a estágio em Campinas, SP: presencial, híbrido ou remoto
+          </p>
         </div>
       </section>
-      <section class="secao" id="comece">
-        <h2>Comece aqui</h2>
-        <p>O texto da página é HTML estático. O React só monta a cena atrás do hero.</p>
-        <button type="button" id="contador">Cliques: 0</button>
+
+      <section class="secao secao--sobre" id="sobre" aria-labelledby="sobre-titulo">
+        <h2 id="sobre-titulo">Sobre</h2>
+        <div class="sobre">
+          <dl class="ficha">
+            <div class="ficha__linha">
+              <dt>Nome</dt>
+              <dd>Thiago V. Cosmo</dd>
+            </div>
+            <div class="ficha__linha">
+              <dt>Curso</dt>
+              <dd>Engenharia de Software, PUC-Campinas · formatura prevista para 2028</dd>
+            </div>
+            <div class="ficha__linha">
+              <dt>Residência</dt>
+              <dd>
+                Residente em IA no programa da PUC-Campinas com o Instituto Eldorado, desde agosto
+                de 2026
+              </dd>
+            </div>
+            <div class="ficha__linha">
+              <dt>Foco</dt>
+              <dd>IA aplicada, sistemas multiagentes e desenvolvimento web</dd>
+            </div>
+            <div class="ficha__linha">
+              <dt>Local</dt>
+              <dd>Campinas, SP</dd>
+            </div>
+            <div class="ficha__linha">
+              <dt>Disponibilidade</dt>
+              <dd>Estágio presencial, híbrido ou remoto</dd>
+            </div>
+            <div class="ficha__linha">
+              <dt>Idiomas</dt>
+              <dd>Inglês fluente; intercâmbio de 6 meses em Melbourne (Austrália), em 2023</dd>
+            </div>
+          </dl>
+          <div class="sobre__texto">
+            <p>
+              Sou estudante de Engenharia de Software na PUC-Campinas e residente em Inteligência
+              Artificial no Instituto Eldorado, onde desenvolvo soluções de IA em equipe: de um
+              sistema que incentiva o pensamento crítico diante da desinformação a agentes
+              inteligentes que ajudam estudantes a organizar a rotina de estudos.
+            </p>
+            <p>
+              Gosto de transitar entre código, dados e design. Já trabalhei da prototipação de
+              interfaces no Figma à construção de agentes de IA e de sites para clientes reais, e
+              essa visão de ponta a ponta me ajuda a pensar no produto como um todo, não só em uma
+              parte dele.
+            </p>
+            <p>Fiz intercâmbio de 6 meses em Melbourne, na Austrália, e sou fluente em inglês.</p>
+            <p class="fato" data-fato="sobre">
+              Estou aberto a oportunidades de estágio em IA e desenvolvimento de software.
+            </p>
+          </div>
+        </div>
       </section>
-      <section class="secao" id="contato">
-        <h2>Contato</h2>
-        <p>Troque este bloco pelo conteúdo real do site.</p>
+
+      <section class="secao" id="projetos" aria-labelledby="projetos-titulo">
+        <h2 id="projetos-titulo">Projetos</h2>
+        <p class="secao__intro">
+          Quatro quadros, do mais recente para o mais antigo. Cada um mostra como o projeto funciona
+          em três passos e o número que importa, tirado do repositório.
+        </p>
+        <ol class="quadros">
+          <li class="quadro" id="quadro-glaux" data-projeto="glaux">
+            <div class="quadro__cabeca">
+              <h3 class="quadro__nome"><a href="/projetos/glaux/">Glaux</a></h3>
+              <p class="quadro__frase">
+                Agentes de IA que sincronizam as disciplinas do Canvas, resumem o material com
+                citação de página e geram questões de prova a partir dele.
+              </p>
+              <p class="quadro__problema">
+                Um modelo de linguagem escreve com a mesma segurança sobre o que a disciplina
+                ensinou e sobre o que nunca apareceu nela. O Glaux trabalha só com o material
+                baixado do Canvas, mostra de onde tirou cada afirmação e diz quando o material não
+                basta.
+              </p>
+              <ul class="etiquetas quadro__pilha" aria-label="Pilha do Glaux">
+                <li>Python</li>
+                <li>LangGraph</li>
+                <li>LangChain</li>
+                <li>Groq</li>
+                <li>ChromaDB</li>
+                <li>Streamlit</li>
+              </ul>
+              <p class="quadro__contexto">
+                Quadro 1 de 4 · Residência em IA · PUC-Campinas e Instituto Eldorado · 2026
+              </p>
+            </div>
+            <ol class="passos" aria-label="Como funciona">
+              <li>O orquestrador monta o menor plano para cada ação e chama o agente certo.</li>
+              <li>
+                O gerador busca só em listas, slides e livros e, sem material suficiente, responde
+                que não há material.
+              </li>
+              <li>O código valida a saída num esquema e embaralha as alternativas.</li>
+            </ol>
+            <p class="fato quadro__fato" data-fato="glaux">
+              <data value="6">6</data> de 6 temas de fora da disciplina recusados, sem questão
+              inventada
+            </p>
+            <a class="botao quadro__mais" href="/projetos/glaux/"
+              >Saiba mais<span class="visualmente-oculto"> sobre o Glaux</span>
+              <span aria-hidden="true">→</span></a
+            >
+          </li>
+          <li class="quadro" id="quadro-stroj" data-projeto="stroj">
+            <div class="quadro__cabeca">
+              <h3 class="quadro__nome"><a href="/projetos/stroj/">Stroj</a></h3>
+              <p class="quadro__frase">
+                Aponta se uma notícia em português se parece com desinformação e traz outras
+                coberturas do mesmo assunto, para o leitor pensar em vez de receber um veredito
+                pronto.
+              </p>
+              <p class="quadro__problema">
+                A notícia chega como texto colado ou só como um link, e um veredito pronto ensina
+                pouco. Cinco classificadores foram medidos no mesmo teste; a Regressão Logística
+                ficou como padrão por responder em 6 ms.
+              </p>
+              <ul class="etiquetas quadro__pilha" aria-label="Pilha do Stroj">
+                <li>Python</li>
+                <li>FastAPI</li>
+                <li>BERTimbau</li>
+                <li>scikit-learn</li>
+                <li>React 19</li>
+                <li>TypeScript</li>
+              </ul>
+              <p class="quadro__contexto">
+                Quadro 2 de 4 · Residência em IA · PUC-Campinas e Instituto Eldorado · 2026
+              </p>
+            </div>
+            <ol class="passos" aria-label="Como funciona">
+              <li>O BERTimbau transforma a notícia em 768 números.</li>
+              <li>
+                Um classificador decide se ela se parece mais com as falsas ou com as verdadeiras.
+              </li>
+              <li>O leitor recebe outras coberturas do mesmo assunto para comparar.</li>
+            </ol>
+            <p class="fato quadro__fato" data-fato="stroj">
+              F1 de <data value="0.897">0,897</data> no teste interno com 8.716 notícias
+            </p>
+            <a class="botao quadro__mais" href="/projetos/stroj/"
+              >Saiba mais<span class="visualmente-oculto"> sobre o Stroj</span>
+              <span aria-hidden="true">→</span></a
+            >
+          </li>
+          <li class="quadro" id="quadro-kineo" data-projeto="kineo">
+            <div class="quadro__cabeca">
+              <h3 class="quadro__nome"><a href="/projetos/kineo/">Kineo</a></h3>
+              <p class="quadro__frase">
+                Guia de treino que recomenda a próxima carga com uma rede neural e monta o plano com
+                um modelo de linguagem local.
+              </p>
+              <p class="quadro__problema">
+                Planos de treino genéricos ignoram idade, peso e limitações físicas, e o
+                acompanhamento individual custa caro. São 8 telas no front e uma API em Java
+                documentada no Swagger.
+              </p>
+              <ul class="etiquetas quadro__pilha" aria-label="Pilha do Kineo">
+                <li>Java 17</li>
+                <li>Spring Boot</li>
+                <li>PostgreSQL</li>
+                <li>PyTorch</li>
+                <li>FastAPI</li>
+                <li>Ollama</li>
+              </ul>
+              <p class="quadro__contexto">
+                Quadro 3 de 4 · Projeto Integrador V · PUC-Campinas · 2026
+              </p>
+            </div>
+            <ol class="passos" aria-label="Como funciona">
+              <li>Uma rede neural recebe cinco números do treino.</li>
+              <li>Recomenda a próxima carga, em passos de 2 kg e nunca abaixo de 5 kg.</li>
+              <li>Um modelo de linguagem local monta o plano de treino em JSON.</li>
+            </ol>
+            <p class="fato quadro__fato" data-fato="kineo">
+              <data value="873">873</data> exercícios na biblioteca do app
+            </p>
+            <a class="botao quadro__mais" href="/projetos/kineo/"
+              >Saiba mais<span class="visualmente-oculto"> sobre o Kineo</span>
+              <span aria-hidden="true">→</span></a
+            >
+          </li>
+          <li class="quadro" id="quadro-chase" data-projeto="chase">
+            <div class="quadro__cabeca">
+              <h3 class="quadro__nome"><a href="/projetos/chase/">Chase</a></h3>
+              <p class="quadro__frase">
+                Aplicativo Android de corrida em que as rotas criadas pelos corredores viram arenas
+                com ranking e conquistas.
+              </p>
+              <p class="quadro__problema">
+                Monotonia e falta de motivação afastam muita gente da corrida, sobretudo iniciantes
+                e corredores ocasionais. O app transforma cada rota criada num desafio com ranking.
+              </p>
+              <ul class="etiquetas quadro__pilha" aria-label="Pilha do Chase">
+                <li>Kotlin</li>
+                <li>Jetpack Compose</li>
+                <li>Spring Boot</li>
+                <li>MongoDB</li>
+                <li>Google Maps SDK</li>
+                <li>Firebase Auth</li>
+              </ul>
+              <p class="quadro__contexto">
+                Quadro 4 de 4 · Projeto Integrador IV · PUC-Campinas · 2025
+              </p>
+            </div>
+            <ol class="passos" aria-label="Como funciona">
+              <li>O corredor cria uma rota pelo GPS.</li>
+              <li>Outros corredores competem nela e entram num ranking por segmento.</li>
+              <li>Pontuação, badges e territórios mostram o progresso.</li>
+            </ol>
+            <p class="fato quadro__fato" data-fato="chase">
+              <data value="3">3</data> coleções no banco: usuários, rotas com ranking e histórico de
+              corridas
+            </p>
+            <a class="botao quadro__mais" href="/projetos/chase/"
+              >Saiba mais<span class="visualmente-oculto"> sobre o Chase</span>
+              <span aria-hidden="true">→</span></a
+            >
+          </li>
+        </ol>
+      </section>
+
+      <section class="secao" id="stack" aria-labelledby="stack-titulo">
+        <h2 id="stack-titulo">Stack</h2>
+        <div class="stack">
+          <section class="stack__grupo" aria-labelledby="stack-ia">
+            <h3 id="stack-ia">IA e dados</h3>
+            <ul class="etiquetas">
+              <li>Python</li>
+              <li>LangGraph</li>
+              <li>LangChain</li>
+              <li>Groq</li>
+              <li>BERT (BERTimbau)</li>
+              <li>FastAPI</li>
+            </ul>
+          </section>
+          <section class="stack__grupo" aria-labelledby="stack-web">
+            <h3 id="stack-web">Web</h3>
+            <ul class="etiquetas">
+              <li>TypeScript</li>
+              <li>React</li>
+              <li>Vite</li>
+              <li>Vitest</li>
+              <li>Node.js</li>
+              <li>Express</li>
+              <li>HTML, CSS e JavaScript</li>
+              <li>three.js</li>
+            </ul>
+          </section>
+          <section class="stack__grupo" aria-labelledby="stack-qualidade">
+            <h3 id="stack-qualidade">Qualidade</h3>
+            <ul class="etiquetas">
+              <li>Playwright</li>
+              <li>axe</li>
+              <li>Lighthouse</li>
+              <li>ESLint</li>
+              <li>Prettier</li>
+              <li>GitHub Actions</li>
+              <li>bash</li>
+            </ul>
+          </section>
+        </div>
+        <p class="fato" data-fato="stack">
+          Cada mudança deste site passa por <data value="13">13</data> checagens antes do commit
+        </p>
+      </section>
+
+      <section class="secao" id="linha-do-tempo" aria-labelledby="tempo-titulo">
+        <h2 id="tempo-titulo">Linha do tempo</h2>
+        <ol class="tempo">
+          <li class="tempo__marco">
+            <span class="tempo__quando">2023</span>
+            <span class="tempo__o-que">
+              Intercâmbio de 6 meses em Melbourne, Austrália: curso de inglês na ILSC, concluído no
+              nível mais alto oferecido pela escola (C1)
+            </span>
+          </li>
+          <li class="tempo__marco">
+            <span class="tempo__quando">2024</span>
+            <span class="tempo__o-que">
+              Ingresso em Engenharia de Software na PUC-Campinas, com formatura prevista para 2028
+            </span>
+          </li>
+          <li class="tempo__marco">
+            <span class="tempo__quando">2025, 2º semestre</span>
+            <span class="tempo__o-que"> Projeto Integrador IV: Chase, no 4º semestre </span>
+          </li>
+          <li class="tempo__marco">
+            <span class="tempo__quando">2026, 1º semestre</span>
+            <span class="tempo__o-que">Projeto Integrador V: Kineo, no 5º semestre</span>
+          </li>
+          <li class="tempo__marco tempo__marco--fato" data-fato="tempo">
+            <span class="tempo__quando">2026, agosto</span>
+            <span class="tempo__o-que">
+              Início da Residência em IA na PUC-Campinas e no Instituto Eldorado: Stroj (agosto a
+              outubro) e Glaux (outubro e novembro)
+            </span>
+          </li>
+          <li class="tempo__marco">
+            <span class="tempo__quando">2026, outubro e novembro</span>
+            <span class="tempo__o-que">Sandbox, a base em que este site foi construído</span>
+          </li>
+        </ol>
+      </section>
+
+      <section class="secao secao--contato" id="contato" aria-labelledby="contato-titulo">
+        <h2 id="contato-titulo">Contato</h2>
+        <p class="contato__texto">
+          Aberto a estágio em IA e desenvolvimento de software, em Campinas (SP), presencial,
+          híbrido ou remoto.
+        </p>
+        <ul class="contato">
+          <li>
+            <a
+              class="botao botao--primario"
+              href="mailto:Thicosmo0705@gmail.com"
+              data-copiar="Thicosmo0705@gmail.com"
+              >Thicosmo0705@gmail.com</a
+            >
+          </li>
+          <li><a class="botao" href="https://www.linkedin.com/in/thiagocosmo">LinkedIn</a></li>
+          <li><a class="botao" href="https://github.com/Thigas0">GitHub</a></li>
+        </ul>
       </section>
     </main>
-    <footer class="site-footer">
-      <p>Feito com Vite.</p>
-    </footer>
+    <!-- parcial:painel -->
+    <!-- parcial:footer -->
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

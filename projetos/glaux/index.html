@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Glaux · Thiago V. Cosmo</title>
+    <meta
+      name="description"
+      content="Glaux: agentes de IA que sincronizam as disciplinas do Canvas, resumem o material com citação de página e geram questões de prova a partir dele. Residência em IA, PUC-Campinas e Instituto Eldorado, 2026."
+    />
+    <link rel="canonical" href="%SITE_URL%/projetos/glaux/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Thiago V. Cosmo" />
+    <meta property="og:title" content="Glaux · Thiago V. Cosmo" />
+    <meta
+      property="og:description"
+      content="Glaux: agentes de IA que sincronizam as disciplinas do Canvas, resumem o material com citação de página e geram questões de prova a partir dele. Residência em IA, PUC-Campinas e Instituto Eldorado, 2026."
+    />
+    <meta property="og:url" content="%SITE_URL%/projetos/glaux/" />
+    <meta property="og:image" content="%SITE_URL%/cena/cena-1440.webp" />
+    <meta property="og:image:width" content="1440" />
+    <meta property="og:image:height" content="900" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        "name": "Glaux",
+        "description": "Glaux: agentes de IA que sincronizam as disciplinas do Canvas, resumem o material com citação de página e geram questões de prova a partir dele. Residência em IA, PUC-Campinas e Instituto Eldorado, 2026.",
+        "codeRepository": "https://github.com/minneh8/Residence_AI_Challenge-2",
+        "programmingLanguage": ["Python"],
+        "dateCreated": "2026-10-26",
+        "dateModified": "2026-11-26",
+        "inLanguage": "pt-BR",
+        "contributor": {
+          "@type": "Person",
+          "name": "Thiago V. Cosmo",
+          "url": "%SITE_URL%/",
+          "sameAs": ["https://github.com/Thigas0", "https://www.linkedin.com/in/thiagocosmo"]
+        },
+        "sourceOrganization": [
+          {
+            "@type": "CollegeOrUniversity",
+            "name": "Pontifícia Universidade Católica de Campinas"
+          },
+          {
+            "@type": "ResearchOrganization",
+            "name": "Instituto de Pesquisas Eldorado"
+          }
+        ],
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Thiago V. Cosmo",
+          "url": "%SITE_URL%/"
+        },
+        "url": "%SITE_URL%/projetos/glaux/",
+        "license": "https://opensource.org/licenses/MIT"
+      }
+    </script>
+    <link rel="stylesheet" href="/src/style.css" />
+    <!-- parcial:head -->
+  </head>
+  <body>
+    <!-- parcial:header -->
+    <div class="cena" id="cena" aria-hidden="true"></div>
+    <main id="conteudo">
+      <article class="estudo" data-projeto="glaux" aria-labelledby="estudo-titulo">
+        <header class="estudo__cabecalho">
+          <h1 id="estudo-titulo">Glaux</h1>
+          <p class="estudo__frase">
+            Agentes de IA que sincronizam as disciplinas do Canvas, resumem o material com citação
+            de página e geram questões de prova a partir dele.
+          </p>
+          <p class="estudo__contexto">
+            Quadro 1 de 4 · Residência em IA · PUC-Campinas e Instituto Eldorado · 2026
+          </p>
+          <p class="estudo__links">
+            <a href="https://github.com/minneh8/Residence_AI_Challenge-2">Repositório no GitHub</a>
+          </p>
+        </header>
+
+        <ol class="passos passos--estudo" aria-label="Como funciona">
+          <li>O orquestrador monta o menor plano para cada ação e chama o agente certo.</li>
+          <li>
+            O gerador busca só em listas, slides e livros e, sem material suficiente, responde que
+            não há material.
+          </li>
+          <li>O código valida a saída num esquema e embaralha as alternativas.</li>
+        </ol>
+
+        <section class="estudo__parte" aria-labelledby="problema-titulo">
+          <h2 id="problema-titulo">Problema</h2>
+          <p>
+            Um modelo de linguagem escreve com a mesma segurança sobre o que a disciplina ensinou e
+            sobre o que nunca apareceu nela. O Glaux precisava trabalhar só com o material baixado
+            do Canvas (slides, listas e livros), mostrar de onde tirou cada afirmação, dizer quando
+            o material não basta e entregar questões em que a posição da resposta certa não siga um
+            padrão.
+          </p>
+        </section>
+
+        <section class="estudo__parte" aria-labelledby="decisao-titulo">
+          <h2 id="decisao-titulo">Decisão</h2>
+          <ol class="decisoes">
+            <li>
+              <strong>Um orquestrador no comando.</strong> Um grafo em LangGraph começa sempre pelo
+              orquestrador, que monta o menor plano para cada ação (sincronizar o Canvas, indexar o
+              material, gerar cronograma, resumo ou questões) e recebe o controle de volta depois de
+              cada agente.
+            </li>
+            <li>
+              <strong>Citar ou não afirmar.</strong> O tutor responde só com trechos do material,
+              termina cada afirmação com a fonte no formato [arquivo, p.X-Y] e, quando o material
+              não cobre o ponto, escreve que não cobre. O código separa as frases que afirmam algo
+              sem citar a fonte.
+            </li>
+            <li>
+              <strong>Buscar no material certo, ou recusar.</strong> O gerador de questões consulta
+              o índice de busca (RAG) só em listas, slides e livros, descarta trechos com
+              similaridade abaixo de 0,80 e trechos repetidos. Se nada sobra, ou se o modelo
+              responde que o material não basta, o resultado é "sem material", sem questão
+              inventada.
+            </li>
+            <li>
+              <strong>Conferir a saída no código.</strong> A resposta do modelo (openai/gpt-oss-20b,
+              via Groq) é validada contra um esquema. Saída inválida ganha uma nova tentativa; duas
+              falhas viram "erro".
+            </li>
+            <li>
+              <strong>Embaralhar as alternativas no código.</strong> A ordem das alternativas não
+              fica com o modelo: o sorteio usa um gerador aleatório que os testes conseguem fixar.
+            </li>
+            <li>
+              <strong>Testar sem rede.</strong> O RAG e o modelo entram como parâmetros, então os
+              testes do gerador rodam com dublês, sem internet.
+            </li>
+          </ol>
+          <figure class="figura figura--grafo">
+            <svg class="grafo" viewBox="0 0 680 380" role="img" aria-labelledby="grafo-titulo">
+              <title id="grafo-titulo">
+                Grafo de agentes do Glaux: tudo começa no orquestrador, que chama o agente Canvas, a
+                indexação (RAG), o tutor ou o gerador de questões; cada um devolve o controle ao
+                orquestrador, que decide o próximo passo ou o fim.
+              </title>
+              <defs>
+                <marker
+                  id="grafo-seta"
+                  viewBox="0 0 10 10"
+                  refX="9"
+                  refY="5"
+                  markerWidth="7"
+                  markerHeight="7"
+                  orient="auto-start-reverse"
+                >
+                  <path class="grafo__ponta" d="M0 0L10 5L0 10z" />
+                </marker>
+              </defs>
+              <line
+                class="grafo__aresta"
+                x1="340"
+                y1="52"
+                x2="340"
+                y2="158"
+                marker-end="url(#grafo-seta)"
+              />
+              <line
+                class="grafo__aresta"
+                x1="257.4"
+                y1="158"
+                x2="187.7"
+                y2="131"
+                marker-end="url(#grafo-seta)"
+                marker-start="url(#grafo-seta)"
+              />
+              <line
+                class="grafo__aresta"
+                x1="422.6"
+                y1="158"
+                x2="492.3"
+                y2="131"
+                marker-end="url(#grafo-seta)"
+                marker-start="url(#grafo-seta)"
+              />
+              <line
+                class="grafo__aresta"
+                x1="257.4"
+                y1="222"
+                x2="187.7"
+                y2="249"
+                marker-end="url(#grafo-seta)"
+                marker-start="url(#grafo-seta)"
+              />
+              <line
+                class="grafo__aresta"
+                x1="422.6"
+                y1="222"
+                x2="492.3"
+                y2="249"
+                marker-end="url(#grafo-seta)"
+                marker-start="url(#grafo-seta)"
+              />
+              <line
+                class="grafo__aresta"
+                x1="340"
+                y1="222"
+                x2="340"
+                y2="328"
+                marker-end="url(#grafo-seta)"
+              />
+              <g class="grafo__terminal">
+                <rect x="284" y="12" width="112" height="36" rx="2" />
+                <text x="340" y="36">INÍCIO</text>
+              </g>
+              <g class="grafo__centro">
+                <rect x="242" y="162" width="196" height="56" rx="2" />
+                <text x="340" y="196">ORQUESTRADOR</text>
+              </g>
+              <g class="grafo__no">
+                <rect x="26" y="81" width="184" height="46" rx="2" />
+                <text x="118" y="110">AGENTE CANVAS</text>
+              </g>
+              <g class="grafo__no">
+                <rect x="470" y="81" width="184" height="46" rx="2" />
+                <text x="562" y="110">INDEXAÇÃO (RAG)</text>
+              </g>
+              <g class="grafo__no">
+                <rect x="26" y="253" width="184" height="46" rx="2" />
+                <text x="118" y="282">TUTOR</text>
+              </g>
+              <g class="grafo__no">
+                <rect x="470" y="253" width="184" height="46" rx="2" />
+                <text x="562" y="282">GERADOR DE QUESTÕES</text>
+              </g>
+              <g class="grafo__terminal">
+                <rect x="284" y="332" width="112" height="36" rx="2" />
+                <text x="340" y="356">FIM</text>
+              </g>
+            </svg>
+            <figcaption>
+              O grafo de agentes: cada agente devolve o controle ao orquestrador, que decide o
+              próximo passo ou o fim. Fonte: <code>src/graph.py</code>.
+            </figcaption>
+          </figure>
+        </section>
+
+        <section class="estudo__parte" aria-labelledby="resultado-titulo">
+          <h2 id="resultado-titulo">Resultado</h2>
+          <ul class="numeros" data-fato="resultado">
+            <li>
+              <data value="8">8</data> de 10 temas da disciplina com questões geradas. Os outros 2
+              terminaram em erro depois da nova tentativa (quantidade errada de questões e, em um
+              deles, o limite de requisições do Groq).
+            </li>
+            <li>
+              <data value="6">6</data> de 6 temas de fora da disciplina recusados como "sem
+              material", sem nenhuma questão inventada.
+            </li>
+            <li><data value="2.0">2,0</data> s de tempo médio por geração, com máximo de 8,1 s.</li>
+            <li>
+              A busca restrita a listas, slides e livros levou de 6 para
+              <data value="8">8</data> os temas com questões geradas. Cada tema foi gerado uma vez,
+              então parte da diferença pode ser ruído.
+            </li>
+          </ul>
+          <figure class="figura figura--gabarito">
+            <div class="grafico-par">
+              <svg
+                class="grafico"
+                viewBox="0 0 320 276"
+                role="img"
+                aria-labelledby="gabarito-antes-titulo gabarito-antes-desc"
+              >
+                <title id="gabarito-antes-titulo">Como o modelo escreveu</title>
+                <desc id="gabarito-antes-desc">
+                  Letra da resposta certa nas 15 questões, como o modelo escreveu: A 0, B 6, C 9, D
+                  0.
+                </desc>
+                <g transform="translate(0 0)">
+                  <text class="grafico__titulo" x="8" y="22">COMO O MODELO ESCREVEU</text>
+                  <line class="grafico__base" x1="8" y1="236" x2="312" y2="236" />
+                  <text class="grafico__conta" x="44" y="224">0</text>
+                  <text class="grafico__letra" x="44" y="262">A</text>
+                  <circle class="grafico__marca" cx="120" cy="222" r="8">
+                    <title>Questão 04 · camada de enlace: B</title>
+                  </circle>
+                  <circle class="grafico__marca" cx="120" cy="202" r="8">
+                    <title>Questão 09 · modalidades de comutação: B</title>
+                  </circle>
+                  <circle class="grafico__marca" cx="120" cy="182" r="8">
+                    <title>Questão 12 · camada de aplicação: B</title>
+                  </circle>
+                  <circle class="grafico__marca" cx="120" cy="162" r="8">
+                    <title>Questão 13 · camada de aplicação: B</title>
+                  </circle>
+                  <circle class="grafico__marca" cx="120" cy="142" r="8">
+                    <title>Questão 14 · gerência de redes: B</title>
+                  </circle>
+                  <circle class="grafico__marca" cx="120" cy="122" r="8">
+                    <title>Questão 15 · gerência de redes: B</title>
+                  </circle>
+                  <text class="grafico__conta" x="120" y="104">6</text>
+                  <text class="grafico__letra" x="120" y="262">B</text>
+                  <circle class="grafico__marca" cx="196" cy="222" r="8">
+                    <title>Questão 01 · modelo OSI: C</title>
+                  </circle>
+                  <circle class="grafico__marca" cx="196" cy="202" r="8">
+                    <title>Questão 02 · modelo OSI: C</title>
+                  </circle>
+                  <circle class="grafico__marca" cx="196" cy="182" r="8">
+                    <title>Questão 03 · conceitos básicos de comunicação de dados: C</title>
+                  </circle>
+                  <circle class="grafico__marca" cx="196" cy="162" r="8">
+                    <title>Questão 05 · camada de enlace: C</title>
+                  </circle>
+                  <circle class="grafico__marca" cx="196" cy="142" r="8">
+                    <title>Questão 06 · camada de rede: C</title>
+                  </circle>
+                  <circle class="grafico__marca" cx="196" cy="122" r="8">
+                    <title>Questão 07 · camada de rede: C</title>
+                  </circle>
+                  <circle class="grafico__marca" cx="196" cy="102" r="8">
+                    <title>Questão 08 · modalidades de comutação: C</title>
+                  </circle>
+                  <circle class="grafico__marca" cx="196" cy="82" r="8">
+                    <title>Questão 10 · camada de transporte: C</title>
+                  </circle>
+                  <circle class="grafico__marca" cx="196" cy="62" r="8">
+                    <title>Questão 11 · camada de transporte: C</title>
+                  </circle>
+                  <text class="grafico__conta" x="196" y="44">9</text>
+                  <text class="grafico__letra" x="196" y="262">C</text>
+                  <text class="grafico__conta" x="272" y="224">0</text>
+                  <text class="grafico__letra" x="272" y="262">D</text>
+                </g></svg
+              ><svg
+                class="grafico"
+                viewBox="0 0 320 276"
+                role="img"
+                aria-labelledby="gabarito-depois-titulo gabarito-depois-desc"
+              >
+                <title id="gabarito-depois-titulo">Depois do embaralhamento</title>
+                <desc id="gabarito-depois-desc">
+                  Letra da resposta certa nas 15 questões, depois do embaralhamento no código: A 4,
+                  B 3, C 5, D 3.
+                </desc>
+                <g transform="translate(0 0)">
+                  <text class="grafico__titulo" x="8" y="22">DEPOIS DO EMBARALHAMENTO</text>
+                  <line class="grafico__base" x1="8" y1="236" x2="312" y2="236" />
+                  <circle class="grafico__marca" cx="44" cy="222" r="8">
+                    <title>Questão 01 · modelo OSI: A</title>
+                  </circle>
+                  <circle class="grafico__marca" cx="44" cy="202" r="8">
+                    <title>Questão 05 · camada de enlace: A</title>
+                  </circle>
+                  <circle class="grafico__marca" cx="44" cy="182" r="8">
+                    <title>Questão 08 · modalidades de comutação: A</title>
+                  </circle>
+                  <circle class="grafico__marca" cx="44" cy="162" r="8">
+                    <title>Questão 10 · camada de transporte: A</title>
+                  </circle>
+                  <text class="grafico__conta" x="44" y="144">4</text>
+                  <text class="grafico__letra" x="44" y="262">A</text>
+                  <circle class="grafico__marca" cx="120" cy="222" r="8">
+                    <title>Questão 02 · modelo OSI: B</title>
+                  </circle>
+                  <circle class="grafico__marca" cx="120" cy="202" r="8">
+                    <title>Questão 06 · camada de rede: B</title>
+                  </circle>
+                  <circle class="grafico__marca" cx="120" cy="182" r="8">
+                    <title>Questão 13 · camada de aplicação: B</title>
+                  </circle>
+                  <text class="grafico__conta" x="120" y="164">3</text>
+                  <text class="grafico__letra" x="120" y="262">B</text>
+                  <circle class="grafico__marca" cx="196" cy="222" r="8">
+                    <title>Questão 04 · camada de enlace: C</title>
+                  </circle>
+                  <circle class="grafico__marca" cx="196" cy="202" r="8">
+                    <title>Questão 07 · camada de rede: C</title>
+                  </circle>
+                  <circle class="grafico__marca" cx="196" cy="182" r="8">
+                    <title>Questão 12 · camada de aplicação: C</title>
+                  </circle>
+                  <circle class="grafico__marca" cx="196" cy="162" r="8">
+                    <title>Questão 14 · gerência de redes: C</title>
+                  </circle>
+                  <circle class="grafico__marca" cx="196" cy="142" r="8">
+                    <title>Questão 15 · gerência de redes: C</title>
+                  </circle>
+                  <text class="grafico__conta" x="196" y="124">5</text>
+                  <text class="grafico__letra" x="196" y="262">C</text>
+                  <circle class="grafico__marca" cx="272" cy="222" r="8">
+                    <title>Questão 03 · conceitos básicos de comunicação de dados: D</title>
+                  </circle>
+                  <circle class="grafico__marca" cx="272" cy="202" r="8">
+                    <title>Questão 09 · modalidades de comutação: D</title>
+                  </circle>
+                  <circle class="grafico__marca" cx="272" cy="182" r="8">
+                    <title>Questão 11 · camada de transporte: D</title>
+                  </circle>
+                  <text class="grafico__conta" x="272" y="164">3</text>
+                  <text class="grafico__letra" x="272" y="262">D</text>
+                </g>
+              </svg>
+            </div>
+            <figcaption>
+              Cada ponto é uma das 15 questões de múltipla escolha, na letra da resposta certa.
+              Avaliação automática de 26/11/2026 no curso 94256: 3 questões pedidas por tema, uma
+              geração por tema. Fonte: <code>avaliacao/gerador_resultados.md</code>.
+            </figcaption>
+            <details class="tabela-dados">
+              <summary>Ver os números em tabela</summary>
+              <table class="gabarito">
+                <caption>
+                  Letra da resposta certa nas 15 questões de múltipla escolha
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Momento</th>
+                    <th scope="col">A</th>
+                    <th scope="col">B</th>
+                    <th scope="col">C</th>
+                    <th scope="col">D</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Como o modelo escreveu</th>
+                    <td>0</td>
+                    <td>6</td>
+                    <td>9</td>
+                    <td>0</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Depois do embaralhamento no código</th>
+                    <td>4</td>
+                    <td>3</td>
+                    <td>5</td>
+                    <td>3</td>
+                  </tr>
+                </tbody>
+              </table>
+            </details>
+          </figure>
+          <p class="estudo__nota">
+            Na busca do material, a configuração escolhida (uma página por trecho e os 5 trechos
+            mais próximos) trouxe ao menos um trecho relevante em 72,2% das 18 perguntas de
+            avaliação (HitRate@5 de 0,722 e MRR de 0,630). Fonte: <code>docs/DECISOES.md</code>.
+          </p>
+        </section>
+
+        <section class="estudo__parte" aria-labelledby="stack-projeto-titulo">
+          <h2 id="stack-projeto-titulo">Stack do projeto</h2>
+          <ul class="etiquetas">
+            <li>Python</li>
+            <li>LangGraph</li>
+            <li>LangChain</li>
+            <li>Groq (openai/gpt-oss-20b)</li>
+            <li>Pydantic</li>
+            <li>ChromaDB</li>
+            <li>multilingual-e5-base</li>
+            <li>Canvas API</li>
+            <li>Streamlit</li>
+            <li>pytest</li>
+          </ul>
+        </section>
+
+        <nav class="estudo__nav" aria-label="Quadros">
+          <a href="/#projetos">Todos os quadros</a>
+          <a href="/projetos/stroj/" rel="next">Próximo: Stroj</a>
+        </nav>
+      </article>
+    </main>
+    <!-- parcial:painel -->
+    <!-- parcial:footer -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

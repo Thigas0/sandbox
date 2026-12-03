@@ -1,18 +1,33 @@
 # Repository instructions
 
 A baseline for disciplined, AI-assisted development of websites. The site is a static Vite project:
-plain HTML, CSS, and JavaScript, with one React island (React Three Fiber and ShaderGradient) for the
-3D scene behind the hero, loaded only when WebGL is available. When the stack changes, update the
+plain HTML, CSS, and JavaScript, with one plain three.js scene (light trails that the scroll draws)
+fixed behind the whole page, loaded only when WebGL is available. When the stack changes, update the
 map and commands below in the same change.
 
 ## Map
 
-- `index.html`, `src/`, `public/`: the site. `public/` is served as is (favicon, images).
-  `src/main.js` handles scroll progress and loads `src/scene/` (the React island: `Scene.jsx`,
-  `mount.jsx`, `progress.js`) on the first interaction. `public/cena/` holds the still render of the
-  scene (the fallback and the Open Graph image); `public/assets/assunto/` holds the real subject.
-  `vite.config.js` adds the React plugin and the SEO base (robots.txt, sitemap and absolute URLs from
-  `SITE_URL`; see `.env.example`).
+- `index.html`, `projetos/<slug>/index.html`, `src/`, `public/`: the site, a multi-page build (the
+  home and one case study per project: glaux, stroj, kineo, chase). `public/` is served as is
+  (favicon, images). The shared head, header, panel (`painel`: the fixed index of the four projects)
+  and footer live in `src/partials/` and replace `<!-- parcial:nome -->` at build time.
+  `src/main.js` handles scroll progress, the project index, the fact flashes and counters, the e-mail
+  copy buttons, loads `src/pintura.js` (the light painting the mouse draws across the whole screen)
+  on the first real mouse move, and loads `src/cena/` on the first real interaction: plain
+  three.js, with `forma.js` (the knot formula and each page's exposure), `percurso.js` (the knot and
+  its strands), `rastros.js` (the ribbon and point shaders), `montar.js` (camera, framing, text mask,
+  on-demand rendering) and `progresso.js` (the scroll state it shares with `main.js`).
+  `src/dados/glaux.js` holds the Glaux evaluation data behind the case study's charts (checked by
+  `tests/e2e/dados.spec.js`). `public/cena/` holds the still of the scene's first frame
+  (the fallback and the Open Graph image); `public/assets/assunto/` is where a real subject's files
+  go (this site's subject is procedural, so it holds only its README); `public/assets/projetos/`
+  holds the project screenshots, each with its provenance in a `.webp.json` sidecar.
+  `vite.config.js` adds the partials, the font preloads and the SEO base (robots.txt, sitemap and
+  absolute URLs from `SITE_URL`; see `.env.example`).
+- `PRODUCT.md`, `DESIGN.md`, `.impeccable/`: the product brief, the design system ("Longa
+  exposição") and impeccable's direction contract and config.
+- `vercel.json`: Vercel settings (trailing slash, long cache for `/assets/`). Production is
+  https://thiago-v-cosmo.vercel.app (Vercel project `thiago-v-cosmo`).
 - `docs/templates/PRODUCT.md`: the brief every new project starts from.
 - `quality-budgets.json`: bundle and Lighthouse budgets that `verify.sh` enforces
   (`scripts/check-bundle.mjs`, `scripts/lighthouse.mjs`).
@@ -40,6 +55,8 @@ map and commands below in the same change.
 - `.claude/settings.json`: enforced permission rules and sandbox settings, shared by everyone. It
   also declares the gstack plugin (on) and the MotionSites plugin (off).
 - `scripts/verify.sh`: the single verification entry point. Stack checks get added here.
+- `scripts/medir-cena.mjs`: measures the hero scene's frame times while scrolling, in a browser with
+  a real GPU (run it on your own computer; in the cloud it falls back to SwiftShader and says so).
 - `scripts/setup-wsl.sh`: one-time WSL 2 setup (packages, sandbox check, full verification).
 - `tests/verify_test.sh`: tests for the verifier.
 - `.github/workflows/verify.yml`: CI. It runs the same script.
@@ -55,7 +72,9 @@ map and commands below in the same change.
 - `verify.sh` runs the guardrail, skill, format, lint, build and bundle-budget checks; `--full` adds
   the verifier's tests, the browser and reference-screenshot tests, and Lighthouse.
 - After an intended visual change: `npm run test:visual:update`, then review the new screenshots.
-- A production build with absolute URLs: `SITE_URL=https://... npm run build`.
+- A production build with absolute URLs: `SITE_URL=https://thiago-v-cosmo.vercel.app npm run build`.
+- Measure the 3D scene on a real GPU: `node scripts/medir-cena.mjs https://thiago-v-cosmo.vercel.app/`
+  (add `--cpu 4` for a slower processor; compare versions by passing more than one URL).
 - Requirements: bash 4.4+, git, python3, and Node.js 22+. The intended environment is WSL 2
   (Ubuntu) on Windows, or any Linux.
 - In a cloud session with a preinstalled Chromium, set `PLAYWRIGHT_CHROMIUM_PATH` to it when the
@@ -101,8 +120,8 @@ table, and `./scripts/verify.sh` fails if one is missing, so add a row whenever 
 | Scroll and timelines with GSAP | `gsap-scrolltrigger`, `gsap-timeline` | `gsap-core`, `gsap-plugins`, `gsap-utils`, `gsap-react` | `gsap-performance` |
 | 3D assets | BlendRelay MCP (Blender scenes and edits); Hugging Face MCP Spaces for image-to-3D (TRELLIS.2, Hunyuan3D) | | |
 | Images and video | Pollinations MCP or Hugging Face MCP | | |
-| React components | `composition-patterns`, `frontend-patterns` | 21st MCP (component catalog), `react-view-transitions` | `pick-ui-library` |
-| Code in this stack (Vite, TypeScript, React island) | `vite-patterns`, `typescript-patterns`, `react-patterns` | `react-best-practices`, `error-handling` | |
+| Code in this stack (Vite, plain JavaScript, three.js) | `vite-patterns`, `typescript-patterns` (its JavaScript rules apply too) | `error-handling` | |
+| React projects (not this site, which has no React) | `react-patterns`, `composition-patterns`, `frontend-patterns` | `react-best-practices`, `react-view-transitions`, `gsap-react`, 21st MCP (component catalog) | `pick-ui-library` |
 | How to write code here | `karpathy-guidelines`, `ponytail` | `codebase-design`, `domain-modeling` | `improve-codebase-architecture` |
 | Tests | `tdd` | `e2e-test-generator` (Playwright in JS), `browser-qa` (deployed preview), gstack `/qa` | |
 | Bugs | `diagnosing-bugs` | | |

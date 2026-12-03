@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chase · Thiago V. Cosmo</title>
+    <meta
+      name="description"
+      content="Chase: aplicativo Android de corrida em que as rotas criadas pelos corredores viram arenas com ranking e conquistas. Projeto Integrador IV, PUC-Campinas, 2025."
+    />
+    <link rel="canonical" href="%SITE_URL%/projetos/chase/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Thiago V. Cosmo" />
+    <meta property="og:title" content="Chase · Thiago V. Cosmo" />
+    <meta
+      property="og:description"
+      content="Chase: aplicativo Android de corrida em que as rotas criadas pelos corredores viram arenas com ranking e conquistas. Projeto Integrador IV, PUC-Campinas, 2025."
+    />
+    <meta property="og:url" content="%SITE_URL%/projetos/chase/" />
+    <meta property="og:image" content="%SITE_URL%/cena/cena-1440.webp" />
+    <meta property="og:image:width" content="1440" />
+    <meta property="og:image:height" content="900" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        "name": "Chase",
+        "description": "Chase: aplicativo Android de corrida em que as rotas criadas pelos corredores viram arenas com ranking e conquistas. Projeto Integrador IV, PUC-Campinas, 2025.",
+        "codeRepository": "https://github.com/JoaoGiatti/PI_IV_ES_TIME12",
+        "programmingLanguage": ["Kotlin", "Java"],
+        "dateCreated": "2025-09-30",
+        "dateModified": "2025-12-01",
+        "inLanguage": "pt-BR",
+        "contributor": {
+          "@type": "Person",
+          "name": "Thiago V. Cosmo",
+          "url": "%SITE_URL%/",
+          "sameAs": ["https://github.com/Thigas0", "https://www.linkedin.com/in/thiagocosmo"]
+        },
+        "sourceOrganization": [
+          {
+            "@type": "CollegeOrUniversity",
+            "name": "Pontifícia Universidade Católica de Campinas"
+          }
+        ],
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Thiago V. Cosmo",
+          "url": "%SITE_URL%/"
+        },
+        "url": "%SITE_URL%/projetos/chase/"
+      }
+    </script>
+    <link rel="stylesheet" href="/src/style.css" />
+    <!-- parcial:head -->
+  </head>
+  <body>
+    <!-- parcial:header -->
+    <div class="cena" id="cena" aria-hidden="true"></div>
+    <main id="conteudo">
+      <article class="estudo" data-projeto="chase" aria-labelledby="estudo-titulo">
+        <header class="estudo__cabecalho">
+          <h1 id="estudo-titulo">Chase</h1>
+          <p class="estudo__frase">
+            Aplicativo Android de corrida em que as rotas criadas pelos corredores viram arenas com
+            ranking e conquistas.
+          </p>
+          <p class="estudo__contexto">
+            Quadro 4 de 4 · Projeto Integrador IV · PUC-Campinas · 2025
+          </p>
+          <p class="estudo__links">
+            <a href="https://github.com/JoaoGiatti/PI_IV_ES_TIME12">Repositório no GitHub</a>
+          </p>
+        </header>
+
+        <ol class="passos passos--estudo" aria-label="Como funciona">
+          <li>O corredor cria uma rota pelo GPS.</li>
+          <li>Outros corredores competem nela e entram num ranking por segmento.</li>
+          <li>Pontuação, badges e territórios mostram o progresso.</li>
+        </ol>
+
+        <figure class="estudo__midia">
+          <div class="midia-celulares">
+            <figure>
+              <img
+                src="/assets/projetos/chase/login.webp"
+                width="412"
+                height="918"
+                alt="Tela inicial do Chase com a marca e o botão de entrar com a conta Google."
+                fetchpriority="high"
+                decoding="async"
+              />
+              <figcaption>Tela inicial: autenticação com a conta Google.</figcaption>
+            </figure>
+            <figure>
+              <img
+                src="/assets/projetos/chase/rota.webp"
+                width="412"
+                height="918"
+                alt="Tela de detalhes de uma rota no Chase, com o mapa do percurso, os recordes e o botão para competir."
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>Detalhes da rota: recordes e opção para competir.</figcaption>
+            </figure>
+            <figure>
+              <img
+                src="/assets/projetos/chase/perfil.webp"
+                width="412"
+                height="918"
+                alt="Tela de perfil do Chase com estatísticas do corredor, medalhas conquistadas e histórico de corridas."
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>Perfil: estatísticas, badges e histórico de corridas.</figcaption>
+            </figure>
+            <figure>
+              <img
+                src="/assets/projetos/chase/corrida.webp"
+                width="412"
+                height="918"
+                alt="Tela de corrida em andamento no Chase, com o mapa do GPS e as métricas da corrida."
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>Corrida: tracking por GPS e métricas em tempo real.</figcaption>
+            </figure>
+          </div>
+          <figcaption>Telas: README do projeto (<code>docs/imgs/</code>).</figcaption>
+        </figure>
+
+        <section class="estudo__parte" aria-labelledby="problema-titulo">
+          <h2 id="problema-titulo">Problema</h2>
+          <p>
+            Monotonia e falta de motivação afastam muita gente da corrida, sobretudo iniciantes e
+            corredores ocasionais.
+          </p>
+        </section>
+
+        <section class="estudo__parte" aria-labelledby="decisao-titulo">
+          <h2 id="decisao-titulo">Decisão</h2>
+          <ol class="decisoes">
+            <li>
+              <strong>Rotas viram arenas.</strong> Corredores criam rotas pelo GPS, competem nas
+              rotas dos outros e entram num ranking por segmento, com recordes pessoais.
+            </li>
+            <li>
+              <strong>Progresso que se vê.</strong> Pontuação por rota completada, badges por
+              conquista e territórios virtuais.
+            </li>
+            <li>
+              <strong>Android nativo com API própria.</strong> App em Kotlin com Jetpack Compose
+              (MVVM), API em Java com Spring Boot, MongoDB com coleções de usuários, rotas e
+              corridas, Google Maps SDK e login pelo Firebase.
+            </li>
+            <li><strong>Protótipo antes do código.</strong> As telas foram desenhadas no Figma.</li>
+          </ol>
+        </section>
+
+        <section class="estudo__parte" aria-labelledby="resultado-titulo">
+          <h2 id="resultado-titulo">Resultado</h2>
+          <ul class="numeros" data-fato="resultado">
+            <li>Apresentado à banca final em <time datetime="2025-12-02">02/12/2025</time>.</li>
+            <li>
+              <data value="3">3</data> coleções no banco: usuários com estatísticas e medalhas,
+              rotas com ranking e recorde, e o histórico de corridas.
+            </li>
+          </ul>
+        </section>
+
+        <section class="estudo__parte" aria-labelledby="stack-projeto-titulo">
+          <h2 id="stack-projeto-titulo">Stack do projeto</h2>
+          <ul class="etiquetas">
+            <li>Kotlin</li>
+            <li>Jetpack Compose</li>
+            <li>Java</li>
+            <li>Spring Boot</li>
+            <li>MongoDB</li>
+            <li>Google Maps SDK</li>
+            <li>Firebase Auth</li>
+            <li>Figma</li>
+          </ul>
+        </section>
+
+        <nav class="estudo__nav" aria-label="Quadros">
+          <a href="/#projetos">Todos os quadros</a>
+          <a href="/projetos/glaux/" rel="next">Recomeçar: Glaux</a>
+        </nav>
+      </article>
+    </main>
+    <!-- parcial:painel -->
+    <!-- parcial:footer -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
