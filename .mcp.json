@@ -42,6 +42,17 @@
     "vercel": {
       "type": "http",
       "url": "https://mcp.vercel.com"
+    },
+    "blendrelay": {
+      "command": "uvx",
+      "args": ["blendrelay-mcp@0.7.9", "mcp"]
+    },
+    "21st": {
+      "type": "http",
+      "url": "https://21st.dev/api/mcp",
+      "headers": {
+        "x-api-key": "${TWENTYFIRST_API_KEY:-}"
+      }
     }
   }
 }

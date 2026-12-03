@@ -17,7 +17,12 @@ everywhere else. Where the two meet, read them this way:
   entrances, reveals or other scroll effects on top of it.
 - The far layer may be a shader or photographic gradient (it is atmosphere, not decoration). Gradient
   text, gradient buttons and gradient cards stay banned.
-- No glass. The header is solid, not a blurred pill.
+- Glass only where it earns its place. A surface that sits over the scene (the header, a card, a
+  sheet) may be liquid glass when the design calls for it: the scene behind it is part of the
+  composition and the glass shows it. Build it with the `liquid-glass` skill, keep text at WCAG AA
+  over the busiest part of the scene, and fall back to the solid surface where the browser cannot
+  render it or the visitor asks for reduced transparency. Glass as decoration, glass cards in a grid,
+  or glass over a flat background stays out. The starter header is solid.
 - The subject is real: a model, a cut-out photograph or a still render. Never a CSS circle or a
   radial-gradient shape standing in for it.
 
@@ -43,9 +48,10 @@ override these rules unless the user names them for this task.
    side. No second fill light. Lift the shadow side with a low emissive tone (`REBATIDA`), not another
    lamp.
 4. **The header hugs and stays clear.** A compact bar sized to its content (`width: fit-content`),
-   centred or on one side, never a full-width slab over the subject. Solid background
-   (`--header-bg`, no blur), a hairline border, a visible focus ring, and it tightens a little once
-   the page scrolls (`.site-header--rolado`).
+   centred or on one side, never a full-width slab over the subject. Solid background by default
+   (`--header-bg`), or liquid glass when the design calls for it (see Precedence), with a hairline
+   border, a visible focus ring, and it tightens a little once the page scrolls
+   (`.site-header--rolado`).
 5. **One continuous depth motion, on every scroll.** Every scroll step moves the scene: layers drift at
    different speeds (close fastest, far slowest), the camera dollies, the subject turns. It is tied to
    scroll position, never a timer, and it is the page's single authored motion.
@@ -117,7 +123,7 @@ On this site, read the first three items through the exceptions above.
 - [ ] One real subject, recognisable in a 390px screenshot.
 - [ ] Far, mid and close layers present and moving at different speeds.
 - [ ] Highlights and shadows agree with one light direction in every layer.
-- [ ] Header hugs its content, is solid, passes contrast, tightens on scroll.
+- [ ] Header hugs its content, passes contrast (solid, or glass with a solid fallback), tightens on scroll.
 - [ ] Scrolling 100px visibly changes the scene, and nothing else animates on scroll.
 - [ ] The still in `public/cena/` matches the current scene.
 - [ ] `./scripts/verify.sh --full` passes (tests, bundle budget, Lighthouse, reference screenshots).

@@ -134,10 +134,15 @@ check_diff_whitespace() {
 }
 
 check_skills() {
-  python3 -I - "$root/.claude/skills" <<'PY'
+  python3 -I - "$root/.claude/skills" "$root/CLAUDE.md" <<'PY'
 import os, re, sys
 
-skills = sys.argv[1]
+skills, claude_md = sys.argv[1], sys.argv[2]
+try:
+    with open(claude_md, encoding="utf-8") as f:
+        routing = f.read()
+except OSError:
+    routing = None
 try:
     with open(os.path.join(skills, "SOURCES.md"), encoding="utf-8") as f:
         sources = f.read()
@@ -169,6 +174,9 @@ for folder in sorted(os.listdir(skills)):
     seen[name] = folder
     if sources and not re.search(rf"(?<![\w-]){re.escape(folder)}(?![\w-])", sources):
         print(f"{folder}: not listed in SOURCES.md (record its source and license)")
+    manual = re.search(r"^disable-model-invocation:\s*true\s*$", fm, re.M)
+    if routing is not None and not manual and f"`{folder}`" not in routing and f"`{name}`" not in routing:
+        print(f"{folder}: automatic skill missing from CLAUDE.md (add it to 'Which skill for what')")
 PY
 }
 
@@ -196,7 +204,7 @@ if [ "$in_repo" -eq 1 ]; then
   check 'No whitespace errors or conflict markers in uncommitted changes' check_diff_whitespace
 fi
 if [ -d "$root/.claude/skills" ]; then
-  check 'Skills: unique names, a description, and a source in SOURCES.md' check_skills
+  check 'Skills: unique names, a description, a source in SOURCES.md, a route in CLAUDE.md' check_skills
 fi
 
 # Site checks (Node). They run only where a package.json exists, so the verifier's own fixtures skip them.

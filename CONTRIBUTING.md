@@ -42,6 +42,20 @@ On Windows, work inside WSL 2.
 - **CLI (alternative):** install Claude Code inside WSL with
   `curl -fsSL https://claude.ai/install.sh | bash`, then run `claude` from `~/sandbox`.
 
+### Optional tools, set up once per machine
+
+| Tool | What it needs | How |
+| :- | :- | :- |
+| gstack (QA, review, ship, destructive-command guard) | The CLI (`claude` in WSL) or a cloud session: WSL sessions in the desktop app do not load plugins yet. Git and [Bun](https://bun.sh/) 1.4.2+ | `.claude/settings.json` declares the plugin; accept the install prompt, then run `/gstack:gstack-setup`. It installs into `~/.claude/skills/gstack` |
+| MotionSites (cinematic landing pages) | Same as gstack | Declared but off. Turn it on with `/plugin` when you want it |
+| BlendRelay (Blender MCP) | Blender 4.5+ open with the BlendRelay add-on connected, and `uv` | `uvx blendrelay-mcp@0.7.9 setup`, then enable the add-on in Blender |
+| 21st MCP (React component catalog) | A free key from [21st.dev/mcp](https://21st.dev/mcp) (search is free; code retrieval and generation use monthly credits) | `export TWENTYFIRST_API_KEY=...` in `~/.bashrc` |
+| Pollinations MCP (images, video) | A key from [enter.pollinations.ai](https://enter.pollinations.ai/keys) | `export POLLINATIONS_API_KEY=...` in `~/.bashrc` |
+
+Hugging Face, Supabase, Stripe, Vercel and Figma sign in with OAuth the first time a tool is used.
+Image-to-3D (TRELLIS.2, Hunyuan3D) runs on free Hugging Face Spaces through the Hugging Face MCP, so
+no local GPU is needed.
+
 The first session shows the workspace trust dialog, listing the two allow rules this repository
 grants. Review them before accepting. Deny and ask rules apply even before you accept.
 

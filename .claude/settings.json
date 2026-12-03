@@ -115,5 +115,23 @@
         ]
       }
     ]
+  },
+  "extraKnownMarketplaces": {
+    "gstack": {
+      "source": {
+        "source": "github",
+        "repo": "garrytan/gstack"
+      }
+    },
+    "motionsites": {
+      "source": {
+        "source": "github",
+        "repo": "Motionsites-AI/claude-skill"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "gstack@gstack": true,
+    "motionsites-web-builder@motionsites": false
   }
 }
