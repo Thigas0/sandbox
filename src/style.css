@@ -955,10 +955,20 @@ summary:focus-visible,
   translate: calc((1 - var(--e, 1)) * 40%) calc((var(--r, 0) - 0.5) * -8%);
 }
 
+/* A cortina corta o par, mas nunca as palavras: o texto de quem sai some no começo da troca e o de quem
+   entra só aparece depois do meio, então dois nomes nunca dividem a tela. */
 .vitrine--viva .letra {
-  --l: clamp(0, calc((var(--e, 1) - 0.25) * 22 - var(--n) * 0.55), 1);
+  --l: clamp(
+    0,
+    min(calc((var(--e, 1) - 0.45) * 22 - var(--n) * 0.4), calc(1 - var(--s, 0) * 2.5)),
+    1
+  );
   opacity: var(--l);
   translate: 0 calc((1 - var(--l)) * 0.45em);
+}
+
+.vitrine--viva :is(.par__segmento, .par__tipo) {
+  opacity: clamp(0, min(calc((var(--e, 1) - 0.5) * 2.5), calc(1 - var(--s, 0) * 2.5)), 1);
 }
 
 /* Na tela estreita, o par fica pela altura: notebook, celular por cima e a legenda abaixo. */
