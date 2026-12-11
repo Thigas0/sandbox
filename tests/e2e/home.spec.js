@@ -88,14 +88,23 @@ test('o scroll avança o progresso e compacta o header', async ({ page }) => {
   await expect.poll(hero).toBeGreaterThan(antes);
 });
 
-test('o header é sólido, sem desfoque, e abraça o conteúdo', async ({ page }) => {
+// O cabeçalho é de vidro por pedido do cliente (exceção à regra do header sólido, registrada no
+// DESIGN.md): pílula que abraça o conteúdo, com desfoque por trás e só três links no computador.
+test('o header é uma pílula de vidro que abraça o conteúdo', async ({ page }, testInfo) => {
   await page.goto('/');
   const estilo = await page.locator('.site-header__barra').evaluate((el) => {
     const s = getComputedStyle(el);
-    return { blur: s.backdropFilter, largura: el.getBoundingClientRect().width };
+    return { vidro: s.backdropFilter, largura: el.getBoundingClientRect().width };
   });
-  expect(estilo.blur === 'none' || estilo.blur === '').toBe(true);
+  expect(estilo.vidro).toContain('blur');
   expect(estilo.largura).toBeLessThan(page.viewportSize().width);
+  if (testInfo.project.name === 'desktop') {
+    await expect(page.locator('.site-header__links a')).toHaveText([
+      'Trabalhos',
+      'Serviços',
+      'Dúvidas',
+    ]);
+  }
 });
 
 test('a base de SEO está no build: robots.txt, Open Graph e JSON-LD', async ({ page, request }) => {
@@ -117,8 +126,8 @@ test('a base de SEO está no build: robots.txt, Open Graph e JSON-LD', async ({ 
 });
 
 // O axe não mede texto sobre imagem. Este teste lê os pixels da imagem estática atrás do título (com
-// o mesmo enquadramento de object-fit: cover) e exige contraste de texto grande (3:1, WCAG AA) no
-// pior ponto.
+// o mesmo enquadramento de object-fit: cover), compõe a transparência dela sobre o fundo da página e
+// exige contraste de texto grande (3:1, WCAG AA) no pior ponto.
 test('o título do hero tem contraste sobre a imagem da cena', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
@@ -146,13 +155,18 @@ test('o título do hero tem contraste sobre a imagem da cena', async ({ page }) 
     const luminancia = ([r, g, b]) => 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b);
     const cor = getComputedStyle(titulo).color.match(/\d+/g).slice(0, 3).map(Number);
     const lTexto = luminancia(cor);
+    const base = getComputedStyle(document.documentElement)
+      .backgroundColor.match(/\d+/g)
+      .slice(0, 3)
+      .map(Number);
     let menor = Infinity;
     for (let y = alvo.top + 2; y < alvo.bottom - 2; y += 6) {
       for (let x = alvo.left + 2; x < alvo.right - 2; x += 6) {
         const px = Math.floor((x - caixa.left + sobraX) / escala);
         const py = Math.floor((y - caixa.top + sobraY) / escala);
         const fundo = ctx.getImageData(px, py, 1, 1).data;
-        const lFundo = luminancia([fundo[0], fundo[1], fundo[2]]);
+        const a = fundo[3] / 255;
+        const lFundo = luminancia([0, 1, 2].map((i) => fundo[i] * a + base[i] * (1 - a)));
         const razao = (Math.max(lTexto, lFundo) + 0.05) / (Math.min(lTexto, lFundo) + 0.05);
         menor = Math.min(menor, razao);
       }

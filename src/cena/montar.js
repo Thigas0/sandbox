@@ -1,111 +1,119 @@
 import {
   AdditiveBlending,
-  Color,
   DirectionalLight,
+  ExtrudeGeometry,
   Group,
   MathUtils,
   Mesh,
   MeshBasicMaterial,
   MeshStandardMaterial,
-  PCFShadowMap,
   PerspectiveCamera,
   PlaneGeometry,
   SRGBColorSpace,
   Scene,
   ShaderMaterial,
-  ShadowMaterial,
+  Shape,
+  ShapeGeometry,
   TextureLoader,
-  TorusGeometry,
   Vector3,
   WebGLRenderer,
 } from 'three';
-import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { progresso } from './progresso.js';
+import { CELULAR } from './celular.js';
 
-// O fundo da home, nas regras da skill depth-scene. O assunto é real: um celular com o site de um
+// A cena do hero, nas regras da skill depth-scene. O assunto é real: um celular com o site de um
 // cliente da GlassDoc na tela (a captura alta da Barbearia do Campus, que rola enquanto o hero sai).
-// Atrás dele, três camadas (longe, meio, perto), uma única luz e um movimento contínuo ligado ao
-// scroll. O canvas fica fixo atrás da página inteira: depois do hero, o celular voa até o lugar do
-// primeiro celular da vitrine e entrega a vez a ele; os anéis e os cubos continuam à deriva, e o
-// degradê muda devagar. Com mouse, o celular inclina para o ponteiro e os cubos fogem dele, em molas.
-// Desenha só quando o scroll, o tamanho da tela ou uma mola mudam.
+// As camadas de longe e do meio são as linhas de relevo da página (.relevo, em CSS); a de perto, as
+// etiquetas de vidro. Uma única luz, em cima à direita. O canvas é transparente e só desenha no hero e
+// no voo do celular até o primeiro celular da vitrine; depois da entrega ele some e para de desenhar.
+// Com mouse, o celular inclina para o ponteiro, numa mola. Desenha só quando o scroll, o tamanho da
+// tela ou a mola mudam.
 
-// A única luz, em cima à direita. O fundo é mais claro do mesmo lado.
 const LUZ = [4, 5, 6];
-// Sem segunda luz: o lado da sombra recebe só um tom baixo, como luz rebatida.
-const REBATIDA = new Color('#0d1226');
 const TELA = '/assets/assunto/tela-longa.webp';
-// A captura tem 600 x 4000 e a tela do celular mostra 1217 px dela de cada vez.
-const JANELA = 1217 / 4000;
-const ALTURA_CELULAR = 3.0;
+// A captura tem 600 x 4000; a tela do celular mostra a proporção do celular HTML (600 x 1218).
+const JANELA = 1218 / 4000;
 
 const limitar = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const suave = (t) => t * t * (3 - 2 * t);
 
-function fundo() {
-  // Longe: um degradê azul-noite, mais claro do lado da luz. Ao longo da página o ponto claro desce
-  // para a esquerda e o tom puxa um pouco para o índigo.
-  const material = new ShaderMaterial({
-    depthWrite: false,
-    uniforms: {
-      claro: { value: new Color('#2f4475') },
-      indigo: { value: new Color('#33306a') },
-      escuro: { value: new Color('#05070f') },
-      pagina: { value: 0 },
-    },
-    vertexShader: `varying vec2 vUv;
-      void main() { vUv = uv; gl_Position = vec4(position.xy, 0.999, 1.0); }`,
-    fragmentShader: `uniform vec3 claro; uniform vec3 indigo; uniform vec3 escuro; uniform float pagina;
-      varying vec2 vUv;
-      void main() {
-        vec2 centro = mix(vec2(0.9, 0.95), vec2(0.15, 0.25), smoothstep(0.0, 1.0, pagina));
-        float t = smoothstep(0.0, 1.25, distance(vUv, centro));
-        vec3 tom = mix(claro, indigo, sin(pagina * 3.14159) * 0.6);
-        gl_FragColor = vec4(mix(tom, escuro, t), 1.0);
-      }`,
-  });
-  const malha = new Mesh(new PlaneGeometry(2, 2), material);
-  malha.frustumCulled = false;
-  malha.renderOrder = -1;
-  return malha;
+function retanguloArredondado(largura, altura, raio) {
+  const x = -largura / 2;
+  const y = -altura / 2;
+  const forma = new Shape();
+  forma.moveTo(x + raio, y);
+  forma.lineTo(x + largura - raio, y);
+  forma.quadraticCurveTo(x + largura, y, x + largura, y + raio);
+  forma.lineTo(x + largura, y + altura - raio);
+  forma.quadraticCurveTo(x + largura, y + altura, x + largura - raio, y + altura);
+  forma.lineTo(x + raio, y + altura);
+  forma.quadraticCurveTo(x, y + altura, x, y + altura - raio);
+  forma.lineTo(x, y + raio);
+  forma.quadraticCurveTo(x, y, x + raio, y);
+  return forma;
 }
 
-function material(cor, aspereza, metal = 0) {
-  return new MeshStandardMaterial({
-    color: cor,
-    roughness: aspereza,
-    metalness: metal,
-    emissive: REBATIDA,
-    emissiveIntensity: 0.6,
-  });
+// Um retângulo arredondado com UV de 0 a 1, para a captura ocupar a tela inteira.
+function geometriaTela(largura, altura, raio) {
+  const geometria = new ShapeGeometry(retanguloArredondado(largura, altura, raio), 12);
+  const pos = geometria.attributes.position;
+  const uv = geometria.attributes.uv;
+  for (let i = 0; i < pos.count; i++) {
+    uv.setXY(i, pos.getX(i) / largura + 0.5, pos.getY(i) / altura + 0.5);
+  }
+  return geometria;
 }
 
-// Um plano que só soma luz: o halo dourado atrás do celular e o reflexo que corre pelo vidro da tela.
-function brilho(largura, altura, fragmento, uniforms = {}) {
+const VERTICE = `varying vec2 vUv;
+  void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+
+// Um plano de brilho ou de sombra, com alfa pré-multiplicado (o canvas é transparente).
+function plano(largura, altura, fragmento, uniforms = {}) {
   return new Mesh(
     new PlaneGeometry(largura, altura),
     new ShaderMaterial({
       transparent: true,
       depthWrite: false,
-      blending: AdditiveBlending,
+      premultipliedAlpha: true,
       uniforms,
-      vertexShader: `varying vec2 vUv;
-        void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+      vertexShader: VERTICE,
       fragmentShader: fragmento,
     }),
   );
 }
 
+// O celular, nas medidas do celular HTML (src/cena/celular.js), para a troca no fim do voo não se notar.
 function celular(aoCarregar) {
+  const { largura, altura, raio, borda, raioTela, espessura } = CELULAR;
   const grupo = new Group();
   const corpo = new Mesh(
-    new RoundedBoxGeometry(1.5, ALTURA_CELULAR, 0.16, 6, 0.2),
-    material('#1c2033', 0.3, 0.65),
+    new ExtrudeGeometry(retanguloArredondado(largura, altura, raio), {
+      depth: espessura,
+      bevelEnabled: true,
+      bevelThickness: 0.025,
+      bevelSize: 0.025,
+      bevelSegments: 3,
+      curveSegments: 16,
+    }),
+    new MeshStandardMaterial({ color: '#1c2033', roughness: 0.32, metalness: 0.7 }),
   );
-  corpo.castShadow = true;
-  // A tela emite a própria luz: material sem iluminação, com a captura do site.
-  const tela = new Mesh(new PlaneGeometry(1.36, 2.76), new MeshBasicMaterial({ color: '#0b0f1f' }));
-  tela.position.z = 0.0815;
+  corpo.position.z = -espessura;
+  const larguraTela = largura - borda * 2;
+  const alturaTela = altura - borda * 2;
+  const tela = new Mesh(
+    geometriaTela(larguraTela, alturaTela, raioTela),
+    new MeshBasicMaterial({ color: '#0b0f1f' }),
+  );
+  tela.position.z = 0.03;
+  // A ilha no topo da tela, igual à do celular HTML.
+  const ilha = new Mesh(
+    new ShapeGeometry(
+      retanguloArredondado(larguraTela * 0.3, alturaTela * 0.032, alturaTela * 0.016),
+      8,
+    ),
+    new MeshBasicMaterial({ color: '#05070f' }),
+  );
+  ilha.position.set(0, alturaTela / 2 - alturaTela * 0.032, 0.032);
   let textura = null;
   new TextureLoader().load(
     TELA,
@@ -122,40 +130,60 @@ function celular(aoCarregar) {
     undefined,
     aoCarregar,
   );
-  const halo = brilho(
+  // O halo dourado atrás do celular, do lado da luz.
+  const halo = plano(
     4.6,
     5.6,
     `varying vec2 vUv;
       void main() {
-        float d = distance(vUv, vec2(0.55, 0.55));
-        float a = smoothstep(0.5, 0.0, d) * 0.32;
+        float a = smoothstep(0.5, 0.0, distance(vUv, vec2(0.55, 0.55))) * 0.26;
         gl_FragColor = vec4(vec3(0.77, 0.64, 0.35) * a, a);
       }`,
   );
-  halo.position.set(0.15, 0.1, -0.35);
-  const reflexo = brilho(
-    1.36,
-    2.76,
-    `uniform float faixa; varying vec2 vUv;
+  halo.position.set(0.15, 0.1, -0.5);
+  // A sombra de contato, do lado oposto à luz: um degradê, sem mapa de sombra.
+  const sombra = plano(
+    3.2,
+    4.4,
+    `uniform float forca; varying vec2 vUv;
       void main() {
-        float x = vUv.x + vUv.y * 0.45 - faixa;
-        float a = smoothstep(0.16, 0.0, abs(x)) * 0.14 + smoothstep(0.5, 0.0, abs(x)) * 0.03;
-        gl_FragColor = vec4(vec3(a), a);
+        vec2 d = (vUv - vec2(0.5)) * vec2(1.0, 0.8);
+        float a = smoothstep(0.5, 0.05, length(d)) * 0.55 * forca;
+        gl_FragColor = vec4(0.0, 0.0, 0.0, a);
       }`,
-    { faixa: { value: 0 } },
+    { forca: { value: 1 } },
   );
-  reflexo.position.z = 0.083;
-  grupo.add(halo, corpo, tela, reflexo);
+  sombra.position.set(-0.35, -0.4, -0.45);
+  // O reflexo que corre pelo vidro da tela conforme o celular gira.
+  const reflexo = new Mesh(
+    geometriaTela(larguraTela, alturaTela, raioTela),
+    new ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      blending: AdditiveBlending,
+      uniforms: { faixa: { value: 0 } },
+      vertexShader: VERTICE,
+      fragmentShader: `uniform float faixa; varying vec2 vUv;
+        void main() {
+          float x = vUv.x + vUv.y * 0.45 - faixa;
+          float a = smoothstep(0.16, 0.0, abs(x)) * 0.14 + smoothstep(0.5, 0.0, abs(x)) * 0.03;
+          gl_FragColor = vec4(vec3(a), a);
+        }`,
+    }),
+  );
+  reflexo.position.z = 0.034;
+  grupo.add(sombra, halo, corpo, tela, ilha, reflexo);
   return {
     grupo,
     reflexo,
+    sombra,
     rolar(t) {
       if (textura) textura.offset.y = (1 - JANELA) * (1 - t);
     },
   };
 }
 
-// Mola simples: posição e velocidade que perseguem um alvo. `parada` quando quase não anda mais.
+// Mola simples: posição e velocidade que perseguem um alvo. `passo` diz se ela ainda anda.
 function mola(rigidez = 120, amortecimento = 14) {
   return {
     x: 0,
@@ -170,35 +198,18 @@ function mola(rigidez = 120, amortecimento = 14) {
 }
 
 export function montarCena(host) {
-  const renderer = new WebGLRenderer({ antialias: true, alpha: false });
-  const dprHero = Math.min(window.devicePixelRatio || 1, 1.75);
-  renderer.setPixelRatio(dprHero);
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = PCFShadowMap;
+  const renderer = new WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setClearColor(0x000000, 0);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.domElement.className = 'cena__canvas';
   host.append(renderer.domElement);
   host.classList.add('cena--3d');
 
   const cena = new Scene();
   const camera = new PerspectiveCamera(35, 1, 0.1, 100);
-
-  const luz = new DirectionalLight('#f4f1ff', 3);
+  const luz = new DirectionalLight('#f4f1ff', 3.2);
   luz.position.set(...LUZ);
-  luz.castShadow = true;
-  luz.shadow.mapSize.set(1024, 1024);
-  Object.assign(luz.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8 });
-  const longe = fundo();
-  cena.add(luz, longe);
-
-  // Meio: um painel que recebe a sombra do celular e dois anéis atrás dele, nas cores da marca.
-  const meio = new Group();
-  meio.position.z = -2.5;
-  const chao = new Mesh(new PlaneGeometry(30, 30), new ShadowMaterial({ opacity: 0.35 }));
-  chao.receiveShadow = true;
-  const anel1 = new Mesh(new TorusGeometry(1.5, 0.06, 24, 128), material('#7b9eb8', 0.45, 0.3));
-  const anel2 = new Mesh(new TorusGeometry(0.75, 0.05, 24, 96), material('#c4a35a', 0.35, 0.5));
-  for (const anel of [anel1, anel2]) anel.castShadow = anel.receiveShadow = true;
-  meio.add(chao, anel1, anel2);
+  cena.add(luz);
 
   let pronta = false;
   let pedido = 0;
@@ -210,33 +221,14 @@ export function montarCena(host) {
     pronta = true;
     agendar();
   });
+  cena.add(assunto.grupo);
 
-  // Perto: duas peças à frente, que passam pela câmera mais rápido e fogem do ponteiro.
-  const perto = new Group();
-  perto.position.z = 3;
-  const pecas = [
-    { lado: 0.22, cor: '#c4a35a', larga: [-1.7, 1.75], estreita: [-0.6, 1.05] },
-    { lado: 0.3, cor: '#8a9dbf', larga: [2.7, -1.55], estreita: [0.6, 0.5] },
-  ].map((peca) => {
-    const malha = new Mesh(
-      new RoundedBoxGeometry(peca.lado, peca.lado, peca.lado, 4, peca.lado * 0.25),
-      material(peca.cor, 0.3, 0.4),
-    );
-    malha.castShadow = true;
-    perto.add(malha);
-    return { ...peca, malha, fogeX: mola(90, 11), fogeY: mola(90, 11) };
-  });
-  cena.add(meio, assunto.grupo, perto);
-
-  // O ponteiro (de -1 a 1 nos dois eixos), escrito por src/movimento.js; só existe com mouse e sem
-  // pedido de menos movimento.
   const inclinaX = mola();
   const inclinaY = mola();
   const raiz = document.documentElement;
-  const projetado = new Vector3();
   const alvoMundo = new Vector3();
 
-  // Onde, no plano do celular (z = 0), cai um ponto da tela, e quanto mede ali uma altura em pixels.
+  // Onde, no plano do celular (z = 0), cai um ponto da tela.
   function noPlano(x, y, largura, altura) {
     alvoMundo.set((x / largura) * 2 - 1, -(y / altura) * 2 + 1, 0.5).unproject(camera);
     alvoMundo.sub(camera.position).normalize();
@@ -251,9 +243,7 @@ export function montarCena(host) {
     const largura = window.innerWidth;
     const altura = window.innerHeight;
     const p = progresso.hero;
-    // Depois do hero o fundo é só degradê e peças suaves: resolução 1x basta.
-    const dpr = p >= 1 ? 1 : dprHero;
-    if (renderer.getPixelRatio() !== dpr) renderer.setPixelRatio(dpr);
+    const dpr = renderer.getPixelRatio();
     if (
       renderer.domElement.width !== Math.round(largura * dpr) ||
       renderer.domElement.height !== Math.round(altura * dpr)
@@ -264,10 +254,9 @@ export function montarCena(host) {
     }
 
     // Na tela larga o celular fica à direita, longe do título; na estreita (retrato), em cima dele e
-    // menor. A meia largura visível no plano do celular sai do campo de visão.
+    // menor.
     const larga = camera.aspect > 1;
     const meiaLargura = Math.tan((camera.fov * Math.PI) / 360) * 8 * camera.aspect;
-    // Entre 1:1 e 16:10 o celular encolhe um pouco, para não encostar no título.
     const escalaLarga = 1.22 * Math.min(1, camera.aspect / 1.6);
     const base = larga
       ? {
@@ -277,12 +266,10 @@ export function montarCena(host) {
         }
       : { x: 0, y: 1.3, escala: 0.62 };
 
-    // A câmera recua e desce durante o hero e para no fim dele.
     camera.position.set(p * 0.6, -p * 0.4, 8 + p * 2);
     camera.lookAt(0, 0, 0);
     camera.updateMatrixWorld();
 
-    // O celular: de 3/4 para de frente, e mais perto, enquanto a tela rola o site.
     const hero = {
       x: base.x,
       y: base.y - p * 0.6,
@@ -291,9 +278,9 @@ export function montarCena(host) {
       ry: -0.42 + p * 0.42,
     };
     // A passagem: o celular voa até o primeiro celular da vitrine (data-alvo-celular). t vai de 0, com
-    // o alvo a 1,4 tela de distância do lugar onde ele prende, a 1, quando ele chega.
-    // Na tela em pé não há lado livre para o voo (ele passaria por trás do texto da vitrine): lá o
-    // celular sobe com a página e o celular HTML da vitrine aparece sozinho.
+    // o alvo a 1,4 tela de distância do lugar onde ele prende, a 1, quando ele chega. O notebook desse
+    // cliente só entra depois da entrega (src/style.css, .cena-entregue), então o celular nunca passa
+    // por trás dele. Na tela em pé não há voo: o celular sobe com a página e sai pelo topo.
     let t = 0;
     let destino = null;
     const alvo = larga ? progresso.alvo : null;
@@ -317,7 +304,7 @@ export function montarCena(host) {
         destino = {
           x: centro.x,
           y: centro.y,
-          escala: ((caixa.height / altura) * visivel) / ALTURA_CELULAR,
+          escala: ((caixa.height / altura) * visivel) / CELULAR.altura,
         };
       }
     }
@@ -331,66 +318,26 @@ export function montarCena(host) {
           ry: MathUtils.lerp(hero.ry, 0, k),
         }
       : hero;
-    const entregue = t >= 0.999;
+    const entregue = larga ? t >= 0.999 : window.scrollY > altura * 1.2;
     raiz.classList.toggle('cena-entregue', entregue || !larga);
-    assunto.grupo.visible = !entregue;
-    // A sombra só faz sentido com o celular no hero: some durante o voo. Fora do hero o painel andaria
-    // para fora do alcance da sombra e a borda dele apareceria como um retângulo mais claro.
-    const saiu = larga ? k : limitar(window.scrollY / altura);
-    chao.material.opacity = 0.35 * (1 - saiu);
-    chao.visible = saiu < 1;
-    renderer.shadowMap.enabled = saiu < 1;
+    // Depois da entrega o canvas some e para de desenhar; volta quando a página sobe de novo.
+    host.classList.toggle('cena--parada', entregue);
+    if (entregue) {
+      ultimo = 0;
+      return;
+    }
 
-    // Molas do ponteiro: o celular inclina até ~8° na direção do cursor, menos durante o voo.
     const ponteiro = progresso.ponteiro;
     inclinaX.alvo = ponteiro ? -ponteiro.y * 0.14 * (1 - k) : 0;
     inclinaY.alvo = ponteiro ? ponteiro.x * 0.14 * (1 - k) : 0;
-    let andando = inclinaX.passo(dt) | inclinaY.passo(dt);
+    const andando = inclinaX.passo(dt) | inclinaY.passo(dt);
 
     assunto.grupo.scale.setScalar(pose.escala);
     assunto.grupo.position.set(pose.x, pose.y, 0);
     assunto.grupo.rotation.set(pose.rx + inclinaX.x, pose.ry + inclinaY.x, 0.04 * (1 - k));
     assunto.rolar(limitar(p * 0.75) * (1 - k));
     assunto.reflexo.material.uniforms.faixa.value = 0.15 + p * 0.9 + inclinaY.x * 1.5;
-
-    // Meio: anda devagar com a página inteira; o anel grande gira, o pequeno sobe.
-    const pg = progresso.pagina;
-    meio.scale.setScalar(larga ? escalaLarga : 0.62);
-    meio.position.set(
-      larga ? base.x - 0.3 - pg * 5 : -pg * 1.5,
-      (larga ? 0 : 1.1) + p * 0.6 + pg * 1.5,
-      -2.5,
-    );
-    anel1.position.set(0.6, 0.7, 0.3);
-    anel1.rotation.set(0.35 + pg * 1.2, 0.5 + pg * 2.2, pg * 0.8);
-    anel2.position.set(...(larga ? [-1.4, -1.3 + pg * 4, 0.5] : [1.6, 2.2 - pg * 3, 0.5]));
-    anel2.rotation.set(-0.4 + pg * 2, -0.3, 0.2 + pg * 1.4);
-    longe.material.uniforms.pagina.value = pg;
-
-    // Perto: as peças sobem mais rápido que tudo e ficam nas bordas depois do hero. Cada uma foge do
-    // ponteiro quando ele chega a ~180 px dela e volta no lugar.
-    perto.scale.setScalar(larga ? 1 : 0.6);
-    perto.position.y = p * 2.4 + pg * 3;
-    for (const peca of pecas) {
-      const [x, y] = larga ? peca.larga : peca.estreita;
-      peca.malha.position.set(x + peca.fogeX.x, y + peca.fogeY.x, 0);
-      peca.malha.rotation.set(0.5 + pg * 3, 0.6 + pg * 4, 0.2 + p);
-      peca.fogeX.alvo = 0;
-      peca.fogeY.alvo = 0;
-      if (ponteiro) {
-        peca.malha.updateMatrixWorld();
-        projetado.setFromMatrixPosition(peca.malha.matrixWorld).project(camera);
-        const dx = ((projetado.x - ponteiro.x) * largura) / 2;
-        const dy = ((projetado.y - ponteiro.y) * altura) / 2;
-        const d = Math.hypot(dx, dy);
-        if (d < 180 && d > 0.001) {
-          const forca = (1 - d / 180) * 0.55;
-          peca.fogeX.alvo = (dx / d) * forca;
-          peca.fogeY.alvo = (dy / d) * forca;
-        }
-      }
-      andando |= peca.fogeX.passo(dt) | peca.fogeY.passo(dt);
-    }
+    assunto.sombra.material.uniforms.forca.value = 1 - k;
 
     renderer.render(cena, camera);
     if (pronta && !host.classList.contains('cena--pronta')) {

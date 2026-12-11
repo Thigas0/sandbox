@@ -73,12 +73,13 @@ body {
   caret-color: var(--ouro-claro);
 }
 
-/* O fundo de todas as páginas, sem JavaScript e com menos movimento: o mesmo degradê da cena, fixo. */
+/* O fundo de todas as páginas: o degradê azul-noite, fixo, mais claro do lado da luz (em cima à
+   direita). Por cima dele, as linhas de relevo (.relevo) e, só no hero, a cena 3D. */
 body::before {
   content: '';
   position: fixed;
   inset: 0;
-  z-index: -2;
+  z-index: -3;
   background:
     radial-gradient(70rem 50rem at 92% -6%, rgb(47 68 117 / 0.85), transparent 62%),
     radial-gradient(50rem 40rem at -10% 110%, rgb(31 42 82 / 0.7), transparent 60%), var(--bg);
@@ -93,6 +94,51 @@ body::after {
   pointer-events: none;
   opacity: 0.03;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+/* As linhas de relevo, em duas camadas (longe e meio): curvas de nível desenhadas uma vez por
+   scripts/gerar-relevo.mjs. Elas só andam com transform, ligadas ao scroll da página pelo próprio CSS
+   (fora da thread principal); a de longe anda menos que a do meio, o que dá a profundidade. Sem suporte a
+   animation-timeline, ou com menos movimento, ficam paradas. */
+.relevo {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.relevo__camada {
+  position: absolute;
+  inset: 0 -6% auto;
+  height: calc(100% + var(--curso));
+  background: center / cover no-repeat;
+  will-change: transform;
+}
+
+.relevo__camada--longe {
+  --curso: 16vh;
+  background-image: url('/fundo/relevo-longe.svg');
+}
+
+.relevo__camada--meio {
+  --curso: 48vh;
+  background-image: url('/fundo/relevo-meio.svg');
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .relevo__camada {
+      animation: relevo-sobe linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+@keyframes relevo-sobe {
+  to {
+    transform: translate3d(0, calc(var(--curso) * -1), 0);
+  }
 }
 
 h1,
@@ -294,34 +340,37 @@ summary:focus-visible,
 }
 
 .site-header__barra {
+  /* Uma pílula de vidro que flutua sobre as linhas (liquid-glass-optics: refração com dispersão e borda
+     que acende do lado da luz). O preenchimento azul-noite mantém o texto creme em AA sobre qualquer
+     trecho do fundo. Exceção pedida à regra da depth-scene de cabeçalho sólido. */
   pointer-events: auto;
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  gap: 1.75rem;
   width: fit-content;
   max-width: 100%;
-  padding: 0.45rem 0.6rem 0.45rem 1.1rem;
-  border: 1px solid var(--linha);
-  border-radius: 999px;
-  background: var(--barra);
-  transition:
-    padding 200ms ease-out,
-    box-shadow 200ms ease-out;
+  padding: 0.4rem 0.4rem 0.4rem 1.35rem;
+  --lg-fill: rgb(8 11 24 / 0.42);
+  --lg-blur: 1.5px;
+  --lg-forca: 1.2;
 }
 
+/* Com a página rolada, o vidro passa por cima de títulos e fotos: mais tom e mais desfoque, para os
+   links continuarem legíveis (a refração da borda continua). */
 .site-header--rolado .site-header__barra {
-  padding-block: 0.3rem;
-  box-shadow: 0 8px 28px rgb(0 0 0 / 0.45);
+  --lg-fill: rgb(8 11 24 / 0.72);
+  --lg-blur: 5px;
 }
 
 .brand img {
-  width: 6.5rem;
+  display: block;
+  width: 6.75rem;
   height: auto;
 }
 
 .site-header__links {
   display: flex;
-  gap: 1.1rem;
+  gap: 1.5rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -332,6 +381,11 @@ summary:focus-visible,
   color: var(--texto);
   text-decoration: none;
   font-weight: 500;
+}
+
+.site-header__links a {
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
 }
 
 .site-header__links a:hover,
@@ -391,8 +445,9 @@ summary:focus-visible,
   }
 }
 
-/* A cena. Sem a cena 3D, a imagem estática ocupa a primeira tela e sobe com a página, desmanchando no
-   degradê de baixo. Com a cena 3D, o canvas fica fixo atrás da página inteira. */
+/* A cena. Sem a cena 3D, a imagem estática (transparente, só o celular) ocupa a primeira tela e sobe
+   com a página. Com a cena 3D, o canvas fica fixo atrás do hero e do voo do celular; depois da entrega
+   ele some (cena--parada) e para de desenhar. */
 .cena {
   position: absolute;
   inset: 0 0 auto;
@@ -424,6 +479,10 @@ summary:focus-visible,
 
 .cena--pronta .cena__canvas {
   opacity: 1;
+}
+
+.cena--parada .cena__canvas {
+  visibility: hidden;
 }
 
 .cena--pronta .cena__still {
@@ -701,24 +760,51 @@ summary:focus-visible,
 
 /* Celular: a moldura que mostra capturas e vídeos de clientes. */
 .celular {
+  /* O único modelo de celular do site, nas mesmas medidas do celular 3D (src/cena/celular.js): aro de
+     4,4% da largura, canto de 19% da largura, alumínio escuro com brilho do lado da luz e a ilha no
+     topo. --proporcao é a altura da tela sobre a largura dela. */
+  --proporcao: 2.03;
+  position: relative;
   display: block;
   width: 100%;
   max-width: 17rem;
   margin-inline: auto;
-  padding: 0.55rem;
-  border: 1px solid rgb(242 240 236 / 0.18);
-  border-radius: 2.4rem;
+  padding: 0;
+  border-radius: 19% / calc(19% / (0.912 * var(--proporcao) + 0.088));
+  background: linear-gradient(150deg, #3a4160, #1c2033 38%, #12152a 70%, #262c45);
+  box-shadow:
+    inset 0 0 0 1px rgb(242 240 236 / 0.16),
+    0 30px 60px rgb(0 0 0 / 0.45);
+}
+
+.celular::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: calc(7.4% / (0.912 * var(--proporcao) + 0.088));
+  left: 50%;
+  width: 27%;
+  aspect-ratio: 4.6;
+  translate: -50% 0;
+  border-radius: 999px;
   background: #05070f;
-  box-shadow: 0 30px 60px rgb(0 0 0 / 0.45);
 }
 
 .celular__tela {
-  width: 100%;
+  /* O aro: margem em porcentagem da largura do celular (padding seria da largura do pai dele). */
+  display: block;
+  width: 91.2%;
+  margin: 4.4%;
   height: auto;
   aspect-ratio: 600 / 1218;
   object-fit: cover;
   object-position: top;
-  border-radius: 1.9rem;
+  border-radius: 16% / calc(16% / var(--proporcao));
+}
+
+.celular--video,
+.reel .celular {
+  --proporcao: 1.778;
 }
 
 .celular--video .celular__tela,
@@ -829,12 +915,6 @@ summary:focus-visible,
   width: 21%;
   max-width: none;
   margin: 0 0 -5%;
-  padding: 0.35rem;
-  border-radius: 1.6rem;
-}
-
-.par__celular .celular__tela {
-  border-radius: 1.3rem;
 }
 
 .par__legenda {
@@ -2151,4 +2231,17 @@ summary:focus-visible,
    vitrine fica escondido até o da cena chegar no lugar dele (src/cena/montar.js marca cena-entregue). */
 .cena-viva:not(.cena-entregue) [data-alvo-celular] {
   opacity: 0;
+}
+
+/* E o notebook desse cliente só entra depois da entrega, deslizando por trás do celular: o celular da
+   cena nunca passa por trás dele. */
+.vitrine__item:first-child .notebook {
+  transition:
+    opacity 450ms cubic-bezier(0.22, 1, 0.36, 1),
+    translate 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cena-viva:not(.cena-entregue) .vitrine__item:first-child .notebook {
+  opacity: 0;
+  translate: 8% 0;
 }

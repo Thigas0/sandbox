@@ -1,5 +1,6 @@
 import { progresso } from './cena/progresso.js';
 import './vidro/liquid-glass.js';
+import './vidro/optica.js';
 import './interacoes.js';
 import './movimento.js';
 
