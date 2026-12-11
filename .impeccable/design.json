@@ -252,7 +252,7 @@
       {
         "name": "cena",
         "value": "scroll-linked",
-        "purpose": "O fundo fixo da página: o celular do hero voa até a vitrine; anéis, cubos e degradê andam com a página."
+        "purpose": "O fundo fixo da página: linhas de relevo em duas camadas que sobem com o scroll; o celular do hero voa até a vitrine e o 3D para."
       },
       {
         "name": "revelar",
@@ -310,9 +310,9 @@
       "name": "Header em pílula",
       "kind": "nav",
       "refersTo": "header-bar",
-      "description": "Barra sólida do tamanho do conteúdo, fixa no topo; sem desfoque.",
-      "html": "<nav class=\"ds-header\"><strong class=\"ds-header__logo\">GlassDoc</strong><a href=\"#\">Como funciona</a><a href=\"#\">Trabalhos</a><a href=\"#\">Planos</a><a class=\"ds-header__cta\" href=\"#\">Quero minha prévia</a></nav>",
-      "css": ".ds-header{display:inline-flex;align-items:center;gap:1.1rem;padding:.45rem .6rem .45rem 1.1rem;border-radius:999px;background:#141830;border:1px solid rgb(242 240 236 / .12);box-shadow:0 8px 28px rgb(0 0 0 / .45);font:500 .95rem/1 'Schibsted Grotesk', system-ui, sans-serif}.ds-header a{color:#f2f0ec;text-decoration:none;transition:color 160ms ease-out}.ds-header a:hover{color:#d9bd7a}.ds-header__logo{color:#f2f0ec;font-weight:800}.ds-header .ds-header__cta{min-height:2.5rem;display:inline-flex;align-items:center;padding:0 1.1rem;border-radius:999px;background:#f2f0ec;color:#080b18;font-weight:700}.ds-header .ds-header__cta:hover{background:#d9bd7a;color:#080b18}"
+      "description": "Pílula de vidro do tamanho do conteúdo, fixa no topo: logo creme, três links e o CTA; escurece ao rolar.",
+      "html": "<nav class=\"ds-header\"><strong class=\"ds-header__logo\">GlassDoc</strong><a href=\"#\">Trabalhos</a><a href=\"#\">Serviços</a><a href=\"#\">Dúvidas</a><a class=\"ds-header__cta\" href=\"#\">Quero minha prévia</a></nav>",
+      "css": ".ds-header{display:inline-flex;align-items:center;gap:1.1rem;padding:.45rem .6rem .45rem 1.1rem;border-radius:999px;background:rgb(8 11 24 / .42);-webkit-backdrop-filter:blur(1.5px) saturate(1.4);backdrop-filter:blur(1.5px) saturate(1.4);box-shadow:inset 0 1px 1px -.5px rgb(255 255 255 / .35);font:500 .95rem/1 'Schibsted Grotesk', system-ui, sans-serif}.ds-header a{color:#f2f0ec;text-decoration:none;transition:color 160ms ease-out}.ds-header a:hover{color:#d9bd7a}.ds-header__logo{color:#f2f0ec;font-weight:800}.ds-header .ds-header__cta{min-height:2.5rem;display:inline-flex;align-items:center;padding:0 1.1rem;border-radius:999px;background:#f2f0ec;color:#080b18;font-weight:700}.ds-header .ds-header__cta:hover{background:#d9bd7a;color:#080b18}"
     },
     {
       "name": "Chip de filtro",
@@ -336,7 +336,7 @@
       "refersTo": "phone-frame",
       "description": "Todo site de cliente aparece dentro de um aparelho; na vitrine, junto com o notebook.",
       "html": "<div class=\"ds-celular\"><div class=\"ds-celular__tela\">site do cliente</div></div>",
-      "css": ".ds-celular{width:12rem;padding:.55rem;border-radius:2.4rem;background:#05070f;border:1px solid rgb(242 240 236 / .18);box-shadow:0 30px 60px rgb(0 0 0 / .45)}.ds-celular__tela{aspect-ratio:600/1218;border-radius:1.9rem;background:linear-gradient(#10142a,#1a1a28);color:#b6bac8;display:grid;place-items:center;font:500 .85rem/1 system-ui}"
+      "css": ".ds-celular{width:12rem;padding:4.4%;border-radius:19% / 9.6%;background:linear-gradient(150deg,#3a4160,#1c2033 38%,#12152a 70%,#262c45);box-shadow:inset 0 0 0 1px rgb(242 240 236 / .16),0 30px 60px rgb(0 0 0 / .45)}.ds-celular__tela{aspect-ratio:600/1218;border-radius:16% / 7.9%;background:linear-gradient(#10142a,#1a1a28);color:#b6bac8;display:grid;place-items:center;font:500 .85rem/1 system-ui}"
     },
     {
       "name": "Par da vitrine",
@@ -365,7 +365,7 @@
   ],
   "narrative": {
     "northStar": "A Vitrine da Prévia",
-    "overview": "O site é uma vitrine à noite em que nada se mostra sem prova. O fundo azul-noite fica quieto e contínuo\npara que o que brilha seja o trabalho de verdade: o site de cada cliente aberto num notebook e num\ncelular, os Reels editados, o antes e depois do link na bio. Cada trecho mostra antes de falar, e o\núnico gesto que ganha destaque é pedir a prévia pelo WhatsApp. É a promessa da marca (\"você vê a prévia\npronta antes de pagar\") traduzida em composição.\n\nA página é um espaço só, sem blocos de cor. Um fundo fixo fica atrás de tudo do primeiro ao último\npixel: a cena 3D (skill `depth-scene`) ou, sem ela, o mesmo degradê em CSS. O celular do hero, com a\ntela da Barbearia do Campus, desce ao rolar e pousa no lugar do primeiro celular da vitrine, que assume\na partir dali; os anéis e os cubos continuam à deriva atrás das seções. Os trechos se ligam pelo espaço,\npelo alinhamento que alterna e pelo movimento, nunca por divisórias.",
+    "overview": "O site é uma vitrine à noite em que nada se mostra sem prova. O fundo azul-noite fica quieto e contínuo\npara que o que brilha seja o trabalho de verdade: o site de cada cliente aberto num notebook e num\ncelular, os Reels editados, o antes e depois do link na bio. Cada trecho mostra antes de falar, e o\núnico gesto que ganha destaque é pedir a prévia pelo WhatsApp. É a promessa da marca (\"você vê a prévia\npronta antes de pagar\") traduzida em composição.\n\nA página é um espaço só, sem blocos de cor. Um fundo fixo fica atrás de tudo do primeiro ao último\npixel: linhas de relevo finas, como curvas de nível, em creme apagado com uma ou outra dourada, em duas\ncamadas que deslizam com o scroll. No hero, a cena 3D (skill `depth-scene`) põe o celular por cima\ndelas. O celular, com a tela da Barbearia do Campus, desce ao rolar e pousa no lugar do primeiro celular\nda vitrine, que assume a partir dali; entregue o celular, o 3D para de desenhar. Os trechos se ligam\npelo espaço, pelo alinhamento que alterna e pelo movimento, nunca por divisórias.",
     "keyCharacteristics": [
       "Só tema escuro, com um fundo fixo e contínuo atrás da página inteira.",
       "O trabalho aparece sempre dentro de um aparelho: notebook e celular juntos na vitrine, celular nos",

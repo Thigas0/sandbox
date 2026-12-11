@@ -47,7 +47,8 @@ fixa do celular.
 | :- | :- | :- |
 | `/`, botão secundário do hero | "Como funciona" (levava a `#como-funciona`) | "Ver os trabalhos" (leva à vitrine, `#trabalhos`) |
 | `/`, comparador | "← Antes" e "Depois →" | "Antes" e "Depois", com a seta em ícone |
-| `/trabalhos/`, abertura | "Toca no celular da frente pra abrir o site de verdade. Cada um foi feito do zero, com a cara de quem atende." | "Role a página e veja cada site no computador e no celular. Cada um foi feito do zero, com a cara de quem atende." |
+| `/trabalhos/`, abertura | "Toca no celular da frente pra abrir o site de verdade. Cada um foi feito do zero, com a cara de quem atende." | "Escolha um negócio e veja o site dele no computador e no celular. Cada um foi feito do zero, com a cara de quem atende." (segunda rodada: a página virou um índice com palco) |
+| `/trabalhos/`, link de cada site | "ver site ↗" | "Ver o site", com a seta em ícone e o nome do cliente escondido para leitores de tela |
 | `/trabalhos/`, vitrine | "Site Barbearia do Campus, em destaque" (rótulo do aparelho da frente) | "Site Barbearia do Campus" (texto alternativo da tela) e "Versão para computador do site Barbearia do Campus" |
 | `/trabalhos/`, cards | "Ver o site X" | "Ver o site", com o nome do cliente escondido para leitores de tela (o mesmo texto lido em voz alta) |
 
@@ -58,7 +59,10 @@ fixa do celular.
   (agenda, reservas, pedidos) a gente orça à parte." ficam juntos logo abaixo dos planos.
 - "Não achou o seu? Quase todo sistema que a gente fez começou com alguém dizendo “eu queria um jeito
   de...”." fica na coluna presa ao lado da lista de sistemas, com o botão "Contar minha ideia".
-- A home mostra 6 clientes na vitrine (os seis primeiros da ordem original); os 12 estão em `/trabalhos/`.
+- A home mostra 3 clientes na vitrine (os três primeiros da ordem original); os 12 estão em `/trabalhos/`,
+  com o botão "Ver todos os trabalhos" logo depois da vitrine (segunda rodada; antes eram 6).
+- O cabeçalho mostra só "Trabalhos", "Serviços" e "Dúvidas" e o botão; "Como funciona", "Vídeos" e
+  "Sistemas" continuam no menu do celular e no rodapé.
 
 ## Novos (sem fato novo)
 
@@ -68,3 +72,15 @@ fixa do celular.
 | Nomes dos 12 clientes | faixa que corre abaixo do hero | os mesmos nomes da vitrine |
 | "Cliente anterior", "Próximo cliente", "Mostrar X", "01 / 06" | controles da vitrine | rótulos de botão; "Cliente anterior" e "Próximo cliente" já existiam no carrossel de `/trabalhos/` |
 | "Versão para computador do site X" | texto alternativo das capturas novas de computador | descreve a imagem nova |
+| "Linktree", "Site próprio" | rótulos sobre a imagem do comparador, escondidos dos leitores de tela | os títulos das duas listas ao lado |
+| "Arraste" | dica do comparador até o primeiro uso, escondida dos leitores de tela | instrução de uso |
+| "Só Linktree", "Só site próprio", "Metade Linktree, metade site próprio", "X% Linktree" | valor lido pelos leitores de tela no comparador | descreve a posição da alça |
+| "Fechar", "01 / 12", "Nome, 3 de 12" | palco de `/trabalhos/` | rótulos de botão e posição |
+| "Role a tela do notebook para ver o site inteiro." | palco de `/trabalhos/`, só com mouse | instrução de uso |
+
+## Tirados na segunda rodada
+
+| Onde | Tirado | Por quê |
+| :- | :- | :- |
+| `/trabalhos/` | "Mostrar X" (um marcador por cliente) | cada nome do índice é o botão que abre aquele cliente no palco |
+| `/trabalhos/` | a vitrine presa e a grade repetida embaixo dela | viraram um índice só, com o palco; nenhum cliente, texto ou link saiu |

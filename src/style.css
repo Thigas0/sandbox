@@ -1926,6 +1926,20 @@ summary:focus-visible,
 /* Portfólio (/trabalhos/): sem JavaScript, uma grade de cartões com as capturas e o link de cada site.
    Com src/portfolio.js, o nome abre o palco; no computador com mouse, a grade vira um índice de nomes
    grandes e o site aparece num celular que segue o ponteiro. */
+/* O título da página e o índice formam um bloco só, alinhado à esquerda: o primeiro nome do índice
+   aparece já na primeira tela. */
+.topo-pagina--portfolio {
+  padding-bottom: 0;
+}
+
+.topo-pagina--portfolio .secao__topo {
+  margin-bottom: 0;
+}
+
+.portfolio {
+  padding-top: clamp(2.5rem, 5vw, 3.5rem);
+}
+
 .portfolio__topo {
   display: flex;
   flex-wrap: wrap;

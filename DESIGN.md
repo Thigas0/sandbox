@@ -81,10 +81,10 @@ components:
     backgroundColor: "rgb(242 240 236 / 0.1)"
     textColor: "{colors.creme}"
   header-bar:
-    backgroundColor: "{colors.noite-barra}"
+    backgroundColor: "rgb(8 11 24 / 0.42)"
     textColor: "{colors.creme}"
     rounded: "{rounded.pilula}"
-    padding: "0.45rem 0.6rem 0.45rem 1.1rem"
+    padding: "0.4rem 0.4rem 0.4rem 1.35rem"
   chip-filter:
     backgroundColor: "{colors.vidro}"
     textColor: "{colors.creme}"
@@ -123,10 +123,11 @@ celular, os Reels editados, o antes e depois do link na bio. Cada trecho mostra 
 pronta antes de pagar") traduzida em composição.
 
 A página é um espaço só, sem blocos de cor. Um fundo fixo fica atrás de tudo do primeiro ao último
-pixel: a cena 3D (skill `depth-scene`) ou, sem ela, o mesmo degradê em CSS. O celular do hero, com a
-tela da Barbearia do Campus, desce ao rolar e pousa no lugar do primeiro celular da vitrine, que assume
-a partir dali; os anéis e os cubos continuam à deriva atrás das seções. Os trechos se ligam pelo espaço,
-pelo alinhamento que alterna e pelo movimento, nunca por divisórias.
+pixel: linhas de relevo finas, como curvas de nível, em creme apagado com uma ou outra dourada, em duas
+camadas que deslizam com o scroll. No hero, a cena 3D (skill `depth-scene`) põe o celular por cima
+delas. O celular, com a tela da Barbearia do Campus, desce ao rolar e pousa no lugar do primeiro celular
+da vitrine, que assume a partir dali; entregue o celular, o 3D para de desenhar. Os trechos se ligam
+pelo espaço, pelo alinhamento que alterna e pelo movimento, nunca por divisórias.
 
 **Key Characteristics:**
 
@@ -165,10 +166,11 @@ envelhecido reservado para destaque.
 
 - **Noite** (`noite`): o fundo de tudo, sob o degradê.
 - **Noite de Superfície** (`noite-superficie`): o bloco "Foi indicado".
-- **Noite da Barra** (`noite-barra`): header, menu do celular, barra fixa.
+- **Noite da Barra** (`noite-barra`): menu do celular e barra fixa. O header é de vidro.
 - **Cartão Noite** (`cartao-noite`): planos e caminhos da indicação; translúcido, deixa o fundo passar.
 - **Névoa** (`nevoa`): texto de apoio, respostas do FAQ, rodapé.
-- **Linha** (`linha`): bordas de 1px de cartões, linhas da lista de sistemas e do FAQ, header.
+- **Linha** (`linha`): bordas de 1px de cartões, linhas da lista de sistemas, do FAQ e do índice de
+  `/trabalhos/`.
 - **Vidro** (`vidro`): o preenchimento dos controles de vidro (skill `liquid-glass`), sempre neutro.
 
 ### Named Rules
@@ -226,17 +228,21 @@ para o alto, o texto começa abaixo dele e o celular não voa até a vitrine; el
 
 ## Elevation & Depth
 
-A profundidade vem de camadas, não de sombras. Atrás de tudo, o fundo fixo: a cena 3D com três camadas
-(longe: o degradê, que muda devagar de tom e de lugar ao longo da página; meio: os anéis; perto: dois
-cubos) e um granulado de 3% por cima, para o degradê não fazer faixas. Na frente, o conteúdo, que passa
-por cima. Os controles de vidro ficam entre os dois e refratam o fundo.
+A profundidade vem de camadas, não de sombras. Atrás de tudo, o fundo fixo em três camadas: longe, o
+degradê azul-noite com um granulado de 3% e as curvas de nível finas em azul-ardósia, que sobem devagar
+ao rolar; meio, curvas mais largas em creme e duas douradas, que sobem mais rápido; perto, os controles
+de vidro, que refratam as linhas por trás. As curvas são SVGs gerados uma vez por
+`scripts/gerar-relevo.mjs` (em `public/fundo/`) e se movem só por CSS (`animation-timeline: scroll()`),
+fora da thread principal. No hero, a cena 3D fica por cima das linhas, com o canvas transparente; ela só
+desenha no hero e no voo até a vitrine.
 
 ### Shadow Vocabulary
 
 - **Celular** (`box-shadow: 0 30px 60px rgb(0 0 0 / 0.45)`): toda moldura de celular.
 - **Notebook** (`box-shadow: 0 40px 80px -20px rgb(0 0 0 / 0.65)`): a moldura do notebook, com a base
   mais larga que a tela.
-- **Header rolado** (`box-shadow: 0 8px 28px rgb(0 0 0 / 0.45)`): só quando `.site-header--rolado`.
+- **Header rolado**: sem sombra; o vidro ganha mais tom (`rgb(8 11 24 / 0.72)`) e mais desfoque (5px)
+  quando `.site-header--rolado`, para os links continuarem legíveis sobre títulos e fotos.
 
 ### Named Rules
 
@@ -244,16 +250,24 @@ por cima. Os controles de vidro ficam entre os dois e refratam o fundo.
 recebe só um tom rebatido azul-noite, e o halo dourado atrás do celular só soma brilho, sem iluminar
 nada. Nada na página contradiz essa direção.
 
-**The Vidro Flutua Rule.** Vidro só em controles que flutuam sobre o fundo: botões secundários, filtros,
-os controles da vitrine, o play dos Reels e as etiquetas do hero. Nunca em cartões de conteúdo nem no
-header, e nunca vidro dentro de vidro.
+**The Vidro Flutua Rule.** Vidro só no que flutua sobre o fundo: o header, botões secundários, filtros,
+os controles da vitrine e do palco, o puxador e os botões do comparador, o play dos Reels e as etiquetas
+do hero. Nunca em cartões de conteúdo, e nunca vidro dentro de vidro. No Chromium, o vidro refrata com
+dispersão de cor na borda (`src/vidro/optica.js`, skill `liquid-glass-optics`: um mapa por elemento,
+três canais com escalas 26/18/10 e o aro feito do próprio fundo refratado); Safari e Firefox ficam com
+desfoque e saturação.
+
+**The Um Celular Rule.** Existe um modelo de celular só, igual no 3D (`src/cena/celular.js`) e no HTML
+(`.celular`): canto de 19% da largura, aro de 4,4%, alumínio escuro com brilho do lado da luz e a ilha
+no topo. Na entrega do hero para a vitrine, os dois são o mesmo desenho, na mesma tela.
 
 ## Shapes
 
 Três famílias de forma, cada uma com um papel. **Pílula** (999px) para tudo que se clica: botões,
-header, filtros, controles da vitrine, botão de play, etiquetas. **Cartão** (1.25rem) para os poucos
-blocos que agrupam conteúdo: planos e caminhos da indicação. **Aparelho** para as molduras: celular de
-2.4rem por fora e 1.9rem na tela; notebook de 1rem no alto e 0.35rem embaixo, tela de 0.45rem. Bordas
+header, filtros, controles da vitrine e do palco, botão de play, etiquetas. **Cartão** (1.25rem) para os poucos
+blocos que agrupam conteúdo: planos e caminhos da indicação. **Aparelho** para as molduras: o celular
+único (canto de 19% da largura, tela com 16%); notebook de 1rem no alto e 0.35rem embaixo, tela de
+0.45rem. Bordas
 são sempre de 1px em `linha`; o plano em destaque e o bloco "Foi indicado" trocam a cor da borda
 inteira, nunca de um lado só.
 
@@ -291,10 +305,15 @@ Sempre em pílula, com o ícone do WhatsApp quando abrem uma conversa.
 
 ### Navigation
 
-O header é uma barra sólida em pílula, do tamanho do conteúdo, fixa a 1rem do topo e centralizada:
-logo, seis links em creme (ouro claro no hover) e o CTA pequeno. Sem desfoque. Ao rolar, aperta o
-padding e ganha a sombra. Abaixo de 1000px os links vão para um painel aberto pelo botão de menu
-(rótulos "Abrir menu" e "Fechar menu", Esc fecha). Em `/videos/` o CTA muda para "Editar um vídeo".
+O header é uma pílula de vidro do tamanho do conteúdo, fixa a 1rem do topo e centralizada: o logo em
+creme, três links (Trabalhos, Serviços, Dúvidas; ouro claro no hover) e o CTA pequeno. Sem borda nem
+fundo próprios: o vidro refrata as linhas e o conteúdo que passam por trás. Ao rolar, aperta o padding e
+o vidro escurece. Os outros destinos ("Como funciona", "Vídeos", "Sistemas") ficam no menu do celular e
+no rodapé. Abaixo de 1000px os links vão para um painel aberto pelo botão de menu (rótulos "Abrir menu"
+e "Fechar menu", Esc fecha). Em `/videos/` o CTA muda para "Editar um vídeo".
+
+O vidro no header é pedido do dono (2026-12-11) e uma exceção registrada à regra de header sólido da
+skill `depth-scene`.
 
 ### Vitrine de pares (signature)
 
@@ -307,8 +326,23 @@ dentro das duas telas, o próximo cliente entra por uma cortina diagonal enquant
 mesma diagonal, e o nome aparece letra a letra, sem quebrar palavra. Uma barra de vidro embaixo traz
 as setas, o contador "03 / 06" em algarismos de largura fixa e um marcador por cliente (só na tela
 larga). O foco do teclado num cliente leva a página até ele. Sem JavaScript ou com menos movimento, é
-uma lista comum de pares. A home mostra 6 clientes; `/trabalhos/` mostra os 12 e, abaixo, uma grade
-de pares menores, em que a tela do notebook rola no hover.
+uma lista comum de pares. A home mostra 3 clientes e o botão "Ver todos os trabalhos"; o notebook do
+primeiro só entra depois que o celular do hero pousa, para o celular nunca passar por trás dele.
+
+### Índice e palco (`/trabalhos/`)
+
+Os 12 clientes num índice, com filtros por ramo em pílulas de vidro. No computador com mouse, cada
+cliente é uma linha: o nome grande em Bricolage, o ramo, o que o site faz e "Ver o site". Passar sobre um
+nome mostra o site num celular que segue o ponteiro com mola e inclina com a velocidade, à direita do
+nome; os outros nomes recuam. Clicar abre o palco: um `<dialog>` em tela cheia com notebook e celular,
+nome, ramo e "Ver o site"; a tela do notebook rola o site de verdade. Setas e as teclas ← → trocam de
+cliente, Esc fecha e devolve o foco ao nome, e cada cliente tem endereço próprio (`#barbearia`), que
+abre o palco direto e fecha com o botão voltar. O palco mostra só os clientes do filtro escolhido.
+
+No celular, o índice é uma lista de cartões (notebook e celular, nome, ramo); tocar abre o palco como
+uma folha: o celular grande em cima, o nome, e o notebook embaixo, deslizando para os lados com
+scroll-snap. Sem JavaScript, os cartões ficam com as capturas e o link de cada site; com menos
+movimento, não existe o celular que segue o ponteiro e o palco abre sem animação.
 
 ### Lupa de vidro
 
@@ -324,8 +358,13 @@ JavaScript, a faixa anda para o lado conforme o scroll; sem ele, os nomes quebra
 ### Comparador antes e depois (signature)
 
 Um `role="slider"` dentro da moldura de celular: a imagem do "antes" é recortada por `clip-path` na
-posição `--corte`, com uma alça vertical de 3px em ouro velho e um círculo de 2rem. Arrasta com o
-ponteiro e anda de 5 em 5 com as setas (Home e End nos extremos).
+posição `--corte`, com uma linha creme de 2px e um puxador redondo de vidro com as duas setas, que nas
+pontas para dentro da tela. Rótulos "Linktree" e "Site próprio" ficam sobre a imagem, e a dica "Arraste"
+some no primeiro uso. Embaixo, os botões de vidro "Antes" e "Depois" levam a alça a cada ponta. Quando a
+seção aparece, a alça faz uma demonstração uma vez (vai a um lado, ao outro e volta ao meio) e para se a
+pessoa tocar. As duas listas, alinhadas à esquerda com ✕ e ✓ em ícone, acendem conforme o lado que mais
+aparece (o lado apagado ainda passa de 4.5:1). Arrasta com o ponteiro e anda de 5 em 5 com as setas
+(Home e End nos extremos). No celular, o aparelho vem primeiro e as listas ficam lado a lado embaixo.
 
 ### FAQ
 
@@ -342,6 +381,11 @@ nada quando a pessoa pede menos movimento.
 - **Planos, sistemas, passos e perguntas** entram em sequência, 2.5rem de deslocamento.
 - **"Como funciona"** tem uma linha dourada que se enche conforme a pessoa passa pelos 4 passos.
 - **A foto do fundador e o Reel** flutuam mais devagar que a página.
+- **As linhas de relevo** sobem com o scroll em duas velocidades (`animation-timeline: scroll()`); com
+  menos movimento, ficam paradas.
+- **O palco** de `/trabalhos/` entra com os aparelhos e a legenda subindo 1.5rem; o celular que segue o
+  ponteiro usa mola (rAF).
+- **O comparador** faz a demonstração uma vez, com curva de saída.
 - **Nada que leve vidro anima a opacidade**: os caminhos da indicação entram por recorte.
 
 ## Do's and Don'ts
@@ -353,13 +397,15 @@ nada quando a pessoa pede menos movimento.
 - **Do** usar o dourado só como marcador ou num trecho de título (The Dourado Raro Rule).
 - **Do** ligar os trechos por espaço, alinhamento e movimento, sem fundo próprio.
 - **Do** manter o contorno de foco de 3px em ouro claro em todo elemento interativo.
-- **Do** respeitar `prefers-reduced-motion`: sem cena 3D, sem vitrine presa, sem revelações; o degradê
-  fixo e a imagem estática ficam.
+- **Do** respeitar `prefers-reduced-motion`: sem cena 3D, sem vitrine presa, sem revelações, sem
+  demonstração no comparador; o degradê, as linhas paradas e a imagem estática ficam.
 
 ### Don't:
 
 - **Don't** criar um tema claro ou superfícies brancas fora dos aparelhos.
-- **Don't** pôr desfoque (`backdrop-filter`) no header; ele é sólido.
+- **Don't** voltar o header a uma barra sólida: o vidro é pedido do dono (exceção à `depth-scene`).
+- **Don't** pôr anéis, cubos ou outras formas geométricas no fundo; o fundo são as linhas de relevo.
+- **Don't** usar um segundo modelo de celular (The Um Celular Rule).
 - **Don't** pôr vidro em cartões de conteúdo, nem vidro dentro de vidro.
 - **Don't** animar a opacidade de um elemento com `backdrop-filter`.
 - **Don't** usar texto em gradiente; títulos são de cor sólida, com no máximo um trecho em ouro.

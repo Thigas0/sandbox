@@ -19,15 +19,22 @@ map and commands below in the same change.
   the JSON-LD in `src/dados-estruturados.json`, and `%ANO%` the current year. `src/main.js` handles
   scroll progress and the header, imports `src/interacoes.js` (mobile menu, sticky bar, before/after
   slider, Reels, filters), `src/movimento.js` (the client strip, the pointer for the hero and the
-  magnetic buttons) and `src/vidro/` (the `liquid-glass` files, adapted to the CSP), loads
-  `src/vitrine.js` (the pinned notebook-and-phone showcase and the glass lens) when the showcase comes
-  near, and loads `src/cena/montar.js` on the first real interaction: plain three.js following the
-  `depth-scene` rules, fixed behind the whole page (the subject is a phone showing a client's site,
-  which flies to the first showcase phone; far, mid and close layers, one light, scroll-linked,
-  on-demand rendering). The fonts live in `src/fontes/` with their OFL licenses.
+  magnetic buttons) and `src/vidro/` (the `liquid-glass` files, adapted to the CSP, plus `optica.js`:
+  refraction with colour dispersion per glass element, from `liquid-glass-optics`), loads
+  `src/vitrine.js` (the pinned notebook-and-phone showcase of the home, 3 clients, and the glass lens)
+  when the showcase comes near, loads `src/portfolio.js` on `/trabalhos/` (the index of the 12 clients
+  and the full-screen stage, a `<dialog>` with keyboard, `#client` addresses and swipe on phones), and
+  loads `src/cena/montar.js` on the first real interaction: plain three.js following the `depth-scene`
+  rules, transparent, only in the hero (the subject is a phone showing a client's site, which flies to
+  the first showcase phone and then stops drawing; one light, scroll-linked, on-demand rendering).
+  `src/cena/celular.js` holds the measures of the single phone model, shared with `.celular` in the CSS.
+  The page background is two layers of contour lines (`public/fundo/`, generated once by
+  `node scripts/gerar-relevo.mjs`) moved by CSS scroll timelines. The fonts live in `src/fontes/` with
+  their OFL licenses.
   `src/cena/progresso.js` is the scroll state the page and the scene share. `public/cena/` holds the
   stills of the scene's first frame at 1440, 768 and 390 px (the fallback); `public/assets/assunto/`
-  holds the subject's files. `vite.config.js` adds the partials, the font preload, the production
+  holds the subject's files. `public/logo/glassdoc_wordmark-creme.svg` is the cream logo of the glass
+  header (the footer keeps the original). `vite.config.js` adds the partials, the font preload, the production
   headers for `vite preview`, and the SEO base (robots.txt, sitemap with the per-page values in
   `paginas.config.js`, and absolute URLs from `SITE_URL`; see `.env.example`).
 - `PRODUCT.md`: the GlassDoc brief, facts from the original site only. `DESIGN.md`: the GlassDoc design
