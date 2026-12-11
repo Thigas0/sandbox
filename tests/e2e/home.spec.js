@@ -1,110 +1,41 @@
 import { test, expect } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
 
-// A ordem é a da página: do quadro mais recente para o mais antigo.
-const PROJETOS = [
-  { slug: 'glaux', nome: 'Glaux' },
-  { slug: 'stroj', nome: 'Stroj' },
-  { slug: 'kineo', nome: 'Kineo' },
-  { slug: 'chase', nome: 'Chase' },
-];
+// A home do starter: um hero com a cena (skill depth-scene) atrás do texto, um header sólido e
+// justo, e as garantias que todo site novo herda (sem JavaScript, menos movimento, cena só depois da
+// primeira interação, base de SEO). Ao trocar a página pelo site real, troque os textos esperados.
 
-test('a página inicial apresenta Thiago V. Cosmo com cabeçalho e navegação', async ({ page }) => {
+const temWebGL = (page) =>
+  page.evaluate(() => {
+    const canvas = document.createElement('canvas');
+    return Boolean(canvas.getContext('webgl2') || canvas.getContext('webgl'));
+  });
+const chunkDaCena = (caminho) => /\/assets\/montar-[^/]+\.js$/.test(caminho);
+
+test('a página inicial tem título, cabeçalho e navegação', async ({ page }) => {
   await page.goto('/');
-  await expect(page).toHaveTitle(/^Thiago V\. Cosmo/);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Thiago V. Cosmo');
-  const nav = page.getByRole('navigation', { name: 'Principal' });
-  await expect(nav).toBeVisible();
-  for (const nome of ['Projetos', 'Sobre', 'Contato']) {
-    await expect(nav.getByRole('link', { name: nome, exact: true })).toBeVisible();
-  }
-});
-
-test('as seções da página inicial seguem o mapa do site', async ({ page }) => {
-  await page.goto('/');
-  const titulos = (await page.locator('main h2').allTextContents()).map((t) => t.trim());
-  expect(titulos).toEqual(['Sobre', 'Projetos', 'Stack', 'Linha do tempo', 'Contato']);
-});
-
-test('os quatro projetos aparecem em ordem e levam aos estudos de caso', async ({ page }) => {
-  await page.goto('/');
-  const quadros = page.locator('#projetos ol.quadros > li');
-  await expect(quadros).toHaveCount(PROJETOS.length);
-  for (const [i, { slug, nome }] of PROJETOS.entries()) {
-    const link = quadros.nth(i).getByRole('link', { name: nome, exact: true });
-    await expect(link).toHaveAttribute('href', `/projetos/${slug}/`);
-    // No pé do quadro, um "Saiba mais" leva ao mesmo estudo de caso.
-    const mais = quadros.nth(i).getByRole('link', { name: `Saiba mais sobre o ${nome}` });
-    await expect(mais).toHaveAttribute('href', `/projetos/${slug}/`);
-  }
-});
-
-test('o contato tem e-mail, LinkedIn e GitHub', async ({ page }) => {
-  await page.goto('/');
-  const contato = page.locator('#contato');
-  await expect(contato.getByRole('link', { name: 'Thicosmo0705@gmail.com' })).toHaveAttribute(
-    'href',
-    'mailto:Thicosmo0705@gmail.com',
-  );
-  await expect(contato.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute(
-    'href',
-    'https://www.linkedin.com/in/thiagocosmo',
-  );
-  await expect(contato.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
-    'href',
-    'https://github.com/Thigas0',
-  );
-});
-
-test('o colofão conta como o site foi verificado e aponta para o sandbox', async ({ page }) => {
-  await page.goto('/');
-  const rodape = page.locator('footer.site-footer');
-  await expect(rodape.getByRole('heading', { name: 'Conferência' })).toBeVisible();
-  await expect(rodape.getByRole('link', { name: /sandbox/ })).toHaveAttribute(
-    'href',
-    'https://github.com/Thigas0/sandbox',
-  );
-});
-
-test('não há problemas de acessibilidade detectáveis (WCAG A/AA)', async ({ page }) => {
-  await page.goto('/');
-  const resultado = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
-    .analyze();
-  expect(resultado.violations).toEqual([]);
+  await expect(page).toHaveTitle('Site novo');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Site novo');
+  await expect(page.getByRole('navigation', { name: 'Principal' })).toBeVisible();
 });
 
 test.describe('sem JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 
-  test('o header, o texto do hero, a imagem da cena e os projetos aparecem', async ({ page }) => {
+  test('o header, o texto do hero e a imagem da cena aparecem', async ({ page }) => {
     await page.goto('/');
     await expect(page.getByRole('navigation', { name: 'Principal' })).toBeVisible();
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(page.locator('.cena__still')).toBeVisible();
-    await expect(page.locator('#projetos ol.quadros > li')).toHaveCount(PROJETOS.length);
   });
 });
 
 test('com menos movimento, a cena 3D não carrega e a imagem da cena fica', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
+  await page.mouse.wheel(0, 200);
   await expect(page.locator('.cena__still')).toBeVisible();
   await expect(page.locator('#cena canvas')).toHaveCount(0);
   await expect(page.locator('#cena')).not.toHaveClass(/cena--3d/);
-});
-
-test('com WebGL, a cena 3D só monta depois da primeira interação', async ({ page }) => {
-  await page.goto('/');
-  const temWebGL = await page.evaluate(() => {
-    const canvas = document.createElement('canvas');
-    return Boolean(canvas.getContext('webgl2') || canvas.getContext('webgl'));
-  });
-  test.skip(!temWebGL, 'Este navegador não tem WebGL; a imagem da cena cobre esse caso.');
-  await expect(page.locator('#cena canvas')).toHaveCount(0);
-  await page.mouse.wheel(0, 100);
-  await expect(page.locator('#cena')).toHaveClass(/cena--3d/);
-  await expect(page.locator('#cena canvas').first()).toBeVisible();
 });
 
 test('a cena só baixa o three.js depois da primeira interação e desenha num canvas só', async ({
@@ -113,76 +44,51 @@ test('a cena só baixa o three.js depois da primeira interação e desenha num c
   const pedidos = [];
   page.on('request', (pedido) => pedidos.push(new URL(pedido.url()).pathname));
   await page.goto('/', { waitUntil: 'networkidle' });
-  const temWebGL = await page.evaluate(() => {
-    const canvas = document.createElement('canvas');
-    return Boolean(canvas.getContext('webgl2') || canvas.getContext('webgl'));
-  });
-  test.skip(!temWebGL, 'Este navegador não tem WebGL; a imagem da cena cobre esse caso.');
-  const cena = (caminho) => /\/assets\/montar-[^/]+\.js$/.test(caminho);
-  expect(pedidos.filter(cena)).toHaveLength(0);
+  test.skip(!(await temWebGL(page)), 'Sem WebGL; a imagem da cena cobre esse caso.');
+  expect(pedidos.filter(chunkDaCena)).toHaveLength(0);
+  await expect(page.locator('#cena canvas')).toHaveCount(0);
 
   await page.mouse.wheel(0, 100);
-  // A cena avisa quando o primeiro quadro saiu; aí a imagem estática se apaga.
   await expect(page.locator('#cena.cena--pronta')).toHaveCount(1, { timeout: 20000 });
-  await expect(page.locator('html')).toHaveClass(/cena-viva/);
-  expect(pedidos.filter(cena)).toHaveLength(1);
+  expect(pedidos.filter(chunkDaCena)).toHaveLength(1);
   await expect(page.locator('#cena canvas')).toHaveCount(1);
 });
 
-test('um pointermove sem movimento não carrega a cena 3D; um scroll de verdade carrega', async ({
+test('um pointermove sem movimento não carrega a cena; um scroll de verdade carrega', async ({
   page,
 }) => {
   const pedidos = [];
   page.on('request', (pedido) => pedidos.push(new URL(pedido.url()).pathname));
   await page.goto('/', { waitUntil: 'networkidle' });
-  const temWebGL = await page.evaluate(() => {
-    const canvas = document.createElement('canvas');
-    return Boolean(canvas.getContext('webgl2') || canvas.getContext('webgl'));
-  });
-  test.skip(!temWebGL, 'Este navegador não tem WebGL; a imagem da cena cobre esse caso.');
-  const cena = (caminho) => /\/assets\/montar-[^/]+\.js$/.test(caminho);
+  test.skip(!(await temWebGL(page)), 'Sem WebGL; a imagem da cena cobre esse caso.');
 
   // O mesmo evento que o Chromium dispara quando o layout muda sob o mouse parado.
   await page.evaluate(() =>
     window.dispatchEvent(new PointerEvent('pointermove', { pointerType: 'mouse' })),
   );
-  // Espera o tempo de a importação começar, se fosse começar.
   await page.waitForTimeout(500);
-  expect(pedidos.filter(cena)).toHaveLength(0);
+  expect(pedidos.filter(chunkDaCena)).toHaveLength(0);
   await expect(page.locator('#cena')).not.toHaveClass(/cena--3d/);
 
   await page.mouse.wheel(0, 100);
   await expect(page.locator('#cena')).toHaveClass(/cena--3d/);
 });
 
-test('o scroll avança a exposição e compacta o header', async ({ page }) => {
+test('o scroll avança o progresso e compacta o header', async ({ page }) => {
   await page.goto('/');
-  const pagina = () =>
+  const hero = () =>
     page.evaluate(() =>
-      Number(getComputedStyle(document.documentElement).getPropertyValue('--pagina')),
+      Number(getComputedStyle(document.documentElement).getPropertyValue('--hero')),
     );
-  const antes = await pagina();
+  const antes = await hero();
   await page.mouse.wheel(0, 600);
   await expect(page.locator('.site-header')).toHaveClass(/site-header--rolado/);
-  await expect.poll(pagina).toBeGreaterThan(antes);
-});
-
-test('o índice do painel acende o quadro que está no meio da tela', async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== 'desktop', 'O painel só aparece em telas largas.');
-  await page.goto('/');
-  const indice = page.getByRole('navigation', { name: 'Os quatro projetos' });
-  await expect(indice.locator('a.aceso')).toHaveCount(0);
-  await page
-    .locator('#quadro-stroj')
-    .evaluate((quadro) => quadro.scrollIntoView({ block: 'center' }));
-  await expect(indice.locator('a[data-projeto="stroj"]')).toHaveClass(/aceso/);
-  await expect(indice.locator('a.aceso')).toHaveCount(1);
+  await expect.poll(hero).toBeGreaterThan(antes);
 });
 
 test('o header é sólido, sem desfoque, e abraça o conteúdo', async ({ page }) => {
   await page.goto('/');
-  const barra = page.locator('.site-header__barra');
-  const estilo = await barra.evaluate((el) => {
+  const estilo = await page.locator('.site-header__barra').evaluate((el) => {
     const s = getComputedStyle(el);
     return { blur: s.backdropFilter, largura: el.getBoundingClientRect().width };
   });
@@ -195,107 +101,11 @@ test('a base de SEO está no build: robots.txt, Open Graph e JSON-LD', async ({ 
   expect(robots.ok()).toBe(true);
   expect(await robots.text()).toContain('User-agent: *');
   await page.goto('/');
-  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
-    'content',
-    /^Thiago V\. Cosmo/,
-  );
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'Site novo');
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
     'content',
     /\/cena\/cena-1440\.webp$/,
   );
   const jsonLd = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
-  const tipos = jsonLd['@graph'].map((no) => no['@type']);
-  expect(tipos).toEqual(['WebSite', 'Person']);
-  const pessoa = jsonLd['@graph'][1];
-  expect(pessoa.name).toBe('Thiago V. Cosmo');
-  expect(pessoa.sameAs).toEqual([
-    'https://github.com/Thigas0',
-    'https://www.linkedin.com/in/thiagocosmo',
-  ]);
-});
-
-test('o botão de e-mail copia o endereço e avisa', async ({ page, context }, testInfo) => {
-  test.skip(testInfo.project.name !== 'desktop', 'Uma execução basta.');
-  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-  await page.goto('/');
-  // Localiza pelo atributo, não pelo nome: o nome muda para "E-mail copiado" depois do clique.
-  const botao = page.locator('.hero [data-copiar]');
-  await expect(botao).toHaveText('Escrever e-mail');
-  await botao.click();
-  await expect(botao).toHaveText('E-mail copiado');
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('Thicosmo0705@gmail.com');
-  await expect(page.locator('[aria-live="polite"]')).toContainText('Thicosmo0705@gmail.com');
-  await expect(botao).toHaveText('Escrever e-mail', { timeout: 5000 });
-});
-
-test('o conteúdo segue o que o dono pediu', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.locator('.fato__fonte')).toHaveCount(0);
-  await expect(page.locator('.hero .fato')).toHaveText(
-    'IA aplicada, sistemas multiagentes e desenvolvimento web.',
-  );
-  await expect(page.locator('.ficha__linha', { hasText: 'Residência' })).toContainText(
-    'Residente em IA no programa da PUC-Campinas com o Instituto Eldorado, desde agosto de 2026',
-  );
-  const stack = page.locator('#stack');
-  await expect(stack.getByText('Pydantic', { exact: true })).toHaveCount(0);
-  await expect(stack.getByText('pytest', { exact: true })).toHaveCount(0);
-  const tempo = page.locator('.tempo');
-  await expect(tempo).toContainText('nível mais alto oferecido pela escola (C1)');
-  await expect(tempo).toContainText('Projeto Integrador IV: Chase, no 4º semestre');
-  await expect(tempo).toContainText('Projeto Integrador V: Kineo, no 5º semestre');
-  await expect(tempo).not.toContainText('banca');
-  await expect(page.locator('.site-footer')).not.toContainText('30/11/2026');
-  await expect(page.locator('.quadro__pilha')).toHaveCount(4);
-});
-
-// Conta os pixels acesos do canvas da pintura de luz (zero quando ele não existe).
-const pixelsAcesos = (page) =>
-  page.evaluate(() => {
-    const tela = document.querySelector('.pintura');
-    if (!tela) return 0;
-    const { data } = tela.getContext('2d').getImageData(0, 0, tela.width, tela.height);
-    let acesos = 0;
-    for (let i = 3; i < data.length; i += 4) if (data[i] > 20) acesos += 1;
-    return acesos;
-  });
-
-for (const caminho of ['/', '/projetos/stroj/']) {
-  test(`com mouse, o cursor pinta luz em qualquer parte da tela e ela apaga sozinha: ${caminho}`, async ({
-    page,
-  }, testInfo) => {
-    test.skip(testInfo.project.name !== 'desktop', 'Pintura de luz só com mouse.');
-    await page.goto(caminho);
-    // Fora de qualquer bloco de projeto: no alto da página, sobre o título.
-    await page.mouse.move(200, 300);
-    await page.mouse.move(260, 320, { steps: 4 });
-    await expect(page.locator('.pintura')).toHaveCount(1);
-    await page.mouse.move(900, 520, { steps: 16 });
-    expect(await pixelsAcesos(page)).toBeGreaterThan(200);
-    // Com o mouse parado, a luz apaga em pouco mais de um segundo e o canvas fica limpo.
-    await expect.poll(() => pixelsAcesos(page), { timeout: 4000 }).toBe(0);
-  });
-}
-
-test('sem mouse, não há pintura de luz', async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== 'celular', 'Só no celular.');
-  await page.goto('/');
-  await page.locator('#quadro-stroj').tap();
-  await page.waitForTimeout(300);
-  await expect(page.locator('.pintura')).toHaveCount(0);
-});
-
-test.describe('com menos movimento', () => {
-  test.use({ reducedMotion: 'reduce' });
-
-  test('não há pintura de luz', async ({ page }, testInfo) => {
-    test.skip(testInfo.project.name !== 'desktop', 'Pintura de luz só com mouse.');
-    await page.goto('/');
-    const quadro = page.locator('#quadro-stroj');
-    await quadro.evaluate((el) => el.scrollIntoView({ block: 'center' }));
-    const caixa = await quadro.boundingBox();
-    await page.mouse.move(caixa.x + 60, caixa.y + 60, { steps: 6 });
-    await page.waitForTimeout(300);
-    await expect(page.locator('.pintura')).toHaveCount(0);
-  });
+  expect(jsonLd['@type']).toBe('WebSite');
 });

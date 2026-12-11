@@ -1,14 +1,21 @@
 # sandbox
 
-A starting point for building websites with Claude Code: a Vite site (plain HTML, CSS, and
-JavaScript, with a plain three.js scene behind the page) with browser and accessibility tests, plus
-the guardrails and workflow every change follows.
+A starting point for building websites with Claude Code, used as a GitHub template: a Vite site
+(plain HTML, CSS, and JavaScript, with a three.js scene behind the hero), 120+ vendored skills with a
+routing table, MCP servers, and one verification gate (formatting, lint, build, bundle and scene
+budgets, security headers, browser and accessibility tests, reference screenshots, dependency audit,
+Lighthouse). Each new site is a repository created from this template.
 
 - [CONTRIBUTING.md](CONTRIBUTING.md): one-time setup (Windows + WSL 2), starting a session, and the daily loop.
 - [CLAUDE.md](CLAUDE.md): the instructions Claude follows in this repository.
 - [docs/agent-boundaries.md](docs/agent-boundaries.md): what is enforced, what is only guidance, and known gaps.
 
-## Set up (inside WSL 2 or Linux)
+## Start a new site
+
+On GitHub, **Use this template → Create a new repository**, then follow "Start a new site" in
+[CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Set up this repository (inside WSL 2 or Linux)
 
 ```bash
 git clone https://github.com/Thigas0/sandbox.git ~/sandbox

@@ -32,6 +32,27 @@ On Windows, work inside WSL 2.
    `git config --global user.email "<id>+<username>@users.noreply.github.com"`. The GitHub noreply
    address (Settings → Emails) links commits to your account without publishing your email.
 
+## Start a new site
+
+This repository is the template; each site lives in its own repository.
+
+1. On GitHub: **Use this template → Create a new repository** (private, under your account).
+2. In WSL: `git clone https://github.com/<you>/<site>.git ~/<site>`, then `cd ~/<site> && npm ci`.
+3. Write the brief: copy `docs/templates/PRODUCT.md` to `PRODUCT.md` and fill it in, or run
+   `/impeccable init` in a session.
+4. Replace the starter: the page in `index.html` and `src/partials/`, the subject in
+   `src/cena/montar.js` with its files in `public/assets/assunto/`, the colors and font in
+   `src/style.css`, and the still in `public/cena/` (skill `depth-scene`). Add pages to
+   `paginas.config.js`.
+5. `npm run test:visual:update` to record the first reference screenshots, review them, then
+   `./scripts/verify.sh --full` before the first commit.
+6. Deploy with the `deploy-to-vercel` skill (or the Vercel CLI), building with
+   `SITE_URL=https://<your-domain>`.
+
+To bring later improvements to the tooling (skills, checks, CI) into a site:
+`git remote add sandbox https://github.com/Thigas0/sandbox.git`, `git fetch sandbox`, then
+`git merge sandbox/main` and keep the site's own files where they conflict.
+
 ## Start a session
 
 - **Desktop app (main path):** in the Code tab, start a new session, open the environment picker,
