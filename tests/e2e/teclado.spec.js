@@ -1,12 +1,5 @@
 import { test, expect } from '@playwright/test';
-
-const PAGINAS = [
-  '/',
-  '/projetos/glaux/',
-  '/projetos/stroj/',
-  '/projetos/kineo/',
-  '/projetos/chase/',
-];
+import { PAGINAS } from '../../paginas.config.js';
 
 for (const caminho of PAGINAS) {
   test(`todo elemento focado pelo teclado mostra o foco: ${caminho}`, async ({ page }) => {

@@ -1,29 +1,41 @@
 import { test, expect } from '@playwright/test';
+import { PAGINAS } from '../../paginas.config.js';
 
-// Reference screenshots of the first screen at 1440 and 390 px. They use reduced motion, so the
-// still render of the scene is shown and nothing moves, and they mask text, so a different system
-// font on another machine does not fail them. After an intended visual change, update them with
-// `npm run test:visual:update` and review the new images before committing.
-const tamanhos = [
-  { nome: '1440', width: 1440, height: 900 },
-  { nome: '390', width: 390, height: 844 },
+// Screenshots de referência de todas as páginas (paginas.config.js): a primeira tela em 1440 e 390 px,
+// e a página inteira em 390 px, onde o layout mais quebra. Rodam só na imagem Docker do Playwright
+// (scripts/visual-docker.sh, e o CI roda dentro dela), então a renderização é a mesma em toda máquina e
+// o texto não precisa de máscara. Com menos movimento, a cena fica na imagem estática e nada se move.
+// Depois de uma mudança visual intencional: `npm run test:visual:update`, e confira as imagens novas.
+const TAMANHOS = [
+  { nome: '1440', width: 1440, height: 900, paginaInteira: false },
+  { nome: '390', width: 390, height: 844, paginaInteira: true },
 ];
 
-for (const { nome, width, height } of tamanhos) {
-  test(`primeira tela em ${nome} px`, async ({ page }, testInfo) => {
-    test.skip(testInfo.project.name !== 'desktop', 'One run covers both sizes.');
-    await page.setViewportSize({ width, height });
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/');
-    await page.locator('.cena__still').evaluate((img) => img.decode());
-    await expect(page).toHaveScreenshot(`primeira-tela-${nome}.png`, {
-      mask: [
-        page.locator('.hero__texto h1'),
-        page.locator('.hero__texto p'),
-        page.locator('nav a'),
-      ],
-      maxDiffPixelRatio: 0.02,
-      animations: 'disabled',
-    });
+const nomeDe = (caminho) => (caminho === '/' ? 'home' : caminho.replaceAll('/', '-').slice(1, -1));
+
+async function prepararPagina(page) {
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await Promise.all([...document.images].map((img) => img.decode().catch(() => {})));
   });
+}
+
+for (const caminho of PAGINAS) {
+  for (const { nome, width, height, paginaInteira } of TAMANHOS) {
+    test(`referência visual em ${nome} px: ${caminho}`, async ({ page }, testInfo) => {
+      test.skip(testInfo.project.name !== 'desktop', 'Uma execução cobre as duas larguras.');
+      await page.setViewportSize({ width, height });
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.goto(caminho);
+      await prepararPagina(page);
+      const opcoes = { maxDiffPixelRatio: 0.01, animations: 'disabled' };
+      await expect(page).toHaveScreenshot(`${nomeDe(caminho)}-${nome}.png`, opcoes);
+      if (paginaInteira) {
+        await expect(page).toHaveScreenshot(`${nomeDe(caminho)}-${nome}-inteira.png`, {
+          ...opcoes,
+          fullPage: true,
+        });
+      }
+    });
+  }
 }

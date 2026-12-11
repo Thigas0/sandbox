@@ -180,6 +180,42 @@ for folder in sorted(os.listdir(skills)):
 PY
 }
 
+check_security_headers() {
+  python3 -I - "$root/vercel.json" <<'PY'
+import json, re, sys
+
+try:
+    with open(sys.argv[1], encoding="utf-8") as f:
+        config = json.load(f)
+except (OSError, ValueError) as e:
+    print(f"vercel.json is not valid JSON: {e}")
+    sys.exit()
+rule = next((r for r in config.get("headers") or [] if r.get("source") == "/(.*)"), None)
+if rule is None:
+    print('vercel.json needs a headers rule for "/(.*)" so every page gets the security headers')
+    sys.exit()
+h = {x.get("key", "").lower(): x.get("value", "") for x in rule.get("headers") or []}
+csp = h.get("content-security-policy", "")
+if not csp:
+    print("Content-Security-Policy is missing")
+else:
+    directives = {d.split()[0]: d for d in (p.strip() for p in csp.split(";")) if d}
+    script = directives.get("script-src") or directives.get("default-src", "")
+    for weak in ("'unsafe-inline'", "'unsafe-eval'", "*", "data:"):
+        if weak in script.split():
+            print(f"Content-Security-Policy: script-src allows {weak}")
+    if directives.get("object-src", "") != "object-src 'none'":
+        print("Content-Security-Policy needs object-src 'none'")
+    if "frame-ancestors" not in directives and "x-frame-options" not in h:
+        print("Content-Security-Policy needs frame-ancestors (or set X-Frame-Options)")
+if h.get("x-content-type-options", "").lower() != "nosniff":
+    print("X-Content-Type-Options must be nosniff")
+for key in ("referrer-policy", "permissions-policy"):
+    if not h.get(key):
+        print(f"{key} is missing")
+PY
+}
+
 check_bundle() {
   [ -f "$root/quality-budgets.json" ] || return 0
   (cd "$root" && node scripts/check-bundle.mjs "$root")
@@ -188,6 +224,28 @@ check_bundle() {
 check_lighthouse() {
   [ -f "$root/quality-budgets.json" ] || return 0
   (cd "$root" && node scripts/lighthouse.mjs "$root")
+}
+
+# Reference screenshots render the same only inside the Playwright Docker image. Inside it (CI, where
+# PLAYWRIGHT_DOCKER=1) they run with the other browser tests; outside, this runs them through Docker.
+check_visual_docker() {
+  local out
+  if ! out="$(bash "$root/scripts/visual-docker.sh" 2>&1)"; then
+    printf '%s\n' "$out" | grep -v '^[[:space:]]*$' | tail -n 40
+  fi
+}
+
+# Only what ships to visitors (dependencies, not devDependencies) blocks, from high severity up.
+check_dependency_audit() {
+  local out status
+  out="$(cd "$root" && npm audit --omit=dev --audit-level=high 2>&1)"
+  status=$?
+  [ "$status" -eq 0 ] && return 0
+  if printf '%s' "$out" | grep -qiE 'ENOTFOUND|ECONNREFUSED|ETIMEDOUT|EAI_AGAIN|network'; then
+    echo "could not reach the npm registry to audit dependencies; run it again when online"
+  else
+    printf '%s\n' "$out" | grep -v '^[[:space:]]*$' | tail -n 30
+  fi
 }
 
 check_self_tests() {
@@ -230,12 +288,21 @@ if [ "$has_site" -eq 1 ]; then
   check 'Lint (eslint)' check_lint
   check 'Build (vite build)' check_build
   check 'Bundle within budget (quality-budgets.json)' check_bundle
+  if [ -f "$root/vercel.json" ]; then
+    check 'Security headers in vercel.json (CSP, nosniff, framing, referrer, permissions)' check_security_headers
+  fi
 fi
 
 if [ "$full" -eq 1 ]; then
   check 'Verifier self-tests (tests/verify_test.sh)' check_self_tests
   if [ "$has_site" -eq 1 ]; then
-    check 'Browser, accessibility and reference-screenshot tests (playwright + axe)' check_e2e
+    if [ "${PLAYWRIGHT_DOCKER:-}" = "1" ]; then
+      check 'Browser, accessibility and reference-screenshot tests (playwright + axe)' check_e2e
+    else
+      check 'Browser and accessibility tests (playwright + axe)' check_e2e
+      check 'Reference screenshots in the Playwright Docker image (scripts/visual-docker.sh)' check_visual_docker
+    fi
+    check 'Dependencies shipped to visitors: no high or critical advisories (npm audit)' check_dependency_audit
     check 'Lighthouse scores within budget (quality-budgets.json)' check_lighthouse
   fi
 fi

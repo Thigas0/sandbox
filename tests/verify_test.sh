@@ -104,6 +104,26 @@ run_case 'an automatic skill routed in CLAUDE.md passes' 0 \
 run_case 'a manual skill needs no route in CLAUDE.md' 0 \
   'add_skill "$d" alpha "name: alpha\ndisable-model-invocation: true\ndescription: Does a." && echo "alpha" >"$d/.claude/skills/SOURCES.md" && echo "# Rules" >"$d/CLAUDE.md"'
 
+# The security-header check runs inside the site checks, which need a package.json; call it alone.
+headers_case() {
+  local name="$1" expected="$2" json="$3" d out status
+  d="$(mktemp -d)"
+  printf '%s' "$json" >"$d/vercel.json"
+  out="$(bash -c 'source <(sed -n "/^check_security_headers() {/,/^}/p" "$1"); root="$2"; check_security_headers' _ "$verify" "$d" 2>&1)"
+  if { [ "$expected" -eq 0 ] && [ -z "$out" ]; } || { [ "$expected" -eq 1 ] && [ -n "$out" ]; }; then
+    echo "PASS  $name"
+  else
+    printf 'FAIL  %s (output: %s)\n' "$name" "${out:-none}"
+    failed=$((failed + 1))
+  fi
+  rm -rf "$d"
+}
+good_headers='{"headers":[{"source":"/(.*)","headers":[{"key":"Content-Security-Policy","value":"default-src '"'"'self'"'"'; script-src '"'"'self'"'"'; object-src '"'"'none'"'"'; frame-ancestors '"'"'none'"'"'"},{"key":"X-Content-Type-Options","value":"nosniff"},{"key":"Referrer-Policy","value":"strict-origin-when-cross-origin"},{"key":"Permissions-Policy","value":"camera=()"}]}]}'
+headers_case 'complete security headers pass' 0 "$good_headers"
+headers_case 'a missing CSP fails' 1 "${good_headers/Content-Security-Policy/X-Other}"
+headers_case "script-src 'unsafe-inline' fails" 1 "${good_headers/script-src \'self\'/script-src \'self\' \'unsafe-inline\'}"
+headers_case 'no headers rule for every page fails' 1 '{"headers":[]}'
+
 if [ "$failed" -gt 0 ]; then
   printf '\n%s test(s) failed.\n' "$failed"
   exit 1

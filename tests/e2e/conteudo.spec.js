@@ -1,13 +1,7 @@
 import { test, expect } from '@playwright/test';
+import { PAGINAS } from '../../paginas.config.js';
 
 // Nenhuma página pode ir ao ar com um dado faltando, e o Sobre traz os dados do LinkedIn do dono.
-const PAGINAS = [
-  '/',
-  '/projetos/glaux/',
-  '/projetos/stroj/',
-  '/projetos/kineo/',
-  '/projetos/chase/',
-];
 
 test('nenhuma página tem placeholder {{PREENCHER}}', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'Uma execução basta.');
