@@ -3,7 +3,9 @@
   "trailingSlash": true,
   "redirects": [
     { "source": "/opengraph-image", "destination": "/opengraph-image.png", "permanent": true },
-    { "source": "/opengraph-image/", "destination": "/opengraph-image.png", "permanent": true }
+    { "source": "/opengraph-image/", "destination": "/opengraph-image.png", "permanent": true },
+    { "source": "/previa-gratis", "destination": "/", "permanent": false },
+    { "source": "/previa-gratis/", "destination": "/", "permanent": false }
   ],
   "headers": [
     {

@@ -7,7 +7,18 @@
 > Primeira passada automática, não é parecer jurídico nem teste de invasão. Diz o que foi checado, o que foi achado e o que
 > ficou de fora. Itens marcados **advogado** precisam de um.
 
-## Premissas (sem resposta do dono ainda)
+## Situação depois da remontagem (2026-12-11)
+
+| ID | Situação |
+| :- | :- |
+| C1 a C6 | Pendentes. O CRM ficou fora da remontagem (Q4) e o dono acha que ele não está publicado, sem certeza (Q7). Até confirmar, trate C1 como se estivesse: no mínimo `listen(3002, "127.0.0.1")` e senha nas rotas. C2 e C4 pedem advogado |
+| S1 | Rascunho em `docs/glassdoc/politica-privacidade-rascunho.md`, **não publicado**: falta o controlador e a decisão sobre o CRM, que só o dono e um advogado dão |
+| S2 | Corrigido: CSP, nosniff, X-Frame-Options, Referrer-Policy, Permissions-Policy e COOP em `vercel.json`, testados nas três páginas |
+| S3 | Corrigido: o Meta Pixel não veio (Q14) |
+| S4 | Corrigido: o Next saiu do site |
+| S5 | Corrigido: o script de captura não veio (Q15) |
+
+## Premissas (da auditoria, antes das respostas do dono)
 
 - **Produção não foi consultada.** O campo `{url_producao}` veio vazio. Há duas candidatas no código (`https://www.glassdoc.com.br`
   em `app/layout.tsx:29` e `https://glassdoc.vercel.app` no campo homepage do GitHub). Tudo que depende do site no ar (headers

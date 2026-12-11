@@ -834,10 +834,6 @@ summary:focus-visible,
   color: var(--ouro);
 }
 
-.fundador__aviso {
-  color: var(--apagado);
-}
-
 .fundador__credito {
   color: var(--acento);
   font-weight: 600;
@@ -1322,6 +1318,7 @@ summary:focus-visible,
   display: grid;
   place-content: center;
   min-height: 100svh;
+  padding: 1.25rem;
   text-align: center;
 }
 

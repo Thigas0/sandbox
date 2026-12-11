@@ -15,6 +15,25 @@ Atualizado em 2026-12-11, no Portão 1. **B** = bloqueante (muda conteúdo, segu
   aqui" como reserva, "+20 negócios", sem redirect para `/previa-gratis`, sem política de privacidade,
   sem Meta Pixel e sem o script de captura. Cada uma volta no relatório final.
 
+## Respostas e decisões, segunda rodada (2026-12-11)
+
+O dono respondeu Q5, Q7, Q11 e Q12 e pediu para resolver as outras do jeito que eu achasse melhor.
+
+| # | Decisão | Quem decidiu |
+| :- | :- | :- |
+| Q5 | Um telefone só, `+55 19 99895-7098`, no rodapé e no JSON-LD | Dono |
+| Q6 | 404 em pt-BR ("Página não encontrada."), com link para a home e `noindex` | Claude, com aval do dono |
+| Q7 | Não se sabe se o CRM está publicado; C1 segue pendente e tratado como se estivesse | Dono (não sabe) |
+| Q8 | Imagem de compartilhamento mantida: o texto ainda descreve o serviço, e trocar pede arte nova | Claude, com aval do dono |
+| Q9 | `/trabalhos/` e `/videos/` têm os próprios `twitter:title` e `twitter:description`, iguais aos `og:*` de cada uma | Claude, com aval do dono |
+| Q10 | "Sua foto aqui" sai; a reserva mostra só o monograma GD | Claude, com aval do dono |
+| Q11 | "+20 negócios" fica | Dono |
+| Q12 | Não se sabe se `/previa-gratis` existiu; ela redireciona (temporário) para a home, para não perder quem tiver o link antigo | Claude, com aval do dono |
+| Q13 | Política de privacidade em rascunho (`politica-privacidade-rascunho.md`), fora do site até o dono e um advogado revisarem | Claude, com aval do dono |
+| Q14 | Sem Meta Pixel | Claude, com aval do dono |
+| Q15 | Sem o script de captura; as capturas atuais vieram prontas | Claude, com aval do dono |
+| Reels | Os 3 vídeos (cerca de 16 MB) ficam em `public/reels/`, servidos pela Vercel | Claude, com aval do dono |
+
 ## Bloqueantes (respondidas acima)
 
 | # | Pergunta | Por que importa | O que eu faria se você não responder |

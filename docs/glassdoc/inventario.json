@@ -41,19 +41,19 @@
   },
   {
     "id": "global-og-02",
-    "pagina": "todas",
+    "pagina": "/",
     "tipo": "og",
     "valor": "GlassDoc | Site, Google e sistemas pro seu negócio",
     "origem": "glassdoc@474f508:app/layout.tsx:35",
-    "observacao": "twitter:title; herdado também por /trabalhos/ e /videos/ (comportamento atual do Next)"
+    "observacao": "twitter:title; herdado também por /trabalhos/ e /videos/ (comportamento atual do Next). Q9: as subpáginas passam a ter os próprios twitter:title e twitter:description"
   },
   {
     "id": "global-og-03",
-    "pagina": "todas",
+    "pagina": "/",
     "tipo": "og",
     "valor": "Site, Google e sistemas sob medida. Prévia sem custo antes de pagar.",
     "origem": "glassdoc@474f508:app/layout.tsx:36",
-    "observacao": "twitter:description; herdado pelas 3 páginas"
+    "observacao": "twitter:description; herdado pelas 3 páginas. Q9: as subpáginas passam a ter os próprios twitter:title e twitter:description"
   },
   {
     "id": "global-og-04",
@@ -141,7 +141,7 @@
     "tipo": "fonte",
     "valor": "Bricolage Grotesque",
     "origem": "glassdoc@474f508:app/layout.tsx:9",
-    "observacao": "pesos 400, 600, 700, 800; subset latin; display swap; usada como fonte de títulos (--font-display)"
+    "observacao": "pesos 400, 600, 700, 800; subset latin; display swap; usada como fonte de títulos (--font-display). ausencia-aprovada: fonte trocada pela Hanken Grotesk do sandbox"
   },
   {
     "id": "global-fonte-02",
@@ -149,7 +149,7 @@
     "tipo": "fonte",
     "valor": "DM Sans",
     "origem": "glassdoc@474f508:app/layout.tsx:16",
-    "observacao": "pesos 300, 400, 500; subset latin; display swap; texto corrido (--font-sans)"
+    "observacao": "pesos 300, 400, 500; subset latin; display swap; texto corrido (--font-sans). ausencia-aprovada: fonte trocada pela Hanken Grotesk do sandbox"
   },
   {
     "id": "global-jsonld-01",
@@ -187,9 +187,9 @@
     "id": "global-jsonld-05",
     "pagina": "todas",
     "tipo": "contato",
-    "valor": "+55 19 99223-4764",
+    "valor": "+55 19 99895-7098",
     "origem": "glassdoc@474f508:lib/seo.ts:40",
-    "observacao": "telephone (bate com o rodapé, NÃO bate com o número do WhatsApp: ver perguntas)"
+    "observacao": "telephone (bate com o rodapé, NÃO bate com o número do WhatsApp: ver perguntas). Q5: o dono pediu um telefone só; original \"+55 19 99223-4764\""
   },
   {
     "id": "global-jsonld-06",
@@ -493,7 +493,7 @@
     "tipo": "rota",
     "valor": "/404.html",
     "origem": "glassdoc@474f508:next.config.ts:4",
-    "observacao": "não há not-found.tsx: o export gera a 404 padrão do Next, em inglês (\"404: This page could not be found.\"). Conteúdo não está no repositório: ver perguntas"
+    "observacao": "não há not-found.tsx: o export gera a 404 padrão do Next, em inglês (\"404: This page could not be found.\"). Conteúdo não está no repositório: ver perguntas. Q6: na remontagem a 404 é em pt-BR, com link para a home"
   },
   {
     "id": "site-redirect-01",
@@ -501,7 +501,7 @@
     "tipo": "redirect",
     "valor": "(nenhum)",
     "origem": "glassdoc@474f508:lib/trabalhos.ts:3",
-    "observacao": "verif:manual. nenhum redirect em vercel.json nem em next.config; o comentário em lib/trabalhos.ts cita /previa-gratis, rota que nunca existiu neste repositório (ver perguntas)"
+    "observacao": "verif:manual. nenhum redirect em vercel.json nem em next.config; o comentário em lib/trabalhos.ts cita /previa-gratis, rota que nunca existiu neste repositório (ver perguntas). Q12: a remontagem manda /previa-gratis para a home (redirect temporário)"
   },
   {
     "id": "site-terceiro-01",
@@ -747,9 +747,9 @@
     "id": "global-rodape-08",
     "pagina": "todas",
     "tipo": "contato",
-    "valor": "(19) 99223-4764",
+    "valor": "(19) 99895-7098",
     "origem": "glassdoc@474f508:lib/constants.ts:3",
-    "observacao": "telefone exibido no rodapé (mesmo do perfil do Google, segundo comentário)"
+    "observacao": "telefone exibido no rodapé (mesmo do perfil do Google, segundo comentário). Q5: o dono pediu um telefone só; original \"(19) 99223-4764\""
   },
   {
     "id": "global-barra-01",
@@ -2013,7 +2013,7 @@
     "tipo": "texto",
     "valor": "Sua foto aqui",
     "origem": "glassdoc@474f508:components/sections/Fundador.tsx:106",
-    "observacao": "reserva se a foto não carregar: texto de rascunho visível ao público (ver perguntas)"
+    "observacao": "reserva se a foto não carregar: texto de rascunho visível ao público (ver perguntas). ausencia-aprovada: Q10: texto de rascunho tirado; a reserva mostra só o monograma GD"
   },
   {
     "id": "home-fundador-07",

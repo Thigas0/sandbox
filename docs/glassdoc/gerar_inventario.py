@@ -500,6 +500,31 @@ for item in ITENS:
     if item["id"] in ("global-cabecalho-16", "global-cabecalho-17", "global-cabecalho-18", "global-barra-01"):
         item["pagina"] = "/,/trabalhos/"
 
+# Decisões do dono depois do Portão 2 (2026-12-11), aplicadas sobre o que o original tem.
+# Q5: um telefone só, o do WhatsApp, em todo lugar.
+TELEFONE = {"global-rodape-08": "(19) 99895-7098", "global-jsonld-05": "+55 19 99895-7098"}
+# Q9: cada subpágina passa a ter o próprio twitter:title e twitter:description (iguais ao og:*).
+SO_NA_HOME = ("global-og-02", "global-og-03")
+# Fontes trocadas pela Hanken Grotesk; Q10: o texto de rascunho "Sua foto aqui" sai.
+APROVADAS = {
+    "global-fonte-01": "fonte trocada pela Hanken Grotesk do sandbox",
+    "global-fonte-02": "fonte trocada pela Hanken Grotesk do sandbox",
+    "home-fundador-06": "Q10: texto de rascunho tirado; a reserva mostra só o monograma GD",
+}
+for item in ITENS:
+    if item["id"] in TELEFONE:
+        item["observacao"] += f'. Q5: o dono pediu um telefone só; original "{item["valor"]}"'
+        item["valor"] = TELEFONE[item["id"]]
+    if item["id"] in SO_NA_HOME:
+        item["pagina"] = "/"
+        item["observacao"] += ". Q9: as subpáginas passam a ter os próprios twitter:title e twitter:description"
+    if item["id"] == "site-404-01":
+        item["observacao"] += ". Q6: na remontagem a 404 é em pt-BR, com link para a home"
+    if item["id"] == "site-redirect-01":
+        item["observacao"] += ". Q12: a remontagem manda /previa-gratis para a home (redirect temporário)"
+    if item["id"] in APROVADAS:
+        item["observacao"] += ". ausencia-aprovada: " + APROVADAS[item["id"]]
+
 with open(SAIDA, "w", encoding="utf-8") as fh:
     json.dump(ITENS, fh, ensure_ascii=False, indent=2)
     fh.write("\n")
