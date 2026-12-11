@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: stripe-docs
 description: >-
   Use when the user or agent needs to read, search, or look up Stripe

@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: liquid-glass-optics
 description: Use for Liquid Glass rendering strategy, original SVG displacement/specular maps, backdrop-filter url(), WebGL2 refraction, Safari true-refraction options, reflective rims, standalone showcase tuning, and optical behavior verification.
 ---

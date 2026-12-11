@@ -134,10 +134,10 @@ check_diff_whitespace() {
 }
 
 check_skills() {
-  python3 -I - "$root/.claude/skills" "$root/CLAUDE.md" <<'PY'
-import os, re, sys
+  python3 -I - "$root/.claude/skills" "$root/CLAUDE.md" "$root/quality-budgets.json" <<'PY'
+import json, os, re, sys
 
-skills, claude_md = sys.argv[1], sys.argv[2]
+skills, claude_md, budgets = sys.argv[1], sys.argv[2], sys.argv[3]
 try:
     with open(claude_md, encoding="utf-8") as f:
         routing = f.read()
@@ -150,6 +150,7 @@ except OSError:
     print(".claude/skills/SOURCES.md is missing")
     sources = ""
 seen = {}
+kinds = {}
 for folder in sorted(os.listdir(skills)):
     path = os.path.join(skills, folder)
     if not os.path.isdir(path):
@@ -174,9 +175,68 @@ for folder in sorted(os.listdir(skills)):
     seen[name] = folder
     if sources and not re.search(rf"(?<![\w-]){re.escape(folder)}(?![\w-])", sources):
         print(f"{folder}: not listed in SOURCES.md (record its source and license)")
-    manual = re.search(r"^disable-model-invocation:\s*true\s*$", fm, re.M)
-    if routing is not None and not manual and f"`{folder}`" not in routing and f"`{name}`" not in routing:
-        print(f"{folder}: automatic skill missing from CLAUDE.md (add it to 'Which skill for what')")
+    manual = bool(re.search(r"^disable-model-invocation:\s*true\s*$", fm, re.M))
+    kinds[folder] = kinds[name] = manual
+    if routing is not None and f"`{folder}`" not in routing and f"`{name}`" not in routing:
+        print(f"{folder}: missing from CLAUDE.md (add it to 'Which skill for what')")
+# The routing table: column 2 is Automatic, column 3 is Standby. A skill in the wrong column
+# misleads Claude about what it can load on its own.
+for line in (routing or "").splitlines():
+    cells = [c.strip() for c in line.strip().strip("|").split("|")] if line.startswith("|") else []
+    if len(cells) < 3:
+        continue
+    for col, want_manual, label in ((1, False, "Automatic"), (2, True, "Standby")):
+        for ref in re.findall(r"`([a-z0-9][a-z0-9-]*)`", cells[col]):
+            if ref in kinds and kinds[ref] != want_manual:
+                why = "has disable-model-invocation: true" if kinds[ref] else "loads automatically"
+                print(f"{ref}: listed under {label} in CLAUDE.md but {why}")
+automatic = sorted({f for f, m in kinds.items() if not m and os.path.isdir(os.path.join(skills, f))})
+try:
+    with open(budgets, encoding="utf-8") as f:
+        limit = json.load(f).get("contexto", {}).get("skillsAutomaticasMax")
+except (OSError, ValueError):
+    limit = None
+if limit is not None and len(automatic) > limit:
+    print(f"{len(automatic)} automatic skills, over the limit of {limit} in quality-budgets.json "
+          "(mark one disable-model-invocation: true, or raise the limit with a reason)")
+PY
+}
+
+check_mcp() {
+  python3 -I - "$root/.mcp.json" "$root/.mcp.standby.json" "$root/quality-budgets.json" <<'PY'
+import json, os, re, sys
+
+def load(path):
+    if not os.path.exists(path):
+        return None
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except ValueError as e:
+        print(f"{os.path.basename(path)} is not valid JSON: {e}")
+        return None
+
+core = (load(sys.argv[1]) or {}).get("mcpServers", {})
+standby_file = load(sys.argv[2]) or {}
+standby = standby_file.get("mcpServers", {})
+for name in sorted(set(core) & set(standby)):
+    print(f"{name}: in both .mcp.json and .mcp.standby.json")
+for name in sorted(set(standby) - set(standby_file.get("descricoes", {}))):
+    print(f"{name}: no entry in .mcp.standby.json descricoes (say what it is for)")
+for source, servers in ((".mcp.json", core), (".mcp.standby.json", standby)):
+    for name, server in servers.items():
+        if server.get("command") not in ("npx", "uvx"):
+            continue
+        pkgs = [a for a in server.get("args", []) if not a.startswith("-")][:1]
+        if not pkgs or not re.search(r".@\d+\.\d+\.\d+$", pkgs[0]):
+            print(f"{source} {name}: pin the package to an exact version (name@x.y.z)")
+try:
+    limit = load(sys.argv[3]).get("contexto", {}).get("mcpNucleoMax")
+except AttributeError:
+    limit = None
+if limit is not None and len(core) > limit:
+    print(f".mcp.json loads {len(core)} servers in every session, over the limit of {limit} in "
+          "quality-budgets.json (move one to .mcp.standby.json)")
 PY
 }
 
@@ -262,7 +322,10 @@ if [ "$in_repo" -eq 1 ]; then
   check 'No whitespace errors or conflict markers in uncommitted changes' check_diff_whitespace
 fi
 if [ -d "$root/.claude/skills" ]; then
-  check 'Skills: unique names, a description, a source in SOURCES.md, a route in CLAUDE.md' check_skills
+  check 'Skills: unique names, a description, a source in SOURCES.md, the right column in CLAUDE.md' check_skills
+fi
+if [ -f "$root/.mcp.json" ] || [ -f "$root/.mcp.standby.json" ]; then
+  check 'MCP servers: pinned versions, a small core, standby described' check_mcp
 fi
 
 # Site checks (Node). They run only where a package.json exists, so the verifier's own fixtures skip them.

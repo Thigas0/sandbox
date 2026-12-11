@@ -79,13 +79,35 @@ and grill-me (same interview as `grilling`). The commits and licenses above stil
 Plugins declared in `.claude/settings.json` instead of copied (each machine installs them from the
 upstream marketplace):
 
-- gstack ([garrytan/gstack](https://github.com/garrytan/gstack), MIT), enabled. It is an installer
+- gstack ([garrytan/gstack](https://github.com/garrytan/gstack), MIT), disabled by default since
+  2026-12-11 (turn it on with `/plugin`). It is an installer
   plugin: a `SessionStart` hook and `/gstack:gstack-setup`, which clones gstack into
   `~/.claude/skills/gstack` and builds its tools with Bun. Copying its skills would not work, since
   they call those compiled tools from that path.
 - MotionSites ([Motionsites-AI/claude-skill](https://github.com/Motionsites-AI/claude-skill)),
   disabled. Its instructions are MIT, but the `examples/` and `media/` it depends on are © MotionSites
   and may not be redistributed, so this public repository does not copy them.
+
+Standby (2026-12-11): to keep the context small and the advice consistent, only 28 skills load on
+their own (the Automatic column in `CLAUDE.md`). The other vendored skills had
+`disable-model-invocation: true` added as the second line of their frontmatter; that line is the
+only change to them, and `/name` still runs them. Likewise only Playwright, Chrome DevTools and
+Context7 stay in `.mcp.json`; the other servers moved unchanged to `.mcp.standby.json`.
+
+`obs` (`obs-mcp@1.1.0` from npm, GPL-2.0, published by Roy Shilkrot, the author of several OBS
+plugins) controls OBS Studio over its WebSocket (`OBS_WEBSOCKET_URL`, default
+`ws://localhost:4455`, and `OBS_WEBSOCKET_PASSWORD`). Read before pinning: it talks only to that
+WebSocket. It runs through `npx` and is not copied here. On standby.
+
+Checked and not taken (2026-12-11):
+
+- RuFlo (agent orchestration plugin): swarms, memory and its own hooks that would compete with the
+  routing table and the verify gate; plugins also do not load in WSL desktop sessions.
+- UILora MCP: React-only components, 50 free requests a month, and it overlaps the 21st MCP.
+- Vengeance UI: Next.js portfolio templates, not a skill or tool; worth a look as a reference when a
+  React site is built.
+- Animate UI: React and shadcn components (MIT with the Commons Clause). Not in the plain JS starter;
+  `CONTRIBUTING.md` shows how to add it to a React site.
 
 Checked and not taken (2026-12-03):
 
@@ -128,7 +150,7 @@ and the trademarked demo logos are removed; see `tools/liquid-logo/README-sandbo
 - awesome-design-md at `fcc70284932276d085f01ef9f83edde90b1258cb` has the same DESIGN.md files as the
   copy below; it only adds a README per folder.
 
-Remote MCP servers in `.mcp.json` from the vendors themselves, each signed in with OAuth on first
+Remote MCP servers in `.mcp.standby.json` from the vendors themselves, each signed in with OAuth on first
 use: Hugging Face (`https://huggingface.co/mcp?login`, free account; image generation runs on
 Gradio Spaces such as FLUX.1-schnell within the account's free GPU quota), Supabase, Stripe,
 Vercel, and Cloudflare's documentation server (no sign-in). `pollinations` (`@pollinations/mcp@2.5.0`,
@@ -136,7 +158,7 @@ MIT) generates images, video and audio with a key from enter.pollinations.ai rea
 `POLLINATIONS_API_KEY` environment variable; it uploads results unlisted to media.pollinations.ai,
 so do not send private material. Both are the free-tier way to generate images and video here.
 
-`blendrelay` (`blendrelay-mcp@0.7.9` from PyPI, MIT with a GPL-3.0 Blender add-on) drives an open
+On standby (`scripts/mcp.sh ligar <name>`): `blendrelay` (`blendrelay-mcp@0.7.9` from PyPI, MIT with a GPL-3.0 Blender add-on) drives an open
 Blender 4.5+ with its add-on connected. `21st` is 21st.dev's remote MCP (`https://21st.dev/api/mcp`,
 key from `TWENTYFIRST_API_KEY`; search is free, code retrieval and generation use the free plan's
 monthly credits).

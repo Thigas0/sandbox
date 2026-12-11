@@ -58,8 +58,8 @@ To bring later improvements to the tooling (skills, checks, CI) into a site:
 - **Desktop app (main path):** in the Code tab, start a new session, open the environment picker,
   pick your distribution under **WSL**, and choose `~/sandbox`. A WSL session has no integrated
   terminal, plugins, or `@` file suggestions yet; use the Ubuntu terminal for Git. The plugins this
-  project relies on are vendored as project skills, commands, agents, and `.mcp.json` servers, so a
-  WSL session still loads them (approve the MCP servers when the session asks).
+  project relies on are vendored as project skills, commands, agents, and MCP servers, so a WSL
+  session still loads them. The three core MCP servers in `.mcp.json` are pre-approved.
 - **CLI (alternative):** install Claude Code inside WSL with
   `curl -fsSL https://claude.ai/install.sh | bash`, then run `claude` from `~/sandbox`.
 
@@ -79,17 +79,50 @@ error inside a session, run `npm run test:visual` in your own terminal, or appro
 the sandbox. After an intended visual change, `npm run test:visual:update` rewrites the references;
 look at them before committing.
 
+### What loads in every session, and what waits
+
+To keep Claude's context small and the advice consistent, only a core loads on its own: 28 skills
+(the **Automatic** column of the table in `CLAUDE.md`) and three MCP servers (Playwright, Chrome
+DevTools, Context7). Everything else is on standby:
+
+- **Standby skills** carry `disable-model-invocation: true`. They cost nothing until you run them as
+  `/name`. When a task fits one, Claude names it and you decide.
+- **Standby MCP servers** live in `.mcp.standby.json`. Turn one on for this project, for you only:
+
+  ```bash
+  scripts/mcp.sh listar
+  ```
+
+  ```bash
+  scripts/mcp.sh ligar supabase
+  ```
+
+  ```bash
+  scripts/mcp.sh desligar supabase
+  ```
+
+  Start a new session after turning one on. Variables such as `POLLINATIONS_API_KEY` are read from
+  your shell when you run `ligar`, so export them first.
+- **Plugins** (gstack, MotionSites) are declared but off. Turn one on with `/plugin`.
+
+`./scripts/verify.sh` keeps it that way: it fails when the automatic skills pass the limit in
+`quality-budgets.json` (`contexto`), when a skill sits in the wrong column of the table, or when
+`.mcp.json` grows past three servers.
+
 ### Optional tools, set up once per machine
 
 | Tool | What it needs | How |
 | :- | :- | :- |
-| gstack (QA, review, ship, destructive-command guard) | The CLI (`claude` in WSL) or a cloud session: WSL sessions in the desktop app do not load plugins yet. Git and [Bun](https://bun.sh/) 1.4.2+ | `.claude/settings.json` declares the plugin; accept the install prompt, then run `/gstack:gstack-setup`. It installs into `~/.claude/skills/gstack` |
+| gstack (QA, review, ship, destructive-command guard) | The CLI (`claude` in WSL) or a cloud session: WSL sessions in the desktop app do not load plugins yet. Git and [Bun](https://bun.sh/) 1.4.2+ | Declared but off. Turn it on with `/plugin`, accept the install prompt, then run `/gstack:gstack-setup`. It installs into `~/.claude/skills/gstack` |
 | MotionSites (cinematic landing pages) | Same as gstack | Declared but off. Turn it on with `/plugin` when you want it |
-| BlendRelay (Blender MCP) | Blender 4.5+ open with the BlendRelay add-on connected, and `uv` | `uvx blendrelay-mcp@0.7.9 setup`, then enable the add-on in Blender |
-| 21st MCP (React component catalog) | A free key from [21st.dev/mcp](https://21st.dev/mcp) (search is free; code retrieval and generation use monthly credits) | `export TWENTYFIRST_API_KEY=...` in `~/.bashrc` |
-| Pollinations MCP (images, video) | A key from [enter.pollinations.ai](https://enter.pollinations.ai/keys) | `export POLLINATIONS_API_KEY=...` in `~/.bashrc` |
+| BlendRelay (Blender MCP) | Blender 4.5+ open with the BlendRelay add-on connected, and `uv` | `uvx blendrelay-mcp@0.7.9 setup`, enable the add-on in Blender, then `scripts/mcp.sh ligar blendrelay` |
+| OBS MCP (screen recordings: site demos, case videos) | OBS Studio 28+ on Windows | In OBS: *Tools → WebSocket Server Settings*, turn on the server (port 4455) and copy its password. In WSL: `export OBS_WEBSOCKET_PASSWORD=...` in `~/.bashrc`. With WSL's mirrored networking (`networkingMode=mirrored` in `%UserProfile%\.wslconfig`) `localhost` reaches Windows; otherwise `export OBS_WEBSOCKET_URL=ws://$(ip route show default \| awk '{print $3}'):4455` and allow port 4455 in the Windows firewall. Then `scripts/mcp.sh ligar obs` |
+| Animate UI (animated React components) | A React site with Tailwind and shadcn/ui; not for the plain JS starter | In that site's repository: `npx skills add imskyleen/animate-ui`. Its license is MIT with the Commons Clause, so do not resell the components themselves |
+| 21st MCP (React component catalog) | A free key from [21st.dev/mcp](https://21st.dev/mcp) (search is free; code retrieval and generation use monthly credits) | `export TWENTYFIRST_API_KEY=...` in `~/.bashrc`, then `scripts/mcp.sh ligar 21st` |
+| Pollinations MCP (images, video) | A key from [enter.pollinations.ai](https://enter.pollinations.ai/keys) | `export POLLINATIONS_API_KEY=...` in `~/.bashrc`, then `scripts/mcp.sh ligar pollinations` |
 
-Hugging Face, Supabase, Stripe, Vercel and Figma sign in with OAuth the first time a tool is used.
+Hugging Face, Supabase, Stripe, Vercel and Figma sign in with OAuth the first time a tool is used,
+after `scripts/mcp.sh ligar <name>`.
 Image-to-3D (TRELLIS.2, Hunyuan3D) runs on free Hugging Face Spaces through the Hugging Face MCP, so
 no local GPU is needed.
 

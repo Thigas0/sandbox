@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: extract-design-md
 description: >-
   Extract a comprehensive design system (DESIGN.md) directly from frontend source

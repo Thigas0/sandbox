@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: prisma-cli
 description: Prisma ORM 7 CLI reference for existing Prisma 7 applications or explicitly selected Prisma 7 workflows. Covers prisma init, generate, migrate, db, dev, studio, and mcp. For setup, connection repair, or Prisma 8, use prisma-orm-setup; not the Prisma Platform CLI.
 license: MIT

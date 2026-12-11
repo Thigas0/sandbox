@@ -1,0 +1,67 @@
+{
+  "_nota": "Standby MCP servers. They do not load until you run scripts/mcp.sh ligar <name>, which adds the server to this project for you only (local scope, in ~/.claude.json).",
+  "descricoes": {
+    "figma": "Figma designs into code and back (OAuth)",
+    "huggingface": "Image generation and image-to-3D (TRELLIS.2, Hunyuan3D) on free Spaces (free account)",
+    "pollinations": "Images, video and audio (POLLINATIONS_API_KEY, free tier)",
+    "supabase": "Supabase database, auth and storage (OAuth)",
+    "stripe": "Stripe payments (OAuth)",
+    "cloudflare-docs": "Cloudflare documentation search (no sign-in)",
+    "vercel": "Vercel deployments and logs (OAuth)",
+    "blendrelay": "Blender scenes and edits (Blender 4.5+ open with the add-on connected)",
+    "21st": "React component catalog (TWENTYFIRST_API_KEY, free key with monthly credits)",
+    "obs": "OBS Studio recording and scenes (OBS WebSocket on; OBS_WEBSOCKET_URL and OBS_WEBSOCKET_PASSWORD)"
+  },
+  "mcpServers": {
+    "figma": {
+      "type": "http",
+      "url": "https://mcp.figma.com/mcp"
+    },
+    "huggingface": {
+      "type": "http",
+      "url": "https://huggingface.co/mcp?login"
+    },
+    "pollinations": {
+      "command": "npx",
+      "args": ["-y", "@pollinations/mcp@2.5.0"],
+      "env": {
+        "POLLINATIONS_API_KEY": "${POLLINATIONS_API_KEY:-}"
+      }
+    },
+    "supabase": {
+      "type": "http",
+      "url": "https://mcp.supabase.com/mcp"
+    },
+    "stripe": {
+      "type": "http",
+      "url": "https://mcp.stripe.com"
+    },
+    "cloudflare-docs": {
+      "type": "http",
+      "url": "https://docs.mcp.cloudflare.com/mcp"
+    },
+    "vercel": {
+      "type": "http",
+      "url": "https://mcp.vercel.com"
+    },
+    "blendrelay": {
+      "command": "uvx",
+      "args": ["blendrelay-mcp@0.7.9", "mcp"]
+    },
+    "21st": {
+      "type": "http",
+      "url": "https://21st.dev/api/mcp",
+      "headers": {
+        "x-api-key": "${TWENTYFIRST_API_KEY:-}"
+      }
+    },
+    "obs": {
+      "command": "npx",
+      "args": ["-y", "obs-mcp@1.1.0"],
+      "env": {
+        "OBS_WEBSOCKET_URL": "${OBS_WEBSOCKET_URL:-ws://localhost:4455}",
+        "OBS_WEBSOCKET_PASSWORD": "${OBS_WEBSOCKET_PASSWORD:-}"
+      }
+    }
+  }
+}

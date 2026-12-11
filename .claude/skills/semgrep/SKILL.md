@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: semgrep
 description: >-
   Runs a Semgrep security scan over a codebase: detects languages, selects
