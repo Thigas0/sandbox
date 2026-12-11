@@ -1,23 +1,33 @@
-/* GlassDoc: paleta da marca (só tema escuro, como o original), tipografia Hanken Grotesk do sandbox. */
+/* GlassDoc: paleta da marca (só tema escuro), Bricolage Grotesque nos títulos e Schibsted Grotesk no texto.
+   A página é um espaço contínuo: o fundo (a cena 3D ou, sem ela, um degradê fixo) fica atrás de tudo, e
+   as seções não têm fundo nem borda própria. */
 
-/* A fonte vem com o site (Hanken Grotesk, OFL, pacote @fontsource-variable), então o texto quebra
-   igual em qualquer máquina e nas screenshots de referência. O subconjunto latino cobre o português. */
+@import './vidro/liquid-glass.css';
+
+/* As fontes vêm com o site (src/fontes/, licença OFL ao lado), recortadas para o português com fonttools:
+   a dos títulos guarda os eixos de peso (500 a 800) e de largura (75 a 100), com tamanho óptico fixo em 96;
+   a do texto guarda o peso (400 a 900). */
 @font-face {
-  font-family: 'Hanken Grotesk';
+  font-family: 'Bricolage Grotesque';
   font-style: normal;
   font-display: swap;
-  font-weight: 100 900;
-  src: url('../node_modules/@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2')
-    format('woff2-variations');
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  font-weight: 500 800;
+  font-stretch: 75% 100%;
+  src: url('./fontes/bricolage-grotesque-display.woff2') format('woff2-variations');
+}
+
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 900;
+  src: url('./fontes/schibsted-grotesk.woff2') format('woff2-variations');
 }
 
 :root {
   --bg: #080b18;
   --superficie: #10142a;
-  --cartao: #1a1a28;
+  --cartao: rgb(16 20 42 / 0.72);
   --barra: #141830;
   --texto: #f2f0ec;
   --apagado: #b6bac8;
@@ -26,14 +36,21 @@
   --ouro: #c4a35a;
   --ouro-claro: #d9bd7a;
   --linha: rgb(242 240 236 / 0.12);
-  --raio: 1rem;
-  --largura: 72rem;
+  --raio: 1.25rem;
+  --largura: 74rem;
+  --saida: cubic-bezier(0.16, 1, 0.3, 1);
   /* Progresso do scroll, escrito por src/main.js (0 a 1). */
   --hero: 0;
   --pagina: 0;
+  --fonte-titulo: 'Bricolage Grotesque', 'Schibsted Grotesk', system-ui, sans-serif;
+  --fonte-texto: 'Schibsted Grotesk', system-ui, sans-serif;
   color-scheme: dark;
-  font-family: 'Hanken Grotesk', system-ui, sans-serif;
+  background: var(--bg);
+  font-family: var(--fonte-texto);
   line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scrollbar-color: rgb(138 157 191 / 0.45) var(--bg);
 }
 
 * {
@@ -44,34 +61,70 @@
   display: none !important;
 }
 
+::selection {
+  background: rgb(196 163 90 / 0.35);
+  color: var(--texto);
+}
+
 body {
   margin: 0;
-  background: var(--bg);
   color: var(--texto);
   font-size: 1.0625rem;
+  caret-color: var(--ouro-claro);
+}
+
+/* O fundo de todas as páginas, sem JavaScript e com menos movimento: o mesmo degradê da cena, fixo. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(70rem 50rem at 92% -6%, rgb(47 68 117 / 0.85), transparent 62%),
+    radial-gradient(50rem 40rem at -10% 110%, rgb(31 42 82 / 0.7), transparent 60%), var(--bg);
+}
+
+/* Granulado fino por cima do fundo (3%), para o degradê não fazer faixas. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
 }
 
 h1,
 h2,
 h3 {
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  line-height: 1.02;
   text-wrap: balance;
 }
 
 h1 {
-  font-size: clamp(2.5rem, 6.5vw, 4.75rem);
-  margin: 0 0 1rem;
+  font-size: clamp(2.6rem, 5.4vw, 5rem);
+  font-stretch: 86%;
+  letter-spacing: -0.035em;
+  margin: 0 0 1.25rem;
 }
 
 h2 {
-  font-size: clamp(2rem, 4.5vw, 3.25rem);
-  margin: 0 0 1rem;
+  font-size: clamp(2.1rem, 4.2vw, 3.5rem);
+  font-stretch: 88%;
+  letter-spacing: -0.03em;
+  margin: 0 0 1.25rem;
 }
 
 h3 {
-  font-size: 1.2rem;
-  margin: 0 0 0.4rem;
+  font-size: 1.3rem;
+  font-stretch: 94%;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  margin: 0 0 0.5rem;
 }
 
 p {
@@ -86,6 +139,8 @@ video {
 
 a {
   color: var(--acento-forte);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: from-font;
 }
 
 a:focus-visible,
@@ -103,6 +158,16 @@ summary:focus-visible,
   overflow: hidden;
 }
 
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .icone {
   width: 1.15em;
   height: 1.15em;
@@ -113,12 +178,13 @@ summary:focus-visible,
   color: var(--ouro);
 }
 
+/* Etiqueta de categoria (o ramo de um cliente, o tipo de um vídeo). Nunca acima de um título de seção. */
 .rotulo {
-  margin: 0 0 0.75rem;
+  margin: 0 0 0.35rem;
   color: var(--acento);
   font-size: 0.8rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
@@ -147,7 +213,7 @@ summary:focus-visible,
   top: 1rem;
 }
 
-/* Botões */
+/* Botões. O principal é creme e sólido (o maior contraste da página); o secundário é de vidro. */
 .botao {
   display: inline-flex;
   align-items: center;
@@ -161,10 +227,12 @@ summary:focus-visible,
   color: var(--bg);
   font-weight: 700;
   text-decoration: none;
+  translate: var(--ima-x, 0) var(--ima-y, 0);
   transition:
     background-color 160ms ease-out,
     color 160ms ease-out,
-    transform 160ms ease-out;
+    transform 160ms ease-out,
+    translate 420ms var(--saida);
 }
 
 .botao:hover {
@@ -173,7 +241,13 @@ summary:focus-visible,
 }
 
 .botao:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
+}
+
+.botao--grande {
+  min-height: 3.75rem;
+  padding: 1rem 2rem;
+  font-size: 1.125rem;
 }
 
 .botao--contorno {
@@ -183,13 +257,25 @@ summary:focus-visible,
 }
 
 .botao--contorno:hover {
-  background: var(--cartao);
+  background: var(--superficie);
   border-color: var(--acento);
   color: var(--texto);
 }
 
+.botao--vidro {
+  background: var(--lg-fill);
+  border-color: var(--lg-border);
+  color: var(--texto);
+}
+
+.botao--vidro:hover {
+  background: rgb(242 240 236 / 0.1);
+  border-color: rgb(217 189 122 / 0.55);
+  color: var(--texto);
+}
+
 .botao--pequeno {
-  min-height: 2.5rem;
+  min-height: 2.75rem;
   padding: 0.45rem 1rem;
   font-size: 0.95rem;
 }
@@ -305,20 +391,15 @@ summary:focus-visible,
   }
 }
 
-/* Hero: a cena fica atrás do texto. A imagem estática se move devagar; a cena 3D move cada camada. */
-.hero {
-  position: relative;
-  min-height: 100svh;
-  display: grid;
-  grid-template-rows: 1fr auto;
-  overflow: clip;
-  isolation: isolate;
-}
-
+/* A cena. Sem a cena 3D, a imagem estática ocupa a primeira tela e sobe com a página, desmanchando no
+   degradê de baixo. Com a cena 3D, o canvas fica fixo atrás da página inteira. */
 .cena {
   position: absolute;
-  inset: 0;
+  inset: 0 0 auto;
+  height: 100svh;
   z-index: -1;
+  overflow: clip;
+  pointer-events: none;
 }
 
 .cena__still {
@@ -328,40 +409,60 @@ summary:focus-visible,
   height: 104%;
   object-fit: cover;
   transform: translate3d(0, calc(var(--hero) * 4%), 0);
+  mask-image: linear-gradient(#000 72%, transparent);
+  transition: opacity 600ms ease-out;
 }
 
 .cena__canvas {
-  position: absolute;
+  position: fixed;
   inset: 0;
   width: 100%;
   height: 100%;
+  opacity: 0;
+  transition: opacity 600ms ease-out;
+}
+
+.cena--pronta .cena__canvas {
+  opacity: 1;
+}
+
+.cena--pronta .cena__still {
+  opacity: 0;
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  align-items: end;
 }
 
 .hero__texto {
-  align-self: end;
   width: 100%;
   max-width: var(--largura);
   margin: 0 auto;
-  padding: 8rem 1.25rem 2rem;
-  transform: translate3d(0, calc(var(--hero) * -8vh), 0);
+  padding: 8rem 1.25rem clamp(3rem, 8vh, 5.5rem);
+  transform: translate3d(0, calc(var(--hero) * -10vh), 0);
 }
 
 .hero__texto h1 {
-  max-width: 13em;
+  max-width: 10.5em;
   color: var(--texto);
 }
 
 .hero__sub {
-  max-width: 32rem;
-  margin: 0 0 1.5rem;
-  padding: 0.85rem 1.1rem;
-  border-radius: var(--raio);
-  background: var(--barra);
-  font-size: 1.15rem;
+  max-width: 30rem;
+  margin: 0 0 2rem;
+  color: var(--texto);
+  font-size: clamp(1.125rem, 1.6vw, 1.3rem);
+  line-height: 1.5;
 }
 
 .hero__sub strong {
+  display: block;
   color: var(--ouro-claro);
+  font-weight: 600;
 }
 
 .hero__acoes {
@@ -370,20 +471,8 @@ summary:focus-visible,
   gap: 0.75rem;
 }
 
-.hero .botao--contorno {
-  background: var(--barra);
-}
-
 .hero__prova {
-  width: 100%;
-  padding: 1.25rem;
-  border-top: 1px solid var(--linha);
-  background: var(--bg);
-  text-align: center;
-}
-
-.hero__prova p {
-  margin: 0 0 0.75rem;
+  margin: 2rem 0 0;
   color: var(--apagado);
 }
 
@@ -391,20 +480,58 @@ summary:focus-visible,
   color: var(--texto);
 }
 
-.faixa {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.35rem 1.25rem;
-  max-width: var(--largura);
-  margin: 0 auto;
+/* Etiquetas de vidro em volta do celular. Cada uma passa numa velocidade diferente (a mais rápida é a da
+   frente) e foge um pouco do ponteiro (--px e --py, escritos por src/movimento.js). */
+.etiquetas {
+  position: absolute;
+  inset: 0;
+  margin: 0;
   padding: 0;
   list-style: none;
-  color: var(--apagado);
-  font-size: 0.9rem;
+  pointer-events: none;
+}
+
+.etiqueta {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  font-size: 0.95rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  white-space: nowrap;
+  --vel: 1;
+  transform: translate3d(
+    calc(var(--px, 0) * var(--vel) * -14px),
+    calc(var(--hero) * var(--vel) * -46vh + var(--py, 0) * var(--vel) * -14px),
+    0
+  );
+}
+
+.etiqueta.lg {
+  position: absolute;
+}
+
+.etiqueta .icone {
+  color: var(--ouro);
+}
+
+.etiqueta--1 {
+  left: 57%;
+  top: 27%;
+  --vel: 1.1;
+}
+
+.etiqueta--2 {
+  right: 3%;
+  top: 50%;
+  --vel: 0.7;
+}
+
+.etiqueta--3 {
+  left: 61%;
+  top: 74%;
+  --vel: 1.5;
 }
 
 @media (max-width: 600px) {
@@ -413,23 +540,75 @@ summary:focus-visible,
   }
 }
 
-/* Na tela estreita o celular da cena fica no alto; o texto começa abaixo dele. A cena cobre só a
-   primeira tela (o mesmo enquadramento do still de 390 x 844), e o hero cresce com o texto. */
+/* Na tela estreita o celular da cena fica no alto; o texto começa abaixo dele. A imagem estática cobre
+   só a primeira tela (o mesmo enquadramento do still de 390 x 844), e o hero cresce com o texto. */
 @media (max-aspect-ratio: 1/1) {
-  .cena {
-    bottom: auto;
-    height: 100svh;
+  .hero__texto {
+    padding-top: 46svh;
   }
 
-  .hero__texto {
-    padding-top: 42svh;
+  .etiqueta {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.8rem;
+  }
+
+  .etiqueta--1 {
+    left: 4%;
+    top: 14%;
+  }
+
+  .etiqueta--2 {
+    left: auto;
+    right: 4%;
+    top: 25%;
+  }
+
+  .etiqueta--3 {
+    left: 6%;
+    top: 36%;
   }
 }
 
-/* Seções */
+/* Faixa de clientes: sem JavaScript, os nomes quebram em linhas; com ele, andam de lado com o scroll. */
+.faixa {
+  overflow: hidden;
+  padding: 1.5rem 0;
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+.faixa__lista {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 3rem;
+  margin: 0;
+  padding: 0 1.25rem;
+  list-style: none;
+  color: var(--apagado);
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.25rem, 2.4vw, 1.9rem);
+  font-stretch: 80%;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.faixa__lista li:nth-child(3n + 2) {
+  color: var(--texto);
+}
+
+.faixa--viva .faixa__lista {
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  width: max-content;
+  padding: 0;
+  transform: translate3d(var(--faixa, 0px), 0, 0);
+}
+
+/* Seções: sem fundo nem borda; o ritmo vem do espaço e do alinhamento, que alterna entre os trechos. */
 .secao,
 .topo-pagina {
-  padding: 6rem 1.25rem;
+  padding: clamp(4.5rem, 11vw, 8.5rem) 1.25rem;
 }
 
 .topo-pagina {
@@ -442,30 +621,31 @@ summary:focus-visible,
   margin-inline: auto;
 }
 
-.secao--superficie {
-  background: var(--superficie);
-}
-
 .secao__topo {
-  max-width: 44rem;
-  margin-bottom: 3rem;
+  max-width: 46rem;
+  margin-bottom: 3.5rem;
   text-align: center;
 }
 
 .secao__topo--esquerda {
-  /* Alinhado à esquerda do container da seção, não da tela. */
   margin-left: max(0px, calc((100% - var(--largura)) / 2));
   text-align: left;
 }
 
 .secao__texto {
+  max-width: 36rem;
   margin: 0 0 1.5rem;
   color: var(--apagado);
   font-size: 1.125rem;
 }
 
 .secao__topo .secao__texto {
+  margin-inline: auto;
   margin-bottom: 0;
+}
+
+.secao__topo--esquerda .secao__texto {
+  margin-inline: 0;
 }
 
 .secao__acao {
@@ -553,20 +733,362 @@ summary:focus-visible,
   text-decoration: none;
 }
 
-.vitrine-unica__legenda {
+/* Notebook: moldura de alumínio escuro com a captura do site de computador. A captura é alta (1200 x 3000)
+   e a tela mostra um quarto dela; --r (0 a 1) rola o site dentro da tela. */
+.notebook {
+  position: relative;
   display: block;
-  margin: 1.25rem 0 0;
-  text-align: center;
+  width: 100%;
+  padding: 1.4% 1.4% 0;
 }
 
-.vitrine-unica__legenda .rotulo {
+.notebook::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 -1.2%;
+  border: 1px solid rgb(242 240 236 / 0.16);
+  border-radius: 1rem 1rem 0.35rem 0.35rem;
+  background: linear-gradient(180deg, #1b2036, #0b0e1c);
+  box-shadow: 0 40px 80px -20px rgb(0 0 0 / 0.65);
+}
+
+/* A base do notebook, um pouco mais larga que a tela. */
+.notebook::after {
+  content: '';
+  position: absolute;
+  left: -6%;
+  right: -6%;
+  bottom: -4.2%;
+  height: 3.2%;
+  border-radius: 0 0 1.2rem 1.2rem;
+  background: linear-gradient(180deg, #2a3150, #12162a 60%, #090b16);
+  box-shadow: 0 18px 30px -12px rgb(0 0 0 / 0.7);
+}
+
+.notebook__tela {
+  position: relative;
+  z-index: 1;
   display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 0.45rem 0.45rem 0 0;
+  background: #05070f;
+}
+
+.notebook__site {
+  width: 100%;
+  height: auto;
+  translate: 0 calc(var(--r, 0) * -75%);
+}
+
+/* Vitrine: um notebook com um celular por cima, em pares. Sem JavaScript e com menos movimento, é uma
+   lista de pares; com JavaScript, a seção prende na tela e o scroll troca de cliente. */
+/* Uma coluna só, à esquerda: a metade direita fica livre para o celular da cena voar até a vitrine. */
+.vitrine__intro {
+  display: grid;
+  grid-template-columns: minmax(0, 38rem);
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+
+.vitrine__intro .checks {
+  margin-bottom: 0;
+}
+
+.vitrine__lista {
+  display: grid;
+  gap: clamp(4rem, 9vw, 7rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* O notebook e o celular dividem a mesma célula (o celular na frente, no canto de baixo à direita);
+   a legenda fica na coluna ao lado, sem nada por cima. */
+.par {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(14rem, 19rem);
+  grid-template-areas: 'midia legenda';
+  align-items: end;
+  gap: 2rem 3.5rem;
   margin: 0;
 }
 
-.vitrine-unica__nome {
+.par .notebook {
+  grid-area: midia;
+  width: 86%;
+}
+
+.par__celular {
+  position: relative;
+  z-index: 2;
+  grid-area: midia;
+  justify-self: end;
+  align-self: end;
+  width: 21%;
+  max-width: none;
+  margin: 0 0 -5%;
+  padding: 0.35rem;
+  border-radius: 1.6rem;
+}
+
+.par__celular .celular__tela {
+  border-radius: 1.3rem;
+}
+
+.par__legenda {
+  grid-area: legenda;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  padding-bottom: 1rem;
+}
+
+.par__segmento {
+  color: var(--acento);
+  font-size: 0.8rem;
   font-weight: 700;
-  font-size: 1.15rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.par__nome {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.8rem, 3.2vw, 2.75rem);
+  font-stretch: 84%;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.par__tipo {
+  margin-bottom: 1rem;
+  color: var(--apagado);
+}
+
+/* O nome vem letra a letra, mas cada palavra fica inteira na mesma linha. */
+.palavra {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.letra {
+  display: inline-block;
+}
+
+@media (max-width: 820px) {
+  .par {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'midia' 'legenda';
+    gap: 1.5rem;
+  }
+
+  .par .notebook {
+    width: 84%;
+  }
+
+  .par__celular {
+    width: 28%;
+    margin-bottom: -8%;
+  }
+}
+
+/* Vitrine viva: cada cliente ocupa ~85% de uma tela de scroll; o palco fica preso. As variáveis vêm de
+   src/vitrine.js: --e (0 a 1, a entrada do cliente pela cortina diagonal) e --r (o site rolando). */
+.vitrine--viva {
+  position: relative;
+  height: calc(var(--n) * 85svh + 100svh);
+  margin-inline: calc(50% - 50vw);
+  max-width: none;
+}
+
+.vitrine--viva .vitrine__palco {
+  position: sticky;
+  top: 0;
+  /* Quem ainda não entrou fica deslocado para o lado: o palco corta, para a página não alargar. */
+  overflow: clip;
+  height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 5.5rem 1.25rem 6.5rem;
+}
+
+.vitrine--viva .vitrine__lista {
+  position: relative;
+  display: block;
+  width: min(var(--largura), 100%);
+  height: 100%;
+}
+
+/* Quem não está na frente fica recortado, não escondido: continua na lista para leitores de tela e no
+   caminho do Tab (o foco num cliente leva a página até ele, em src/vitrine.js). */
+.vitrine--viva .vitrine__item {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-items: center;
+  clip-path: inset(0 0 0 100%);
+  pointer-events: none;
+}
+
+.vitrine--viva .vitrine__item.visivel {
+  clip-path: none;
+  pointer-events: auto;
+}
+
+.vitrine--viva .vitrine__item.entrando {
+  clip-path: polygon(0 0, calc(var(--e) * 135%) 0, calc(var(--e) * 135% - 35%) 100%, 0 100%);
+}
+
+/* Quem sai é cortado pela mesma diagonal, ao contrário: só o cliente da frente e o que entra aparecem. */
+.vitrine--viva .vitrine__item.saindo {
+  clip-path: polygon(calc(var(--s) * 135%) 0, 100% 0, 100% 100%, calc(var(--s) * 135% - 35%) 100%);
+}
+
+.vitrine--viva .notebook {
+  translate: calc((1 - var(--e, 1)) * 6%) 0;
+}
+
+.vitrine--viva .par__celular {
+  translate: calc((1 - var(--e, 1)) * 40%) calc((var(--r, 0) - 0.5) * -8%);
+}
+
+.vitrine--viva .letra {
+  --l: clamp(0, calc((var(--e, 1) - 0.25) * 22 - var(--n) * 0.55), 1);
+  opacity: var(--l);
+  translate: 0 calc((1 - var(--l)) * 0.45em);
+}
+
+/* Na tela estreita, o par fica pela altura: notebook, celular por cima e a legenda abaixo. */
+@media (max-width: 820px) {
+  .vitrine--viva .vitrine__palco {
+    padding: 5rem 1rem 10rem;
+  }
+
+  /* Acima da barra fixa do celular ("Quero minha prévia sem custo"), que cobre o pé da tela. */
+  .vitrine--viva .vitrine__controles {
+    bottom: calc(5.75rem + env(safe-area-inset-bottom));
+  }
+
+  .vitrine--viva .par {
+    align-content: center;
+  }
+}
+
+.vitrine__controles {
+  position: absolute;
+  left: 50%;
+  bottom: 1.25rem;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem;
+  translate: -50% 0;
+}
+
+.vitrine__controles.lg {
+  position: absolute;
+}
+
+.vitrine__seta {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--texto);
+  cursor: pointer;
+}
+
+.vitrine__seta:hover {
+  background: rgb(242 240 236 / 0.1);
+}
+
+.vitrine__contador {
+  margin: 0 0.25rem;
+  color: var(--apagado);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.vitrine__contador span {
+  color: var(--texto);
+  font-weight: 700;
+}
+
+.vitrine__marcadores {
+  display: flex;
+}
+
+.vitrine__marcador {
+  display: grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 2.75rem;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.vitrine__marcador span {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: rgb(242 240 236 / 0.3);
+  transition:
+    width 300ms var(--saida),
+    background-color 200ms ease-out;
+}
+
+.vitrine__marcador[aria-current='true'] span {
+  width: 1rem;
+  background: var(--ouro);
+}
+
+@media (max-width: 600px) {
+  .vitrine__marcadores {
+    display: none;
+  }
+}
+
+/* Lupa de vidro: amplia o site do notebook em 2x onde o ponteiro estiver (só com mouse). */
+.lupa {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  width: 11rem;
+  height: 11rem;
+  background-color: #05070f;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  translate: calc(var(--lx, 0px) - 50%) calc(var(--ly, 0px) - 50%);
+  scale: 0.6;
+  opacity: 0;
+  transition:
+    scale 260ms var(--saida),
+    opacity 160ms ease-out;
+}
+
+.lupa.lg {
+  position: absolute;
+  background-color: #05070f;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.lupa--ativa {
+  scale: 1;
+  opacity: 1;
+}
+
+[data-lupa] {
+  cursor: zoom-in;
 }
 
 /* Passos */
@@ -578,22 +1100,8 @@ summary:focus-visible,
   list-style: none;
 }
 
-.passos--quatro {
-  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-}
-
-.passos--tres {
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-  margin-top: 3rem;
-}
-
 .passos li {
-  display: flex;
-  gap: 1rem;
-  padding: 1.5rem;
-  border: 1px solid var(--linha);
-  border-radius: var(--raio);
-  background: var(--cartao);
+  position: relative;
 }
 
 .passos p {
@@ -602,17 +1110,97 @@ summary:focus-visible,
 }
 
 .passos__n {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 1.25rem;
+  border: 1px solid rgb(196 163 90 / 0.5);
+  border-radius: 999px;
+  background: var(--bg);
   color: var(--ouro);
-  font-weight: 800;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
+}
+
+/* Como funciona: uma linha passa pelos quatro passos e se enche de dourado com o scroll. */
+.passos--linha {
+  position: relative;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2.5rem;
+}
+
+.passos--linha::before,
+.passos--linha::after {
+  content: '';
+  position: absolute;
+  top: 1.5rem;
+  left: 1.5rem;
+  right: 1.5rem;
+  height: 1px;
+  background: var(--linha);
+}
+
+.passos--linha::after {
+  height: 2px;
+  margin-top: -0.5px;
+  background: linear-gradient(90deg, var(--ouro), var(--ouro-claro));
+  transform-origin: left;
+}
+
+.passos--linha li {
+  z-index: 1;
+}
+
+@media (max-width: 820px) {
+  .passos--linha {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding-left: 4.5rem;
+  }
+
+  .passos--linha::before,
+  .passos--linha::after {
+    top: 1.5rem;
+    bottom: 1.5rem;
+    left: 1.5rem;
+    right: auto;
+    width: 1px;
+    height: auto;
+  }
+
+  .passos--linha::after {
+    width: 2px;
+    margin: 0 0 0 -0.5px;
+    background: linear-gradient(180deg, var(--ouro), var(--ouro-claro));
+    transform-origin: top;
+  }
+
+  .passos--linha .passos__n {
+    position: absolute;
+    left: -4.5rem;
+    top: 0;
+  }
+}
+
+.passos--tres {
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 2rem;
+  margin-top: 3.5rem;
+}
+
+.passos--tres .passos__n {
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: 1rem;
 }
 
 /* Planos */
 .planos {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
-  gap: 1.5rem;
-  align-items: start;
+  gap: 1.25rem;
+  align-items: stretch;
 }
 
 .plano {
@@ -627,12 +1215,26 @@ summary:focus-visible,
 }
 
 .plano--destaque {
-  border-color: var(--ouro);
+  border-color: rgb(196 163 90 / 0.7);
+  background:
+    radial-gradient(30rem 14rem at 50% -20%, rgb(196 163 90 / 0.14), transparent 70%), var(--cartao);
+}
+
+.plano__cabeca {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.plano__cabeca h3 {
+  margin: 0;
 }
 
 .plano__selo {
-  display: inline-block;
-  margin: 0 0 1rem;
+  margin: 0;
   padding: 0.2rem 0.75rem;
   border-radius: 999px;
   background: var(--ouro);
@@ -645,12 +1247,37 @@ summary:focus-visible,
   margin: 0;
 }
 
+.planos__rodape {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+  margin-top: 2.5rem;
+}
+
+.planos__rodape p {
+  max-width: 40rem;
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.planos__rodape .nota {
+  display: block;
+  margin-top: 0.35rem;
+}
+
 /* Antes e depois */
 .comparacao {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 2.5rem;
+}
+
+.comparacao__lista h3 {
+  margin-bottom: 0.75rem;
+  font-size: 1.1rem;
 }
 
 .comparacao__lista ul {
@@ -678,6 +1305,12 @@ summary:focus-visible,
   margin: 0 0 0.75rem;
   font-weight: 600;
   font-size: 0.9rem;
+}
+
+.comparacao__etiquetas span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
 }
 
 .celular--comparador {
@@ -732,10 +1365,16 @@ summary:focus-visible,
 }
 
 .frase-final {
-  margin-top: 3rem;
-  text-align: center;
-  font-size: clamp(1.4rem, 3vw, 2rem);
+  max-width: 40rem;
+  margin: 4rem auto 0;
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.6rem, 3.4vw, 2.5rem);
+  font-stretch: 88%;
   font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-align: center;
+  text-wrap: balance;
 }
 
 @media (max-width: 820px) {
@@ -752,70 +1391,92 @@ summary:focus-visible,
   }
 }
 
-/* Sistemas */
-.sistemas {
+/* Sistemas: o texto fica preso à esquerda enquanto a lista passa; cada sistema é uma linha, não um cartão. */
+.sistemas-bloco {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-  gap: 1rem;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 3rem 5rem;
+  align-items: start;
+}
+
+.sistemas-bloco__texto {
+  position: sticky;
+  top: 7rem;
+}
+
+.sistemas__ideia {
+  max-width: 30rem;
+  margin: 0 0 1.25rem;
+}
+
+.sistemas {
   margin-block: 0;
   padding: 0;
   list-style: none;
 }
 
 .sistema {
-  padding: 1.5rem;
-  border: 1px solid var(--linha);
-  border-radius: var(--raio);
-  background: var(--cartao);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.25rem 2rem;
+  padding: 1.4rem 0;
+  border-top: 1px solid var(--linha);
+}
+
+.sistema:last-child {
+  border-bottom: 1px solid var(--linha);
+}
+
+.sistema h3 {
+  grid-row: span 2;
+  margin: 0;
+  font-size: 1.35rem;
 }
 
 .sistema p {
   margin: 0;
-  color: var(--apagado);
-}
-
-.sistema__icone {
-  width: 1.75rem;
-  height: 1.75rem;
-  margin-bottom: 1rem;
-  color: var(--acento);
+  color: var(--texto);
 }
 
 .sistema .sistema__onde {
-  margin-top: 0.75rem;
   color: var(--acento);
-  font-size: 0.9rem;
+  font-size: 0.95rem;
 }
 
-.sistemas__rodape {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem 2rem;
-  margin-top: 2.5rem;
-  padding: 1.5rem;
-  border: 1px dashed var(--linha);
-  border-radius: var(--raio);
+@media (max-width: 900px) {
+  .sistemas-bloco {
+    grid-template-columns: 1fr;
+  }
+
+  .sistemas-bloco__texto {
+    position: static;
+  }
 }
 
-.sistemas__rodape p {
-  max-width: 36rem;
-  margin: 0;
+@media (max-width: 520px) {
+  .sistema {
+    grid-template-columns: 1fr;
+  }
+
+  .sistema h3 {
+    grid-row: auto;
+    margin-bottom: 0.35rem;
+  }
 }
 
 /* Quem faz */
 .fundador {
   display: grid;
-  grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
   align-items: center;
-  gap: 4rem;
+  gap: 5rem;
 }
 
 .fundador__foto img {
   width: 100%;
   height: auto;
   border-radius: 1.5rem;
+  box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.7);
 }
 
 .fundador__reserva {
@@ -829,6 +1490,7 @@ summary:focus-visible,
 }
 
 .fundador__monograma {
+  font-family: var(--fonte-titulo);
   font-size: 4rem;
   font-weight: 800;
   color: var(--ouro);
@@ -858,46 +1520,35 @@ summary:focus-visible,
   }
 }
 
-/* Indicação e cartões */
-.secao__topo--ouro .rotulo {
-  color: var(--ouro);
-}
-
+/* Indicação */
 .indicacao {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
-  gap: 1.5rem;
+  gap: 3rem 4rem;
 }
 
-.cartao {
+.indicacao__caminho {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding: 2rem;
-  border: 1px solid var(--linha);
-  border-radius: var(--raio);
-  background: var(--cartao);
 }
 
-.cartao p {
+.indicacao__caminho p {
+  max-width: 32rem;
+  margin: 0 0 1.25rem;
   color: var(--apagado);
 }
 
-.cartao .botao {
+.indicacao__caminho .botao {
   margin-top: auto;
 }
 
-.cartao__pra-quem {
-  color: var(--acento) !important;
-  font-size: 0.95rem;
-}
-
 .indicado {
-  margin-top: 1.5rem;
+  margin-top: 3rem;
   padding: 1.5rem 2rem;
   border: 1px solid rgb(196 163 90 / 0.45);
   border-radius: var(--raio);
-  background: var(--superficie);
+  background: var(--cartao);
 }
 
 .indicado p {
@@ -911,7 +1562,34 @@ summary:focus-visible,
   font-weight: 700;
 }
 
+#indicacao > .nota {
+  max-width: var(--largura);
+  margin-top: 1.5rem;
+}
+
 /* Dúvidas */
+.duvidas {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 2rem 5rem;
+  align-items: start;
+}
+
+.duvidas h2 {
+  position: sticky;
+  top: 7rem;
+}
+
+@media (max-width: 900px) {
+  .duvidas {
+    grid-template-columns: 1fr;
+  }
+
+  .duvidas h2 {
+    position: static;
+  }
+}
+
 .faq details {
   border-bottom: 1px solid var(--linha);
 }
@@ -919,6 +1597,7 @@ summary:focus-visible,
 .faq summary {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 1rem;
   padding: 1.25rem 0;
   font-size: 1.1rem;
@@ -931,15 +1610,24 @@ summary:focus-visible,
   display: none;
 }
 
+/* O sinal de abrir é desenhado em CSS (duas barras) e vira um "x" quando a resposta abre. */
 .faq summary::after {
-  content: '+';
-  color: var(--ouro);
-  font-size: 1.4rem;
-  line-height: 1;
+  content: '';
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  background:
+    linear-gradient(var(--ouro), var(--ouro)) center / 100% 2px no-repeat,
+    linear-gradient(var(--ouro), var(--ouro)) center / 2px 100% no-repeat;
+  transition: rotate 260ms var(--saida);
 }
 
 .faq details[open] summary::after {
-  content: '−';
+  rotate: 45deg;
+}
+
+.faq summary:hover {
+  color: var(--ouro-claro);
 }
 
 .faq details p {
@@ -948,7 +1636,16 @@ summary:focus-visible,
 }
 
 .secao--final {
+  padding-block: clamp(6rem, 16vw, 11rem);
   text-align: center;
+}
+
+.secao--final h2 {
+  font-size: clamp(2.4rem, 5.4vw, 4.5rem);
+}
+
+.secao--final .secao__texto {
+  margin-inline: auto;
 }
 
 /* Linhas numeradas (/videos/) */
@@ -974,132 +1671,31 @@ summary:focus-visible,
 .linhas__n {
   color: var(--ouro);
   font-weight: 800;
+  font-variant-numeric: tabular-nums;
 }
 
-/* Vitrine de /trabalhos/: uma fileira com scroll-snap. */
-.vitrine {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 1rem;
-}
-
-.vitrine__trilho {
-  position: relative;
+/* Cartões (/videos/) */
+.cartao {
   display: flex;
-  gap: 2rem;
-  margin: 0;
-  padding: 1rem calc(50% - 8.5rem);
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  list-style: none;
-}
-
-.vitrine__trilho::-webkit-scrollbar {
-  display: none;
-}
-
-.vitrine__item {
-  flex: 0 0 17rem;
-  scroll-snap-align: center;
-}
-
-.vitrine__item a {
-  display: block;
-}
-
-.vitrine__seta {
-  display: grid;
-  place-items: center;
-  width: 3rem;
-  height: 3rem;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 2rem;
   border: 1px solid var(--linha);
-  border-radius: 999px;
+  border-radius: var(--raio);
   background: var(--cartao);
-  color: var(--texto);
-  font-size: 1.2rem;
-  cursor: pointer;
 }
 
-.vitrine__seta:hover {
-  border-color: var(--acento);
-}
-
-.vitrine__legenda,
-.vitrine__marcadores {
-  grid-column: 1 / -1;
-  text-align: center;
-}
-
-.vitrine__legenda .rotulo {
-  margin-bottom: 0.25rem;
-}
-
-.vitrine__legenda a {
-  color: var(--texto);
-  text-decoration: none;
-}
-
-.vitrine__nome {
-  font-size: 1.4rem;
-  font-weight: 700;
-}
-
-.ver-site {
-  color: var(--ouro);
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-
-.vitrine__tipo {
-  margin: 0.25rem 0 0;
+.cartao p {
   color: var(--apagado);
 }
 
-.vitrine__marcadores {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
+.cartao .botao {
+  margin-top: auto;
 }
 
-.vitrine__marcador {
-  display: grid;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-}
-
-.vitrine__marcador span {
-  width: 0.55rem;
-  height: 0.55rem;
-  border-radius: 999px;
-  background: var(--linha);
-}
-
-.vitrine__marcador[aria-current='true'] span {
-  background: var(--ouro);
-}
-
-@media (max-width: 600px) {
-  .vitrine__seta {
-    display: none;
-  }
-
-  .vitrine {
-    grid-template-columns: 1fr;
-  }
-
-  .vitrine__trilho {
-    padding-inline: calc(50% - 7.5rem);
-  }
-
-  .vitrine__item {
-    flex-basis: 15rem;
-  }
+.cartao__pra-quem {
+  color: var(--acento) !important;
+  font-size: 0.95rem;
 }
 
 /* Grade de sites */
@@ -1108,18 +1704,21 @@ summary:focus-visible,
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.5rem;
-  margin-bottom: 2.5rem;
+  margin-bottom: 3rem;
 }
 
 .filtro {
   min-height: 2.75rem;
-  padding: 0.4rem 1rem;
-  border: 1px solid var(--linha);
+  padding: 0.4rem 1.1rem;
+  border: 1px solid var(--lg-border);
   border-radius: 999px;
-  background: transparent;
   color: var(--texto);
   font: inherit;
   cursor: pointer;
+}
+
+.filtro:hover {
+  border-color: rgb(217 189 122 / 0.55);
 }
 
 .filtro[aria-pressed='true'] {
@@ -1131,8 +1730,8 @@ summary:focus-visible,
 
 .sites {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
-  gap: 2.5rem 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 3rem 2rem;
   margin: 0 auto;
   padding: 0;
   list-style: none;
@@ -1146,9 +1745,33 @@ summary:focus-visible,
   text-decoration: none;
 }
 
-.site-cartao .celular {
-  max-width: 13rem;
-  margin-bottom: 1rem;
+.par--mini {
+  position: relative;
+  display: block;
+  margin-bottom: 1.5rem;
+}
+
+.par--mini .notebook {
+  width: 84%;
+}
+
+.par--mini .notebook__site {
+  transition: translate 1.6s var(--saida);
+}
+
+.site-cartao a:hover .notebook__site,
+.site-cartao a:focus-visible .notebook__site {
+  translate: 0 -40%;
+}
+
+.par--mini .par__celular {
+  position: absolute;
+  margin: 0;
+  left: auto;
+  right: 0;
+  top: auto;
+  bottom: -10%;
+  width: 28%;
 }
 
 .site-cartao .rotulo {
@@ -1156,8 +1779,10 @@ summary:focus-visible,
 }
 
 .site-cartao__nome {
+  font-family: var(--fonte-titulo);
   font-weight: 700;
-  font-size: 1.1rem;
+  font-size: 1.3rem;
+  font-stretch: 90%;
 }
 
 .site-cartao__tipo {
@@ -1191,23 +1816,33 @@ summary:focus-visible,
   max-width: 15rem;
 }
 
+/* O botão de tocar é de vidro: some encolhendo, nunca pela opacidade (regra 3 da skill liquid-glass). */
 .reel__play {
   position: absolute;
   top: 50%;
   left: 50%;
   display: grid;
   place-items: center;
-  width: 3.5rem;
-  height: 3.5rem;
-  border-radius: 999px;
-  background: var(--texto);
-  color: var(--bg);
-  transform: translate(-50%, -50%);
-  transition: opacity 160ms ease-out;
+  width: 4rem;
+  height: 4rem;
+  color: var(--texto);
+  translate: -50% -50%;
+  transition:
+    scale 220ms var(--saida),
+    visibility 0s linear 220ms;
+}
+
+.reel__play.lg {
+  position: absolute;
+}
+
+.reel__botao:hover .reel__play {
+  scale: 1.08;
 }
 
 .reel--tocando .reel__play {
-  opacity: 0;
+  scale: 0;
+  visibility: hidden;
 }
 
 .reel figcaption p {
@@ -1254,10 +1889,11 @@ summary:focus-visible,
   }
 }
 
-/* Rodapé */
+/* Rodapé: o único corte da página. */
 .site-footer {
   padding: 3rem 1.25rem calc(3rem + 5rem);
   border-top: 1px solid var(--linha);
+  background: rgb(8 11 24 / 0.9);
 }
 
 .site-footer__linha,
@@ -1326,17 +1962,154 @@ summary:focus-visible,
   margin: 0;
 }
 
+/* Movimento ligado ao scroll (animation-timeline), só sem pedido de menos movimento. Onde o navegador não
+   tem linha do tempo de scroll, tudo aparece no lugar, parado. Títulos sobem de trás de uma linha;
+   cartões e linhas de lista entram em sequência; a foto e o vídeo flutuam mais devagar que a página.
+   Nada que leve vidro dentro anima a opacidade. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .revelar {
+      animation: revelar linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+
+    .plano,
+    .sistema,
+    .passos li,
+    .faq details,
+    .comparacao__lista {
+      animation: entrar linear both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--ordem, 0) * 12%) entry calc(70% + var(--ordem, 0) * 12%);
+    }
+
+    .indicacao__caminho {
+      animation: entrar-sem-opacidade linear both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--ordem, 0) * 12%) entry calc(70% + var(--ordem, 0) * 12%);
+    }
+
+    .planos > :nth-child(2),
+    .passos > :nth-child(2),
+    .indicacao > :nth-child(2),
+    .comparacao > :nth-child(3) {
+      --ordem: 1;
+    }
+
+    .planos > :nth-child(3),
+    .passos > :nth-child(3) {
+      --ordem: 2;
+    }
+
+    .passos > :nth-child(4) {
+      --ordem: 3;
+    }
+
+    .flutua {
+      animation: flutuar linear both;
+      animation-timeline: view();
+    }
+
+    .passos--linha::after {
+      animation: encher linear both;
+      animation-timeline: view();
+      animation-range: entry 60% contain 70%;
+    }
+  }
+}
+
+@keyframes revelar {
+  from {
+    clip-path: inset(100% -5% -25% -5%);
+    translate: 0 0.5em;
+  }
+
+  to {
+    clip-path: inset(-25% -5% -25% -5%);
+    translate: 0 0;
+  }
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    translate: 0 2.5rem;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes entrar-sem-opacidade {
+  from {
+    clip-path: inset(0 0 100% 0);
+    translate: 0 2.5rem;
+  }
+
+  to {
+    clip-path: inset(0 0 -20% 0);
+    translate: 0 0;
+  }
+}
+
+@keyframes flutuar {
+  from {
+    translate: 0 3.5rem;
+  }
+
+  to {
+    translate: 0 -3.5rem;
+  }
+}
+
+@keyframes encher {
+  from {
+    scale: 0 1;
+  }
+
+  to {
+    scale: 1 1;
+  }
+}
+
+@media (max-width: 820px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .passos--linha::after {
+      animation-name: encher-vertical;
+    }
+  }
+}
+
+@keyframes encher-vertical {
+  from {
+    scale: 1 0;
+  }
+
+  to {
+    scale: 1 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cena__still,
-  .hero__texto {
+  .hero__texto,
+  .etiqueta {
     transform: none;
   }
 
   .site-header__barra,
   .barra-fixa,
   .botao,
-  .reel__play {
+  .reel__play,
+  .notebook__site {
     transition: none;
+  }
+
+  .botao {
+    translate: none;
   }
 }
 
@@ -1344,7 +2117,14 @@ summary:focus-visible,
   .cena,
   .site-header,
   .pular,
-  .barra-fixa {
+  .barra-fixa,
+  .etiquetas,
+  .vitrine__controles {
+    display: none;
+  }
+
+  body::before,
+  body::after {
     display: none;
   }
 
@@ -1355,4 +2135,10 @@ summary:focus-visible,
   .hero__texto {
     padding-top: 0;
   }
+}
+
+/* A passagem do celular da cena para o da vitrine: enquanto a cena 3D está viva, o primeiro celular da
+   vitrine fica escondido até o da cena chegar no lugar dele (src/cena/montar.js marca cena-entregue). */
+.cena-viva:not(.cena-entregue) [data-alvo-celular] {
+  opacity: 0;
 }

@@ -1,5 +1,7 @@
 import { progresso } from './cena/progresso.js';
+import './vidro/liquid-glass.js';
 import './interacoes.js';
+import './movimento.js';
 
 // Scroll: atualiza o progresso uma vez por quadro. O CSS lê --hero e --pagina; a cena lê `progresso`.
 const raiz = document.documentElement;
@@ -18,8 +20,9 @@ function medir() {
     progresso.hero = noHero;
     raiz.style.setProperty('--pagina', pagina.toFixed(4));
     raiz.style.setProperty('--hero', noHero.toFixed(4));
-    progresso.aoMudar?.();
   }
+  // A cena também acompanha o voo do celular até a vitrine, que depende de onde a vitrine está.
+  progresso.aoMudar?.();
   header?.classList.toggle('site-header--rolado', window.scrollY > 8);
 }
 
@@ -35,6 +38,20 @@ window.addEventListener(
 );
 window.addEventListener('resize', medir);
 medir();
+
+// A vitrine (src/vitrine.js) só carrega quando chega a uma tela e meia de distância.
+const vitrines = document.querySelectorAll('[data-vitrine]');
+if (vitrines.length && 'IntersectionObserver' in window) {
+  const observador = new IntersectionObserver(
+    (entradas) => {
+      if (!entradas.some((e) => e.isIntersecting)) return;
+      observador.disconnect();
+      import('./vitrine.js').then(({ montarVitrine }) => vitrines.forEach(montarVitrine));
+    },
+    { rootMargin: '150% 0px' },
+  );
+  vitrines.forEach((v) => observador.observe(v));
+}
 
 // A cena 3D só carrega com WebGL e sem preferência por menos movimento, e só na primeira interação de
 // verdade (scroll, toque, mouse ou tecla). Até lá, a imagem estática do primeiro quadro cobre o hero, e
@@ -60,6 +77,7 @@ const interagiu = (evento) =>
 function carregarCena(evento) {
   if (!interagiu(evento)) return;
   gatilhos.forEach((tipo) => window.removeEventListener(tipo, carregarCena));
+  progresso.alvo = document.querySelector('[data-alvo-celular]');
   import('./cena/montar.js')
     .then(({ montarCena }) => montarCena(cena))
     .catch(() => {

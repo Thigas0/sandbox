@@ -41,26 +41,26 @@
   </head>
   <body>
     <!-- parcial:header -->
+    <!-- O fundo (skill depth-scene): um celular com o site de um cliente de verdade, três camadas e
+         uma luz. No topo da página fica a imagem estática do primeiro quadro; com WebGL e sem pedido
+         de menos movimento, a cena 3D toma o lugar dela e acompanha a página inteira, atrás de tudo. -->
+    <div class="cena" id="cena" aria-hidden="true">
+      <picture>
+        <source media="(max-width: 600px)" srcset="/cena/cena-390.webp" />
+        <source media="(max-aspect-ratio: 1/1)" srcset="/cena/cena-768.webp" />
+        <img
+          class="cena__still"
+          src="/cena/cena-1440.webp"
+          alt=""
+          width="1440"
+          height="900"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </picture>
+    </div>
     <main id="conteudo">
       <section class="hero" aria-labelledby="hero-titulo">
-        <!-- A cena (skill depth-scene): o assunto é um celular com o site de um cliente de verdade, com
-             três camadas e uma luz. Sem JavaScript, sem WebGL ou com menos movimento, fica a imagem
-             estática do primeiro quadro. -->
-        <div class="cena" id="cena" aria-hidden="true">
-          <picture>
-            <source media="(max-width: 600px)" srcset="/cena/cena-390.webp" />
-            <source media="(max-aspect-ratio: 1/1)" srcset="/cena/cena-768.webp" />
-            <img
-              class="cena__still"
-              src="/cena/cena-1440.webp"
-              alt=""
-              width="1440"
-              height="900"
-              fetchpriority="high"
-              decoding="async"
-            />
-          </picture>
-        </div>
         <div class="hero__texto">
           <h1 id="hero-titulo">Seu negócio merece <br class="quebra" />mais que um link na bio.</h1>
           <p class="hero__sub">
@@ -69,7 +69,7 @@
           </p>
           <div class="hero__acoes">
             <a
-              class="botao"
+              class="botao botao--ima"
               href="https://wa.me/5519998957098?text=Oi!%20Vi%20o%20site%20da%20GlassDoc%20e%20quero%20ver%20a%20pr%C3%A9via%20do%20meu%20site%20sem%20custo."
               target="_blank"
               rel="noopener noreferrer"
@@ -77,55 +77,51 @@
                 <use href="#i-whatsapp"></use></svg
               >Quero minha prévia sem custo</a
             >
-            <a class="botao botao--contorno" href="#como-funciona">Como funciona</a>
+            <a class="botao botao--vidro lg lg--backdrop" href="#trabalhos">Ver os trabalhos</a>
           </div>
+          <p class="hero__prova">
+            <strong>+20 negócios</strong> de Campinas e região já estão no ar com a GlassDoc
+          </p>
         </div>
-        <div class="hero__prova">
-          <p><strong>+20 negócios</strong> de Campinas e região já estão no ar com a GlassDoc</p>
-          <ul class="faixa">
-            <li>Barbearia do Campus</li>
-            <li>Choupana</li>
-            <li>Fazenda Cafezal</li>
-            <li>Lu Froes Presentes</li>
-            <li>KéQueijo</li>
-            <li>Kadu Santana</li>
-            <li>Giordano Colatto</li>
-            <li>Gustavo Mello</li>
-            <li>Fernando Uoya</li>
-            <li>VIP View</li>
-            <li>Eduarda Lucena</li>
-            <li>Luiz Soares</li>
-          </ul>
-        </div>
+        <!-- Etiquetas que flutuam em volta do celular: o que o site do cliente faz. Decorativas. -->
+        <ul class="etiquetas" aria-hidden="true">
+          <li class="etiqueta etiqueta--1 lg lg--backdrop">
+            <svg class="icone" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg
+            >Agendamento online
+          </li>
+          <li class="etiqueta etiqueta--2 lg lg--backdrop">
+            <svg class="icone" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg
+            >Pronto pra aparecer no Google
+          </li>
+          <li class="etiqueta etiqueta--3 lg lg--backdrop">
+            <svg class="icone" aria-hidden="true" focusable="false">
+              <use href="#i-whatsapp"></use></svg
+            >Botão direto pro WhatsApp
+          </li>
+        </ul>
       </section>
 
-      <section class="secao" id="trabalhos" aria-labelledby="trabalhos-titulo">
-        <div class="duas-colunas">
-          <div class="vitrine-unica">
-            <!-- A legenda fica fora do link: o nome do link é o aria-label do original, e axe exige que
-                 o texto visível dentro dele faça parte do nome. -->
-            <a href="/trabalhos/" aria-label="Ver todos os trabalhos">
-              <span class="celular">
-                <img
-                  class="celular__tela"
-                  src="/trabalhos/barbearia.webp"
-                  alt="Site Barbearia do Campus"
-                  width="600"
-                  height="1218"
-                  loading="lazy"
-                  decoding="async"
-                  draggable="false"
-                />
-              </span>
-            </a>
-            <p class="vitrine-unica__legenda">
-              <span class="rotulo">Barbearia</span
-              ><span class="vitrine-unica__nome">Barbearia do Campus</span>
-            </p>
-          </div>
+      <div class="faixa" aria-label="Alguns clientes">
+        <ul class="faixa__lista" data-faixa>
+          <li>Barbearia do Campus</li>
+          <li>Choupana</li>
+          <li>Fazenda Cafezal</li>
+          <li>Lu Froes Presentes</li>
+          <li>KéQueijo</li>
+          <li>Kadu Santana</li>
+          <li>Giordano Colatto</li>
+          <li>Gustavo Mello</li>
+          <li>Fernando Uoya</li>
+          <li>VIP View</li>
+          <li>Eduarda Lucena</li>
+          <li>Luiz Soares</li>
+        </ul>
+      </div>
+
+      <section class="secao vitrine" id="trabalhos" aria-labelledby="trabalhos-titulo">
+        <div class="vitrine__intro">
+          <h2 id="trabalhos-titulo" class="revelar">Sites de verdade,<br />de negócios daqui.</h2>
           <div>
-            <p class="rotulo">Trabalhos</p>
-            <h2 id="trabalhos-titulo">Sites de verdade,<br />de negócios daqui.</h2>
             <p class="secao__texto">
               Barbearia, restaurante, fazenda de casamento, loja, consultor. Todos no ar, com o nome
               do negócio no endereço.
@@ -147,72 +143,478 @@
                 >Domínio próprio e pronto pra aparecer no Google
               </li>
             </ul>
-            <a class="botao" href="/trabalhos/"
-              >Ver todos os trabalhos <span aria-hidden="true">→</span></a
-            >
           </div>
+        </div>
+        <div class="vitrine__trilho" data-vitrine>
+          <div class="vitrine__palco">
+            <ol class="vitrine__lista">
+              <li class="vitrine__item" data-indice="0">
+                <figure class="par">
+                  <div class="notebook">
+                    <div class="notebook__tela" data-lupa>
+                      <img
+                        class="notebook__site"
+                        src="/trabalhos/pc/barbearia.webp"
+                        alt="Versão para computador do site Barbearia do Campus"
+                        width="1200"
+                        height="3000"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </div>
+                  </div>
+                  <div class="celular par__celular" data-alvo-celular>
+                    <img
+                      class="celular__tela"
+                      src="/trabalhos/barbearia.webp"
+                      alt="Site Barbearia do Campus"
+                      width="600"
+                      height="1218"
+                      loading="lazy"
+                      decoding="async"
+                      draggable="false"
+                    />
+                  </div>
+                  <figcaption class="par__legenda">
+                    <span class="par__segmento">Barbearia</span>
+                    <span class="par__nome" data-letras>Barbearia do Campus</span>
+                    <span class="par__tipo">Agendamento online e cartão fidelidade</span>
+                    <a
+                      class="botao botao--vidro botao--pequeno lg lg--backdrop"
+                      href="https://barbeariadocampus.com.br/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Ver o site<span class="visualmente-oculto"> Barbearia do Campus</span
+                      ><svg class="icone" aria-hidden="true" focusable="false">
+                        <use href="#i-externo"></use></svg
+                    ></a>
+                  </figcaption>
+                </figure>
+              </li>
+              <li class="vitrine__item" data-indice="1">
+                <figure class="par">
+                  <div class="notebook">
+                    <div class="notebook__tela" data-lupa>
+                      <img
+                        class="notebook__site"
+                        src="/trabalhos/pc/choupana.webp"
+                        alt="Versão para computador do site Choupana"
+                        width="1200"
+                        height="3000"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </div>
+                  </div>
+                  <div class="celular par__celular">
+                    <img
+                      class="celular__tela"
+                      src="/trabalhos/choupana.webp"
+                      alt="Site Choupana"
+                      width="600"
+                      height="1218"
+                      loading="lazy"
+                      decoding="async"
+                      draggable="false"
+                    />
+                  </div>
+                  <figcaption class="par__legenda">
+                    <span class="par__segmento">Restaurante</span>
+                    <span class="par__nome" data-letras>Choupana</span>
+                    <span class="par__tipo"
+                      >Self-service a lenha em Pedreira, cardápio do dia no celular</span
+                    >
+                    <a
+                      class="botao botao--vidro botao--pequeno lg lg--backdrop"
+                      href="https://choupanapedreira.com.br/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Ver o site<span class="visualmente-oculto"> Choupana</span
+                      ><svg class="icone" aria-hidden="true" focusable="false">
+                        <use href="#i-externo"></use></svg
+                    ></a>
+                  </figcaption>
+                </figure>
+              </li>
+              <li class="vitrine__item" data-indice="2">
+                <figure class="par">
+                  <div class="notebook">
+                    <div class="notebook__tela" data-lupa>
+                      <img
+                        class="notebook__site"
+                        src="/trabalhos/pc/cafezal.webp"
+                        alt="Versão para computador do site Fazenda Cafezal"
+                        width="1200"
+                        height="3000"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </div>
+                  </div>
+                  <div class="celular par__celular">
+                    <img
+                      class="celular__tela"
+                      src="/trabalhos/cafezal.webp"
+                      alt="Site Fazenda Cafezal"
+                      width="600"
+                      height="1218"
+                      loading="lazy"
+                      decoding="async"
+                      draggable="false"
+                    />
+                  </div>
+                  <figcaption class="par__legenda">
+                    <span class="par__segmento">Casamentos</span>
+                    <span class="par__nome" data-letras>Fazenda Cafezal</span>
+                    <span class="par__tipo"
+                      >Fazenda de 1875 para casamentos em Jaguariúna, visita agendada pelo
+                      site</span
+                    >
+                    <a
+                      class="botao botao--vidro botao--pequeno lg lg--backdrop"
+                      href="https://fazendacafezal.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Ver o site<span class="visualmente-oculto"> Fazenda Cafezal</span
+                      ><svg class="icone" aria-hidden="true" focusable="false">
+                        <use href="#i-externo"></use></svg
+                    ></a>
+                  </figcaption>
+                </figure>
+              </li>
+              <li class="vitrine__item" data-indice="3">
+                <figure class="par">
+                  <div class="notebook">
+                    <div class="notebook__tela" data-lupa>
+                      <img
+                        class="notebook__site"
+                        src="/trabalhos/pc/lufroes.webp"
+                        alt="Versão para computador do site Lu Froes Presentes"
+                        width="1200"
+                        height="3000"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </div>
+                  </div>
+                  <div class="celular par__celular">
+                    <img
+                      class="celular__tela"
+                      src="/trabalhos/lufroes.webp"
+                      alt="Site Lu Froes Presentes"
+                      width="600"
+                      height="1218"
+                      loading="lazy"
+                      decoding="async"
+                      draggable="false"
+                    />
+                  </div>
+                  <figcaption class="par__legenda">
+                    <span class="par__segmento">Loja de presentes</span>
+                    <span class="par__nome" data-letras>Lu Froes Presentes</span>
+                    <span class="par__tipo"
+                      >Loja de presentes em Socorro, monte seu presente pelo WhatsApp</span
+                    >
+                    <a
+                      class="botao botao--vidro botao--pequeno lg lg--backdrop"
+                      href="https://lufroespresentes.com.br/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Ver o site<span class="visualmente-oculto"> Lu Froes Presentes</span
+                      ><svg class="icone" aria-hidden="true" focusable="false">
+                        <use href="#i-externo"></use></svg
+                    ></a>
+                  </figcaption>
+                </figure>
+              </li>
+              <li class="vitrine__item" data-indice="4">
+                <figure class="par">
+                  <div class="notebook">
+                    <div class="notebook__tela" data-lupa>
+                      <img
+                        class="notebook__site"
+                        src="/trabalhos/pc/kequeijo.webp"
+                        alt="Versão para computador do site KéQueijo"
+                        width="1200"
+                        height="3000"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </div>
+                  </div>
+                  <div class="celular par__celular">
+                    <img
+                      class="celular__tela"
+                      src="/trabalhos/kequeijo.webp"
+                      alt="Site KéQueijo"
+                      width="600"
+                      height="1218"
+                      loading="lazy"
+                      decoding="async"
+                      draggable="false"
+                    />
+                  </div>
+                  <figcaption class="par__legenda">
+                    <span class="par__segmento">Empório</span>
+                    <span class="par__nome" data-letras>KéQueijo</span>
+                    <span class="par__tipo">Empório em Serra Negra, catálogo em 3 idiomas</span>
+                    <a
+                      class="botao botao--vidro botao--pequeno lg lg--backdrop"
+                      href="https://kequeijo.com.br/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Ver o site<span class="visualmente-oculto"> KéQueijo</span
+                      ><svg class="icone" aria-hidden="true" focusable="false">
+                        <use href="#i-externo"></use></svg
+                    ></a>
+                  </figcaption>
+                </figure>
+              </li>
+              <li class="vitrine__item" data-indice="5">
+                <figure class="par">
+                  <div class="notebook">
+                    <div class="notebook__tela" data-lupa>
+                      <img
+                        class="notebook__site"
+                        src="/trabalhos/pc/kadusantana.webp"
+                        alt="Versão para computador do site Kadu Santana"
+                        width="1200"
+                        height="3000"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </div>
+                  </div>
+                  <div class="celular par__celular">
+                    <img
+                      class="celular__tela"
+                      src="/trabalhos/kadusantana.webp"
+                      alt="Site Kadu Santana"
+                      width="600"
+                      height="1218"
+                      loading="lazy"
+                      decoding="async"
+                      draggable="false"
+                    />
+                  </div>
+                  <figcaption class="par__legenda">
+                    <span class="par__segmento">Professor de dança</span>
+                    <span class="par__nome" data-letras>Kadu Santana</span>
+                    <span class="par__tipo"
+                      >Professor de dança de salão em São Paulo, aula marcada pelo WhatsApp</span
+                    >
+                    <a
+                      class="botao botao--vidro botao--pequeno lg lg--backdrop"
+                      href="https://kadusantanadancas.com.br/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Ver o site<span class="visualmente-oculto"> Kadu Santana</span
+                      ><svg class="icone" aria-hidden="true" focusable="false">
+                        <use href="#i-externo"></use></svg
+                    ></a>
+                  </figcaption>
+                </figure>
+              </li>
+            </ol>
+            <div class="vitrine__controles lg lg--backdrop" hidden data-controles>
+              <button
+                type="button"
+                class="vitrine__seta"
+                aria-label="Cliente anterior"
+                data-passo="-1"
+              >
+                <svg class="icone" aria-hidden="true" focusable="false">
+                  <use href="#i-seta-esquerda"></use>
+                </svg>
+              </button>
+              <p class="vitrine__contador" aria-hidden="true"><span data-contador>01</span> / 06</p>
+              <div class="vitrine__marcadores">
+                <button
+                  type="button"
+                  class="vitrine__marcador"
+                  aria-label="Mostrar Barbearia do Campus"
+                  data-ir="0"
+                >
+                  <span></span></button
+                ><button
+                  type="button"
+                  class="vitrine__marcador"
+                  aria-label="Mostrar Choupana"
+                  data-ir="1"
+                >
+                  <span></span></button
+                ><button
+                  type="button"
+                  class="vitrine__marcador"
+                  aria-label="Mostrar Fazenda Cafezal"
+                  data-ir="2"
+                >
+                  <span></span></button
+                ><button
+                  type="button"
+                  class="vitrine__marcador"
+                  aria-label="Mostrar Lu Froes Presentes"
+                  data-ir="3"
+                >
+                  <span></span></button
+                ><button
+                  type="button"
+                  class="vitrine__marcador"
+                  aria-label="Mostrar KéQueijo"
+                  data-ir="4"
+                >
+                  <span></span></button
+                ><button
+                  type="button"
+                  class="vitrine__marcador"
+                  aria-label="Mostrar Kadu Santana"
+                  data-ir="5"
+                >
+                  <span></span>
+                </button>
+              </div>
+              <button
+                type="button"
+                class="vitrine__seta"
+                aria-label="Próximo cliente"
+                data-passo="1"
+              >
+                <svg class="icone" aria-hidden="true" focusable="false">
+                  <use href="#i-seta-direita"></use>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="secao__acao">
+          <a class="botao botao--vidro lg lg--backdrop" href="/trabalhos/"
+            >Ver todos os trabalhos<svg class="icone" aria-hidden="true" focusable="false">
+              <use href="#i-seta-direita"></use></svg
+          ></a>
         </div>
       </section>
 
-      <section
-        class="secao secao--superficie"
-        id="como-funciona"
-        aria-labelledby="como-funciona-titulo"
-      >
+      <section class="secao" aria-labelledby="antes-depois-titulo">
         <div class="secao__topo">
-          <p class="rotulo">Como funciona</p>
-          <h2 id="como-funciona-titulo">Você vê seu site pronto antes de pagar.</h2>
+          <h2 id="antes-depois-titulo" class="revelar">
+            Mesmo link na bio.<br />Outra <span class="ouro">primeira impressão.</span>
+          </h2>
+          <p class="secao__texto">
+            Arrasta pro lado e vê como era Luiz antes e como ele aparece hoje.
+          </p>
         </div>
-        <ol class="passos passos--quatro">
+        <div class="comparacao">
+          <div class="comparacao__lista comparacao__lista--antes">
+            <h3>Com Linktree</h3>
+            <ul>
+              <li>Igual ao de todo mundo</li>
+              <li>Propaganda do Linktree no seu link</li>
+              <li>Não explica o que você faz</li>
+              <li>Não aparece no Google</li>
+            </ul>
+          </div>
+          <div class="comparacao__aparelho">
+            <p class="comparacao__etiquetas" aria-hidden="true">
+              <span
+                ><svg class="icone" aria-hidden="true" focusable="false">
+                  <use href="#i-seta-esquerda"></use></svg
+                >Antes</span
+              ><span class="ouro"
+                >Depois<svg class="icone" aria-hidden="true" focusable="false">
+                  <use href="#i-seta-direita"></use></svg
+              ></span>
+            </p>
+            <div class="celular celular--comparador">
+              <div
+                class="comparador"
+                role="slider"
+                tabindex="0"
+                aria-label="Comparar Linktree e site próprio"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="50"
+              >
+                <img
+                  class="comparador__img"
+                  src="/antes-depois/depois.webp"
+                  alt=""
+                  width="680"
+                  height="1381"
+                  loading="lazy"
+                  decoding="async"
+                  draggable="false"
+                />
+                <div class="comparador__antes">
+                  <img
+                    class="comparador__img"
+                    src="/antes-depois/antes.webp"
+                    alt=""
+                    width="680"
+                    height="1381"
+                    loading="lazy"
+                    decoding="async"
+                    draggable="false"
+                  />
+                </div>
+                <span class="comparador__alca" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
+          <div class="comparacao__lista comparacao__lista--depois">
+            <h3 class="ouro">Com site próprio</h3>
+            <ul>
+              <li>Seu nome no endereço</li>
+              <li>Mostra quem você é antes do primeiro oi</li>
+              <li>Botão de agendar logo de cara</li>
+              <li>Aparece quando te procuram no Google</li>
+            </ul>
+          </div>
+        </div>
+        <p class="frase-final revelar">
+          Sua página diz quem você é <span class="ouro">antes mesmo de você falar.</span>
+        </p>
+      </section>
+
+      <section class="secao" id="como-funciona" aria-labelledby="como-funciona-titulo">
+        <div class="secao__topo secao__topo--esquerda">
+          <h2 id="como-funciona-titulo" class="revelar">Você vê seu site pronto antes de pagar.</h2>
+        </div>
+        <ol class="passos passos--linha" data-passos>
           <li>
             <span class="passos__n" aria-hidden="true">01</span>
-            <div>
-              <h3>Você me chama</h3>
-              <p>Me conta do seu negócio pelo WhatsApp. Só o nome e o seu Instagram já bastam.</p>
-            </div>
+            <h3>Você me chama</h3>
+            <p>Me conta do seu negócio pelo WhatsApp. Só o nome e o seu Instagram já bastam.</p>
           </li>
           <li>
             <span class="passos__n" aria-hidden="true">02</span>
-            <div>
-              <h3>Prévia sem custo</h3>
-              <p>Eu monto o seu site e te mando o link. Você vê no celular sem pagar nada.</p>
-            </div>
+            <h3>Prévia sem custo</h3>
+            <p>Eu monto o seu site e te mando o link. Você vê no celular sem pagar nada.</p>
           </li>
           <li>
             <span class="passos__n" aria-hidden="true">03</span>
-            <div>
-              <h3>Ajusta e vai pro ar</h3>
-              <p>Gostou? A gente ajusta junto e em até 5 dias úteis está no ar.</p>
-            </div>
+            <h3>Ajusta e vai pro ar</h3>
+            <p>Gostou? A gente ajusta junto e em até 5 dias úteis está no ar.</p>
           </li>
           <li>
             <span class="passos__n" aria-hidden="true">04</span>
-            <div>
-              <h3>A gente cuida</h3>
-              <p>
-                Mudou o cardápio, o horário ou o preço? Manda mensagem e a gente troca. Você não
-                precisa mexer em nada.
-              </p>
-            </div>
+            <h3>A gente cuida</h3>
+            <p>
+              Mudou o cardápio, o horário ou o preço? Manda mensagem e a gente troca. Você não
+              precisa mexer em nada.
+            </p>
           </li>
         </ol>
-        <div class="secao__acao">
-          <a
-            class="botao"
-            href="https://wa.me/5519998957098?text=Oi!%20Vi%20o%20site%20da%20GlassDoc%20e%20quero%20ver%20a%20pr%C3%A9via%20do%20meu%20site%20sem%20custo."
-            target="_blank"
-            rel="noopener noreferrer"
-            ><svg class="icone" aria-hidden="true" focusable="false">
-              <use href="#i-whatsapp"></use></svg
-            >Quero minha prévia sem custo</a
-          >
-        </div>
       </section>
 
       <section class="secao" id="servicos" aria-labelledby="servicos-titulo">
         <div class="secao__topo">
-          <p class="rotulo">Os planos</p>
-          <h2 id="servicos-titulo">Escolhe o que combina com o seu negócio.</h2>
+          <h2 id="servicos-titulo" class="revelar">Escolhe o que combina com o seu negócio.</h2>
           <p class="secao__texto">
             Cada plano inclui o anterior. Você começa onde faz sentido e cresce quando quiser.
           </p>
@@ -244,8 +646,10 @@
             id="plano-movimento"
             aria-labelledby="plano-movimento-nome"
           >
-            <p class="plano__selo">O mais escolhido</p>
-            <h3 id="plano-movimento-nome">Movimento</h3>
+            <div class="plano__cabeca">
+              <h3 id="plano-movimento-nome">Movimento</h3>
+              <p class="plano__selo">O mais escolhido</p>
+            </div>
             <p>Tudo do Presença, mais o Instagram sempre rodando.</p>
             <ul class="checks">
               <li>
@@ -292,13 +696,15 @@
             </ul>
           </article>
         </div>
-        <div class="secao__acao secao__acao--nota">
-          <p class="nota">
-            Sites com painel e sistema (agenda, reservas, pedidos) a gente orça à parte.
+        <div class="planos__rodape">
+          <p>
+            Gostou da prévia? Você pode testar o site por 7 dias antes de decidir.
+            <span class="nota"
+              >Sites com painel e sistema (agenda, reservas, pedidos) a gente orça à parte.</span
+            >
           </p>
-          <p>Gostou da prévia? Você pode testar o site por 7 dias antes de decidir.</p>
           <a
-            class="botao"
+            class="botao botao--ima"
             href="https://wa.me/5519998957098?text=Oi!%20Vi%20o%20site%20da%20GlassDoc%20e%20quero%20ver%20a%20pr%C3%A9via%20do%20meu%20site%20sem%20custo."
             target="_blank"
             rel="noopener noreferrer"
@@ -309,86 +715,81 @@
         </div>
       </section>
 
-      <section class="secao" aria-labelledby="antes-depois-titulo">
-        <div class="secao__topo">
-          <p class="rotulo">Antes e depois</p>
-          <h2 id="antes-depois-titulo">
-            Mesmo link na bio.<br />Outra <span class="ouro">primeira impressão.</span>
-          </h2>
-          <p class="secao__texto">
-            Arrasta pro lado e vê como era Luiz antes e como ele aparece hoje.
-          </p>
-        </div>
-        <div class="comparacao">
-          <div class="comparacao__lista comparacao__lista--antes">
-            <p class="rotulo">Com Linktree</p>
-            <ul>
-              <li>Igual ao de todo mundo</li>
-              <li>Propaganda do Linktree no seu link</li>
-              <li>Não explica o que você faz</li>
-              <li>Não aparece no Google</li>
-            </ul>
-          </div>
-          <div class="comparacao__aparelho">
-            <p class="comparacao__etiquetas" aria-hidden="true">
-              <span>← Antes</span><span class="ouro">Depois →</span>
+      <section class="secao" id="sistemas" aria-labelledby="sistemas-titulo">
+        <div class="sistemas-bloco">
+          <div class="sistemas-bloco__texto">
+            <h2 id="sistemas-titulo" class="revelar">
+              Não é só site. A gente organiza o seu dia a dia também.
+            </h2>
+            <p class="secao__texto">
+              Além do site, a gente monta sistemas simples que tiram trabalho das suas costas. Esses
+              são os mais pedidos.
             </p>
-            <div class="celular celular--comparador">
-              <div
-                class="comparador"
-                role="slider"
-                tabindex="0"
-                aria-label="Comparar Linktree e site próprio"
-                aria-valuemin="0"
-                aria-valuemax="100"
-                aria-valuenow="50"
-              >
-                <img
-                  class="comparador__img"
-                  src="/antes-depois/depois.webp"
-                  alt=""
-                  width="680"
-                  height="1381"
-                  loading="lazy"
-                  decoding="async"
-                  draggable="false"
-                />
-                <div class="comparador__antes">
-                  <img
-                    class="comparador__img"
-                    src="/antes-depois/antes.webp"
-                    alt=""
-                    width="680"
-                    height="1381"
-                    loading="lazy"
-                    decoding="async"
-                    draggable="false"
-                  />
-                </div>
-                <span class="comparador__alca" aria-hidden="true"></span>
-              </div>
-            </div>
+            <p class="sistemas__ideia">
+              Não achou o seu? Quase todo sistema que a gente fez começou com alguém dizendo “eu
+              queria um jeito de...”.
+            </p>
+            <a
+              class="botao botao--vidro lg lg--backdrop"
+              href="https://wa.me/5519998957098?text=Oi!%20Tenho%20uma%20ideia%20de%20sistema%20pro%20meu%20neg%C3%B3cio%20e%20queria%20conversar."
+              target="_blank"
+              rel="noopener noreferrer"
+              ><svg class="icone" aria-hidden="true" focusable="false">
+                <use href="#i-whatsapp"></use></svg
+              >Contar minha ideia</a
+            >
           </div>
-          <div class="comparacao__lista comparacao__lista--depois">
-            <p class="rotulo ouro">Com site próprio</p>
-            <ul>
-              <li>Seu nome no endereço</li>
-              <li>Mostra quem você é antes do primeiro oi</li>
-              <li>Botão de agendar logo de cara</li>
-              <li>Aparece quando te procuram no Google</li>
-            </ul>
-          </div>
+          <ul class="sistemas">
+            <li class="sistema">
+              <h3>Agendamento online</h3>
+              <p>O cliente marca o horário sozinho.</p>
+              <p class="sistema__onde">Barbearia, salão, estética, clínica</p>
+            </li>
+            <li class="sistema">
+              <h3>Cartão fidelidade</h3>
+              <p>Junta visitas no celular e ganha brinde.</p>
+              <p class="sistema__onde">Café, barbearia, lava-rápido</p>
+            </li>
+            <li class="sistema">
+              <h3>Cardápio e pedido na mesa</h3>
+              <p>QR code na mesa, pedido sem papel.</p>
+              <p class="sistema__onde">Restaurante, lanchonete, bar</p>
+            </li>
+            <li class="sistema">
+              <h3>Painel da cozinha</h3>
+              <p>Fila de pedidos na tela e resumo do dia.</p>
+              <p class="sistema__onde">Lanchonete, delivery, food truck</p>
+            </li>
+            <li class="sistema">
+              <h3>Catálogo com WhatsApp</h3>
+              <p>O cliente monta o pedido e te manda pronto.</p>
+              <p class="sistema__onde">Loja, floricultura, empório, doceria</p>
+            </li>
+            <li class="sistema">
+              <h3>Reservas</h3>
+              <p>Calendário mostrando o que está livre.</p>
+              <p class="sistema__onde">Pousada, chalé, restaurante</p>
+            </li>
+            <li class="sistema">
+              <h3>Controle de clientes</h3>
+              <p>Ficha e histórico de cada cliente.</p>
+              <p class="sistema__onde">Oficina, serviços, consultório</p>
+            </li>
+            <li class="sistema">
+              <h3>Escala da equipe</h3>
+              <p>Quem trabalha em qual turno, num lugar só.</p>
+              <p class="sistema__onde">Equipes, eventos, comércio</p>
+            </li>
+          </ul>
         </div>
-        <p class="frase-final">
-          Sua página diz quem você é <span class="ouro">antes mesmo de você falar.</span>
-        </p>
       </section>
 
-      <section class="secao secao--superficie" aria-labelledby="videos-titulo">
+      <section class="secao" aria-labelledby="videos-titulo">
         <div class="duas-colunas duas-colunas--invertida">
           <div>
-            <p class="rotulo">Vídeos pro Instagram</p>
-            <h2 id="videos-titulo">O site passa confiança.<br />O Reels traz gente nova.</h2>
+            <h2 id="videos-titulo" class="revelar">
+              O site passa confiança.<br />O Reels traz gente nova.
+            </h2>
             <p class="secao__texto">
               A gente também edita os seus vídeos pro Instagram, do jeito que prende quem está
               rolando o feed.
@@ -410,11 +811,16 @@
                 >Ou um vídeo animado, sem ninguém aparecer
               </li>
             </ul>
-            <a class="botao" href="/videos/"
-              >Conhecer a edição de vídeo <span aria-hidden="true">→</span></a
-            >
+            <a class="botao botao--vidro lg lg--backdrop" href="/videos/"
+              >Conhecer a edição de vídeo<svg class="icone" aria-hidden="true" focusable="false">
+                <use href="#i-seta-direita"></use></svg
+            ></a>
           </div>
-          <a class="vitrine-unica" href="/videos/" aria-label="Ver a página de edição de vídeo">
+          <a
+            class="vitrine-unica flutua"
+            href="/videos/"
+            aria-label="Ver a página de edição de vídeo"
+          >
             <span class="celular celular--video">
               <video
                 class="celular__tela"
@@ -434,194 +840,9 @@
         </div>
       </section>
 
-      <section class="secao" id="sistemas" aria-labelledby="sistemas-titulo">
-        <div class="secao__topo secao__topo--esquerda">
-          <p class="rotulo">Sistemas</p>
-          <h2 id="sistemas-titulo">Não é só site. A gente organiza o seu dia a dia também.</h2>
-          <p class="secao__texto">
-            Além do site, a gente monta sistemas simples que tiram trabalho das suas costas. Esses
-            são os mais pedidos.
-          </p>
-        </div>
-        <ul class="sistemas">
-          <li class="sistema">
-            <svg
-              class="sistema__icone"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.6"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <rect x="3" y="4" width="18" height="18" rx="2" />
-              <line x1="16" y1="2" x2="16" y2="6" />
-              <line x1="8" y1="2" x2="8" y2="6" />
-              <line x1="3" y1="10" x2="21" y2="10" />
-              <polyline points="9 16 11 18 15 14" />
-            </svg>
-            <h3>Agendamento online</h3>
-            <p>O cliente marca o horário sozinho.</p>
-            <p class="sistema__onde">Barbearia, salão, estética, clínica</p>
-          </li>
-          <li class="sistema">
-            <svg
-              class="sistema__icone"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.6"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <rect x="2" y="5" width="20" height="14" rx="2" />
-              <circle cx="7" cy="12" r="1.5" />
-              <circle cx="12" cy="12" r="1.5" />
-              <circle cx="17" cy="12" r="1.5" />
-            </svg>
-            <h3>Cartão fidelidade</h3>
-            <p>Junta visitas no celular e ganha brinde.</p>
-            <p class="sistema__onde">Café, barbearia, lava-rápido</p>
-          </li>
-          <li class="sistema">
-            <svg
-              class="sistema__icone"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.6"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <rect x="3" y="3" width="7" height="7" />
-              <rect x="14" y="3" width="7" height="7" />
-              <rect x="3" y="14" width="7" height="7" />
-              <path d="M14 14h3v3h-3zM18 18h3v3h-3z" />
-            </svg>
-            <h3>Cardápio e pedido na mesa</h3>
-            <p>QR code na mesa, pedido sem papel.</p>
-            <p class="sistema__onde">Restaurante, lanchonete, bar</p>
-          </li>
-          <li class="sistema">
-            <svg
-              class="sistema__icone"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.6"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <rect x="2" y="3" width="20" height="14" rx="2" />
-              <line x1="8" y1="21" x2="16" y2="21" />
-              <line x1="12" y1="17" x2="12" y2="21" />
-              <line x1="6" y1="8" x2="12" y2="8" />
-              <line x1="6" y1="12" x2="16" y2="12" />
-            </svg>
-            <h3>Painel da cozinha</h3>
-            <p>Fila de pedidos na tela e resumo do dia.</p>
-            <p class="sistema__onde">Lanchonete, delivery, food truck</p>
-          </li>
-          <li class="sistema">
-            <svg
-              class="sistema__icone"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.6"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
-              <line x1="3" y1="6" x2="21" y2="6" />
-              <path d="M16 10a4 4 0 0 1-8 0" />
-            </svg>
-            <h3>Catálogo com WhatsApp</h3>
-            <p>O cliente monta o pedido e te manda pronto.</p>
-            <p class="sistema__onde">Loja, floricultura, empório, doceria</p>
-          </li>
-          <li class="sistema">
-            <svg
-              class="sistema__icone"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.6"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M3 21V9l9-6 9 6v12" />
-              <rect x="9" y="13" width="6" height="8" />
-            </svg>
-            <h3>Reservas</h3>
-            <p>Calendário mostrando o que está livre.</p>
-            <p class="sistema__onde">Pousada, chalé, restaurante</p>
-          </li>
-          <li class="sistema">
-            <svg
-              class="sistema__icone"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.6"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-              <circle cx="9" cy="7" r="4" />
-              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-            </svg>
-            <h3>Controle de clientes</h3>
-            <p>Ficha e histórico de cada cliente.</p>
-            <p class="sistema__onde">Oficina, serviços, consultório</p>
-          </li>
-          <li class="sistema">
-            <svg
-              class="sistema__icone"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.6"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <circle cx="12" cy="12" r="9" />
-              <polyline points="12 7 12 12 15 14" />
-            </svg>
-            <h3>Escala da equipe</h3>
-            <p>Quem trabalha em qual turno, num lugar só.</p>
-            <p class="sistema__onde">Equipes, eventos, comércio</p>
-          </li>
-        </ul>
-        <div class="sistemas__rodape">
-          <p>
-            Não achou o seu? Quase todo sistema que a gente fez começou com alguém dizendo “eu
-            queria um jeito de...”.
-          </p>
-          <a
-            class="botao"
-            href="https://wa.me/5519998957098?text=Oi!%20Tenho%20uma%20ideia%20de%20sistema%20pro%20meu%20neg%C3%B3cio%20e%20queria%20conversar."
-            target="_blank"
-            rel="noopener noreferrer"
-            ><svg class="icone" aria-hidden="true" focusable="false">
-              <use href="#i-whatsapp"></use></svg
-            >Contar minha ideia</a
-          >
-        </div>
-      </section>
-
-      <section class="secao secao--superficie" aria-labelledby="fundador-titulo">
+      <section class="secao" aria-labelledby="fundador-titulo">
         <div class="fundador">
-          <div class="fundador__foto">
+          <div class="fundador__foto flutua">
             <img
               src="/guilherme.webp"
               width="820"
@@ -637,8 +858,7 @@
             </div>
           </div>
           <div>
-            <p class="rotulo">Quem faz</p>
-            <h2 id="fundador-titulo">Guilherme Dallari</h2>
+            <h2 id="fundador-titulo" class="revelar">Guilherme Dallari</h2>
             <p class="fundador__credito">
               Fundador da GlassDoc · Cursou Engenharia de Software na PUC-Campinas
             </p>
@@ -675,46 +895,62 @@
       </section>
 
       <section class="secao" id="indicacao" aria-labelledby="indicacao-titulo">
-        <div class="secao__topo secao__topo--ouro">
-          <p class="rotulo">Indique e ganhe</p>
-          <h2 id="indicacao-titulo">Indicou, fechou, <span class="ouro">ganhou.</span></h2>
+        <div class="secao__topo secao__topo--esquerda">
+          <h2 id="indicacao-titulo" class="revelar">
+            Indicou, fechou, <span class="ouro">ganhou.</span>
+          </h2>
           <p class="secao__texto">
             Conhece alguém que tem negócio e ainda não tem site? Manda pra gente. Se fechar, você
             ganha. E quem foi indicado também.
           </p>
         </div>
         <div class="indicacao">
-          <article class="cartao">
-            <p class="rotulo ouro">Qualquer pessoa</p>
+          <div class="indicacao__caminho">
             <h3>Indicou e fechou, você ganha</h3>
             <p>
               Não precisa ser cliente. Se a pessoa que você indicou fechar, o Pix cai na sua conta.
               Já é cliente? Pode trocar o Pix por uma mensalidade sem custo.
             </p>
             <a
-              class="botao botao--contorno"
+              class="botao botao--vidro lg lg--backdrop"
               href="https://wa.me/5519998957098?text=Oi!%20Quero%20indicar%20um%20neg%C3%B3cio%20pra%20GlassDoc.%20Pode%20me%20mandar%20meu%20c%C3%B3digo%3F"
               target="_blank"
               rel="noopener noreferrer"
               >Quero indicar alguém</a
             >
-          </article>
-          <article class="cartao">
-            <p class="rotulo ouro">Parceiro</p>
+          </div>
+          <div class="indicacao__caminho">
             <h3>Fala com dono de comércio todo dia?</h3>
             <p>
               Contador, fotógrafo, gráfica, fornecedor. Vira parceiro GlassDoc e ganha por cada
               cliente que fechar. Tem balcão? A gente deixa uma plaquinha com QR code lá.
             </p>
             <a
-              class="botao botao--contorno"
+              class="botao botao--vidro lg lg--backdrop"
               href="https://wa.me/5519998957098?text=Oi!%20Quero%20ser%20parceiro%20da%20GlassDoc%20e%20indicar%20clientes."
               target="_blank"
               rel="noopener noreferrer"
               >Quero ser parceiro</a
             >
-          </article>
+          </div>
         </div>
+        <ol class="passos passos--tres">
+          <li>
+            <span class="passos__n" aria-hidden="true">1</span>
+            <h3>Pede seu código</h3>
+            <p>Chama no WhatsApp. O código é o seu nome, fácil de passar adiante.</p>
+          </li>
+          <li>
+            <span class="passos__n" aria-hidden="true">2</span>
+            <h3>Manda pra quem precisa</h3>
+            <p>A pessoa fala com a gente usando seu código ou o link que você recebe.</p>
+          </li>
+          <li>
+            <span class="passos__n" aria-hidden="true">3</span>
+            <h3>Fechou, você recebe</h3>
+            <p>Pagou, o Pix cai em até 7 dias. Você acompanha tudo com a gente.</p>
+          </li>
+        </ol>
         <div class="indicado">
           <p class="indicado__titulo">Foi indicado por alguém?</p>
           <p>
@@ -722,42 +958,16 @@
             ou, no plano Presença, a primeira mensalidade sai sem custo.
           </p>
         </div>
-        <ol class="passos passos--tres">
-          <li>
-            <span class="passos__n" aria-hidden="true">1</span>
-            <div>
-              <h3>Pede seu código</h3>
-              <p>Chama no WhatsApp. O código é o seu nome, fácil de passar adiante.</p>
-            </div>
-          </li>
-          <li>
-            <span class="passos__n" aria-hidden="true">2</span>
-            <div>
-              <h3>Manda pra quem precisa</h3>
-              <p>A pessoa fala com a gente usando seu código ou o link que você recebe.</p>
-            </div>
-          </li>
-          <li>
-            <span class="passos__n" aria-hidden="true">3</span>
-            <div>
-              <h3>Fechou, você recebe</h3>
-              <p>Pagou, o Pix cai em até 7 dias. Você acompanha tudo com a gente.</p>
-            </div>
-          </li>
-        </ol>
-        <p class="nota nota--centro">
+        <p class="nota">
           O valor do prêmio depende do formato que a pessoa fechar. A gente te passa certinho no
           WhatsApp. Vale pra quem ainda não estava conversando com a gente, e não vale indicar o
           próprio negócio.
         </p>
       </section>
 
-      <section class="secao secao--superficie" id="duvidas" aria-labelledby="duvidas-titulo">
-        <div class="estreita">
-          <div class="secao__topo secao__topo--esquerda">
-            <p class="rotulo">Dúvidas</p>
-            <h2 id="duvidas-titulo">O que todo mundo pergunta.</h2>
-          </div>
+      <section class="secao" id="duvidas" aria-labelledby="duvidas-titulo">
+        <div class="duvidas">
+          <h2 id="duvidas-titulo" class="revelar">O que todo mundo pergunta.</h2>
           <div class="faq" id="faq-home">
             <details>
               <summary>Quanto custa?</summary>
@@ -830,13 +1040,14 @@
 
       <section class="secao secao--final" data-sem-barra aria-labelledby="final-titulo">
         <div class="estreita">
-          <p class="rotulo">Bora começar?</p>
-          <h2 id="final-titulo">Seu próximo cliente já está procurando por você.</h2>
+          <h2 id="final-titulo" class="revelar">
+            Seu próximo cliente já está procurando por você.
+          </h2>
           <p class="secao__texto">
             Me conta do seu negócio. A prévia é por minha conta e você só decide depois de ver.
           </p>
           <a
-            class="botao"
+            class="botao botao--ima botao--grande"
             href="https://wa.me/5519998957098?text=Oi!%20Vi%20o%20site%20da%20GlassDoc%20e%20quero%20ver%20a%20pr%C3%A9via%20do%20meu%20site%20sem%20custo."
             target="_blank"
             rel="noopener noreferrer"
