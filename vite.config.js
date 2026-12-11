@@ -87,11 +87,12 @@ ${urls}
   };
 }
 
-// A fonte do site (Hanken Grotesk, que vem com o site) é pedida logo no <head>, para chegar antes da
-// primeira pintura e o título não trocar de fonte (e de quebra de linha) na frente do visitante. Só no
-// build: os nomes dos arquivos têm hash. Ao trocar a fonte do projeto, troque o padrão abaixo.
+// A fonte dos títulos (Bricolage Grotesque, em src/fontes/) é pedida logo no <head>, para chegar antes
+// da primeira pintura e o título não trocar de fonte (e de quebra de linha) na frente do visitante. A do
+// texto (Schibsted Grotesk) é menor e chega pelo CSS. Só no build: os nomes dos arquivos têm hash. Ao
+// trocar a fonte do projeto, troque o padrão abaixo.
 function preloadFontes() {
-  const fontes = [/hanken-grotesk-latin-wght-normal-.*\.woff2$/];
+  const fontes = [/bricolage-grotesque-display-.*\.woff2$/];
   return {
     name: 'preload-fontes',
     transformIndexHtml: {
