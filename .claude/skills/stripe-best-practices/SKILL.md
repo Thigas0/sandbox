@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: stripe-best-practices
 description: >-
   Guides Stripe integration decisions across development and test environment

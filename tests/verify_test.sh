@@ -101,8 +101,33 @@ run_case 'an automatic skill missing from CLAUDE.md fails' 1 \
   'add_skill "$d" alpha "name: alpha\ndescription: Does a." && echo "alpha" >"$d/.claude/skills/SOURCES.md" && echo "# Rules" >"$d/CLAUDE.md"'
 run_case 'an automatic skill routed in CLAUDE.md passes' 0 \
   'add_skill "$d" alpha "name: alpha\ndescription: Does a." && echo "alpha" >"$d/.claude/skills/SOURCES.md" && echo "| Task | \`alpha\` |" >"$d/CLAUDE.md"'
-run_case 'a manual skill needs no route in CLAUDE.md' 0 \
+run_case 'a standby skill missing from CLAUDE.md fails' 1 \
   'add_skill "$d" alpha "name: alpha\ndisable-model-invocation: true\ndescription: Does a." && echo "alpha" >"$d/.claude/skills/SOURCES.md" && echo "# Rules" >"$d/CLAUDE.md"'
+run_case 'a standby skill in the Standby column passes' 0 \
+  'add_skill "$d" alpha "name: alpha\ndisable-model-invocation: true\ndescription: Does a." && echo "alpha" >"$d/.claude/skills/SOURCES.md" && echo "| Task | | \`alpha\` |" >"$d/CLAUDE.md"'
+run_case 'an automatic skill in the Standby column fails' 1 \
+  'add_skill "$d" alpha "name: alpha\ndescription: Does a." && echo "alpha" >"$d/.claude/skills/SOURCES.md" && echo "| Task | | \`alpha\` |" >"$d/CLAUDE.md"'
+run_case 'a standby skill in the Automatic column fails' 1 \
+  'add_skill "$d" alpha "name: alpha\ndisable-model-invocation: true\ndescription: Does a." && echo "alpha" >"$d/.claude/skills/SOURCES.md" && echo "| Task | \`alpha\` | |" >"$d/CLAUDE.md"'
+run_case 'more automatic skills than the budget fails' 1 \
+  'add_skill "$d" alpha "name: alpha\ndescription: A." && add_skill "$d" beta "name: beta\ndescription: B." && echo "alpha beta" >"$d/.claude/skills/SOURCES.md" && echo "| Task | \`alpha\`, \`beta\` | |" >"$d/CLAUDE.md" && echo "{\"contexto\": {\"skillsAutomaticasMax\": 1}}" >"$d/quality-budgets.json"'
+
+# write_mcp DIR CORE_JSON STANDBY_JSON: write .mcp.json and .mcp.standby.json into the fixture.
+write_mcp() {
+  printf '%s' "$2" >"$1/.mcp.json"
+  printf '%s' "$3" >"$1/.mcp.standby.json"
+}
+pinned='{"command":"npx","args":["-y","pkg@1.2.3"]}'
+run_case 'pinned core and described standby MCP servers pass' 0 \
+  'write_mcp "$d" "{\"mcpServers\":{\"a\":$pinned}}" "{\"descricoes\":{\"b\":\"B\"},\"mcpServers\":{\"b\":$pinned}}"'
+run_case 'an unpinned MCP package fails' 1 \
+  'write_mcp "$d" "{\"mcpServers\":{\"a\":{\"command\":\"npx\",\"args\":[\"-y\",\"pkg@latest\"]}}}" "{}"'
+run_case 'a server in both MCP files fails' 1 \
+  'write_mcp "$d" "{\"mcpServers\":{\"a\":$pinned}}" "{\"descricoes\":{\"a\":\"A\"},\"mcpServers\":{\"a\":$pinned}}"'
+run_case 'a standby MCP server without a description fails' 1 \
+  'write_mcp "$d" "{}" "{\"mcpServers\":{\"b\":$pinned}}"'
+run_case 'a core MCP list over the budget fails' 1 \
+  'write_mcp "$d" "{\"mcpServers\":{\"a\":$pinned,\"b\":$pinned}}" "{}" && echo "{\"contexto\": {\"mcpNucleoMax\": 1}}" >"$d/quality-budgets.json"'
 
 # The security-header check runs inside the site checks, which need a package.json; call it alone.
 headers_case() {

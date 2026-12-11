@@ -72,6 +72,11 @@
       "allowedDomains": []
     }
   },
+  "enabledMcpjsonServers": [
+    "playwright",
+    "chrome-devtools",
+    "context7"
+  ],
   "attribution": {
     "commit": "",
     "pr": "",
@@ -131,7 +136,7 @@
     }
   },
   "enabledPlugins": {
-    "gstack@gstack": true,
+    "gstack@gstack": false,
     "motionsites-web-builder@motionsites": false
   }
 }
