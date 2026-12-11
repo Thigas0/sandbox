@@ -24,8 +24,8 @@ map and commands below in the same change.
   holds the subject's files. `vite.config.js` adds the partials, the font preload, the production
   headers for `vite preview`, and the SEO base (robots.txt, sitemap with the per-page values in
   `paginas.config.js`, and absolute URLs from `SITE_URL`; see `.env.example`).
-- `PRODUCT.md`: the GlassDoc brief, facts from the original site only. `DESIGN.md` is not written yet
-  (`/impeccable document`).
+- `PRODUCT.md`: the GlassDoc brief, facts from the original site only. `DESIGN.md`: the GlassDoc design
+  system (tokens, rules, components), from `/impeccable document`; its sidecar is `.impeccable/design.json`.
 - `scripts/paridade.mjs`: content parity, looks for every value of `docs/glassdoc/inventario.json` in
   `dist/` (`node scripts/paridade.mjs`).
 - `vercel.json`: Vercel settings (trailing slash, the `/opengraph-image` redirect, long cache for

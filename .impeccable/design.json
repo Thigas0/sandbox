@@ -1,0 +1,377 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T18:52:16+00:00",
+  "title": "Design System: GlassDoc",
+  "extensions": {
+    "colorMeta": {
+      "noite": {
+        "role": "neutral",
+        "displayName": "Noite",
+        "canonical": "#080b18",
+        "oklch": "oklch(15.4% 0.028 272)",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#23252c",
+          "#3e424d",
+          "#5c6170",
+          "#7d8292",
+          "#a1a5b2",
+          "#c6c9d2",
+          "#eceef4"
+        ]
+      },
+      "noite-superficie": {
+        "role": "neutral",
+        "displayName": "Noite de Superfície",
+        "canonical": "#10142a",
+        "oklch": "oklch(20.0% 0.044 274)",
+        "tonalRamp": [
+          "#090b10",
+          "#222430",
+          "#3d4153",
+          "#5a6078",
+          "#7b819b",
+          "#9fa4b9",
+          "#c4c8d7",
+          "#eceef7"
+        ]
+      },
+      "noite-barra": {
+        "role": "neutral",
+        "displayName": "Noite da Barra",
+        "canonical": "#141830",
+        "oklch": "oklch(21.9% 0.047 275)",
+        "tonalRamp": [
+          "#090b11",
+          "#222430",
+          "#3d4154",
+          "#5a607a",
+          "#7a819c",
+          "#9fa4ba",
+          "#c4c8d8",
+          "#eceef7"
+        ]
+      },
+      "grafite-cartao": {
+        "role": "neutral",
+        "displayName": "Grafite",
+        "canonical": "#1a1a28",
+        "oklch": "oklch(22.5% 0.027 284)",
+        "tonalRamp": [
+          "#0b0b0e",
+          "#24242b",
+          "#40414c",
+          "#5f606f",
+          "#808191",
+          "#a3a4b1",
+          "#c8c8d2",
+          "#eeeef3"
+        ]
+      },
+      "creme": {
+        "role": "primary",
+        "displayName": "Creme de Papel",
+        "canonical": "#f2f0ec",
+        "oklch": "oklch(95.6% 0.006 85)",
+        "tonalRamp": [
+          "#0c0b08",
+          "#262522",
+          "#43423f",
+          "#63615e",
+          "#84827e",
+          "#a7a5a1",
+          "#cbc9c5",
+          "#f0eeea"
+        ]
+      },
+      "nevoa": {
+        "role": "neutral",
+        "displayName": "Névoa",
+        "canonical": "#b6bac8",
+        "oklch": "oklch(79.0% 0.020 273)",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#23252a",
+          "#3f424a",
+          "#5e616c",
+          "#7e828e",
+          "#a2a5ae",
+          "#c7c9d0",
+          "#edeef2"
+        ]
+      },
+      "azul-ardosia": {
+        "role": "secondary",
+        "displayName": "Azul-Ardósia",
+        "canonical": "#8a9dbf",
+        "oklch": "oklch(69.3% 0.055 262)",
+        "tonalRamp": [
+          "#080b12",
+          "#1e2532",
+          "#374256",
+          "#52627e",
+          "#7283a0",
+          "#98a6bd",
+          "#c0cadb",
+          "#e9eff9"
+        ]
+      },
+      "azul-ardosia-claro": {
+        "role": "secondary",
+        "displayName": "Azul-Ardósia Claro",
+        "canonical": "#a9bfd8",
+        "oklch": "oklch(79.6% 0.043 252)",
+        "tonalRamp": [
+          "#080c10",
+          "#1e262f",
+          "#374352",
+          "#516377",
+          "#728499",
+          "#98a7b8",
+          "#c0cad7",
+          "#e9eff6"
+        ]
+      },
+      "ouro-velho": {
+        "role": "tertiary",
+        "displayName": "Ouro Velho",
+        "canonical": "#c4a35a",
+        "oklch": "oklch(73.0% 0.100 86)",
+        "tonalRamp": [
+          "#100a01",
+          "#302305",
+          "#523f0e",
+          "#785d19",
+          "#9b7e3e",
+          "#b9a273",
+          "#d7c7a6",
+          "#f7eeda"
+        ]
+      },
+      "ouro-claro": {
+        "role": "tertiary",
+        "displayName": "Ouro Claro",
+        "canonical": "#d9bd7a",
+        "oklch": "oklch(80.7% 0.091 88)",
+        "tonalRamp": [
+          "#100a02",
+          "#2e2409",
+          "#504015",
+          "#755e23",
+          "#977f46",
+          "#b6a378",
+          "#d5c8a9",
+          "#f5eedc"
+        ]
+      },
+      "linha": {
+        "role": "neutral",
+        "displayName": "Linha",
+        "canonical": "rgb(242 240 236 / 0.12)",
+        "tonalRamp": [
+          "rgb(242 240 236 / 0.04)",
+          "rgb(242 240 236 / 0.08)",
+          "rgb(242 240 236 / 0.12)",
+          "rgb(242 240 236 / 0.18)",
+          "rgb(242 240 236 / 0.25)",
+          "rgb(242 240 236 / 0.35)",
+          "rgb(242 240 236 / 0.50)",
+          "rgb(242 240 236 / 0.70)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Só o h1 de cada página."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Título de cada seção, em duas linhas."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Títulos de cartão, passo, plano e sistema."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texto corrido; texto de apoio sobe para 1.125rem."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Rótulo em maiúsculas acima de cada título."
+      }
+    },
+    "shadows": [
+      {
+        "name": "celular",
+        "value": "0 30px 60px rgb(0 0 0 / 0.45)",
+        "purpose": "Toda moldura de celular."
+      },
+      {
+        "name": "header-rolado",
+        "value": "0 8px 28px rgb(0 0 0 / 0.45)",
+        "purpose": "Header depois que a página rola."
+      }
+    ],
+    "motion": [
+      {
+        "name": "estado",
+        "value": "160ms ease-out",
+        "purpose": "Hover e press de botões, links, chips e play dos Reels."
+      },
+      {
+        "name": "header",
+        "value": "200ms ease-out",
+        "purpose": "Header apertando e ganhando sombra ao rolar."
+      },
+      {
+        "name": "barra-fixa",
+        "value": "220ms ease-out",
+        "purpose": "Barra de ação fixa entrando no celular."
+      },
+      {
+        "name": "cena",
+        "value": "scroll-linked",
+        "purpose": "A câmera da cena 3D acompanha o scroll; sem animação própria."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "estreito",
+        "value": "440px"
+      },
+      {
+        "name": "vitrine",
+        "value": "600px"
+      },
+      {
+        "name": "coluna",
+        "value": "820px"
+      },
+      {
+        "name": "menu",
+        "value": "1000px"
+      },
+      {
+        "name": "hero-retrato",
+        "value": "max-aspect-ratio: 1/1"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botão principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "A única ação creme do bloco; abre o WhatsApp.",
+      "html": "<a class=\"ds-botao\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\" fill=\"currentColor\"><path d=\"M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z\"/></svg>Quero minha prévia</a>",
+      "css": ".ds-botao{display:inline-flex;align-items:center;gap:.55rem;min-height:3rem;padding:.75rem 1.4rem;border-radius:999px;background:#f2f0ec;color:#080b18;font:700 1rem/1 'Hanken Grotesk', system-ui, sans-serif;text-decoration:none;transition:background-color 160ms ease-out,transform 160ms ease-out}.ds-botao:hover{background:#d9bd7a}.ds-botao:active{transform:scale(.98)}.ds-botao:focus-visible{outline:3px solid #d9bd7a;outline-offset:3px}"
+    },
+    {
+      "name": "Botão de contorno",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Ação secundária ao lado da principal.",
+      "html": "<a class=\"ds-botao-contorno\" href=\"#\">Ver trabalhos</a>",
+      "css": ".ds-botao-contorno{display:inline-flex;align-items:center;min-height:3rem;padding:.75rem 1.4rem;border-radius:999px;background:transparent;color:#f2f0ec;border:1px solid rgb(242 240 236 / .12);font:700 1rem/1 'Hanken Grotesk', system-ui, sans-serif;text-decoration:none;transition:background-color 160ms ease-out,border-color 160ms ease-out}.ds-botao-contorno:hover{background:#1a1a28;border-color:#8a9dbf}.ds-botao-contorno:focus-visible{outline:3px solid #d9bd7a;outline-offset:3px}"
+    },
+    {
+      "name": "Header em pílula",
+      "kind": "nav",
+      "refersTo": "header-bar",
+      "description": "Barra sólida do tamanho do conteúdo, fixa no topo; sem desfoque.",
+      "html": "<nav class=\"ds-header\"><strong class=\"ds-header__logo\">GlassDoc</strong><a href=\"#\">Como funciona</a><a href=\"#\">Trabalhos</a><a href=\"#\">Planos</a><a class=\"ds-header__cta\" href=\"#\">Quero minha prévia</a></nav>",
+      "css": ".ds-header{display:inline-flex;align-items:center;gap:1.1rem;padding:.45rem .6rem .45rem 1.1rem;border-radius:999px;background:#141830;border:1px solid rgb(242 240 236 / .12);box-shadow:0 8px 28px rgb(0 0 0 / .45);font:500 .95rem/1 'Hanken Grotesk', system-ui, sans-serif}.ds-header a{color:#f2f0ec;text-decoration:none;transition:color 160ms ease-out}.ds-header a:hover{color:#d9bd7a}.ds-header__logo{color:#f2f0ec;font-weight:800}.ds-header .ds-header__cta{min-height:2.5rem;display:inline-flex;align-items:center;padding:0 1.1rem;border-radius:999px;background:#f2f0ec;color:#080b18;font-weight:700}.ds-header .ds-header__cta:hover{background:#d9bd7a;color:#080b18}"
+    },
+    {
+      "name": "Chip de filtro",
+      "kind": "chip",
+      "refersTo": "chip-filter",
+      "description": "Filtros por ramo em /trabalhos/; o ativo fica dourado.",
+      "html": "<div class=\"ds-filtros\"><button class=\"ds-filtro\" aria-pressed=\"true\">Todos</button><button class=\"ds-filtro\" aria-pressed=\"false\">Beleza</button><button class=\"ds-filtro\" aria-pressed=\"false\">Saúde</button></div>",
+      "css": ".ds-filtros{display:flex;gap:.5rem}.ds-filtro{min-height:2.75rem;padding:.4rem 1rem;border-radius:999px;border:1px solid rgb(242 240 236 / .12);background:transparent;color:#f2f0ec;font:600 .95rem/1 'Hanken Grotesk', system-ui, sans-serif;cursor:pointer;transition:background-color 160ms ease-out,border-color 160ms ease-out}.ds-filtro:hover{border-color:#8a9dbf}.ds-filtro[aria-pressed=true]{background:#c4a35a;border-color:#c4a35a;color:#080b18}.ds-filtro:focus-visible{outline:3px solid #d9bd7a;outline-offset:3px}"
+    },
+    {
+      "name": "Cartão de plano",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Cartão grafite com borda fina; o plano em destaque troca a borda inteira para ouro e ganha o selo.",
+      "html": "<article class=\"ds-cartao ds-cartao--destaque\"><span class=\"ds-cartao__selo\">O mais escolhido</span><h3>Site completo</h3><ul><li>Prévia antes de pagar</li><li>Google configurado</li></ul></article>",
+      "css": ".ds-cartao{position:relative;max-width:20rem;padding:2rem;border-radius:1rem;background:#1a1a28;border:1px solid rgb(242 240 236 / .12);color:#f2f0ec;font:400 1.0625rem/1.6 'Hanken Grotesk', system-ui, sans-serif}.ds-cartao h3{margin:0 0 .75rem;font-size:1.2rem;line-height:1.1;letter-spacing:-.02em}.ds-cartao ul{margin:0;padding:0;list-style:none;color:#b6bac8}.ds-cartao li::before{content:'✓';color:#c4a35a;margin-right:.5rem;font-weight:700}.ds-cartao--destaque{border-color:#c4a35a}.ds-cartao__selo{display:inline-block;margin:0 0 1rem;padding:.2rem .75rem;border-radius:999px;background:#c4a35a;color:#080b18;font-size:.8rem;font-weight:700}"
+    },
+    {
+      "name": "Moldura de celular",
+      "kind": "custom",
+      "refersTo": "phone-frame",
+      "description": "O componente assinatura: todo site de cliente aparece dentro dela.",
+      "html": "<div class=\"ds-celular\"><div class=\"ds-celular__tela\">site do cliente</div></div>",
+      "css": ".ds-celular{width:12rem;padding:.55rem;border-radius:2.4rem;background:#05070f;border:1px solid rgb(242 240 236 / .18);box-shadow:0 30px 60px rgb(0 0 0 / .45)}.ds-celular__tela{aspect-ratio:600/1218;border-radius:1.9rem;background:linear-gradient(#10142a,#1a1a28);color:#b6bac8;display:grid;place-items:center;font:500 .85rem/1 system-ui}"
+    },
+    {
+      "name": "Rótulo e título de seção",
+      "kind": "custom",
+      "refersTo": "label-eyebrow",
+      "description": "Rótulo azul-ardósia em maiúsculas acima do título; no máximo um trecho em ouro.",
+      "html": "<div class=\"ds-topo\"><p class=\"ds-rotulo\">Como funciona</p><h2 class=\"ds-titulo\">Você vê o site <span>antes de pagar.</span></h2></div>",
+      "css": ".ds-topo{font-family:'Hanken Grotesk', system-ui, sans-serif;color:#f2f0ec}.ds-rotulo{margin:0 0 .75rem;color:#8a9dbf;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}.ds-titulo{margin:0;font-size:clamp(2rem,4.5vw,3.25rem);font-weight:700;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}.ds-titulo span{color:#c4a35a}"
+    },
+    {
+      "name": "Pergunta do FAQ",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "details com divisória fina e o + dourado que vira −.",
+      "html": "<details class=\"ds-faq\"><summary>Quanto tempo leva?</summary><p>A prévia fica pronta antes de qualquer pagamento.</p></details>",
+      "css": ".ds-faq{max-width:30rem;border-bottom:1px solid rgb(242 240 236 / .12);font-family:'Hanken Grotesk', system-ui, sans-serif;color:#f2f0ec}.ds-faq summary{list-style:none;display:flex;justify-content:space-between;padding:1.1rem 0;font-size:1.1rem;font-weight:600;cursor:pointer}.ds-faq summary::after{content:'+';color:#c4a35a;font-weight:700}.ds-faq[open] summary::after{content:'−'}.ds-faq summary:focus-visible{outline:3px solid #d9bd7a;outline-offset:3px}.ds-faq p{margin:0 0 1.1rem;color:#b6bac8;line-height:1.6}"
+    }
+  ],
+  "narrative": {
+    "northStar": "A Vitrine da Prévia",
+    "overview": "O site é uma vitrine à noite. O fundo azul-noite fica quieto para que o que brilha seja o trabalho de\nverdade: as telas dos sites de clientes dentro de molduras de celular, os Reels editados, o antes e\ndepois do link na bio. Cada seção mostra antes de falar, e o único gesto que ganha destaque é pedir a\nprévia pelo WhatsApp. Essa é a promessa da marca (\"você vê a prévia pronta antes de pagar\") traduzida\nem composição.\n\nA densidade é de página de venda: seções largas (6rem de respiro vertical), títulos grandes e curtos,\ntexto de apoio em névoa, cartões escuros com borda fina. O dourado é raro e aponta: um trecho de título,\nos números dos passos, os checks, o selo do plano mais escolhido. O hero tem a única cena 3D, um\ncelular com a tela da Barbearia do Campus, com uma luz no alto à direita e profundidade em três\ncamadas (skill `depth-scene`).",
+    "keyCharacteristics": [
+      "Só tema escuro, do primeiro ao último pixel.",
+      "O produto aparece sempre dentro de um celular, nunca como print solto.",
+      "Uma ação principal (creme, em pílula) por bloco; o resto é contorno.",
+      "Dourado só para apontar, nunca para preencher.",
+      "Movimento só onde explica: a cena ligada ao scroll, o comparador arrastável, os Reels."
+    ],
+    "rules": [
+      {
+        "name": "The Dourado Raro Rule",
+        "body": "O dourado aparece em no máximo um trecho por título e nos marcadores (passo, check, selo, filtro ativo, alça). Nunca como fundo de bloco grande, nunca em texto corrido. O selo e o filtro ativo são as únicas áreas preenchidas de dourado, e são pequenas.",
+        "section": "colors"
+      },
+      {
+        "name": "The Uma Noite Rule",
+        "body": "Não existe tema claro. Superfícies novas escolhem entre as quatro noites (`noite`, `noite-superficie`, `noite-barra`, `grafite-cartao`), nunca um cinza neutro ou um branco.",
+        "section": "colors"
+      },
+      {
+        "name": "The Rótulo Antes do Título Rule",
+        "body": "Todo título de seção vem com um rótulo curto em maiúsculas logo acima. O rótulo nomeia o assunto; o título faz a promessa.",
+        "section": "typography"
+      },
+      {
+        "name": "The Uma Luz Rule",
+        "body": "A cena 3D tem uma única luz direcional, no alto à direita; o lado da sombra recebe só um tom rebatido azul-noite. Nada no hero contradiz essa direção.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do mostrar o trabalho dentro da moldura de celular sempre que um site de cliente aparecer.",
+      "Do manter uma só ação creme por bloco; as outras ações são contorno.",
+      "Do usar o dourado só como marcador ou num trecho de título (The Dourado Raro Rule).",
+      "Do alternar `noite` e `noite-superficie` entre seções em vez de usar divisórias.",
+      "Do manter o contorno de foco de 3px em ouro claro em todo elemento interativo.",
+      "Do respeitar `prefers-reduced-motion`: sem cena 3D, sem transições, a imagem estática fica."
+    ],
+    "donts": [
+      "Don't criar um tema claro ou superfícies brancas.",
+      "Don't pôr desfoque (`backdrop-filter`) no header; ele é sólido.",
+      "Don't usar texto em gradiente; títulos são de cor sólida, com no máximo um trecho em ouro.",
+      "Don't marcar um bloco com uma barra colorida de um lado só; a borda muda inteira.",
+      "Don't acrescentar uma segunda luz na cena 3D.",
+      "Don't preencher áreas grandes de dourado."
+    ]
+  }
+}
