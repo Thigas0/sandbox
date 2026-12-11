@@ -10,7 +10,7 @@ copy the folder again from a newer commit, read the diff, and update this table.
 | Skills | Source | Commit | License |
 | :- | :- | :- | :- |
 | redesign-skill, minimalist-skill, soft-skill, brutalist-skill | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | `f624f37a8c650b9cc550253104925efe4c8de246` | MIT |
-| impeccable | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) (`.claude/skills/impeccable`) | `89dd7ea1627fa5a68fc528212293fa9e46ee8972` (4.12.0, via `npx impeccable@4.12.0 update`) | Apache-2.0 |
+| impeccable | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) (`.claude/skills/impeccable`) | npm `impeccable@4.13.8` (via `npx impeccable@4.13.8 update --project --providers=claude --no-hooks`; the package records no commit) | Apache-2.0 |
 | emil-design-eng, animate, review-animations, improve-animations, animation-performance, animation-vocabulary, find-animation-opportunities, apple-design, break-ui, mobile-native, pick-ui-library, choreograph, gestures, remove-animations | [emilkowalski/skills](https://github.com/emilkowalski/skills) | `64eb3deb9a5fbfa041faf783e0bc3fd635872e9c` | MIT |
 | web-design-guidelines | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | `5a37a6329fbad3666c3207392a6a7c0110e92efb` | MIT |
 | frontend-design | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) plugin `frontend-design` | as synced 2026-10-15 | Apache-2.0 |
