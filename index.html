@@ -352,27 +352,33 @@
             Arrasta pro lado e vê como era Luiz antes e como ele aparece hoje.
           </p>
         </div>
-        <div class="comparacao">
+        <div class="comparacao" data-comparacao>
           <div class="comparacao__lista comparacao__lista--antes">
             <h3>Com Linktree</h3>
-            <ul>
-              <li>Igual ao de todo mundo</li>
-              <li>Propaganda do Linktree no seu link</li>
-              <li>Não explica o que você faz</li>
-              <li>Não aparece no Google</li>
+            <ul class="checks">
+              <li>
+                <svg class="icone icone--xis" aria-hidden="true" focusable="false">
+                  <use href="#i-mais"></use></svg
+                >Igual ao de todo mundo
+              </li>
+              <li>
+                <svg class="icone icone--xis" aria-hidden="true" focusable="false">
+                  <use href="#i-mais"></use></svg
+                >Propaganda do Linktree no seu link
+              </li>
+              <li>
+                <svg class="icone icone--xis" aria-hidden="true" focusable="false">
+                  <use href="#i-mais"></use></svg
+                >Não explica o que você faz
+              </li>
+              <li>
+                <svg class="icone icone--xis" aria-hidden="true" focusable="false">
+                  <use href="#i-mais"></use></svg
+                >Não aparece no Google
+              </li>
             </ul>
           </div>
           <div class="comparacao__aparelho">
-            <p class="comparacao__etiquetas" aria-hidden="true">
-              <span
-                ><svg class="icone" aria-hidden="true" focusable="false">
-                  <use href="#i-seta-esquerda"></use></svg
-                >Antes</span
-              ><span class="ouro"
-                >Depois<svg class="icone" aria-hidden="true" focusable="false">
-                  <use href="#i-seta-direita"></use></svg
-              ></span>
-            </p>
             <div class="celular celular--comparador">
               <div
                 class="comparador"
@@ -382,6 +388,7 @@
                 aria-valuemin="0"
                 aria-valuemax="100"
                 aria-valuenow="50"
+                aria-valuetext="Metade Linktree, metade site próprio"
               >
                 <img
                   class="comparador__img"
@@ -405,17 +412,58 @@
                     draggable="false"
                   />
                 </div>
+                <span class="comparador__rotulo comparador__rotulo--antes" aria-hidden="true"
+                  >Linktree</span
+                >
+                <span class="comparador__rotulo comparador__rotulo--depois" aria-hidden="true"
+                  >Site próprio</span
+                >
                 <span class="comparador__alca" aria-hidden="true"></span>
+                <span class="comparador__puxador lg" aria-hidden="true"
+                  ><svg class="icone" aria-hidden="true" focusable="false">
+                    <use href="#i-seta-esquerda"></use></svg
+                  ><svg class="icone" aria-hidden="true" focusable="false">
+                    <use href="#i-seta-direita"></use></svg
+                  ><span class="comparador__dica">Arraste</span></span
+                >
               </div>
+            </div>
+            <div class="comparacao__botoes" hidden data-botoes>
+              <button type="button" class="comparacao__botao lg lg--backdrop" data-corte="100">
+                <svg class="icone" aria-hidden="true" focusable="false">
+                  <use href="#i-seta-esquerda"></use></svg
+                >Antes
+              </button>
+              <button type="button" class="comparacao__botao lg lg--backdrop" data-corte="0">
+                Depois<svg class="icone" aria-hidden="true" focusable="false">
+                  <use href="#i-seta-direita"></use>
+                </svg>
+              </button>
             </div>
           </div>
           <div class="comparacao__lista comparacao__lista--depois">
-            <h3 class="ouro">Com site próprio</h3>
-            <ul>
-              <li>Seu nome no endereço</li>
-              <li>Mostra quem você é antes do primeiro oi</li>
-              <li>Botão de agendar logo de cara</li>
-              <li>Aparece quando te procuram no Google</li>
+            <h3>Com site próprio</h3>
+            <ul class="checks">
+              <li>
+                <svg class="icone icone--check" aria-hidden="true" focusable="false">
+                  <use href="#i-check"></use></svg
+                >Seu nome no endereço
+              </li>
+              <li>
+                <svg class="icone icone--check" aria-hidden="true" focusable="false">
+                  <use href="#i-check"></use></svg
+                >Mostra quem você é antes do primeiro oi
+              </li>
+              <li>
+                <svg class="icone icone--check" aria-hidden="true" focusable="false">
+                  <use href="#i-check"></use></svg
+                >Botão de agendar logo de cara
+              </li>
+              <li>
+                <svg class="icone icone--check" aria-hidden="true" focusable="false">
+                  <use href="#i-check"></use></svg
+                >Aparece quando te procuram no Google
+              </li>
             </ul>
           </div>
         </div>

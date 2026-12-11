@@ -56,6 +56,22 @@ test('a cena só baixa o three.js depois da primeira interação e desenha num c
   await expect(page.locator('#cena canvas')).toHaveCount(1);
 });
 
+// O 3D existe só no hero e no voo até a vitrine: entregue o celular ao HTML, o canvas para de desenhar
+// e some; ao voltar para o topo, ele reaparece.
+test('a cena para de desenhar depois de entregar o celular à vitrine', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'networkidle' });
+  test.skip(!(await temWebGL(page)), 'Sem WebGL; a imagem da cena cobre esse caso.');
+  await page.mouse.wheel(0, 100);
+  const cena = page.locator('#cena');
+  await expect(cena).toHaveClass(/cena--pronta/, { timeout: 20000 });
+  await expect(cena).not.toHaveClass(/cena--parada/);
+  await page.locator('#como-funciona').evaluate((el) => el.scrollIntoView());
+  await expect(cena).toHaveClass(/cena--parada/);
+  await expect(page.locator('#cena canvas')).toBeHidden();
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(cena).not.toHaveClass(/cena--parada/);
+});
+
 test('um pointermove sem movimento não carrega a cena; um scroll de verdade carrega', async ({
   page,
 }) => {

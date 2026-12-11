@@ -46,18 +46,54 @@ if (barra && topo && 'IntersectionObserver' in window) {
   }
 }
 
-// Antes e depois: arrastar ou usar as setas do teclado.
+// Antes e depois: arrastar a alça, usar as setas do teclado ou os botões Antes e Depois. A lista do lado
+// que mais aparece acende. Quando a seção entra na tela, a alça faz uma demonstração (vai a um lado, ao
+// outro e volta ao meio) uma vez só, e para se a pessoa tocar antes. A dica "Arraste" some no primeiro uso.
 for (const comparador of document.querySelectorAll('.comparador')) {
+  const caixa = comparador.closest('[data-comparacao]');
+  const botoes = caixa?.querySelector('[data-botoes]');
+  let usado = false;
+  let animacao = 0;
+  const texto = (v) =>
+    v >= 95
+      ? 'Só Linktree'
+      : v <= 5
+        ? 'Só site próprio'
+        : v === 50
+          ? 'Metade Linktree, metade site próprio'
+          : `${v}% Linktree`;
   const definir = (valor) => {
     const v = Math.round(Math.min(100, Math.max(0, valor)));
     comparador.style.setProperty('--corte', `${v}%`);
     comparador.setAttribute('aria-valuenow', String(v));
+    comparador.setAttribute('aria-valuetext', texto(v));
+    if (caixa) caixa.dataset.lado = v > 60 ? 'antes' : v < 40 ? 'depois' : '';
+  };
+  // Leva a alça até o valor com uma curva de saída suave; sem animação para quem pede menos movimento.
+  const animar = (destino, duracao = 650) => {
+    cancelAnimationFrame(animacao);
+    const inicio = Number(comparador.getAttribute('aria-valuenow'));
+    if (menosMovimento) return definir(destino);
+    const t0 = performance.now();
+    const passo = (agora) => {
+      const t = Math.min(1, (agora - t0) / duracao);
+      definir(inicio + (destino - inicio) * (1 - (1 - t) ** 3));
+      if (t < 1) animacao = requestAnimationFrame(passo);
+    };
+    animacao = requestAnimationFrame(passo);
+  };
+  const usar = () => {
+    cancelAnimationFrame(animacao);
+    if (usado) return;
+    usado = true;
+    comparador.classList.add('comparador--usado');
   };
   const peloPonteiro = (evento) => {
-    const caixa = comparador.getBoundingClientRect();
-    definir(((evento.clientX - caixa.left) / caixa.width) * 100);
+    const area = comparador.getBoundingClientRect();
+    definir(((evento.clientX - area.left) / area.width) * 100);
   };
   comparador.addEventListener('pointerdown', (evento) => {
+    usar();
     comparador.setPointerCapture(evento.pointerId);
     peloPonteiro(evento);
   });
@@ -71,8 +107,37 @@ for (const comparador of document.querySelectorAll('.comparador')) {
     else if (evento.key === 'Home') definir(0);
     else if (evento.key === 'End') definir(100);
     else return;
+    usar();
     evento.preventDefault();
   });
+  if (botoes) {
+    botoes.hidden = false;
+    botoes.addEventListener('click', (evento) => {
+      const botao = evento.target.closest('[data-corte]');
+      if (!botao) return;
+      usar();
+      animar(Number(botao.dataset.corte));
+    });
+  }
+  if (!menosMovimento && 'IntersectionObserver' in window) {
+    const observador = new IntersectionObserver(
+      ([entrada]) => {
+        if (!entrada.isIntersecting) return;
+        observador.disconnect();
+        if (usado) return;
+        // 50 → 85 → 15 → 50, cada trecho com a mesma curva.
+        const roteiro = [85, 15, 50];
+        const seguir = (k) => {
+          if (usado || k >= roteiro.length) return;
+          animar(roteiro[k], k === 1 ? 1100 : 750);
+          setTimeout(() => seguir(k + 1), k === 1 ? 1250 : 900);
+        };
+        setTimeout(() => seguir(0), 350);
+      },
+      { threshold: 0.6 },
+    );
+    observador.observe(comparador);
+  }
 }
 
 // Reels: tocar com som ao clicar; um de cada vez.
