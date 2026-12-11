@@ -109,3 +109,49 @@ test('a base de SEO está no build: robots.txt, Open Graph e JSON-LD', async ({ 
   const jsonLd = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
   expect(jsonLd['@type']).toBe('WebSite');
 });
+
+// O axe não mede texto sobre imagem. Este teste lê os pixels da imagem estática atrás do título (com
+// o mesmo enquadramento de object-fit: cover) e exige contraste de texto grande (3:1, WCAG AA) no
+// pior ponto.
+test('o título do hero tem contraste sobre a imagem da cena', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.locator('.cena__still').evaluate((img) => img.decode());
+  const pior = await page.evaluate(() => {
+    const img = document.querySelector('.cena__still');
+    const titulo = document.querySelector('.hero__texto h1');
+    const caixa = img.getBoundingClientRect();
+    // A caixa do texto em si, não a do bloco (o h1 ocupa a largura toda do container).
+    const faixa = document.createRange();
+    faixa.selectNodeContents(titulo);
+    const alvo = faixa.getBoundingClientRect();
+    const canvas = document.createElement('canvas');
+    canvas.width = img.naturalWidth;
+    canvas.height = img.naturalHeight;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(img, 0, 0);
+    const escala = Math.max(caixa.width / img.naturalWidth, caixa.height / img.naturalHeight);
+    const sobraX = (img.naturalWidth * escala - caixa.width) / 2;
+    const sobraY = (img.naturalHeight * escala - caixa.height) / 2;
+    const linear = (c) => {
+      const v = c / 255;
+      return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+    };
+    const luminancia = ([r, g, b]) => 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b);
+    const cor = getComputedStyle(titulo).color.match(/\d+/g).slice(0, 3).map(Number);
+    const lTexto = luminancia(cor);
+    let menor = Infinity;
+    for (let y = alvo.top + 2; y < alvo.bottom - 2; y += 6) {
+      for (let x = alvo.left + 2; x < alvo.right - 2; x += 6) {
+        const px = Math.floor((x - caixa.left + sobraX) / escala);
+        const py = Math.floor((y - caixa.top + sobraY) / escala);
+        const fundo = ctx.getImageData(px, py, 1, 1).data;
+        const lFundo = luminancia([fundo[0], fundo[1], fundo[2]]);
+        const razao = (Math.max(lTexto, lFundo) + 0.05) / (Math.min(lTexto, lFundo) + 0.05);
+        menor = Math.min(menor, razao);
+      }
+    }
+    return menor;
+  });
+  expect(pior).toBeGreaterThanOrEqual(3);
+});

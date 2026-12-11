@@ -151,8 +151,9 @@ body {
 }
 
 .hero__texto h1 {
-  /* A cena é clara nos dois temas, então o título sobre ela é sempre escuro. */
-  color: #1d1915;
+  /* O título fica embaixo à esquerda, no lado da sombra (a luz vem de cima à direita), então ele é
+     claro nos dois temas. O teste de contraste em home.spec.js mede contra a imagem da cena. */
+  color: #fbf6ee;
   margin: 0 0 0.5rem;
   font-size: clamp(2.5rem, 7vw, 5rem);
   line-height: 1.05;

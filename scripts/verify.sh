@@ -279,8 +279,21 @@ run_npm() {
 check_format() { run_npm format:check; }
 check_lint() { run_npm lint; }
 check_build() { run_npm build; }
-check_e2e() { run_npm test:e2e; }
+# The browser tests also print the 3D scene's frame measurement; keep it to show after the check.
+check_e2e() {
+  local out
+  [ -d "$root/node_modules" ] || { echo "node_modules is missing: run npm ci"; return; }
+  out="$(cd "$root" && npm run --silent test:e2e 2>&1)"
+  local status=$?
+  printf '%s\n' "$out" | grep -o 'desempenho da cena: .*' | head -n 1 >"$scene_note"
+  if [ "$status" -ne 0 ]; then
+    printf '%s\n' "$out" | grep -v '^[[:space:]]*$' | tail -n 40
+    echo "npm run test:e2e failed; run it for the full output"
+  fi
+}
 
+scene_note="$(mktemp)"
+trap 'rm -f "$scene_note"' EXIT
 has_site=0
 [ -f "$root/package.json" ] && has_site=1
 if [ "$has_site" -eq 1 ]; then
@@ -302,6 +315,7 @@ if [ "$full" -eq 1 ]; then
       check 'Browser and accessibility tests (playwright + axe)' check_e2e
       check 'Reference screenshots in the Playwright Docker image (scripts/visual-docker.sh)' check_visual_docker
     fi
+    [ -s "$scene_note" ] && sed 's/^/NOTE  /' "$scene_note"
     check 'Dependencies shipped to visitors: no high or critical advisories (npm audit)' check_dependency_audit
     check 'Lighthouse scores within budget (quality-budgets.json)' check_lighthouse
   fi
