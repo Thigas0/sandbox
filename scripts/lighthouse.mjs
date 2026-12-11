@@ -2,7 +2,8 @@
 // against quality-budgets.json (lighthouse). Prints one line per page and category below its minimum
 // and exits 1; prints nothing when every category passes. Run after `npm run build`.
 // Chromium: PLAYWRIGHT_CHROMIUM_PATH if set, otherwise the browser Playwright installed.
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { preview } from 'vite';
 import lighthouse from 'lighthouse';
@@ -25,9 +26,14 @@ const server = await preview({
   preview: { port: 4175, strictPort: true },
   logLevel: 'silent',
 });
+// The Chrome profile goes in a temp dir of our own, passed as a flag. Left to chrome-launcher, under
+// WSL it is handed to this Linux Chromium as a Windows path (C:\Users\...\lighthouse.XXXX), which
+// Chromium takes as a folder name and creates inside the repository.
+const perfil = mkdtempSync(join(tmpdir(), 'lighthouse-'));
 const chrome = await chromeLauncher.launch({
   chromePath,
-  chromeFlags: ['--headless=new', '--no-sandbox', '--disable-gpu'],
+  userDataDir: false,
+  chromeFlags: ['--headless=new', '--no-sandbox', '--disable-gpu', `--user-data-dir=${perfil}`],
 });
 // Every page of the site is audited: the home and each project case study (see vite.config.js).
 const pages = PAGINAS;
@@ -62,6 +68,7 @@ try {
   }
 } finally {
   await chrome.kill();
+  rmSync(perfil, { recursive: true, force: true });
   await new Promise((resolve) => server.httpServer.close(resolve));
 }
 process.exit(status);
