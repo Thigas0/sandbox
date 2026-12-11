@@ -10,15 +10,21 @@ map and commands below in the same change.
 
 - `index.html`, `trabalhos/`, `videos/`, `404.html`, `src/`, `public/`: the GlassDoc site, rebuilt
   from packlyloja/glassdoc (Next.js) on this stack; the migration record is in `docs/glassdoc/`
-  (inventory, security findings, plan, open questions). `public/` is served as is (favicon, logos,
-  client captures in `trabalhos/`, Reels in `reels/`, the Open Graph PNG).
+  (inventory, security findings, plan, open questions, and the text changes of the redesign in
+  `textos-reescritos.md`). `public/` is served as is (favicon, logos,
+  client captures in `trabalhos/` (phone) and `trabalhos/pc/` (computer), Reels in `reels/`, the Open
+  Graph PNG). `scripts/capturar-trabalhos.mjs` retakes the client captures from the live sites.
   The shared head, header, footer and mobile bar live in `src/partials/` (with `-videos` variants for
   `/videos/`) and replace `<!-- parcial:nome -->` at build time; `<!-- dados-estruturados -->` becomes
   the JSON-LD in `src/dados-estruturados.json`, and `%ANO%` the current year. `src/main.js` handles
   scroll progress and the header, imports `src/interacoes.js` (mobile menu, sticky bar, before/after
-  slider, Reels, filters, showcase), and loads `src/cena/montar.js` on the first real interaction:
-  plain three.js following the `depth-scene` rules (the subject is a phone showing a client's site,
-  far, mid and close layers, one light, a scroll-linked camera, on-demand rendering).
+  slider, Reels, filters), `src/movimento.js` (the client strip, the pointer for the hero and the
+  magnetic buttons) and `src/vidro/` (the `liquid-glass` files, adapted to the CSP), loads
+  `src/vitrine.js` (the pinned notebook-and-phone showcase and the glass lens) when the showcase comes
+  near, and loads `src/cena/montar.js` on the first real interaction: plain three.js following the
+  `depth-scene` rules, fixed behind the whole page (the subject is a phone showing a client's site,
+  which flies to the first showcase phone; far, mid and close layers, one light, scroll-linked,
+  on-demand rendering). The fonts live in `src/fontes/` with their OFL licenses.
   `src/cena/progresso.js` is the scroll state the page and the scene share. `public/cena/` holds the
   stills of the scene's first frame at 1440, 768 and 390 px (the fallback); `public/assets/assunto/`
   holds the subject's files. `vite.config.js` adds the partials, the font preload, the production

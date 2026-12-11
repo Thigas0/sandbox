@@ -53,14 +53,16 @@ clientes somam o que o negócio já usa (WhatsApp, Instagram, iFood, Doctoralia,
   `logopng.png`.
 - Cores do original: fundo `#080B18`, superfície `#1A1A28`, texto `#F2F0EC`, acentos `#7B9EB8` e
   `#8A9DBF`, dourado `#C4A35A`. Só tema escuro.
-- Fonte: o original usava Bricolage Grotesque e DM Sans; esta remontagem usa a Hanken Grotesk do
-  sandbox, por decisão do dono (2026-12-11).
+- Fonte: o original usava Bricolage Grotesque e DM Sans. Na reformulação (2026-12-11) a Bricolage
+  Grotesque volta nos títulos e o texto passa para a Schibsted Grotesk.
 - Tom: direto, coloquial ("pra", "a gente"), sem jargão técnico.
 
 ## Evidence on Hand
 
-- Capturas reais de 12 sites de clientes no ar: `public/trabalhos/*.webp`. A da Barbearia do Campus é
-  a tela do celular da cena 3D (`public/assets/assunto/celular-tela-barbearia.webp`).
+- Capturas reais de 12 sites de clientes no ar: celular em `public/trabalhos/*.webp`, computador em
+  `public/trabalhos/pc/*.webp` (refeitas com `scripts/capturar-trabalhos.mjs`). A da Barbearia do
+  Campus, a página inteira no celular, é a tela que rola no celular da cena 3D
+  (`public/assets/assunto/tela-longa.webp`).
 - Três Reels editados, com capas: `public/reels/`.
 - Antes e depois do link na bio de um cliente (Luiz): `public/antes-depois/`.
 - Foto do fundador: `public/guilherme.webp`.

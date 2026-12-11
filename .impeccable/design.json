@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-11T18:52:16+00:00",
+  "generatedAt": "2026-12-11T20:51:05+00:00",
   "title": "Design System: GlassDoc",
   "extensions": {
     "colorMeta": {
@@ -50,22 +50,6 @@
           "#9fa4ba",
           "#c4c8d8",
           "#eceef7"
-        ]
-      },
-      "grafite-cartao": {
-        "role": "neutral",
-        "displayName": "Grafite",
-        "canonical": "#1a1a28",
-        "oklch": "oklch(22.5% 0.027 284)",
-        "tonalRamp": [
-          "#0b0b0e",
-          "#24242b",
-          "#40414c",
-          "#5f606f",
-          "#808191",
-          "#a3a4b1",
-          "#c8c8d2",
-          "#eeeef3"
         ]
       },
       "creme": {
@@ -178,28 +162,58 @@
           "rgb(242 240 236 / 0.50)",
           "rgb(242 240 236 / 0.70)"
         ]
+      },
+      "cartao-noite": {
+        "role": "neutral",
+        "displayName": "Cartão Noite",
+        "canonical": "rgb(16 20 42 / 0.72)",
+        "tonalRamp": [
+          "rgb(16 20 42 / 0.30)",
+          "rgb(16 20 42 / 0.42)",
+          "rgb(16 20 42 / 0.54)",
+          "rgb(16 20 42 / 0.64)",
+          "rgb(16 20 42 / 0.72)",
+          "rgb(16 20 42 / 0.80)",
+          "rgb(16 20 42 / 0.88)",
+          "rgb(16 20 42 / 0.95)"
+        ]
+      },
+      "vidro": {
+        "role": "neutral",
+        "displayName": "Vidro",
+        "canonical": "rgb(8 11 24 / 0.5)",
+        "tonalRamp": [
+          "rgb(8 11 24 / 0.20)",
+          "rgb(8 11 24 / 0.30)",
+          "rgb(8 11 24 / 0.40)",
+          "rgb(8 11 24 / 0.50)",
+          "rgb(8 11 24 / 0.60)",
+          "rgb(8 11 24 / 0.70)",
+          "rgb(8 11 24 / 0.82)",
+          "rgb(8 11 24 / 0.92)"
+        ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Só o h1 de cada página."
+        "purpose": "Só o h1 de cada página, em Bricolage Grotesque estreita."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Título de cada seção, em duas linhas."
+        "purpose": "Título de cada trecho, em duas linhas, sem rótulo acima."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Títulos de cartão, passo, plano e sistema."
+        "purpose": "Títulos de passo, plano, sistema e caminho."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Texto corrido; texto de apoio sobe para 1.125rem."
+        "purpose": "Texto corrido em Schibsted Grotesk."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Rótulo em maiúsculas acima de cada título."
+        "purpose": "Só o ramo do cliente na vitrine e nos cards."
       }
     },
     "shadows": [
@@ -207,6 +221,11 @@
         "name": "celular",
         "value": "0 30px 60px rgb(0 0 0 / 0.45)",
         "purpose": "Toda moldura de celular."
+      },
+      {
+        "name": "notebook",
+        "value": "0 40px 80px -20px rgb(0 0 0 / 0.65)",
+        "purpose": "A moldura do notebook da vitrine."
       },
       {
         "name": "header-rolado",
@@ -233,17 +252,28 @@
       {
         "name": "cena",
         "value": "scroll-linked",
-        "purpose": "A câmera da cena 3D acompanha o scroll; sem animação própria."
+        "purpose": "O fundo fixo da página: o celular do hero voa até a vitrine; anéis, cubos e degradê andam com a página."
+      },
+      {
+        "name": "revelar",
+        "value": "animation-timeline: view()",
+        "purpose": "Títulos sobem de trás de uma linha; cartões e linhas entram em sequência."
+      },
+      {
+        "name": "vitrine",
+        "value": "scroll-linked",
+        "purpose": "Cortina diagonal entre clientes, nome letra a letra, site rolando nas telas."
+      },
+      {
+        "name": "ima",
+        "value": "até 6px, só com mouse",
+        "purpose": "O botão principal puxa na direção do cursor."
       }
     ],
     "breakpoints": [
       {
         "name": "estreito",
         "value": "440px"
-      },
-      {
-        "name": "vitrine",
-        "value": "600px"
       },
       {
         "name": "coluna",
@@ -266,15 +296,15 @@
       "refersTo": "button-primary",
       "description": "A única ação creme do bloco; abre o WhatsApp.",
       "html": "<a class=\"ds-botao\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\" fill=\"currentColor\"><path d=\"M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z\"/></svg>Quero minha prévia</a>",
-      "css": ".ds-botao{display:inline-flex;align-items:center;gap:.55rem;min-height:3rem;padding:.75rem 1.4rem;border-radius:999px;background:#f2f0ec;color:#080b18;font:700 1rem/1 'Hanken Grotesk', system-ui, sans-serif;text-decoration:none;transition:background-color 160ms ease-out,transform 160ms ease-out}.ds-botao:hover{background:#d9bd7a}.ds-botao:active{transform:scale(.98)}.ds-botao:focus-visible{outline:3px solid #d9bd7a;outline-offset:3px}"
+      "css": ".ds-botao{display:inline-flex;align-items:center;gap:.55rem;min-height:3rem;padding:.75rem 1.4rem;border-radius:999px;background:#f2f0ec;color:#080b18;font:700 1rem/1 'Schibsted Grotesk', system-ui, sans-serif;text-decoration:none;transition:background-color 160ms ease-out,transform 160ms ease-out}.ds-botao:hover{background:#d9bd7a}.ds-botao:active{transform:scale(.98)}.ds-botao:focus-visible{outline:3px solid #d9bd7a;outline-offset:3px}"
     },
     {
-      "name": "Botão de contorno",
+      "name": "Botão de vidro",
       "kind": "button",
-      "refersTo": "button-outline",
-      "description": "Ação secundária ao lado da principal.",
-      "html": "<a class=\"ds-botao-contorno\" href=\"#\">Ver trabalhos</a>",
-      "css": ".ds-botao-contorno{display:inline-flex;align-items:center;min-height:3rem;padding:.75rem 1.4rem;border-radius:999px;background:transparent;color:#f2f0ec;border:1px solid rgb(242 240 236 / .12);font:700 1rem/1 'Hanken Grotesk', system-ui, sans-serif;text-decoration:none;transition:background-color 160ms ease-out,border-color 160ms ease-out}.ds-botao-contorno:hover{background:#1a1a28;border-color:#8a9dbf}.ds-botao-contorno:focus-visible{outline:3px solid #d9bd7a;outline-offset:3px}"
+      "refersTo": "button-glass",
+      "description": "Ação secundária, de vidro sobre o fundo (skill liquid-glass).",
+      "html": "<a class=\"ds-botao-vidro\" href=\"#\">Ver os trabalhos</a>",
+      "css": ".ds-botao-vidro{display:inline-flex;align-items:center;min-height:3rem;padding:.75rem 1.4rem;border-radius:999px;background:rgb(8 11 24 / .5);color:#f2f0ec;border:1px solid rgb(255 255 255 / .1);-webkit-backdrop-filter:blur(12px) saturate(1.6);backdrop-filter:blur(12px) saturate(1.6);font:700 1rem/1 'Schibsted Grotesk', system-ui, sans-serif;text-decoration:none;transition:background-color 160ms ease-out,border-color 160ms ease-out}.ds-botao-vidro:hover{background:rgb(242 240 236 / .1);border-color:rgb(217 189 122 / .55)}.ds-botao-vidro:focus-visible{outline:3px solid #d9bd7a;outline-offset:3px}"
     },
     {
       "name": "Header em pílula",
@@ -282,93 +312,109 @@
       "refersTo": "header-bar",
       "description": "Barra sólida do tamanho do conteúdo, fixa no topo; sem desfoque.",
       "html": "<nav class=\"ds-header\"><strong class=\"ds-header__logo\">GlassDoc</strong><a href=\"#\">Como funciona</a><a href=\"#\">Trabalhos</a><a href=\"#\">Planos</a><a class=\"ds-header__cta\" href=\"#\">Quero minha prévia</a></nav>",
-      "css": ".ds-header{display:inline-flex;align-items:center;gap:1.1rem;padding:.45rem .6rem .45rem 1.1rem;border-radius:999px;background:#141830;border:1px solid rgb(242 240 236 / .12);box-shadow:0 8px 28px rgb(0 0 0 / .45);font:500 .95rem/1 'Hanken Grotesk', system-ui, sans-serif}.ds-header a{color:#f2f0ec;text-decoration:none;transition:color 160ms ease-out}.ds-header a:hover{color:#d9bd7a}.ds-header__logo{color:#f2f0ec;font-weight:800}.ds-header .ds-header__cta{min-height:2.5rem;display:inline-flex;align-items:center;padding:0 1.1rem;border-radius:999px;background:#f2f0ec;color:#080b18;font-weight:700}.ds-header .ds-header__cta:hover{background:#d9bd7a;color:#080b18}"
+      "css": ".ds-header{display:inline-flex;align-items:center;gap:1.1rem;padding:.45rem .6rem .45rem 1.1rem;border-radius:999px;background:#141830;border:1px solid rgb(242 240 236 / .12);box-shadow:0 8px 28px rgb(0 0 0 / .45);font:500 .95rem/1 'Schibsted Grotesk', system-ui, sans-serif}.ds-header a{color:#f2f0ec;text-decoration:none;transition:color 160ms ease-out}.ds-header a:hover{color:#d9bd7a}.ds-header__logo{color:#f2f0ec;font-weight:800}.ds-header .ds-header__cta{min-height:2.5rem;display:inline-flex;align-items:center;padding:0 1.1rem;border-radius:999px;background:#f2f0ec;color:#080b18;font-weight:700}.ds-header .ds-header__cta:hover{background:#d9bd7a;color:#080b18}"
     },
     {
       "name": "Chip de filtro",
       "kind": "chip",
       "refersTo": "chip-filter",
-      "description": "Filtros por ramo em /trabalhos/; o ativo fica dourado.",
+      "description": "Filtros por ramo em /trabalhos/, de vidro; o ativo fica dourado.",
       "html": "<div class=\"ds-filtros\"><button class=\"ds-filtro\" aria-pressed=\"true\">Todos</button><button class=\"ds-filtro\" aria-pressed=\"false\">Beleza</button><button class=\"ds-filtro\" aria-pressed=\"false\">Saúde</button></div>",
-      "css": ".ds-filtros{display:flex;gap:.5rem}.ds-filtro{min-height:2.75rem;padding:.4rem 1rem;border-radius:999px;border:1px solid rgb(242 240 236 / .12);background:transparent;color:#f2f0ec;font:600 .95rem/1 'Hanken Grotesk', system-ui, sans-serif;cursor:pointer;transition:background-color 160ms ease-out,border-color 160ms ease-out}.ds-filtro:hover{border-color:#8a9dbf}.ds-filtro[aria-pressed=true]{background:#c4a35a;border-color:#c4a35a;color:#080b18}.ds-filtro:focus-visible{outline:3px solid #d9bd7a;outline-offset:3px}"
+      "css": ".ds-filtros{display:flex;gap:.5rem}.ds-filtro{min-height:2.75rem;padding:.4rem 1rem;border-radius:999px;border:1px solid rgb(255 255 255 / .1);background:rgb(8 11 24 / .5);color:#f2f0ec;font:600 .95rem/1 'Schibsted Grotesk', system-ui, sans-serif;cursor:pointer;transition:background-color 160ms ease-out,border-color 160ms ease-out}.ds-filtro:hover{border-color:#8a9dbf}.ds-filtro[aria-pressed=true]{background:#c4a35a;border-color:#c4a35a;color:#080b18}.ds-filtro:focus-visible{outline:3px solid #d9bd7a;outline-offset:3px}"
     },
     {
       "name": "Cartão de plano",
       "kind": "card",
       "refersTo": "card",
-      "description": "Cartão grafite com borda fina; o plano em destaque troca a borda inteira para ouro e ganha o selo.",
+      "description": "Cartão translúcido com borda fina; o plano em destaque troca a borda inteira para ouro e ganha o selo.",
       "html": "<article class=\"ds-cartao ds-cartao--destaque\"><span class=\"ds-cartao__selo\">O mais escolhido</span><h3>Site completo</h3><ul><li>Prévia antes de pagar</li><li>Google configurado</li></ul></article>",
-      "css": ".ds-cartao{position:relative;max-width:20rem;padding:2rem;border-radius:1rem;background:#1a1a28;border:1px solid rgb(242 240 236 / .12);color:#f2f0ec;font:400 1.0625rem/1.6 'Hanken Grotesk', system-ui, sans-serif}.ds-cartao h3{margin:0 0 .75rem;font-size:1.2rem;line-height:1.1;letter-spacing:-.02em}.ds-cartao ul{margin:0;padding:0;list-style:none;color:#b6bac8}.ds-cartao li::before{content:'✓';color:#c4a35a;margin-right:.5rem;font-weight:700}.ds-cartao--destaque{border-color:#c4a35a}.ds-cartao__selo{display:inline-block;margin:0 0 1rem;padding:.2rem .75rem;border-radius:999px;background:#c4a35a;color:#080b18;font-size:.8rem;font-weight:700}"
+      "css": ".ds-cartao{position:relative;max-width:20rem;padding:2rem;border-radius:1.25rem;background:rgb(16 20 42 / .72);border:1px solid rgb(242 240 236 / .12);color:#f2f0ec;font:400 1.0625rem/1.6 'Schibsted Grotesk', system-ui, sans-serif}.ds-cartao h3{margin:0 0 .75rem;font-family:'Bricolage Grotesque', 'Schibsted Grotesk', system-ui, sans-serif;font-size:1.3rem;font-weight:600;font-stretch:94%;line-height:1.15;letter-spacing:-.01em}.ds-cartao ul{margin:0;padding:0;list-style:none;color:#b6bac8}.ds-cartao li::before{content:'✓';color:#c4a35a;margin-right:.5rem;font-weight:700}.ds-cartao--destaque{border-color:#c4a35a}.ds-cartao__selo{display:inline-block;margin:0 0 1rem;padding:.2rem .75rem;border-radius:999px;background:#c4a35a;color:#080b18;font-size:.8rem;font-weight:700}"
     },
     {
       "name": "Moldura de celular",
       "kind": "custom",
       "refersTo": "phone-frame",
-      "description": "O componente assinatura: todo site de cliente aparece dentro dela.",
+      "description": "Todo site de cliente aparece dentro de um aparelho; na vitrine, junto com o notebook.",
       "html": "<div class=\"ds-celular\"><div class=\"ds-celular__tela\">site do cliente</div></div>",
       "css": ".ds-celular{width:12rem;padding:.55rem;border-radius:2.4rem;background:#05070f;border:1px solid rgb(242 240 236 / .18);box-shadow:0 30px 60px rgb(0 0 0 / .45)}.ds-celular__tela{aspect-ratio:600/1218;border-radius:1.9rem;background:linear-gradient(#10142a,#1a1a28);color:#b6bac8;display:grid;place-items:center;font:500 .85rem/1 system-ui}"
     },
     {
-      "name": "Rótulo e título de seção",
+      "name": "Par da vitrine",
       "kind": "custom",
-      "refersTo": "label-eyebrow",
-      "description": "Rótulo azul-ardósia em maiúsculas acima do título; no máximo um trecho em ouro.",
-      "html": "<div class=\"ds-topo\"><p class=\"ds-rotulo\">Como funciona</p><h2 class=\"ds-titulo\">Você vê o site <span>antes de pagar.</span></h2></div>",
-      "css": ".ds-topo{font-family:'Hanken Grotesk', system-ui, sans-serif;color:#f2f0ec}.ds-rotulo{margin:0 0 .75rem;color:#8a9dbf;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}.ds-titulo{margin:0;font-size:clamp(2rem,4.5vw,3.25rem);font-weight:700;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}.ds-titulo span{color:#c4a35a}"
+      "refersTo": "notebook-frame",
+      "description": "O componente assinatura: o site do cliente num notebook e num celular, lado a lado com a legenda.",
+      "html": "<figure class=\"ds-par\"><div class=\"ds-nb\"><div class=\"ds-nb__tela\"></div></div><div class=\"ds-cel\"><div class=\"ds-cel__tela\"></div></div><figcaption><span class=\"ds-seg\">Barbearia</span><strong>Barbearia do Campus</strong></figcaption></figure>",
+      "css": ".ds-par{display:grid;grid-template-columns:1fr 9rem;grid-template-areas:'m l';align-items:end;gap:1.5rem;margin:0;max-width:34rem;color:#f2f0ec;font-family:'Schibsted Grotesk', system-ui, sans-serif}.ds-nb,.ds-cel{grid-area:m}.ds-nb{width:86%;padding:1.4% 1.4% 0;border:1px solid rgb(242 240 236 / .16);border-radius:1rem 1rem .35rem .35rem;background:linear-gradient(180deg,#1b2036,#0b0e1c);box-shadow:0 40px 80px -20px rgb(0 0 0 / .65)}.ds-nb__tela{aspect-ratio:16/10;border-radius:.45rem .45rem 0 0;background:linear-gradient(#f2f0ec,#b6bac8)}.ds-cel{justify-self:end;width:21%;margin-bottom:-5%;padding:.3rem;border:1px solid rgb(242 240 236 / .18);border-radius:1.2rem;background:#05070f;box-shadow:0 30px 60px rgb(0 0 0 / .45)}.ds-cel__tela{aspect-ratio:600/1218;border-radius:.95rem;background:linear-gradient(#f2f0ec,#b6bac8)}.ds-par figcaption{grid-area:l;display:grid;gap:.3rem}.ds-seg{color:#8a9dbf;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}.ds-par strong{font-family:'Bricolage Grotesque', 'Schibsted Grotesk', system-ui, sans-serif;font-size:1.8rem;font-stretch:84%;line-height:1}"
+    },
+    {
+      "name": "Título de seção",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Título em Bricolage estreita, sem rótulo acima; no máximo um trecho em ouro.",
+      "html": "<h2 class=\"ds-titulo\">Indicou, fechou, <span>ganhou.</span></h2>",
+      "css": ".ds-titulo{margin:0;color:#f2f0ec;font-family:'Bricolage Grotesque', 'Schibsted Grotesk', system-ui, sans-serif;font-size:clamp(2.1rem,4.2vw,3.5rem);font-weight:700;font-stretch:88%;line-height:1.02;letter-spacing:-.03em;text-wrap:balance}.ds-titulo span{color:#c4a35a}"
     },
     {
       "name": "Pergunta do FAQ",
       "kind": "custom",
       "refersTo": "",
-      "description": "details com divisória fina e o + dourado que vira −.",
+      "description": "details com divisória fina e um + dourado desenhado em CSS que gira 45° quando aberto.",
       "html": "<details class=\"ds-faq\"><summary>Quanto tempo leva?</summary><p>A prévia fica pronta antes de qualquer pagamento.</p></details>",
-      "css": ".ds-faq{max-width:30rem;border-bottom:1px solid rgb(242 240 236 / .12);font-family:'Hanken Grotesk', system-ui, sans-serif;color:#f2f0ec}.ds-faq summary{list-style:none;display:flex;justify-content:space-between;padding:1.1rem 0;font-size:1.1rem;font-weight:600;cursor:pointer}.ds-faq summary::after{content:'+';color:#c4a35a;font-weight:700}.ds-faq[open] summary::after{content:'−'}.ds-faq summary:focus-visible{outline:3px solid #d9bd7a;outline-offset:3px}.ds-faq p{margin:0 0 1.1rem;color:#b6bac8;line-height:1.6}"
+      "css": ".ds-faq{max-width:30rem;border-bottom:1px solid rgb(242 240 236 / .12);font-family:'Schibsted Grotesk', system-ui, sans-serif;color:#f2f0ec}.ds-faq summary{list-style:none;display:flex;justify-content:space-between;padding:1.1rem 0;font-size:1.1rem;font-weight:600;cursor:pointer}.ds-faq summary::after{content:'+';color:#c4a35a;font-weight:700}.ds-faq[open] summary::after{content:'−'}.ds-faq summary:focus-visible{outline:3px solid #d9bd7a;outline-offset:3px}.ds-faq p{margin:0 0 1.1rem;color:#b6bac8;line-height:1.6}"
     }
   ],
   "narrative": {
     "northStar": "A Vitrine da Prévia",
-    "overview": "O site é uma vitrine à noite. O fundo azul-noite fica quieto para que o que brilha seja o trabalho de\nverdade: as telas dos sites de clientes dentro de molduras de celular, os Reels editados, o antes e\ndepois do link na bio. Cada seção mostra antes de falar, e o único gesto que ganha destaque é pedir a\nprévia pelo WhatsApp. Essa é a promessa da marca (\"você vê a prévia pronta antes de pagar\") traduzida\nem composição.\n\nA densidade é de página de venda: seções largas (6rem de respiro vertical), títulos grandes e curtos,\ntexto de apoio em névoa, cartões escuros com borda fina. O dourado é raro e aponta: um trecho de título,\nos números dos passos, os checks, o selo do plano mais escolhido. O hero tem a única cena 3D, um\ncelular com a tela da Barbearia do Campus, com uma luz no alto à direita e profundidade em três\ncamadas (skill `depth-scene`).",
+    "overview": "O site é uma vitrine à noite em que nada se mostra sem prova. O fundo azul-noite fica quieto e contínuo\npara que o que brilha seja o trabalho de verdade: o site de cada cliente aberto num notebook e num\ncelular, os Reels editados, o antes e depois do link na bio. Cada trecho mostra antes de falar, e o\núnico gesto que ganha destaque é pedir a prévia pelo WhatsApp. É a promessa da marca (\"você vê a prévia\npronta antes de pagar\") traduzida em composição.\n\nA página é um espaço só, sem blocos de cor. Um fundo fixo fica atrás de tudo do primeiro ao último\npixel: a cena 3D (skill `depth-scene`) ou, sem ela, o mesmo degradê em CSS. O celular do hero, com a\ntela da Barbearia do Campus, desce ao rolar e pousa no lugar do primeiro celular da vitrine, que assume\na partir dali; os anéis e os cubos continuam à deriva atrás das seções. Os trechos se ligam pelo espaço,\npelo alinhamento que alterna e pelo movimento, nunca por divisórias.",
     "keyCharacteristics": [
-      "Só tema escuro, do primeiro ao último pixel.",
-      "O produto aparece sempre dentro de um celular, nunca como print solto.",
-      "Uma ação principal (creme, em pílula) por bloco; o resto é contorno.",
+      "Só tema escuro, com um fundo fixo e contínuo atrás da página inteira.",
+      "O trabalho aparece sempre dentro de um aparelho: notebook e celular juntos na vitrine, celular nos",
+      "Uma ação principal (creme, em pílula, magnética com mouse) por trecho; as secundárias são de vidro.",
       "Dourado só para apontar, nunca para preencher.",
-      "Movimento só onde explica: a cena ligada ao scroll, o comparador arrastável, os Reels."
+      "Movimento ligado ao scroll, nunca a um relógio; com menos movimento, tudo fica parado no lugar."
     ],
     "rules": [
       {
         "name": "The Dourado Raro Rule",
-        "body": "O dourado aparece em no máximo um trecho por título e nos marcadores (passo, check, selo, filtro ativo, alça). Nunca como fundo de bloco grande, nunca em texto corrido. O selo e o filtro ativo são as únicas áreas preenchidas de dourado, e são pequenas.",
+        "body": "O dourado aparece em no máximo um trecho por título e nos marcadores (passo, check, selo, filtro ativo, marcador da vitrine, alça). Nunca como fundo de bloco grande, nunca em texto corrido. O selo e o filtro ativo são as únicas áreas preenchidas de dourado, e são pequenas.",
         "section": "colors"
       },
       {
         "name": "The Uma Noite Rule",
-        "body": "Não existe tema claro. Superfícies novas escolhem entre as quatro noites (`noite`, `noite-superficie`, `noite-barra`, `grafite-cartao`), nunca um cinza neutro ou um branco.",
+        "body": "Não existe tema claro. Superfícies novas escolhem entre as noites, nunca um cinza neutro ou um branco. O único branco da página é o dos sites dos clientes, dentro dos aparelhos.",
         "section": "colors"
       },
       {
-        "name": "The Rótulo Antes do Título Rule",
-        "body": "Todo título de seção vem com um rótulo curto em maiúsculas logo acima. O rótulo nomeia o assunto; o título faz a promessa.",
+        "name": "The Título Sem Rótulo Rule",
+        "body": "Nenhum título de trecho leva rótulo em maiúsculas acima. O título diz o assunto e faz a promessa; o menu já nomeia as seções.",
         "section": "typography"
       },
       {
         "name": "The Uma Luz Rule",
-        "body": "A cena 3D tem uma única luz direcional, no alto à direita; o lado da sombra recebe só um tom rebatido azul-noite. Nada no hero contradiz essa direção.",
+        "body": "A cena 3D tem uma única luz direcional, no alto à direita; o lado da sombra recebe só um tom rebatido azul-noite, e o halo dourado atrás do celular só soma brilho, sem iluminar nada. Nada na página contradiz essa direção.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Vidro Flutua Rule",
+        "body": "Vidro só em controles que flutuam sobre o fundo: botões secundários, filtros, os controles da vitrine, o play dos Reels e as etiquetas do hero. Nunca em cartões de conteúdo nem no header, e nunca vidro dentro de vidro.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "Do mostrar o trabalho dentro da moldura de celular sempre que um site de cliente aparecer.",
-      "Do manter uma só ação creme por bloco; as outras ações são contorno.",
+      "Do mostrar cada site de cliente dentro de um aparelho, de preferência o par notebook e celular.",
+      "Do manter uma só ação creme por trecho; as secundárias são de vidro.",
       "Do usar o dourado só como marcador ou num trecho de título (The Dourado Raro Rule).",
-      "Do alternar `noite` e `noite-superficie` entre seções em vez de usar divisórias.",
+      "Do ligar os trechos por espaço, alinhamento e movimento, sem fundo próprio.",
       "Do manter o contorno de foco de 3px em ouro claro em todo elemento interativo.",
-      "Do respeitar `prefers-reduced-motion`: sem cena 3D, sem transições, a imagem estática fica."
+      "Do respeitar `prefers-reduced-motion`: sem cena 3D, sem vitrine presa, sem revelações; o degradê fixo e a imagem estática ficam."
     ],
     "donts": [
-      "Don't criar um tema claro ou superfícies brancas.",
+      "Don't criar um tema claro ou superfícies brancas fora dos aparelhos.",
       "Don't pôr desfoque (`backdrop-filter`) no header; ele é sólido.",
+      "Don't pôr vidro em cartões de conteúdo, nem vidro dentro de vidro.",
+      "Don't animar a opacidade de um elemento com `backdrop-filter`.",
       "Don't usar texto em gradiente; títulos são de cor sólida, com no máximo um trecho em ouro.",
+      "Don't pôr rótulo em maiúsculas acima de um título (The Título Sem Rótulo Rule).",
       "Don't marcar um bloco com uma barra colorida de um lado só; a borda muda inteira.",
       "Don't acrescentar uma segunda luz na cena 3D.",
       "Don't preencher áreas grandes de dourado."
