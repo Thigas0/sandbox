@@ -141,7 +141,7 @@
     "tipo": "fonte",
     "valor": "Bricolage Grotesque",
     "origem": "glassdoc@474f508:app/layout.tsx:9",
-    "observacao": "pesos 400, 600, 700, 800; subset latin; display swap; usada como fonte de títulos (--font-display). ausencia-aprovada: fonte trocada pela Hanken Grotesk do sandbox"
+    "observacao": "pesos 400, 600, 700, 800; subset latin; display swap; usada como fonte de títulos (--font-display). verif:codigo. na reformulação a Bricolage Grotesque volta nos títulos: está no CSS gerado (dist/assets/*.css, font-family) e o arquivo da fonte é pré-carregado no head"
   },
   {
     "id": "global-fonte-02",
@@ -149,7 +149,7 @@
     "tipo": "fonte",
     "valor": "DM Sans",
     "origem": "glassdoc@474f508:app/layout.tsx:16",
-    "observacao": "pesos 300, 400, 500; subset latin; display swap; texto corrido (--font-sans). ausencia-aprovada: fonte trocada pela Hanken Grotesk do sandbox"
+    "observacao": "pesos 300, 400, 500; subset latin; display swap; texto corrido (--font-sans). ausencia-aprovada: fonte do texto trocada pela Schibsted Grotesk na reformulação"
   },
   {
     "id": "global-jsonld-01",
@@ -875,17 +875,17 @@
     "id": "home-hero-07",
     "pagina": "/",
     "tipo": "texto",
-    "valor": "Como funciona",
+    "valor": "Ver os trabalhos",
     "origem": "glassdoc@474f508:components/sections/Hero.tsx:97",
-    "observacao": "botão secundário"
+    "observacao": "botão secundário. reescrito na reformulação (o botão secundário leva à vitrine, logo abaixo); original \"Como funciona\""
   },
   {
     "id": "home-hero-08",
     "pagina": "/",
     "tipo": "link",
-    "valor": "#como-funciona",
+    "valor": "#trabalhos",
     "origem": "glassdoc@474f508:components/sections/Hero.tsx:94",
-    "observacao": ""
+    "observacao": ". reescrito na reformulação (destino do botão secundário); original \"#como-funciona\""
   },
   {
     "id": "home-hero-09",
@@ -1013,7 +1013,7 @@
     "tipo": "texto",
     "valor": "Trabalhos",
     "origem": "glassdoc@474f508:components/sections/TrabalhosChamada.tsx:45",
-    "observacao": "rótulo da seção"
+    "observacao": "rótulo da seção. reformulacao: rótulo acima do título tirado; o título da seção diz o mesmo"
   },
   {
     "id": "home-trabalhos-03",
@@ -1125,7 +1125,7 @@
     "tipo": "texto",
     "valor": "Como funciona",
     "origem": "glassdoc@474f508:components/sections/ComoFunciona.tsx:46",
-    "observacao": "rótulo"
+    "observacao": "rótulo. reformulacao: rótulo acima do título tirado; o título da seção diz o mesmo"
   },
   {
     "id": "home-como-funciona-03",
@@ -1237,7 +1237,7 @@
     "tipo": "texto",
     "valor": "Quero minha prévia sem custo",
     "origem": "glassdoc@474f508:components/ui/BotaoPrevia.tsx:16",
-    "observacao": "botão (BotaoPrevia, mesma mensagem do WhatsApp)"
+    "observacao": "botão (BotaoPrevia, mesma mensagem do WhatsApp). reformulacao: botão repetido tirado; o mesmo botão (mesma mensagem) fica no hero, depois dos planos e no fim"
   },
   {
     "id": "home-servicos-01",
@@ -1253,7 +1253,7 @@
     "tipo": "texto",
     "valor": "Os planos",
     "origem": "glassdoc@474f508:components/sections/Servicos.tsx:68",
-    "observacao": "rótulo"
+    "observacao": "rótulo. reformulacao: rótulo acima do título tirado; o título da seção diz o mesmo"
   },
   {
     "id": "home-servicos-03",
@@ -1461,7 +1461,7 @@
     "tipo": "texto",
     "valor": "Antes e depois",
     "origem": "glassdoc@474f508:components/sections/Presenca.tsx:103",
-    "observacao": "rótulo"
+    "observacao": "rótulo. reformulacao: rótulo acima do título tirado; o título da seção diz o mesmo"
   },
   {
     "id": "home-antes-depois-02",
@@ -1571,17 +1571,17 @@
     "id": "home-antes-depois-15",
     "pagina": "/",
     "tipo": "texto",
-    "valor": "← Antes",
+    "valor": "Antes",
     "origem": "glassdoc@474f508:components/sections/Presenca.tsx:127",
-    "observacao": "etiqueta sobre o celular"
+    "observacao": "etiqueta sobre o celular. reescrito na reformulação (a seta virou ícone); original \"← Antes\""
   },
   {
     "id": "home-antes-depois-16",
     "pagina": "/",
     "tipo": "texto",
-    "valor": "Depois →",
+    "valor": "Depois",
     "origem": "glassdoc@474f508:components/sections/Presenca.tsx:128",
-    "observacao": "etiqueta sobre o celular (dourado)"
+    "observacao": "etiqueta sobre o celular (dourado). reescrito na reformulação (a seta virou ícone); original \"Depois →\""
   },
   {
     "id": "home-antes-depois-17",
@@ -1621,7 +1621,7 @@
     "tipo": "texto",
     "valor": "Vídeos pro Instagram",
     "origem": "glassdoc@474f508:components/sections/VideosChamada.tsx:35",
-    "observacao": "rótulo"
+    "observacao": "rótulo. reformulacao: rótulo acima do título tirado; o título da seção diz o mesmo"
   },
   {
     "id": "home-videos-02",
@@ -1733,7 +1733,7 @@
     "tipo": "texto",
     "valor": "Sistemas",
     "origem": "glassdoc@474f508:components/sections/Sistemas.tsx:45",
-    "observacao": "rótulo"
+    "observacao": "rótulo. reformulacao: rótulo acima do título tirado; o título da seção diz o mesmo"
   },
   {
     "id": "home-sistemas-03",
@@ -1973,7 +1973,7 @@
     "tipo": "texto",
     "valor": "Quem faz",
     "origem": "glassdoc@474f508:components/sections/Fundador.tsx:129",
-    "observacao": "rótulo"
+    "observacao": "rótulo. reformulacao: rótulo acima do título tirado; o título da seção diz o mesmo"
   },
   {
     "id": "home-fundador-02",
@@ -2061,7 +2061,7 @@
     "tipo": "texto",
     "valor": "Indique e ganhe",
     "origem": "glassdoc@474f508:components/sections/Indicacao.tsx:50",
-    "observacao": "rótulo (dourado)"
+    "observacao": "rótulo (dourado). reformulacao: rótulo acima do título tirado; o título da seção diz o mesmo"
   },
   {
     "id": "home-indicacao-03",
@@ -2085,7 +2085,7 @@
     "tipo": "texto",
     "valor": "Qualquer pessoa",
     "origem": "glassdoc@474f508:components/sections/Indicacao.tsx:12",
-    "observacao": "etiqueta do card"
+    "observacao": "etiqueta do card. reformulacao: etiqueta tirada; o texto do card já diz que não precisa ser cliente"
   },
   {
     "id": "home-indicacao-06",
@@ -2125,7 +2125,7 @@
     "tipo": "texto",
     "valor": "Parceiro",
     "origem": "glassdoc@474f508:components/sections/Indicacao.tsx:19",
-    "observacao": "etiqueta do card"
+    "observacao": "etiqueta do card. reformulacao: etiqueta tirada; o texto do card já diz 'Vira parceiro GlassDoc'"
   },
   {
     "id": "home-indicacao-11",
@@ -2269,7 +2269,7 @@
     "tipo": "texto",
     "valor": "Dúvidas",
     "origem": "glassdoc@474f508:components/sections/FAQ.tsx:104",
-    "observacao": "rótulo"
+    "observacao": "rótulo. reformulacao: rótulo acima do título tirado; o título da seção diz o mesmo"
   },
   {
     "id": "home-faq-03",
@@ -2429,7 +2429,7 @@
     "tipo": "texto",
     "valor": "Bora começar?",
     "origem": "glassdoc@474f508:components/sections/CTAFinal.tsx:33",
-    "observacao": "rótulo"
+    "observacao": "rótulo. reformulacao: rótulo acima do título tirado; o título da seção diz o mesmo"
   },
   {
     "id": "home-cta-final-02",
@@ -2509,7 +2509,7 @@
     "tipo": "texto",
     "valor": "Trabalhos",
     "origem": "glassdoc@474f508:components/trabalhos/TrabalhosConteudo.tsx:44",
-    "observacao": "rótulo"
+    "observacao": "rótulo. reformulacao: rótulo acima do título tirado; o título da seção diz o mesmo"
   },
   {
     "id": "trabalhos-topo-02",
@@ -2523,9 +2523,9 @@
     "id": "trabalhos-topo-03",
     "pagina": "/trabalhos/",
     "tipo": "texto",
-    "valor": "Toca no celular da frente pra abrir o site de verdade. Cada um foi feito do zero, com a cara de quem atende.",
+    "valor": "Role a página e veja cada site no computador e no celular. Cada um foi feito do zero, com a cara de quem atende.",
     "origem": "glassdoc@474f508:components/trabalhos/TrabalhosConteudo.tsx:49",
-    "observacao": ""
+    "observacao": ". reescrito na reformulação (a vitrine nova rola em vez de abrir pelo toque); original \"Toca no celular da frente pra abrir o site de verdade. Cada um foi feito do zero, com a cara de quem atende.\""
   },
   {
     "id": "trabalhos-vitrine-01",
@@ -2555,9 +2555,9 @@
     "id": "trabalhos-vitrine-04",
     "pagina": "/trabalhos/",
     "tipo": "outro",
-    "valor": "Site Barbearia do Campus, em destaque",
+    "valor": "Site Barbearia do Campus",
     "origem": "glassdoc@474f508:components/ui/VitrineClientes.tsx:100",
-    "observacao": "aria-label do aparelho da frente (padrão \"Site <nome>, em destaque\"; vizinhos: \"Ver o site <nome>\"; marcadores: \"Mostrar <nome>\")"
+    "observacao": "aria-label do aparelho da frente (padrão \"Site <nome>, em destaque\"; vizinhos: \"Ver o site <nome>\"; marcadores: \"Mostrar <nome>\"). reescrito na reformulação (a vitrine nova não tem aparelho 'em destaque'; o nome vira o alt da tela); original \"Site Barbearia do Campus, em destaque\""
   },
   {
     "id": "trabalhos-vitrine-05",
@@ -2581,7 +2581,7 @@
     "tipo": "texto",
     "valor": "Sites",
     "origem": "glassdoc@474f508:components/trabalhos/TrabalhosConteudo.tsx:61",
-    "observacao": "rótulo"
+    "observacao": "rótulo. reformulacao: rótulo acima do título tirado; o título da seção diz o mesmo"
   },
   {
     "id": "trabalhos-sites-03",
@@ -3245,7 +3245,7 @@
     "tipo": "texto",
     "valor": "Vídeos",
     "origem": "glassdoc@474f508:components/trabalhos/TrabalhosConteudo.tsx:119",
-    "observacao": "rótulo"
+    "observacao": "rótulo. reformulacao: rótulo acima do título tirado; o título da seção diz o mesmo"
   },
   {
     "id": "trabalhos-videos-03",
@@ -3677,7 +3677,7 @@
     "tipo": "texto",
     "valor": "Vídeos pro Instagram",
     "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:111",
-    "observacao": "rótulo"
+    "observacao": "rótulo. reformulacao: rótulo acima do título tirado; o título da seção diz o mesmo"
   },
   {
     "id": "videos-topo-02",
@@ -3757,7 +3757,7 @@
     "tipo": "texto",
     "valor": "Exemplos",
     "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:146",
-    "observacao": "rótulo"
+    "observacao": "rótulo. reformulacao: rótulo acima do título tirado; o título da seção diz o mesmo"
   },
   {
     "id": "videos-exemplos-03",
@@ -3781,7 +3781,7 @@
     "tipo": "texto",
     "valor": "Dois jeitos",
     "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:150",
-    "observacao": "rótulo"
+    "observacao": "rótulo. reformulacao: rótulo acima do título tirado; o título da seção diz o mesmo"
   },
   {
     "id": "videos-jeitos-02",
@@ -3885,7 +3885,7 @@
     "tipo": "texto",
     "valor": "O que entra",
     "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:174",
-    "observacao": "rótulo"
+    "observacao": "rótulo. reformulacao: rótulo acima do título tirado; o título da seção diz o mesmo"
   },
   {
     "id": "videos-o-que-entra-03",
@@ -4045,7 +4045,7 @@
     "tipo": "texto",
     "valor": "Como funciona",
     "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:190",
-    "observacao": "rótulo"
+    "observacao": "rótulo. reformulacao: rótulo acima do título tirado; o título da seção diz o mesmo"
   },
   {
     "id": "videos-como-funciona-02",
@@ -4157,7 +4157,7 @@
     "tipo": "texto",
     "valor": "Dúvidas",
     "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:207",
-    "observacao": "rótulo"
+    "observacao": "rótulo. reformulacao: rótulo acima do título tirado; o título da seção diz o mesmo"
   },
   {
     "id": "videos-duvidas-02",

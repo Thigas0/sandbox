@@ -505,11 +505,50 @@ for item in ITENS:
 TELEFONE = {"global-rodape-08": "(19) 99895-7098", "global-jsonld-05": "+55 19 99895-7098"}
 # Q9: cada subpágina passa a ter o próprio twitter:title e twitter:description (iguais ao og:*).
 SO_NA_HOME = ("global-og-02", "global-og-03")
-# Fontes trocadas pela Hanken Grotesk; Q10: o texto de rascunho "Sua foto aqui" sai.
+# Reformulação (2026-12-11): a Bricolage Grotesque volta nos títulos e o texto passa para a Schibsted
+# Grotesk; Q10: o texto de rascunho "Sua foto aqui" sai.
 APROVADAS = {
-    "global-fonte-01": "fonte trocada pela Hanken Grotesk do sandbox",
-    "global-fonte-02": "fonte trocada pela Hanken Grotesk do sandbox",
+    "global-fonte-02": "fonte do texto trocada pela Schibsted Grotesk na reformulação",
     "home-fundador-06": "Q10: texto de rascunho tirado; a reserva mostra só o monograma GD",
+}
+# Reformulação: o dono liberou reordenar e reescrever mantendo os fatos (docs/glassdoc/textos-reescritos.md).
+# Tirados: rótulos acima dos títulos (o título já diz o assunto) e um botão repetido.
+ROTULO = "rótulo acima do título tirado; o título da seção diz o mesmo"
+REFORMULACAO = {
+    "home-trabalhos-02": ROTULO,
+    "home-como-funciona-02": ROTULO,
+    "home-servicos-02": ROTULO,
+    "home-antes-depois-01": ROTULO,
+    "home-videos-01": ROTULO,
+    "home-sistemas-02": ROTULO,
+    "home-fundador-01": ROTULO,
+    "home-indicacao-02": ROTULO,
+    "home-faq-02": ROTULO,
+    "home-cta-final-01": ROTULO,
+    "trabalhos-topo-01": ROTULO,
+    "trabalhos-sites-02": ROTULO,
+    "trabalhos-videos-02": ROTULO,
+    "videos-topo-01": ROTULO,
+    "videos-exemplos-02": ROTULO,
+    "videos-jeitos-01": ROTULO,
+    "videos-o-que-entra-02": ROTULO,
+    "videos-como-funciona-01": ROTULO,
+    "videos-duvidas-01": ROTULO,
+    "home-indicacao-05": "etiqueta tirada; o texto do card já diz que não precisa ser cliente",
+    "home-indicacao-10": "etiqueta tirada; o texto do card já diz 'Vira parceiro GlassDoc'",
+    "home-como-funciona-16": "botão repetido tirado; o mesmo botão (mesma mensagem) fica no hero, depois dos planos e no fim",
+}
+# Reescritos: o item passa a procurar o texto novo e guarda o original na observação.
+REESCRITOS = {
+    "home-hero-07": ("Ver os trabalhos", "o botão secundário leva à vitrine, logo abaixo"),
+    "home-hero-08": ("#trabalhos", "destino do botão secundário"),
+    "home-antes-depois-15": ("Antes", "a seta virou ícone"),
+    "home-antes-depois-16": ("Depois", "a seta virou ícone"),
+    "trabalhos-topo-03": (
+        "Role a página e veja cada site no computador e no celular. Cada um foi feito do zero, com a cara de quem atende.",
+        "a vitrine nova rola em vez de abrir pelo toque",
+    ),
+    "trabalhos-vitrine-04": ("Site Barbearia do Campus", "a vitrine nova não tem aparelho 'em destaque'; o nome vira o alt da tela"),
 }
 for item in ITENS:
     if item["id"] in TELEFONE:
@@ -524,6 +563,15 @@ for item in ITENS:
         item["observacao"] += ". Q12: a remontagem manda /previa-gratis para a home (redirect temporário)"
     if item["id"] in APROVADAS:
         item["observacao"] += ". ausencia-aprovada: " + APROVADAS[item["id"]]
+    if item["id"] == "global-fonte-01":
+        item["observacao"] += (". verif:codigo. na reformulação a Bricolage Grotesque volta nos títulos: está no CSS"
+                               " gerado (dist/assets/*.css, font-family) e o arquivo da fonte é pré-carregado no head")
+    if item["id"] in REFORMULACAO:
+        item["observacao"] += ". reformulacao: " + REFORMULACAO[item["id"]]
+    if item["id"] in REESCRITOS:
+        novo, motivo = REESCRITOS[item["id"]]
+        item["observacao"] += f'. reescrito na reformulação ({motivo}); original "{item["valor"]}"'
+        item["valor"] = novo
 
 with open(SAIDA, "w", encoding="utf-8") as fh:
     json.dump(ITENS, fh, ensure_ascii=False, indent=2)

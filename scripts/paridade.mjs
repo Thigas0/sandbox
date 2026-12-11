@@ -3,7 +3,8 @@
 // Página "/x/" é a pasta-do-site/x/index.html; "/a/,/b/" precisa estar em cada uma; "todas" nas três; "site" vale em qualquer arquivo.
 // Itens com "verif:manual" ou "verif:codigo" na observação não estão no HTML (texto dentro de imagem, configuração,
 // recurso desligado): saem numa lista à parte e pedem conferência à mão. Itens com "ausencia-aprovada" foram tirados
-// de propósito, com o aval do dono, e também saem à parte. Sai com código 1 se faltar algum outro item.
+// de propósito, com o aval do dono, e também saem à parte; os com "reformulacao:" saíram na reformulação do
+// design (docs/glassdoc/textos-reescritos.md) e vão para outra lista. Sai com código 1 se faltar algum outro item.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -63,7 +64,12 @@ const encontrados = [];
 const faltando = [];
 const manuais = [];
 const aprovadas = [];
+const reformulacao = [];
 for (const item of inventario) {
+  if (/reformulacao:/.test(item.observacao)) {
+    reformulacao.push(item);
+    continue;
+  }
   if (/ausencia-aprovada/.test(item.observacao)) {
     aprovadas.push(item);
     continue;
@@ -93,4 +99,6 @@ console.log(`conferência à mão (fora do HTML): ${manuais.length}`);
 for (const i of manuais) console.log(`  - ${i.id}: ${i.valor.slice(0, 90)}`);
 console.log(`ausências aprovadas pelo dono: ${aprovadas.length}`);
 for (const i of aprovadas) console.log(`  - ${i.id}: ${i.valor.slice(0, 90)}`);
+console.log(`tirados na reformulação (docs/glassdoc/textos-reescritos.md): ${reformulacao.length}`);
+for (const i of reformulacao) console.log(`  - ${i.id}: ${i.valor.slice(0, 90)}`);
 process.exit(faltando.length ? 1 : 0);
