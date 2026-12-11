@@ -4,8 +4,14 @@ import { defineConfig, devices } from '@playwright/test';
 // PLAYWRIGHT_CHROMIUM_PATH permite usar um Chromium já instalado em vez de baixar outro.
 const executablePath = process.env.PLAYWRIGHT_CHROMIUM_PATH || undefined;
 
+// As screenshots de referência só valem na imagem Docker do Playwright (o CI roda dentro dela, e
+// scripts/visual-docker.sh a usa localmente), que define PLAYWRIGHT_DOCKER=1. Fora dela, o resto dos
+// testes roda normalmente e o verify.sh chama o script do Docker para o visual.
+const noDocker = process.env.PLAYWRIGHT_DOCKER === '1';
+
 export default defineConfig({
   testDir: 'tests/e2e',
+  testIgnore: noDocker ? [] : ['**/visual.spec.js'],
   forbidOnly: !!process.env.CI,
   retries: 0,
   reporter: process.env.CI ? 'github' : 'list',

@@ -8,6 +8,7 @@ import { preview } from 'vite';
 import lighthouse from 'lighthouse';
 import * as chromeLauncher from 'chrome-launcher';
 import { chromium } from '@playwright/test';
+import { PAGINAS } from '../paginas.config.js';
 
 const root = process.argv[2] || process.cwd();
 const minimum = JSON.parse(readFileSync(join(root, 'quality-budgets.json'), 'utf8')).lighthouse;
@@ -29,7 +30,7 @@ const chrome = await chromeLauncher.launch({
   chromeFlags: ['--headless=new', '--no-sandbox', '--disable-gpu'],
 });
 // Every page of the site is audited: the home and each project case study (see vite.config.js).
-const pages = ['/', '/projetos/glaux/', '/projetos/stroj/', '/projetos/kineo/', '/projetos/chase/'];
+const pages = PAGINAS;
 // LIGHTHOUSE_REPORT=1 prints every score, including passing ones (for reports).
 const report = process.env.LIGHTHOUSE_REPORT === '1';
 let status = 0;

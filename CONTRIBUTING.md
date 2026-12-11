@@ -42,6 +42,22 @@ On Windows, work inside WSL 2.
 - **CLI (alternative):** install Claude Code inside WSL with
   `curl -fsSL https://claude.ai/install.sh | bash`, then run `claude` from `~/sandbox`.
 
+### Reference screenshots (Docker)
+
+`./scripts/verify.sh --full` runs the reference screenshots in the official Playwright Docker image
+(`scripts/visual-docker.sh`), the same image CI runs in, so they match on every machine. Without
+Docker that check fails and says why. Install one of:
+
+- **Docker Desktop** on Windows, with *Settings → Resources → WSL integration* turned on for your
+  Ubuntu distribution.
+- **Docker Engine inside Ubuntu:** `sudo apt-get install -y docker.io`, then
+  `sudo usermod -aG docker "$USER"` and open a new terminal. Start it with `sudo service docker start`.
+
+Claude Code's sandbox may block the Docker socket. If the screenshot check fails with a permission
+error inside a session, run `npm run test:visual` in your own terminal, or approve the retry outside
+the sandbox. After an intended visual change, `npm run test:visual:update` rewrites the references;
+look at them before committing.
+
 ### Optional tools, set up once per machine
 
 | Tool | What it needs | How |

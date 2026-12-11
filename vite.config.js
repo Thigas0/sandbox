@@ -1,11 +1,11 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, loadEnv } from 'vite';
+import { PROJETOS, PAGINAS } from './paginas.config.js';
 
 const raiz = fileURLToPath(new URL('.', import.meta.url));
 
-// As páginas do site: a home e um estudo de caso por projeto, em ordem.
-const PROJETOS = ['glaux', 'stroj', 'kineo', 'chase'];
+// As páginas do site (lista em paginas.config.js): a home e um estudo de caso por projeto.
 const paginas = {
   main: `${raiz}index.html`,
   ...Object.fromEntries(PROJETOS.map((slug) => [slug, `${raiz}projetos/${slug}/index.html`])),
@@ -52,9 +52,9 @@ function seoBase(siteUrl) {
       if (base) {
         robots.push('', `Sitemap: ${base}/sitemap.xml`);
         const hoje = new Date().toISOString().slice(0, 10);
-        const urls = ['/', ...PROJETOS.map((slug) => `/projetos/${slug}/`)]
-          .map((caminho) => `  <url><loc>${base}${caminho}</loc><lastmod>${hoje}</lastmod></url>`)
-          .join('\n');
+        const urls = PAGINAS.map(
+          (caminho) => `  <url><loc>${base}${caminho}</loc><lastmod>${hoje}</lastmod></url>`,
+        ).join('\n');
         this.emitFile({
           type: 'asset',
           fileName: 'sitemap.xml',
@@ -96,11 +96,21 @@ function preloadFontes() {
   };
 }
 
+// Os cabeçalhos de produção ficam em vercel.json. O `vite preview` (que os testes e o Lighthouse
+// usam) aplica os mesmos, então uma violação da CSP aparece nos testes antes de ir ao ar. O servidor
+// de desenvolvimento fica sem eles, porque o HMR do Vite precisa de websocket e scripts próprios.
+function cabecalhosDeProducao() {
+  const { headers } = JSON.parse(readFileSync(`${raiz}vercel.json`, 'utf8'));
+  const geral = headers.find((regra) => regra.source === '/(.*)');
+  return Object.fromEntries((geral?.headers ?? []).map(({ key, value }) => [key, value]));
+}
+
 // The site is static HTML. The light-trail scene (src/cena/, plain three.js) loads on demand.
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
   return {
     plugins: [parciais(), seoBase(process.env.SITE_URL || env.SITE_URL || ''), preloadFontes()],
     build: { rolldownOptions: { input: paginas } },
+    preview: { headers: cabecalhosDeProducao() },
   };
 });

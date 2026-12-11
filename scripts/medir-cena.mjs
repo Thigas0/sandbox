@@ -8,8 +8,9 @@
 // --cpu N deixa o processador N vezes mais lento (como um notebook ou celular mais fraco).
 // --sem-janela roda sem janela, só para testar o script: em geral sem GPU.
 // O código dentro de page.evaluate roda no navegador.
-/* global document, window, requestAnimationFrame */
+/* global document, window */
 import { chromium } from '@playwright/test';
+import { coletarNoNavegador, montarCena, resumir } from './lib/quadros.mjs';
 
 const args = process.argv.slice(2);
 let cpu = 1;
@@ -35,19 +36,6 @@ async function abrirNavegador() {
   }
 }
 
-function resumir(intervalos) {
-  const ordenados = [...intervalos].sort((a, b) => a - b);
-  const quantil = (q) =>
-    ordenados[Math.min(ordenados.length - 1, Math.floor(q * ordenados.length))];
-  const acima = intervalos.filter((ms) => ms > 17.2).length / intervalos.length;
-  return {
-    fps: 1000 / quantil(0.5),
-    p95: quantil(0.95),
-    acima,
-    longos: intervalos.filter((ms) => ms > 50).length,
-  };
-}
-
 const navegador = await abrirNavegador();
 const linhas = [];
 for (const url of urls) {
@@ -62,43 +50,13 @@ for (const url of urls) {
     const info = gl?.getExtension('WEBGL_debug_renderer_info');
     return info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : 'sem WebGL';
   });
-  // A cena monta na primeira interação; a versão nova avisa quando o primeiro quadro saiu.
-  await pagina.keyboard.press('Shift');
-  await pagina.waitForSelector('#cena.cena--3d canvas', { timeout: 30000 });
-  // `.cena--pronta` é o marcador da cena atual; `.cena__camadas--pronta`, o da versão anterior (para
-  // comparar as duas).
-  await pagina.waitForFunction(
-    () => document.querySelector('.cena--pronta, .cena__camadas--pronta'),
-    null,
-    { timeout: 30000 },
-  );
+  await montarCena(pagina);
   await pagina.waitForTimeout(2000);
 
-  const medicao = await pagina.evaluate(async () => {
-    const coletar = (duracao, rolar) =>
-      new Promise((pronto) => {
-        const hero = document.querySelector('.hero');
-        const altura = hero ? hero.offsetHeight : window.innerHeight;
-        const tempos = [];
-        let inicio;
-        const quadro = (t) => {
-          inicio ??= t;
-          tempos.push(t);
-          if (rolar) {
-            const fase = ((t - inicio) % 4000) / 4000;
-            const ida = fase < 0.5 ? fase * 2 : 2 - fase * 2;
-            window.scrollTo(0, ida * altura * 0.9);
-          }
-          if (t - inicio < duracao) requestAnimationFrame(quadro);
-          else pronto(tempos.slice(1).map((v, i) => v - tempos[i]));
-        };
-        requestAnimationFrame(quadro);
-      });
-    const parada = await coletar(1500, false);
-    const rolando = await coletar(8000, true);
-    window.scrollTo(0, 0);
-    return { parada, rolando };
-  });
+  const parada = await pagina.evaluate(coletarNoNavegador, { duracao: 1500, rolar: false });
+  const rolando = await pagina.evaluate(coletarNoNavegador, { duracao: 8000, rolar: true });
+  await pagina.evaluate(() => window.scrollTo(0, 0));
+  const medicao = { parada: parada.intervalos, rolando: rolando.intervalos };
   const base = resumir(medicao.parada);
   const r = resumir(medicao.rolando);
   linhas.push({ url, renderer, monitorHz: base.fps, ...r });

@@ -11,12 +11,13 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test:e2e": "playwright test",
-    "test:visual:update": "playwright test tests/e2e/visual.spec.js --project=desktop --update-snapshots"
+    "test:visual:update": "./scripts/visual-docker.sh --update",
+    "test:visual": "./scripts/visual-docker.sh"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
     "@eslint/js": "^10.0.1",
-    "@playwright/test": "^1.64.1",
+    "@playwright/test": "1.64.1",
     "eslint": "^10.12.0",
     "globals": "^17.13.0",
     "lighthouse": "13.6.0",

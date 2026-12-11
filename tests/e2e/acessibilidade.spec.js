@@ -1,15 +1,9 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { PAGINAS } from '../../paginas.config.js';
 
 // O axe nas larguras pedidas para o site (1440 e 390 px), em todas as páginas, com a página rolada
 // até o fim para que o conteúdo que entra com o scroll também seja conferido.
-const PAGINAS = [
-  '/',
-  '/projetos/glaux/',
-  '/projetos/stroj/',
-  '/projetos/kineo/',
-  '/projetos/chase/',
-];
 const TAMANHOS = [
   { largura: 1440, altura: 900 },
   { largura: 390, altura: 844 },

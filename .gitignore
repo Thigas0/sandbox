@@ -10,6 +10,9 @@ CLAUDE.local.md
 *.pem
 *.key
 
+# Runtime caches that impeccable's hooks write during a session
+.impeccable/*.cache.json
+
 # Node and the site build
 node_modules/
 dist/

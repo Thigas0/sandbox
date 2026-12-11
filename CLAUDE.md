@@ -29,12 +29,19 @@ map and commands below in the same change.
 - `vercel.json`: Vercel settings (trailing slash, long cache for `/assets/`). Production is
   https://thiago-v-cosmo.vercel.app (Vercel project `thiago-v-cosmo`).
 - `docs/templates/PRODUCT.md`: the brief every new project starts from.
-- `quality-budgets.json`: bundle and Lighthouse budgets that `verify.sh` enforces
-  (`scripts/check-bundle.mjs`, `scripts/lighthouse.mjs`).
+- `paginas.config.js`: the list of pages. The build, the sitemap, Lighthouse and the tests that walk
+  every page read it; add a page there when you add its HTML.
+- `vercel.json` also holds the security headers (CSP, nosniff, framing, referrer, permissions).
+  `vite preview` serves the same ones, so the tests run under the production CSP.
+- `quality-budgets.json`: bundle, Lighthouse and 3D-scene frame budgets that `verify.sh` enforces
+  (`scripts/check-bundle.mjs`, `scripts/lighthouse.mjs`, `tests/e2e/desempenho.spec.js`).
 - `tools/liquid-logo/`: vendored browser tool that turns a logo into a liquid-metal animation
   (exports PNG or MP4 for `public/`). Not part of the build.
-- `tests/e2e/`: Playwright browser tests, including an axe accessibility check (desktop and phone)
-  and reference screenshots at 1440 and 390 px (`visual.spec.js` and its `-snapshots/` folder).
+- `tests/e2e/`: Playwright browser tests: an axe check on every page (desktop and phone), security
+  headers and CSP violations (`seguranca.spec.js`), the scene's frame budget (`desempenho.spec.js`),
+  and reference screenshots of every page at 1440 and 390 px (`visual.spec.js` and its `-snapshots/`
+  folder). The reference screenshots run only inside the Playwright Docker image
+  (`scripts/visual-docker.sh`); CI runs everything inside that image.
 - `playwright.config.js`, `eslint.config.js`, `.prettierrc.json`: test, lint, and format config.
 - `.claude/skills/`, `.claude/commands/`, `.claude/agents/`: third-party tooling, vendored so
   plugin-less sessions load them. Design and motion (impeccable, liquid glass, Emil Kowalski's
@@ -69,9 +76,11 @@ map and commands below in the same change.
 - Install: `npm ci`, then `npx playwright install chromium` once.
 - Dev server: `npm run dev` (http://localhost:5173). Build: `npm run build` (to `dist/`).
 - Format: `npm run format`. Lint: `npm run lint`. Browser tests: `npm run test:e2e`.
-- `verify.sh` runs the guardrail, skill, format, lint, build and bundle-budget checks; `--full` adds
-  the verifier's tests, the browser and reference-screenshot tests, and Lighthouse.
-- After an intended visual change: `npm run test:visual:update`, then review the new screenshots.
+- `verify.sh` runs the guardrail, skill, format, lint, build, bundle-budget and security-header
+  checks; `--full` adds the verifier's tests, the browser tests, the reference screenshots (through
+  Docker), the dependency audit (`npm audit --omit=dev --audit-level=high`) and Lighthouse.
+- Reference screenshots: `npm run test:visual` (needs Docker running). After an intended visual
+  change, `npm run test:visual:update`, then review the new screenshots before committing.
 - A production build with absolute URLs: `SITE_URL=https://thiago-v-cosmo.vercel.app npm run build`.
 - Measure the 3D scene on a real GPU: `node scripts/medir-cena.mjs https://thiago-v-cosmo.vercel.app/`
   (add `--cpu 4` for a slower processor; compare versions by passing more than one URL).
@@ -123,7 +132,7 @@ table, and `./scripts/verify.sh` fails if one is missing, so add a row whenever 
 | Code in this stack (Vite, plain JavaScript, three.js) | `vite-patterns`, `typescript-patterns` (its JavaScript rules apply too) | `error-handling` | |
 | React projects (not this site, which has no React) | `react-patterns`, `composition-patterns`, `frontend-patterns` | `react-best-practices`, `react-view-transitions`, `gsap-react`, 21st MCP (component catalog) | `pick-ui-library` |
 | How to write code here | `karpathy-guidelines`, `ponytail` | `codebase-design`, `domain-modeling` | `improve-codebase-architecture` |
-| Tests | `tdd` | `e2e-test-generator` (Playwright in JS), `browser-qa` (deployed preview), gstack `/qa` | |
+| Tests | `tdd` | `e2e-test-generator` (Playwright in JS), `browser-qa` (deployed preview), gstack `/qa` (CLI or cloud only; in WSL desktop use `browser-qa`) | |
 | Bugs | `diagnosing-bugs` | | |
 | Performance | `web-perf` plus the Chrome DevTools MCP | | `animation-performance` |
 | SEO | `seo-audit`, `schema-markup` | | `on-page-seo`, `technical-seo`, `content-brief`, `content-strategy`, `content-translation`, `keyword-clustering`, `internal-linking`, `ai-visibility`, `broken-links` |
@@ -131,9 +140,9 @@ table, and `./scripts/verify.sh` fails if one is missing, so add a row whenever 
 | APIs and server code | `api-design`, `backend-patterns` | `error-handling` | |
 | Payments | `stripe-best-practices` | `stripe-implementation-planner`, `stripe-docs` | |
 | Hosting and deploy | `deploy-to-vercel` or `cloudflare` | `frameworks-on-cloudflare`, `workers-best-practices`, `wrangler`, `deployment-patterns`, `turnstile-spin` (bot protection) | |
-| Code review | `ponytail-review`, the built-in `/code-review` | `differential-review` (security), `mp-code-review` (against a spec), gstack `/review` | |
+| Code review | `ponytail-review`, the built-in `/code-review` | `differential-review` (security), `mp-code-review` (against a spec), gstack `/review` (CLI or cloud only; in WSL desktop use `ponytail-review`) | |
 | Security | `security-audit` (full audit before launch) | `condom` (hacked and sued), `web-perimeter-owasp-2025-audit` (live domain), `supply-chain-risk-auditor`, `semgrep` (needs the semgrep CLI), `agentic-actions-auditor` (AI agents in CI) | |
-| Ship | `production-audit`, then `pr` | gstack `/ship`, `deploy-to-vercel` | `retro` |
+| Ship | `production-audit`, then `pr` | gstack `/ship` (CLI or cloud only; in WSL desktop use `production-audit` and `pr`), `deploy-to-vercel` | `retro` |
 | Repository health | `ponytail-audit` | `ponytail-debt`, `ponytail-gain`, `ponytail-help` | |
 | Throwaway prototype | `mp-prototype` | | |
 | Research and library docs | `mp-research` | Context7 MCP | `mp-triage`, `to-questionnaire` |
