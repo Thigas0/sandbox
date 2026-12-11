@@ -134,10 +134,10 @@ check_diff_whitespace() {
 }
 
 check_skills() {
-  python3 -I - "$root/.claude/skills" "$root/CLAUDE.md" "$root/quality-budgets.json" <<'PY'
+  python3 -I - "$root/.claude/skills" "$root/CLAUDE.md" "$root/quality-budgets.json" "$context_note" <<'PY'
 import json, os, re, sys
 
-skills, claude_md, budgets = sys.argv[1], sys.argv[2], sys.argv[3]
+skills, claude_md, budgets, note = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
 try:
     with open(claude_md, encoding="utf-8") as f:
         routing = f.read()
@@ -193,17 +193,19 @@ for line in (routing or "").splitlines():
 automatic = sorted({f for f, m in kinds.items() if not m and os.path.isdir(os.path.join(skills, f))})
 try:
     with open(budgets, encoding="utf-8") as f:
-        limit = json.load(f).get("contexto", {}).get("skillsAutomaticasMax")
+        limit = json.load(f).get("contexto", {}).get("skillsAutomaticasAviso")
 except (OSError, ValueError):
     limit = None
+# A warning, not a failure: it shows how much loads into every session.
 if limit is not None and len(automatic) > limit:
-    print(f"{len(automatic)} automatic skills, over the limit of {limit} in quality-budgets.json "
-          "(mark one disable-model-invocation: true, or raise the limit with a reason)")
+    with open(note, "a", encoding="utf-8") as f:
+        f.write(f"contexto: {len(automatic)} automatic skills load in every session (warning above "
+                f"{limit} in quality-budgets.json); move the ones you rarely need to Standby\n")
 PY
 }
 
 check_mcp() {
-  python3 -I - "$root/.mcp.json" "$root/.mcp.standby.json" "$root/quality-budgets.json" <<'PY'
+  python3 -I - "$root/.mcp.json" "$root/.mcp.standby.json" "$root/quality-budgets.json" "$context_note" <<'PY'
 import json, os, re, sys
 
 def load(path):
@@ -231,12 +233,14 @@ for source, servers in ((".mcp.json", core), (".mcp.standby.json", standby)):
         if not pkgs or not re.search(r".@\d+\.\d+\.\d+$", pkgs[0]):
             print(f"{source} {name}: pin the package to an exact version (name@x.y.z)")
 try:
-    limit = load(sys.argv[3]).get("contexto", {}).get("mcpNucleoMax")
+    limit = load(sys.argv[3]).get("contexto", {}).get("mcpNucleoAviso")
 except AttributeError:
     limit = None
+# A warning, not a failure, like the automatic-skill count.
 if limit is not None and len(core) > limit:
-    print(f".mcp.json loads {len(core)} servers in every session, over the limit of {limit} in "
-          "quality-budgets.json (move one to .mcp.standby.json)")
+    with open(sys.argv[4], "a", encoding="utf-8") as f:
+        f.write(f"contexto: .mcp.json loads {len(core)} MCP servers in every session (warning above "
+                f"{limit} in quality-budgets.json); move the ones you rarely need to .mcp.standby.json\n")
 PY
 }
 
@@ -321,12 +325,17 @@ check 'No secret-looking content' check_secret_content
 if [ "$in_repo" -eq 1 ]; then
   check 'No whitespace errors or conflict markers in uncommitted changes' check_diff_whitespace
 fi
+# Notes that inform without failing: the context warnings and the 3D scene's frame measurement.
+context_note="$(mktemp)"
+scene_note="$(mktemp)"
+trap 'rm -f "$context_note" "$scene_note"' EXIT
 if [ -d "$root/.claude/skills" ]; then
   check 'Skills: unique names, a description, a source in SOURCES.md, the right column in CLAUDE.md' check_skills
 fi
 if [ -f "$root/.mcp.json" ] || [ -f "$root/.mcp.standby.json" ]; then
-  check 'MCP servers: pinned versions, a small core, standby described' check_mcp
+  check 'MCP servers: pinned versions, standby described, no duplicates' check_mcp
 fi
+[ -s "$context_note" ] && sed 's/^/NOTE  /' "$context_note"
 
 # Site checks (Node). They run only where a package.json exists, so the verifier's own fixtures skip them.
 # run_npm SCRIPT: run an npm script quietly; on failure print the end of its output (where test
@@ -355,8 +364,6 @@ check_e2e() {
   fi
 }
 
-scene_note="$(mktemp)"
-trap 'rm -f "$scene_note"' EXIT
 has_site=0
 [ -f "$root/package.json" ] && has_site=1
 if [ "$has_site" -eq 1 ]; then

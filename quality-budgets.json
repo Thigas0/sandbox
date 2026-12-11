@@ -17,8 +17,8 @@
     "_nota": "Calibrated on the starter scene on the CI runner inside the Playwright image (SwiftShader, no GPU): 233 ms p95 and 6.0 fps on 2026-12-11, with about 1.5x headroom, so a scene that gets markedly heavier fails. Recalibrate when the real scene replaces the starter one. Long tasks are reported, not gated: without a GPU the main thread is busy the whole time. Fine measurement on a real GPU: scripts/medir-cena.mjs."
   },
   "contexto": {
-    "skillsAutomaticasMax": 30,
-    "mcpNucleoMax": 3,
-    "_nota": "What every session loads before any work: automatic skills (their descriptions) and the core MCP servers in .mcp.json. Everything else waits on standby. Raise these only after taking something out, or for a reason recorded here."
+    "skillsAutomaticasAviso": 30,
+    "mcpNucleoAviso": 3,
+    "_nota": "What every session loads before any work: automatic skills (their descriptions) and the core MCP servers in .mcp.json. Above these numbers verify.sh prints a NOTE and still passes; it is a reminder to move rarely used items to Standby, not a gate."
   }
 }

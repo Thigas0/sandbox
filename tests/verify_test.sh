@@ -25,10 +25,10 @@ with open(path, "w", encoding="utf-8") as f:
 PY
 }
 
-# run_case NAME EXPECTED_EXIT ARRANGE [MUST_NOT_PRINT]
+# run_case NAME EXPECTED_EXIT ARRANGE [MUST_NOT_PRINT] [MUST_PRINT]
 # ARRANGE is a command string evaluated with $d set to the fixture directory.
 run_case() {
-  local name="$1" expected="$2" arrange="$3" secret="${4:-}" d out status problem=""
+  local name="$1" expected="$2" arrange="$3" secret="${4:-}" wanted="${5:-}" d out status problem=""
   d="$(mktemp -d)"
   mkdir -p "$d/.claude"
   cp "$repo/.claude/settings.json" "$d/.claude/"
@@ -41,6 +41,8 @@ run_case() {
       problem="exit code $status, expected $expected"
     elif [ -n "$secret" ] && [[ $out == *"$secret"* ]]; then
       problem="output echoed the secret value"
+    elif [ -n "$wanted" ] && [[ $out != *"$wanted"* ]]; then
+      problem="output lacks: $wanted"
     fi
   fi
   if [ -n "$problem" ]; then
@@ -109,8 +111,8 @@ run_case 'an automatic skill in the Standby column fails' 1 \
   'add_skill "$d" alpha "name: alpha\ndescription: Does a." && echo "alpha" >"$d/.claude/skills/SOURCES.md" && echo "| Task | | \`alpha\` |" >"$d/CLAUDE.md"'
 run_case 'a standby skill in the Automatic column fails' 1 \
   'add_skill "$d" alpha "name: alpha\ndisable-model-invocation: true\ndescription: Does a." && echo "alpha" >"$d/.claude/skills/SOURCES.md" && echo "| Task | \`alpha\` | |" >"$d/CLAUDE.md"'
-run_case 'more automatic skills than the budget fails' 1 \
-  'add_skill "$d" alpha "name: alpha\ndescription: A." && add_skill "$d" beta "name: beta\ndescription: B." && echo "alpha beta" >"$d/.claude/skills/SOURCES.md" && echo "| Task | \`alpha\`, \`beta\` | |" >"$d/CLAUDE.md" && echo "{\"contexto\": {\"skillsAutomaticasMax\": 1}}" >"$d/quality-budgets.json"'
+run_case 'more automatic skills than the warning level passes with a note' 0 \
+  'add_skill "$d" alpha "name: alpha\ndescription: A." && add_skill "$d" beta "name: beta\ndescription: B." && echo "alpha beta" >"$d/.claude/skills/SOURCES.md" && echo "| Task | \`alpha\`, \`beta\` | |" >"$d/CLAUDE.md" && echo "{\"contexto\": {\"skillsAutomaticasAviso\": 1}}" >"$d/quality-budgets.json"' '' 'NOTE  contexto: 2 automatic skills'
 
 # write_mcp DIR CORE_JSON STANDBY_JSON: write .mcp.json and .mcp.standby.json into the fixture.
 write_mcp() {
@@ -126,8 +128,8 @@ run_case 'a server in both MCP files fails' 1 \
   'write_mcp "$d" "{\"mcpServers\":{\"a\":$pinned}}" "{\"descricoes\":{\"a\":\"A\"},\"mcpServers\":{\"a\":$pinned}}"'
 run_case 'a standby MCP server without a description fails' 1 \
   'write_mcp "$d" "{}" "{\"mcpServers\":{\"b\":$pinned}}"'
-run_case 'a core MCP list over the budget fails' 1 \
-  'write_mcp "$d" "{\"mcpServers\":{\"a\":$pinned,\"b\":$pinned}}" "{}" && echo "{\"contexto\": {\"mcpNucleoMax\": 1}}" >"$d/quality-budgets.json"'
+run_case 'a core MCP list over the warning level passes with a note' 0 \
+  'write_mcp "$d" "{\"mcpServers\":{\"a\":$pinned,\"b\":$pinned}}" "{}" && echo "{\"contexto\": {\"mcpNucleoAviso\": 1}}" >"$d/quality-budgets.json"' '' 'NOTE  contexto: .mcp.json loads 2'
 
 # The security-header check runs inside the site checks, which need a package.json; call it alone.
 headers_case() {

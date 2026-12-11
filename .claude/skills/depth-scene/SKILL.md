@@ -29,6 +29,10 @@ everywhere else. Where the two meet, read them this way:
 Manual-only skills (hallmark, frontend-design, soft-skill and the rest listed in `CLAUDE.md`) do not
 override these rules unless the user names them for this task.
 
+Before choosing the subject, palette and motion, read `docs/referencias.md` (galleries, motion
+references, three.js and shader tutorials) and `docs/design-library/` if the brief names a feel.
+Take ideas from them, never layouts or assets.
+
 ## The five rules
 
 1. **One real subject.** The first screen is about one thing the visitor recognises: the actual

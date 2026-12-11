@@ -10,7 +10,8 @@
     "vercel": "Vercel deployments and logs (OAuth)",
     "blendrelay": "Blender scenes and edits (Blender 4.5+ open with the add-on connected)",
     "21st": "React component catalog (TWENTYFIRST_API_KEY, free key with monthly credits)",
-    "obs": "OBS Studio recording and scenes (OBS WebSocket on; OBS_WEBSOCKET_URL and OBS_WEBSOCKET_PASSWORD)"
+    "obs": "OBS Studio recording and scenes (OBS WebSocket on; OBS_WEBSOCKET_URL and OBS_WEBSOCKET_PASSWORD)",
+    "lottiefiles": "LottieFiles: search and manage Lottie animations (official, OAuth with a free account)"
   },
   "mcpServers": {
     "figma": {
@@ -62,6 +63,10 @@
         "OBS_WEBSOCKET_URL": "${OBS_WEBSOCKET_URL:-ws://localhost:4455}",
         "OBS_WEBSOCKET_PASSWORD": "${OBS_WEBSOCKET_PASSWORD:-}"
       }
+    },
+    "lottiefiles": {
+      "type": "http",
+      "url": "https://mcp.lottiefiles.com/mcp"
     }
   }
 }

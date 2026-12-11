@@ -99,7 +99,17 @@ plugins) controls OBS Studio over its WebSocket (`OBS_WEBSOCKET_URL`, default
 `ws://localhost:4455`, and `OBS_WEBSOCKET_PASSWORD`). Read before pinning: it talks only to that
 WebSocket. It runs through `npx` and is not copied here. On standby.
 
+`lottiefiles` is LottieFiles' own remote MCP (`https://mcp.lottiefiles.com/mcp`, OAuth with a
+LottieFiles account, no key). It searches and manages Lottie animations. On standby.
+
+`docs/referencias.md` lists visual references (recent.design, footer.design, Awwwards and Muzli CTA
+footers, Behance motion, Codrops, curtains.js, VFX-JS, Scrolltide) as links only: nothing from those
+sites is copied into this repository.
+
 Checked and not taken (2026-12-11):
+
+- Refero styles: its MCP and skill need the paid Pro plan, and the community servers that read
+  styles.refero.design get HTTP 403 since 2026-11.
 
 - RuFlo (agent orchestration plugin): swarms, memory and its own hooks that would compete with the
   routing table and the verify gate; plugins also do not load in WSL desktop sessions.
