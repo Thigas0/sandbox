@@ -16,6 +16,9 @@ const nomeDe = (caminho) => (caminho === '/' ? 'home' : caminho.replaceAll('/', 
 async function prepararPagina(page) {
   await page.evaluate(async () => {
     await document.fonts.ready;
+    // Uma imagem com loading="lazy" fora da tela nunca carrega, e o decode() dela nunca termina; a
+    // captura da página inteira também precisa delas carregadas.
+    for (const img of document.images) img.loading = 'eager';
     await Promise.all([...document.images].map((img) => img.decode().catch(() => {})));
   });
 }
