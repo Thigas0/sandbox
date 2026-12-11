@@ -12,8 +12,8 @@
     "seo": 1
   },
   "cena": {
-    "p95QuadroMs": 125,
-    "fpsMinimo": 10,
-    "_nota": "Measured in the browser tests (SwiftShader, no GPU: about 70-85 ms p95 and 15 fps), with about 1.5x headroom, so a scene that gets much heavier fails. Long tasks are reported but not gated: without a GPU the main thread is busy the whole time. Fine measurement on a real GPU: scripts/medir-cena.mjs."
+    "p95QuadroMs": 250,
+    "fpsMinimo": 5.5,
+    "_nota": "Calibrated on the CI runner inside the Playwright image (SwiftShader, no GPU): 167 ms p95 and 8.6 fps on 2026-12-11, with about 1.5x headroom, so a scene that gets markedly heavier fails. A faster machine measures lower (about 70-85 ms here). Long tasks are reported, not gated: without a GPU the main thread is busy the whole time. Fine measurement on a real GPU: scripts/medir-cena.mjs."
   }
 }
