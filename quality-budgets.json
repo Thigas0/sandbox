@@ -3,8 +3,8 @@
     "entryJsGzipKB": 15,
     "cssGzipKB": 15,
     "lazyJsGzipKB": 360,
-    "imagesKB": 1300,
-    "_nota": "imagesKB went from 600 to 1300 on 2026-12-11 with the owner's agreement: the GlassDoc migration brings the client's real images (12 site captures, Reels covers, the founder's photo, the logo PNG used in JSON-LD and the Open Graph PNG), about 1 MB, almost all lazy-loaded. Videos (.mp4) are not counted."
+    "imagesKB": 3500,
+    "_nota": "imagesKB went from 600 to 1300 on 2026-12-11 with the owner's agreement (the GlassDoc migration: 12 phone captures, Reels covers, the founder's photo, the logo PNG used in JSON-LD and the Open Graph PNG), then to 3500 on 2026-12-11, also agreed, for the redesign's computer captures of the 12 client sites (public/trabalhos/pc/, about 1.8 MB) and the tall phone capture the 3D phone scrolls (public/assets/assunto/tela-longa.webp). Everything below the hero is lazy-loaded. Videos (.mp4) are not counted."
   },
   "lighthouse": {
     "performance": 0.9,
