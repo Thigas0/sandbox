@@ -1,15 +1,18 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, loadEnv } from 'vite';
-import { PROJETOS, PAGINAS } from './paginas.config.js';
+import { PAGINAS } from './paginas.config.js';
 
 const raiz = fileURLToPath(new URL('.', import.meta.url));
 
-// As páginas do site (lista em paginas.config.js): a home e um estudo de caso por projeto.
-const paginas = {
-  main: `${raiz}index.html`,
-  ...Object.fromEntries(PROJETOS.map((slug) => [slug, `${raiz}projetos/${slug}/index.html`])),
-};
+// As páginas do site (lista em paginas.config.js): cada caminho vira uma entrada do build, com o
+// HTML do mesmo caminho ('/' é index.html, '/sobre/' é sobre/index.html).
+const paginas = Object.fromEntries(
+  PAGINAS.map((caminho) => [
+    caminho === '/' ? 'main' : caminho.slice(1, -1).replaceAll('/', '-'),
+    `${raiz}${caminho.slice(1)}index.html`,
+  ]),
+);
 
 // Partes repetidas (head, header e rodapé) ficam em src/partials/ e entram no lugar de
 // <!-- parcial:nome --> antes de o Vite processar o HTML, então os links e o CSS delas também
@@ -70,14 +73,11 @@ ${urls}
   };
 }
 
-// As duas fontes (Anybody nos títulos, com os eixos de largura e peso, e Hanken Grotesk no texto) são
-// pedidas logo no <head>, para chegarem antes da primeira pintura e o nome do hero não trocar de fonte (e
-// de quebra de linha) na frente do visitante. Só no build: os nomes dos arquivos têm hash.
+// A fonte do site (Hanken Grotesk, que vem com o site) é pedida logo no <head>, para chegar antes da
+// primeira pintura e o título não trocar de fonte (e de quebra de linha) na frente do visitante. Só no
+// build: os nomes dos arquivos têm hash. Ao trocar a fonte do projeto, troque o padrão abaixo.
 function preloadFontes() {
-  const fontes = [
-    /anybody-latin-standard-normal-.*\.woff2$/,
-    /hanken-grotesk-latin-wght-normal-.*\.woff2$/,
-  ];
+  const fontes = [/hanken-grotesk-latin-wght-normal-.*\.woff2$/];
   return {
     name: 'preload-fontes',
     transformIndexHtml: {
@@ -105,7 +105,7 @@ function cabecalhosDeProducao() {
   return Object.fromEntries((geral?.headers ?? []).map(({ key, value }) => [key, value]));
 }
 
-// The site is static HTML. The light-trail scene (src/cena/, plain three.js) loads on demand.
+// The site is static HTML. The 3D scene behind the hero (src/cena/, plain three.js) loads on demand.
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
   return {

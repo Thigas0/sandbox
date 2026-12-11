@@ -1,38 +1,31 @@
 # Repository instructions
 
-A baseline for disciplined, AI-assisted development of websites. The site is a static Vite project:
-plain HTML, CSS, and JavaScript, with one plain three.js scene (light trails that the scroll draws)
-fixed behind the whole page, loaded only when WebGL is available. When the stack changes, update the
+A baseline for disciplined, AI-assisted development of websites, used as a GitHub template: each new
+site is a repository created from it ("Start a new site" in `CONTRIBUTING.md`). The starter site is a
+static Vite project: plain HTML, CSS, and JavaScript, with one plain three.js scene behind the hero,
+loaded on the first interaction and only when WebGL is available. When the stack changes, update the
 map and commands below in the same change.
 
 ## Map
 
-- `index.html`, `projetos/<slug>/index.html`, `src/`, `public/`: the site, a multi-page build (the
-  home and one case study per project: glaux, stroj, kineo, chase). `public/` is served as is
-  (favicon, images). The shared head, header, panel (`painel`: the fixed index of the four projects)
-  and footer live in `src/partials/` and replace `<!-- parcial:nome -->` at build time.
-  `src/main.js` handles scroll progress, the project index, the fact flashes and counters, the e-mail
-  copy buttons, loads `src/pintura.js` (the light painting the mouse draws across the whole screen)
-  on the first real mouse move, and loads `src/cena/` on the first real interaction: plain
-  three.js, with `forma.js` (the knot formula and each page's exposure), `percurso.js` (the knot and
-  its strands), `rastros.js` (the ribbon and point shaders), `montar.js` (camera, framing, text mask,
-  on-demand rendering) and `progresso.js` (the scroll state it shares with `main.js`).
-  `src/dados/glaux.js` holds the Glaux evaluation data behind the case study's charts (checked by
-  `tests/e2e/dados.spec.js`). `public/cena/` holds the still of the scene's first frame
-  (the fallback and the Open Graph image); `public/assets/assunto/` is where a real subject's files
-  go (this site's subject is procedural, so it holds only its README); `public/assets/projetos/`
-  holds the project screenshots, each with its provenance in a `.webp.json` sidecar.
-  `vite.config.js` adds the partials, the font preloads and the SEO base (robots.txt, sitemap and
-  absolute URLs from `SITE_URL`; see `.env.example`).
-- `PRODUCT.md`, `DESIGN.md`, `.impeccable/`: the product brief, the design system ("Longa
-  exposição") and impeccable's direction contract and config.
-- `vercel.json`: Vercel settings (trailing slash, long cache for `/assets/`). Production is
-  https://thiago-v-cosmo.vercel.app (Vercel project `thiago-v-cosmo`).
+- `index.html`, `src/`, `public/`: the starter site. `public/` is served as is (favicon, images).
+  The shared head, header and footer live in `src/partials/` and replace `<!-- parcial:nome -->` at
+  build time, so a new page reuses them. `src/main.js` handles scroll progress and the header, and
+  loads `src/cena/montar.js` on the first real interaction: plain three.js, an example scene that
+  follows the `depth-scene` rules (a placeholder subject, far, mid and close layers, one light, a
+  scroll-linked camera, on-demand rendering). `src/cena/progresso.js` is the scroll state the page and
+  the scene share. `public/cena/` holds the still of the scene's first frame (the fallback and the
+  Open Graph image); `public/assets/assunto/` is where the real subject's files go.
+  `vite.config.js` adds the partials, the font preload, the production headers for `vite preview`,
+  and the SEO base (robots.txt, sitemap and absolute URLs from `SITE_URL`; see `.env.example`).
+- `PRODUCT.md` and `DESIGN.md` do not exist in the starter: each new site writes its own (see
+  "Design defaults").
+- `vercel.json`: Vercel settings (trailing slash, long cache for `/assets/`, security headers).
 - `docs/templates/PRODUCT.md`: the brief every new project starts from.
 - `paginas.config.js`: the list of pages. The build, the sitemap, Lighthouse and the tests that walk
   every page read it; add a page there when you add its HTML.
-- `vercel.json` also holds the security headers (CSP, nosniff, framing, referrer, permissions).
-  `vite preview` serves the same ones, so the tests run under the production CSP.
+- The security headers in `vercel.json` (CSP, nosniff, framing, referrer, permissions) are also served
+  by `vite preview`, so the tests run under the production CSP.
 - `quality-budgets.json`: bundle, Lighthouse and 3D-scene frame budgets that `verify.sh` enforces
   (`scripts/check-bundle.mjs`, `scripts/lighthouse.mjs`, `tests/e2e/desempenho.spec.js`).
 - `tools/liquid-logo/`: vendored browser tool that turns a logo into a liquid-metal animation
@@ -81,8 +74,9 @@ map and commands below in the same change.
   Docker), the dependency audit (`npm audit --omit=dev --audit-level=high`) and Lighthouse.
 - Reference screenshots: `npm run test:visual` (needs Docker running). After an intended visual
   change, `npm run test:visual:update`, then review the new screenshots before committing.
-- A production build with absolute URLs: `SITE_URL=https://thiago-v-cosmo.vercel.app npm run build`.
-- Measure the 3D scene on a real GPU: `node scripts/medir-cena.mjs https://thiago-v-cosmo.vercel.app/`
+- A production build with absolute URLs: `SITE_URL=https://www.example.com npm run build`.
+- Measure the 3D scene on a real GPU: `node scripts/medir-cena.mjs http://localhost:5173/` (or the
+  deployed URL)
   (add `--cpu 4` for a slower processor; compare versions by passing more than one URL).
 - Requirements: bash 4.4+, git, python3, and Node.js 22+. The intended environment is WSL 2
   (Ubuntu) on Windows, or any Linux.

@@ -1,24 +1,8 @@
-/* Direção "Longa exposição": o site é uma fotografia de longa exposição feita pelo scroll. Preto de
-   câmara escura, rastros de luz em laranja de sódio e ciano de mercúrio, e o verde-limão do flash só
-   no fato conferido de cada seção e na ação principal. Detalhes no surface brief
-   (.impeccable/surfaces/index-html.md). */
+/* O CSS do starter: neutro de propósito. Cada projeto troca as cores, a fonte e o espaçamento pelos do
+   seu DESIGN.md (gerado com /impeccable document). */
 
-/* As fontes vêm com o site (OFL, pacotes @fontsource-variable), então o texto quebra igual em
-   qualquer máquina. O site é só em português, que cabe no subconjunto latino. A Anybody vem com os
-   dois eixos (largura e peso): os títulos usam a largura máxima, como letreiro de abertura de filme. */
-@font-face {
-  font-family: 'Anybody';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 100 900;
-  font-stretch: 50% 150%;
-  src: url('../node_modules/@fontsource-variable/anybody/files/anybody-latin-standard-normal.woff2')
-    format('woff2-variations');
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
+/* A fonte vem com o site (Hanken Grotesk, OFL, pacote @fontsource-variable), então o texto quebra
+   igual em qualquer máquina e nas screenshots de referência. O subconjunto latino cobre o português. */
 @font-face {
   font-family: 'Hanken Grotesk';
   font-style: normal;
@@ -32,190 +16,61 @@
 }
 
 :root {
-  /* Câmara escura: o chão de tudo, um preto levemente azulado, e um degrau acima para as barras. */
-  --noite: oklch(0.11 0.012 275);
-  --noite-alta: oklch(0.18 0.012 275);
-  --linha: oklch(0.34 0.014 275);
-  /* Texto: branco quente e dois degraus abaixo, todos com contraste AA sobre a noite. */
-  --tinta: oklch(0.955 0.008 95);
-  --tinta-2: oklch(0.8 0.01 95);
-  --tinta-3: oklch(0.68 0.012 95);
-  /* A luz: o par complementar dos rastros e o flash, reservado ao que importa. */
-  --sodio: oklch(0.69 0.2 40);
-  --mercurio: oklch(0.76 0.14 232);
-  --flash: oklch(0.94 0.21 125);
-  --sobre-flash: oklch(0.13 0.012 275);
-  color-scheme: dark;
-
-  --fonte-titulo: 'Anybody', 'Hanken Grotesk', system-ui, sans-serif;
-  --fonte-texto: 'Hanken Grotesk', system-ui, sans-serif;
-  --fonte-codigo: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-
-  /* Escala: o título maior não passa de 6rem. */
-  --t-pequeno: 0.875rem;
-  --t-texto: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
-  --t-destaque: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
-  --t-h3: clamp(1.5rem, 1.05rem + 1.6vw, 2.25rem);
-  --t-h2: clamp(2rem, 1.25rem + 3vw, 3.75rem);
-  --t-h1: clamp(2.5rem, 1.15rem + 5.4vw, 5.6rem);
-
-  --e1: 0.25rem;
-  --e2: 0.5rem;
-  --e3: 0.75rem;
-  --e4: 1rem;
-  --e5: 1.5rem;
-  --e6: 2rem;
-  --e7: 3rem;
-  --e8: 4.5rem;
-  --e9: 7.5rem;
-  --margem: clamp(1rem, 0.4rem + 3vw, 3rem);
-  --largura: 78rem;
-
+  --bg: #f4efe7;
+  --texto: #1d1915;
+  --apagado: #4f463d;
+  --acento: #1d4ed8;
+  --acento-texto: #ffffff;
+  --barra: #ffffff;
+  --linha: rgb(0 0 0 / 0.12);
   /* Progresso do scroll, escrito por src/main.js (0 a 1). */
   --hero: 0;
   --pagina: 0;
+  color-scheme: light dark;
+  font-family: 'Hanken Grotesk', system-ui, sans-serif;
+  line-height: 1.6;
 }
 
-*,
-*::before,
-*::after {
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15120f;
+    --texto: #f2ede6;
+    --apagado: #c9bfb3;
+    --acento: #93b4ff;
+    --acento-texto: #0b1530;
+    --barra: #211d19;
+    --linha: rgb(255 255 255 / 0.14);
+  }
+}
+
+* {
   box-sizing: border-box;
-}
-
-/* O fundo fica no html: assim a cena e o grão (z-index negativo) ficam entre o fundo e o texto. */
-html {
-  background: var(--noite);
-  color: var(--tinta);
-  scroll-padding-top: 6rem;
-  scrollbar-color: var(--linha) var(--noite);
-  -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
-  font-family: var(--fonte-texto);
-  font-size: var(--t-texto);
-  font-weight: 400;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-  overflow-x: clip;
-}
-
-/* Grão de filme, parado, sobre a cena e sob o texto. */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0.05;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -0.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-}
-
-::selection {
-  background: var(--sodio);
-  color: var(--noite);
-}
-
-h1,
-h2,
-h3,
-p,
-ol,
-ul,
-dl,
-dd,
-figure {
-  margin: 0;
-}
-
-h1,
-h2,
-h3 {
-  font-family: var(--fonte-titulo);
-  font-stretch: 150%;
-  font-weight: 800;
-  line-height: 0.95;
-  letter-spacing: -0.01em;
-  text-wrap: balance;
-}
-
-p,
-li,
-dd,
-figcaption {
-  text-wrap: pretty;
-}
-
-a {
-  color: inherit;
-  text-decoration-line: underline;
-  text-decoration-color: var(--sodio);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.22em;
-}
-
-a:hover {
-  text-decoration-color: var(--mercurio);
-  text-decoration-thickness: 2px;
-}
-
-:focus-visible {
-  outline: 2px solid var(--flash);
-  outline-offset: 3px;
-}
-
-code {
-  font-family: var(--fonte-codigo);
-  font-size: 0.9em;
-  color: var(--tinta-2);
-}
-
-data,
-time {
-  font-variant-numeric: tabular-nums;
-}
-
-img {
-  max-width: 100%;
-}
-
-.visualmente-oculto {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
+  background: var(--bg);
+  color: var(--texto);
 }
 
 .pular {
-  position: fixed;
-  top: var(--e3);
-  left: var(--e3);
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
   z-index: 20;
-  padding: var(--e2) var(--e4);
-  background: var(--flash);
-  color: var(--sobre-flash);
-  font-weight: 700;
-  text-decoration: none;
-  transform: translateY(-200%);
+  padding: 0.5rem 1rem;
+  background: var(--barra);
+  color: var(--texto);
 }
 
-.pular:focus-visible {
-  transform: none;
+.pular:focus {
+  top: 1rem;
 }
 
-/* Header: uma barra sólida do tamanho do conteúdo, no alto. Aperta um pouco depois que a página rola. */
+/* Header: uma barra sólida do tamanho do conteúdo, legível sobre qualquer parte da cena. */
 .site-header {
   position: fixed;
-  top: max(var(--e3), env(safe-area-inset-top, 0px));
-  left: 0;
-  right: 0;
+  inset: 1rem 0 auto;
   z-index: 10;
   display: flex;
   justify-content: center;
@@ -223,1274 +78,153 @@ img {
 }
 
 .site-header__barra {
+  pointer-events: auto;
   display: flex;
   align-items: center;
-  gap: clamp(0.75rem, 0.3rem + 1.8vw, 1.75rem);
+  gap: 1.25rem;
   width: fit-content;
-  max-width: calc(100% - 2 * var(--margem));
-  padding: 0.55rem 1.1rem;
+  padding: 0.5rem 1.1rem;
   border: 1px solid var(--linha);
-  background: var(--noite-alta);
-  pointer-events: auto;
+  border-radius: 0.75rem;
+  background: var(--barra);
+  transition:
+    padding 200ms ease-out,
+    box-shadow 200ms ease-out;
 }
 
 .site-header--rolado .site-header__barra {
-  padding-block: 0.35rem;
+  padding: 0.35rem 0.9rem;
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.12);
 }
 
-.site-header__barra a {
-  font-size: 0.9375rem;
-  font-weight: 500;
+.site-header a {
+  color: var(--texto);
   text-decoration: none;
-  white-space: nowrap;
 }
 
-.site-header__barra a:hover {
-  color: var(--mercurio);
+.site-header a:hover {
+  text-decoration: underline;
 }
 
-.site-header__barra .brand {
-  margin-right: auto;
-  font-family: var(--fonte-titulo);
-  font-stretch: 125%;
-  font-weight: 800;
-  letter-spacing: 0;
+.brand {
+  font-weight: 700;
 }
 
-/* Botões: retângulos chapados. O verde-limão é a ação principal; os outros, contorno de luz branca. */
-.botao {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 2.875rem;
-  padding: 0.6rem 1.3rem;
-  border: 1px solid var(--tinta-2);
-  background: transparent;
-  color: var(--tinta);
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.2;
-  text-decoration: none;
-  /* Só o toque anima (transform); a cor do hover muda na hora, sem animar cor. */
-  transition: transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.botao:hover {
-  background: var(--noite-alta);
-  color: var(--tinta);
-}
-
-.botao:active {
-  transform: translateY(1px);
-}
-
-.botao--primario {
-  border-color: var(--flash);
-  background: var(--flash);
-  color: var(--sobre-flash);
-}
-
-.botao--primario:hover {
-  background: var(--tinta);
-  border-color: var(--tinta);
-  color: var(--sobre-flash);
-}
-
-/* A cena: o canvas fixo dos rastros, atrás de tudo. Entra com uma fusão quando o primeiro quadro sai. */
-.cena {
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  opacity: 0;
-  transition: opacity 900ms cubic-bezier(0.16, 1, 0.3, 1);
-  pointer-events: none;
-}
-
-.cena canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.cena--pronta {
-  opacity: 1;
-}
-
-/* Com a luz passando atrás do texto, um halo escuro curto separa as letras dos rastros. */
-.cena-viva main,
-.cena-viva .site-footer {
-  text-shadow:
-    0 0 0.4em var(--noite),
-    0 0 0.15em var(--noite);
-}
-
-.cena-viva .botao--primario {
-  text-shadow: none;
-}
-
-/* Hero: a exposição parada embaixo; com a cena viva, ela se apaga e a luz continua por cima. A foto fica
-   na mesma camada do canvas (abaixo do grão), para o grão cobrir as duas do mesmo jeito. */
+/* Hero: a cena fica atrás do texto. A imagem estática se move devagar; a cena 3D move cada camada. */
 .hero {
   position: relative;
-  display: grid;
-  align-items: center;
   min-height: 100svh;
+  display: grid;
+  align-items: end;
+  overflow: clip;
+  isolation: isolate;
 }
 
-.hero__foto img {
+.cena {
   position: absolute;
   inset: 0;
-  z-index: -2;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 100% 50%;
-  transition:
-    opacity 900ms cubic-bezier(0.16, 1, 0.3, 1),
-    visibility 0s linear 900ms;
+  z-index: -1;
 }
 
-/* Quando a fusão termina, a imagem sai da tela de vez (visibility muda no fim da transição). */
-.cena-viva .hero__foto img {
-  opacity: 0;
-  visibility: hidden;
+.cena__still {
+  position: absolute;
+  inset: -4% 0 0;
+  width: 100%;
+  height: 104%;
+  object-fit: cover;
+  transform: translate3d(0, calc(var(--hero) * 4%), 0);
+}
+
+.cena__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
 .hero__texto {
-  width: min(100% - 2 * var(--margem), var(--largura));
+  width: 100%;
+  max-width: 60rem;
   margin: 0 auto;
-  padding-block: 7rem 6rem;
-}
-
-.hero__texto > * {
-  max-width: 38rem;
+  padding: 6rem 1rem 3rem;
+  transform: translate3d(0, calc(var(--hero) * -8vh), 0);
 }
 
 .hero__texto h1 {
-  max-width: 10ch;
-  font-size: var(--t-h1);
-  line-height: 0.9;
-  text-transform: uppercase;
-}
-
-.hero__contexto {
-  margin-top: var(--e6);
-  color: var(--tinta-2);
-  font-size: var(--t-destaque);
-  line-height: 1.4;
-}
-
-.hero__linha {
-  margin-top: var(--e2);
-  font-size: var(--t-destaque);
-  line-height: 1.4;
-}
-
-.hero__acoes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--e3);
-  margin-top: var(--e6);
-}
-
-.hero__status {
-  margin-top: var(--e5);
-  color: var(--tinta-3);
-  font-size: var(--t-pequeno);
-}
-
-/* O fato da seção: a linha marcada pelo flash. */
-.fato {
-  max-width: 42ch;
-  color: var(--flash);
-  font-size: var(--t-destaque);
-  font-weight: 650;
-  line-height: 1.35;
-}
-
-/* Seções da home: título largo como letreiro, conteúdo numa coluna à esquerda; a luz passa à direita. */
-.secao {
-  width: min(100% - 2 * var(--margem), var(--largura));
-  margin: 0 auto;
-  padding-block: var(--e9) var(--e8);
-}
-
-.secao > h2 {
-  font-size: var(--t-h2);
-  text-transform: uppercase;
-}
-
-.secao > h2 + * {
-  margin-top: var(--e7);
-}
-
-.secao__intro {
-  max-width: 46ch;
-  color: var(--tinta-2);
-  font-size: var(--t-destaque);
-  line-height: 1.45;
-}
-
-/* Sobre: a ficha técnica da exposição e o texto. */
-.sobre {
-  display: grid;
-  gap: var(--e7) var(--e8);
-}
-
-.ficha__linha {
-  display: grid;
-  grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr);
-  gap: var(--e4);
-  padding-block: var(--e3);
-  border-top: 1px solid var(--linha);
-}
-
-.ficha__linha:last-child {
-  border-bottom: 1px solid var(--linha);
-}
-
-.ficha dt {
-  color: var(--tinta-3);
-  font-size: var(--t-pequeno);
-  font-weight: 500;
-  line-height: 1.6;
-}
-
-.ficha dd {
-  line-height: 1.5;
-}
-
-.sobre__texto {
-  display: grid;
-  gap: var(--e4);
-  max-width: 62ch;
-}
-
-.sobre__texto .fato {
-  margin-top: var(--e3);
-}
-
-/* Projetos: cada um é um quadro da exposição, com três passos e o número que importa. */
-.quadros {
-  display: grid;
-  gap: var(--e9);
-  padding: 0;
-  list-style: none;
-}
-
-.quadro {
-  display: grid;
-  gap: var(--e6);
-  padding-top: var(--e6);
-  border-top: 1px solid var(--linha);
-}
-
-.quadro__nome {
-  font-size: clamp(2.25rem, 1.4rem + 3.4vw, 4.5rem);
-  text-transform: uppercase;
-}
-
-.quadro__nome a {
-  text-decoration: none;
-}
-
-.quadro__nome a:hover {
-  color: var(--mercurio);
-}
-
-.quadro__frase {
-  max-width: 44ch;
-  margin-top: var(--e5);
-  font-size: var(--t-destaque);
-  line-height: 1.4;
-}
-
-.quadro__problema {
-  max-width: 60ch;
-  margin-top: var(--e4);
-  color: var(--tinta-2);
-  line-height: 1.55;
-}
-
-.quadro__pilha {
-  margin-top: var(--e4);
-}
-
-/* Saiba mais: a saída do quadro para o estudo de caso, no pé do bloco. */
-.quadro__mais {
-  justify-self: start;
-  gap: var(--e2);
-}
-
-.quadro__contexto {
-  margin-top: var(--e3);
-  color: var(--tinta-3);
-  font-size: var(--t-pequeno);
-}
-
-/* Os três passos: uma linha de luz liga os quadros, numerados em laranja e ciano como os rastros. */
-.passos {
-  position: relative;
-  display: grid;
-  gap: var(--e5);
-  max-width: 64rem;
-  padding: 0;
-  list-style: none;
-  counter-reset: passo;
-}
-
-/* Cada passo é um quadro da exposição: o número do quadro e, ao lado, o fio de avanço. O fio apagado é
-   o fundo do li; o aceso (::after) se enche com o scroll quando o quadro entra (veja o movimento). */
-.passos li {
-  position: relative;
-  padding-top: 3.25rem;
-  counter-increment: passo;
-  line-height: 1.5;
-  background: linear-gradient(var(--linha), var(--linha)) no-repeat 3rem 1.05rem / calc(100% - 3rem)
-    1px;
-}
-
-.passos li::before {
-  content: counter(passo);
-  position: absolute;
-  top: 0;
-  left: 0;
-  color: var(--sodio);
-  font-family: var(--fonte-titulo);
-  font-stretch: 150%;
-  font-size: 2.25rem;
-  font-weight: 800;
-  line-height: 1;
-}
-
-.passos li:nth-child(2)::before {
-  color: var(--mercurio);
-}
-
-.passos li::after {
-  content: '';
-  position: absolute;
-  top: 1.05rem;
-  left: 3rem;
-  right: 0;
-  height: 1px;
-  background: var(--sodio);
-  transform-origin: left;
-}
-
-.passos li:nth-child(2)::after {
-  background: var(--mercurio);
-}
-
-.passos--estudo {
-  margin-top: var(--e7);
-}
-
-/* Stack: três grupos; cada nome acende quando entra na tela. */
-.stack {
-  display: grid;
-  gap: var(--e7);
-}
-
-.stack__grupo h3 {
-  font-size: var(--t-h3);
-  text-transform: uppercase;
-}
-
-.etiquetas {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--e2) var(--e5);
-  margin-top: var(--e4);
-  padding: 0;
-  list-style: none;
-}
-
-.etiquetas li {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--e2);
-  font-weight: 500;
-}
-
-.etiquetas li::before {
-  content: '';
-  width: 0.9rem;
-  height: 2px;
-  background: var(--mercurio);
-}
-
-.secao > .fato {
-  margin-top: var(--e7);
-}
-
-/* Linha do tempo: um rastro vertical, traçado com o scroll, com um marco em cada data. */
-.tempo {
-  position: relative;
-  display: grid;
-  gap: var(--e6);
-  max-width: 52rem;
-  padding: 0 0 0 2.25rem;
-  list-style: none;
-}
-
-.tempo::before {
-  content: '';
-  position: absolute;
-  top: 0.55rem;
-  bottom: 0.55rem;
-  left: 0.4rem;
-  width: 2px;
-  background: var(--sodio);
-  transform-origin: top;
-}
-
-.tempo__marco {
-  position: relative;
-  display: grid;
-  gap: var(--e1);
-}
-
-.tempo__marco::before {
-  content: '';
-  position: absolute;
-  top: 0.4rem;
-  left: -2.25rem;
-  width: 0.95rem;
-  height: 0.95rem;
-  border: 2px solid var(--mercurio);
-  border-radius: 50%;
-  background: var(--noite);
-}
-
-.tempo__quando {
-  font-family: var(--fonte-titulo);
-  font-stretch: 125%;
-  font-weight: 700;
-  font-size: 1.125rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.tempo__o-que {
-  max-width: 60ch;
-  color: var(--tinta-2);
-}
-
-.tempo__marco--fato .tempo__o-que {
-  color: var(--flash);
-  font-weight: 600;
-}
-
-.tempo__marco--fato::before {
-  border-color: var(--flash);
-  background: var(--flash);
-}
-
-/* Contato: a exposição fecha aqui. */
-.secao--contato {
-  padding-bottom: var(--e9);
-}
-
-.contato__texto {
-  max-width: 40ch;
-  font-size: var(--t-destaque);
-  line-height: 1.45;
-}
-
-.contato {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--e3);
-  margin-top: var(--e6);
-  padding: 0;
-  list-style: none;
-}
-
-/* Rodapé: o colofão da verificação. */
-.site-footer {
-  width: min(100% - 2 * var(--margem), var(--largura));
-  margin: 0 auto;
-  padding-block: var(--e7) calc(var(--e8) + env(safe-area-inset-bottom, 0px));
-  color: var(--tinta-2);
-  font-size: var(--t-pequeno);
-}
-
-.site-footer h2 {
-  margin-bottom: var(--e4);
-  color: var(--tinta);
-  font-size: 1.25rem;
-  text-transform: uppercase;
-}
-
-.site-footer p {
-  max-width: 70ch;
-}
-
-.site-footer p + p {
-  margin-top: var(--e3);
-}
-
-.site-footer__fim {
-  color: var(--tinta-3);
-}
-
-/* Painel: o índice dos quatro projetos, fixo no canto direito (só em telas largas). */
-.painel {
-  display: none;
-}
-
-/* A pintura de luz (src/pintura.js): o canvas fixo onde o cursor desenha sobre os quadros. Fica acima
-   da cena e do grão e abaixo do texto; soma a luz com o que está embaixo, como na cena. */
-.pintura {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  mix-blend-mode: screen;
-}
-
-/* O índice fica num chip sólido, como o header: o texto que rola por baixo não se mistura com ele. */
-.painel__indice {
-  position: fixed;
-  right: calc(var(--margem) + 1.25rem);
-  bottom: calc(var(--e3) + env(safe-area-inset-bottom, 0px));
-  z-index: 5;
-  display: flex;
-  gap: var(--e1);
-  padding: 0.1rem 0.3rem;
-  border: 1px solid var(--linha);
-  background: var(--noite-alta);
-}
-
-.painel__indice a {
-  padding: var(--e1) var(--e2);
-  color: var(--tinta-3);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  text-decoration: none;
-}
-
-.painel__indice a:hover {
-  color: var(--tinta);
-}
-
-.painel__indice a.aceso,
-.painel__indice a[aria-current='page'] {
-  color: var(--flash);
-}
-
-/* Estudo de caso: o mesmo mundo, com mais texto e figuras. */
-.estudo {
-  width: min(100% - 2 * var(--margem), var(--largura));
-  margin: 0 auto;
-  padding-top: 8.5rem;
-}
-
-.estudo__cabecalho h1 {
-  max-width: 14ch;
-  font-size: var(--t-h1);
-  line-height: 0.9;
-  text-transform: uppercase;
-}
-
-.estudo__frase {
-  max-width: 44ch;
-  margin-top: var(--e6);
-  font-size: var(--t-destaque);
-  line-height: 1.4;
-}
-
-.estudo__contexto {
-  margin-top: var(--e4);
-  color: var(--tinta-3);
-  font-size: var(--t-pequeno);
-}
-
-.estudo__links {
-  margin-top: var(--e5);
-}
-
-.estudo__links a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.875rem;
-  padding: 0.6rem 1.3rem;
-  border: 1px solid var(--tinta-2);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.estudo__links a:hover {
-  background: var(--noite-alta);
-}
-
-.estudo__midia {
-  margin: var(--e8) 0 0;
-}
-
-.estudo__midia img,
-.figura__tela {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--linha);
-  background: var(--noite-alta);
-}
-
-.estudo__midia > figcaption,
-.figura figcaption {
-  margin-top: var(--e3);
-  color: var(--tinta-3);
-  font-size: var(--t-pequeno);
-  line-height: 1.45;
-}
-
-.midia-par {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--e4);
-  align-items: start;
-}
-
-.midia-par > figcaption {
-  grid-column: 1 / -1;
-  margin-top: 0;
-}
-
-.midia-celulares {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--e5) var(--e4);
-}
-
-.midia-celulares figure {
+  /* O título fica embaixo à esquerda, no lado da sombra (a luz vem de cima à direita), então ele é
+     claro nos dois temas. O teste de contraste em home.spec.js mede contra a imagem da cena. */
+  color: #fbf6ee;
+  margin: 0 0 0.5rem;
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  line-height: 1.05;
+}
+
+.hero__texto p {
+  max-width: 34rem;
   margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  background: var(--barra);
 }
 
-.midia-celulares figcaption {
-  margin-top: var(--e2);
-  font-size: var(--t-pequeno);
-  line-height: 1.4;
+.secao,
+.site-footer {
+  width: 100%;
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 4rem 1rem;
 }
 
-.estudo__parte {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--e5) var(--e8);
-  margin-top: var(--e8);
-  padding-top: var(--e6);
+.passos {
+  padding-left: 1.25rem;
+}
+
+.passos li + li {
+  margin-top: 0.5rem;
+}
+
+.site-footer {
+  padding-block: 2rem;
+  color: var(--apagado);
   border-top: 1px solid var(--linha);
 }
 
-.estudo__parte > h2 {
-  font-size: clamp(1.5rem, 1.1rem + 1vw, 1.875rem);
-  font-stretch: 125%;
-  text-transform: uppercase;
+code {
+  font-family: inherit;
+  font-size: 0.92em;
+  padding: 0.05em 0.3em;
+  border-radius: 0.3em;
+  background: var(--linha);
 }
 
-.estudo__parte > :not(h2) {
-  max-width: 68ch;
+a {
+  color: var(--acento);
 }
 
-.estudo__parte > p:not(.estudo__nota) {
-  font-size: var(--t-destaque);
-  line-height: 1.5;
-}
-
-.estudo__nota {
-  color: var(--tinta-2);
-}
-
-.decisoes {
-  padding: 0;
-  list-style: none;
-  counter-reset: decisao;
-}
-
-.decisoes li {
-  position: relative;
-  padding: 0 0 var(--e5) 3rem;
-  counter-increment: decisao;
-  line-height: 1.55;
-}
-
-.decisoes li::before {
-  content: counter(decisao);
-  position: absolute;
-  top: 0;
-  left: 0;
-  color: var(--mercurio);
-  font-family: var(--fonte-titulo);
-  font-stretch: 150%;
-  font-size: 1.25rem;
-  font-weight: 800;
-  line-height: 1.25;
-  font-variant-numeric: tabular-nums;
-}
-
-.decisoes strong {
-  font-weight: 700;
-}
-
-.numeros {
-  padding: 0;
-  list-style: none;
-}
-
-.numeros li {
-  padding: var(--e3) 0;
-  border-bottom: 1px solid var(--linha);
-  line-height: 1.5;
-}
-
-.numeros li:first-child {
-  border-top: 1px solid var(--linha);
-}
-
-.numeros data {
-  font-size: 1.2em;
-  font-weight: 750;
-}
-
-.figura {
-  margin-top: var(--e5);
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-variant-numeric: tabular-nums;
-}
-
-caption {
-  padding-bottom: var(--e3);
-  color: var(--tinta-2);
-  font-weight: 600;
-  text-align: left;
-}
-
-th,
-td {
-  padding: var(--e2) var(--e3);
-  border-bottom: 1px solid var(--linha);
-  text-align: left;
-  vertical-align: top;
-}
-
-thead th {
-  border-bottom: 1px solid var(--tinta-3);
-  color: var(--tinta-2);
-  font-size: var(--t-pequeno);
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-td {
-  font-size: 0.9375rem;
-  white-space: nowrap;
-}
-
-.tabela-rolagem {
-  overflow-x: auto;
-}
-
-.tabela-rolagem caption {
-  position: sticky;
-  left: 0;
-  max-width: calc(100vw - 2 * var(--margem));
-}
-
-.gabarito td {
-  width: 3.5rem;
-  text-align: center;
-}
-
-.tabela-dados {
-  margin-top: var(--e4);
-}
-
-.tabela-dados summary {
-  width: fit-content;
-  min-height: 2.75rem;
-  padding: var(--e2) 0;
-  color: var(--mercurio);
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-color: var(--mercurio);
-  text-underline-offset: 0.22em;
-  cursor: pointer;
-}
-
-.tabela-dados[open] summary {
-  margin-bottom: var(--e3);
-}
-
-.grafico-par {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--e5) var(--e6);
-  max-width: 44rem;
-}
-
-.grafico {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-
-.grafico__titulo {
-  fill: var(--tinta-2);
-  font-family: var(--fonte-titulo);
-  font-stretch: 125%;
-  font-size: 15px;
-  font-weight: 700;
-}
-
-.grafico__base {
-  stroke: var(--tinta-3);
-  stroke-width: 1.5;
-}
-
-.grafico__marca {
-  fill: var(--sodio);
-}
-
-.grafico + .grafico .grafico__marca {
-  fill: var(--mercurio);
-}
-
-.grafico__marca:hover {
-  fill: var(--flash);
-}
-
-.grafico__letra {
-  fill: var(--tinta);
-  font-size: 15px;
-  font-weight: 700;
-  text-anchor: middle;
-}
-
-.grafico__conta {
-  fill: var(--tinta-3);
-  font-size: 13px;
-  font-weight: 600;
-  text-anchor: middle;
-}
-
-.grafo {
-  display: block;
-  width: 100%;
-  max-width: 44rem;
-  height: auto;
-}
-
-.grafo rect {
-  fill: var(--noite-alta);
-  stroke: var(--linha);
-  stroke-width: 1.5;
-}
-
-.grafo text {
-  fill: var(--tinta);
-  font-family: var(--fonte-titulo);
-  font-stretch: 112%;
-  font-size: 15px;
-  font-weight: 700;
-  text-anchor: middle;
-}
-
-.grafo__terminal rect {
-  stroke: var(--tinta-3);
-}
-
-.grafo__centro rect {
-  fill: var(--sodio);
-  stroke: var(--sodio);
-}
-
-.grafo__centro text {
-  fill: var(--noite);
-  font-size: 17px;
-}
-
-.grafo__aresta {
-  stroke: var(--mercurio);
-  stroke-width: 1.5;
-}
-
-.grafo__ponta {
-  fill: var(--mercurio);
-}
-
-.estudo__nav {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--e3);
-  margin-top: var(--e8);
-  padding-block: var(--e6) var(--e8);
-  border-top: 1px solid var(--linha);
-}
-
-.estudo__nav a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.875rem;
-  padding: 0.6rem 1.3rem;
-  border: 1px solid var(--tinta-2);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.estudo__nav a:hover {
-  background: var(--noite-alta);
-}
-
-.estudo__nav a[rel='next'] {
-  border-color: var(--flash);
-  background: var(--flash);
-  color: var(--sobre-flash);
-}
-
-.estudo__nav a[rel='next']:hover {
-  border-color: var(--tinta);
-  background: var(--tinta);
-}
-
-/* Telas largas: colunas lado a lado e o painel da exposição. */
-@media (min-width: 40rem) {
-  .grafico-par {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .midia-celulares {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 48rem) {
-  .passos {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .midia-par {
-    grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr);
-  }
-
-  .painel {
-    display: block;
-  }
-}
-
-@media (min-width: 64rem) {
-  .sobre {
-    grid-template-columns: minmax(0, 27rem) minmax(0, 36rem);
-  }
-
-  .stack {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    max-width: 64rem;
-  }
-
-  .estudo__parte {
-    grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
-  }
-
-  .estudo__parte > h2 {
-    grid-row: 1 / span 9;
-  }
-}
-
-/* Celular: a exposição no alto, o texto embaixo. */
-@media (max-width: 40rem) {
-  .site-header__barra {
-    gap: 0.5rem;
-    padding: 0.5rem 0.75rem;
-  }
-
-  .site-header__barra a {
-    font-size: 0.875rem;
-  }
-
-  .site-header__barra .brand {
-    font-stretch: 100%;
-  }
-
-  .hero {
-    align-items: end;
-  }
-
-  .hero__foto img {
-    object-position: 50% 0;
-  }
-
-  .hero__texto {
-    padding-block: 42svh 3rem;
-  }
-
-  .ficha__linha {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-  }
-}
-
-/* Movimento: a cena contínua mais um gesto próprio de cada seção (expor, rastrear, congelar). Com
-   menos movimento, nada disso roda e tudo já aparece pronto. */
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
-
-  ::view-transition-group(*) {
-    animation-duration: 420ms;
-    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  [data-projeto='glaux'] .quadro__nome,
-  .estudo[data-projeto='glaux'] h1 {
-    view-transition-name: titulo-glaux;
-  }
-
-  [data-projeto='stroj'] .quadro__nome,
-  .estudo[data-projeto='stroj'] h1 {
-    view-transition-name: titulo-stroj;
-  }
-
-  [data-projeto='kineo'] .quadro__nome,
-  .estudo[data-projeto='kineo'] h1 {
-    view-transition-name: titulo-kineo;
-  }
-
-  [data-projeto='chase'] .quadro__nome,
-  .estudo[data-projeto='chase'] h1 {
-    view-transition-name: titulo-chase;
-  }
-
-  /* O flash: o fato acende de uma vez e assenta (o script põe a classe quando ele entra na tela). */
-  .fato--flash {
-    animation: flash 1100ms cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-
-  @keyframes flash {
-    0% {
-      opacity: 0.35;
-      filter: brightness(2.4) blur(1.5px);
-    }
-
-    14% {
-      opacity: 1;
-      filter: brightness(1.9) blur(0);
-    }
-
-    100% {
-      opacity: 1;
-      filter: none;
-    }
-  }
-
-  @supports (animation-timeline: view()) {
-    /* Ficha e passos: expostos um a um, do desfoque ao nítido, presos ao scroll. Só o que começa
-       abaixo da tela entra assim (o script marca com .entra); o que já aparece no carregamento fica
-       parado e nítido. */
-    .ficha__linha.entra,
-    .passos li.entra {
-      animation: expor linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 18%;
-    }
-
-    .passos li.entra:nth-child(2) {
-      animation-range: entry 15% cover 22%;
-    }
-
-    .passos li.entra:nth-child(3) {
-      animation-range: entry 30% cover 26%;
-    }
-
-    /* O quadro se expõe: o fio de avanço se enche e, no fim, o número dispara como um flash. Cada
-       quadro usa a linha do tempo do próprio passo, com o mesmo atraso do foco. */
-    .passos li.entra {
-      view-timeline-name: --quadro;
-    }
-
-    .passos li.entra::after {
-      animation: avancar linear both;
-      animation-timeline: --quadro;
-      animation-range: entry 0% cover 18%;
-    }
-
-    .passos li.entra::before {
-      animation: disparar linear both;
-      animation-timeline: --quadro;
-      animation-range: entry 0% cover 18%;
-    }
-
-    .passos li.entra:nth-child(2)::after,
-    .passos li.entra:nth-child(2)::before {
-      animation-range: entry 15% cover 22%;
-    }
-
-    .passos li.entra:nth-child(3)::after,
-    .passos li.entra:nth-child(3)::before {
-      animation-range: entry 30% cover 26%;
-    }
-
-    @keyframes avancar {
-      from {
-        transform: scaleX(0);
-      }
-
-      to {
-        transform: scaleX(1);
-      }
-    }
-
-    @keyframes disparar {
-      0%,
-      80% {
-        filter: brightness(0.55);
-      }
-
-      90% {
-        filter: brightness(2.4);
-      }
-
-      to {
-        filter: none;
-      }
-    }
-
-    /* Foco puxado: o texto já está lá, fora de foco, e fica nítido enquanto entra. */
-    @keyframes expor {
-      from {
-        filter: blur(6px);
-        transform: translateX(-0.75rem);
-      }
-
-      to {
-        filter: blur(0);
-        transform: none;
-      }
-    }
-
-    /* Stack: cada nome acende ao entrar, como uma lâmpada: aparece, passa do ponto e assenta. */
-    .etiquetas li.entra {
-      animation: acender linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 100%;
-    }
-
-    @keyframes acender {
-      from {
-        filter: brightness(0.35);
-      }
-
-      60% {
-        filter: brightness(1.8);
-      }
-
-      to {
-        filter: none;
-      }
-    }
-
-    /* Linha do tempo: o rastro se traça enquanto a seção passa. */
-    .tempo {
-      view-timeline-name: --tempo;
-    }
-
-    .tempo::before {
-      animation: tracar linear both;
-      animation-timeline: --tempo;
-      animation-range: entry 20% cover 70%;
-    }
-
-    @keyframes tracar {
-      from {
-        transform: scaleY(0);
-      }
-
-      to {
-        transform: scaleY(1);
-      }
-    }
-  }
+a:focus-visible {
+  outline: 3px solid var(--acento);
+  outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    transition: none !important;
-    animation: none !important;
+  .cena__still,
+  .hero__texto {
+    transform: none;
+  }
+
+  .site-header__barra {
+    transition: none;
   }
 }
 
-/* Impressão: papel claro, sem cena, sem painel e sem barra fixa. */
 @media print {
-  html {
-    background: #fff;
-    color: #111;
-  }
-
-  body::before,
   .cena,
-  .pintura,
-  .painel,
-  .pular,
-  .hero__foto {
+  .site-header,
+  .pular {
     display: none;
-  }
-
-  .site-header {
-    position: static;
-  }
-
-  .site-header__barra,
-  .fato,
-  .tempo__marco--fato .tempo__o-que {
-    background: none;
-    color: #111;
   }
 
   .hero {
-    min-height: 0;
-  }
-
-  .botao,
-  .botao--primario {
-    border-color: #111;
-    background: none;
-    color: #111;
-  }
-
-  data[data-final] > [aria-hidden='true'] {
-    display: none;
-  }
-
-  data[data-final] > .visualmente-oculto {
-    position: static;
-    width: auto;
-    height: auto;
-    margin: 0;
-    overflow: visible;
-    clip-path: none;
-    white-space: normal;
-  }
-}
-
-/* Celular estreito (até 360 px): o header aperta mais um pouco para caber inteiro. */
-@media (max-width: 22.5rem) {
-  .site-header__barra {
-    gap: 0.4rem;
-    max-width: calc(100% - 1rem);
-    padding-inline: 0.6rem;
-  }
-
-  .site-header__barra a {
-    font-size: 0.8125rem;
+    min-height: auto;
   }
 }
