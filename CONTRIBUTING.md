@@ -39,7 +39,8 @@ This repository is the template; each site lives in its own repository.
 1. On GitHub: **Use this template → Create a new repository** (private, under your account).
 2. In WSL: `git clone https://github.com/<you>/<site>.git ~/<site>`, then `cd ~/<site> && npm ci`.
 3. Write the brief: copy `docs/templates/PRODUCT.md` to `PRODUCT.md` and fill it in, or run
-   `/impeccable init` in a session.
+   `/impeccable init` in a session. For the visual direction, look through `docs/referencias.md`
+   and `docs/design-library/`, and give Claude the links or screenshots you like.
 4. Replace the starter: the page in `index.html` and `src/partials/`, the subject in
    `src/cena/montar.js` with its files in `public/assets/assunto/`, the colors and font in
    `src/style.css`, and the still in `public/cena/` (skill `depth-scene`). Add pages to
@@ -105,9 +106,9 @@ DevTools, Context7). Everything else is on standby:
   your shell when you run `ligar`, so export them first.
 - **Plugins** (gstack, MotionSites) are declared but off. Turn one on with `/plugin`.
 
-`./scripts/verify.sh` keeps it that way: it fails when the automatic skills pass the limit in
-`quality-budgets.json` (`contexto`), when a skill sits in the wrong column of the table, or when
-`.mcp.json` grows past three servers.
+`./scripts/verify.sh` fails when a skill sits in the wrong column of the table, and prints a `NOTE`
+(without failing) when the automatic skills or the core MCP servers pass the warning levels in
+`quality-budgets.json` (`contexto`), so you notice the context growing.
 
 ### Optional tools, set up once per machine
 
@@ -117,6 +118,7 @@ DevTools, Context7). Everything else is on standby:
 | MotionSites (cinematic landing pages) | Same as gstack | Declared but off. Turn it on with `/plugin` when you want it |
 | BlendRelay (Blender MCP) | Blender 4.5+ open with the BlendRelay add-on connected, and `uv` | `uvx blendrelay-mcp@0.7.9 setup`, enable the add-on in Blender, then `scripts/mcp.sh ligar blendrelay` |
 | OBS MCP (screen recordings: site demos, case videos) | OBS Studio 28+ on Windows | In OBS: *Tools → WebSocket Server Settings*, turn on the server (port 4455) and copy its password. In WSL: `export OBS_WEBSOCKET_PASSWORD=...` in `~/.bashrc`. With WSL's mirrored networking (`networkingMode=mirrored` in `%UserProfile%\.wslconfig`) `localhost` reaches Windows; otherwise `export OBS_WEBSOCKET_URL=ws://$(ip route show default \| awk '{print $3}'):4455` and allow port 4455 in the Windows firewall. Then `scripts/mcp.sh ligar obs` |
+| LottieFiles MCP (Lottie animations: icons, loaders, empty states) | A free LottieFiles account | `scripts/mcp.sh ligar lottiefiles`, then sign in with OAuth the first time a tool is used |
 | Animate UI (animated React components) | A React site with Tailwind and shadcn/ui; not for the plain JS starter | In that site's repository: `npx skills add imskyleen/animate-ui`. Its license is MIT with the Commons Clause, so do not resell the components themselves |
 | 21st MCP (React component catalog) | A free key from [21st.dev/mcp](https://21st.dev/mcp) (search is free; code retrieval and generation use monthly credits) | `export TWENTYFIRST_API_KEY=...` in `~/.bashrc`, then `scripts/mcp.sh ligar 21st` |
 | Pollinations MCP (images, video) | A key from [enter.pollinations.ai](https://enter.pollinations.ai/keys) | `export POLLINATIONS_API_KEY=...` in `~/.bashrc`, then `scripts/mcp.sh ligar pollinations` |

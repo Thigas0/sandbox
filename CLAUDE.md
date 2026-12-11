@@ -28,7 +28,8 @@ map and commands below in the same change.
   by `vite preview`, so the tests run under the production CSP.
 - `quality-budgets.json`: bundle, Lighthouse and 3D-scene frame budgets that `verify.sh` enforces
   (`scripts/check-bundle.mjs`, `scripts/lighthouse.mjs`, `tests/e2e/desempenho.spec.js`), and the
-  context budget (`contexto`: how many skills load automatically and how many MCP servers are core).
+  context warning levels (`contexto`: how many automatic skills and core MCP servers before
+  `verify.sh` prints a note).
 - `tools/liquid-logo/`: vendored browser tool that turns a logo into a liquid-metal animation
   (exports PNG or MP4 for `public/`). Not part of the build.
 - `tests/e2e/`: Playwright browser tests: an axe check on every page (desktop and phone), security
@@ -50,12 +51,15 @@ map and commands below in the same change.
 - `.mcp.json`: the core MCP servers every session loads: Playwright, Chrome DevTools, Context7.
   `.mcp.standby.json`: the rest, off until the user runs `scripts/mcp.sh ligar <name>`. Design and
   media: Figma, 21st (React components), Hugging Face (image generation and image-to-3D on free
-  Spaces), Pollinations, BlendRelay (Blender), OBS (screen recording). Backend and hosting: Supabase,
+  Spaces), Pollinations, BlendRelay (Blender), OBS (screen recording), LottieFiles (Lottie
+  animations). Backend and hosting: Supabase,
   Stripe, Vercel, Cloudflare docs. Local ones are pinned to exact versions; remote ones sign in with
   OAuth.
 - `scripts/mcp.sh`: lists the MCP servers and turns a standby one on or off for this project
   (`listar`, `ligar <name>`, `desligar <name>`; local scope, nothing committed).
 - `docs/design-library/`: DESIGN.md references of well-known sites, to draw a visual direction from.
+  `docs/referencias.md`: where else to look for direction (galleries, footers and CTAs, motion,
+  three.js and shader tutorials), read during the brief and visual direction.
 - `.claude/settings.json`: enforced permission rules and sandbox settings, shared by everyone. It
   also declares the gstack and MotionSites plugins, both off.
 - `scripts/verify.sh`: the single verification entry point. Stack checks get added here.
@@ -113,19 +117,21 @@ Only the 28 skills in the **Automatic** column load on their own (their descript
 context). Everything in **Standby** carries `disable-model-invocation: true`: it costs nothing until
 the user runs it as `/name`. When a task fits a standby skill or MCP, name it to the user in one line
 and let them call it; do not imitate it from memory. When two rows could apply, the earlier row wins.
-`./scripts/verify.sh` fails if a skill is missing from this table, sits in the wrong column, or the
-automatic set grows past the limit in `quality-budgets.json`.
+`./scripts/verify.sh` fails if a skill is missing from this table or sits in the wrong column, and
+prints a `NOTE` (without failing) when the automatic set or the core MCP list passes the warning
+level in `quality-budgets.json`.
 
 | Task | Automatic | Standby (the user runs `/name`) |
 | :- | :- | :- |
 | Start a project, write the brief | `impeccable` (`/impeccable init` writes `PRODUCT.md` from `docs/templates/PRODUCT.md`) | `grilling`, `user-research`, `research-synthesis`, `grill-with-docs`, `to-spec`, `to-tickets`, `wayfinder` |
 | Public page: composition, hero, scroll motion | `depth-scene`, `liquid-glass` (glass over the scene, when the design calls for it) | `hallmark`, MotionSites plugin |
+| Visual references, direction | `docs/referencias.md` and `docs/design-library/` (read when choosing a direction) | Figma MCP |
 | Visual design, critique, audit, polish | `impeccable`, `web-design-guidelines`, `accessibility-review` | `break-ui`, `mobile-native`, `apple-design`, `frontend-design`, `soft-skill`, `minimalist-skill`, `brutalist-skill`, `redesign-skill`, `design-critique`, `emil-design-eng`, Figma MCP |
 | Glass effects | `liquid-glass`, `liquid-glass-debug` (Safari and iPhone bugs) | `liquid-glass-optics` (refraction, WebGL) |
 | App screens and dashboards | `interface-design` | `design-system`, `design-handoff` |
 | Type, brand, tokens | `better-typography` | `hue`, `extract-design-md`, `design-system` |
 | Interface copy | `ux-copy` | |
-| Animation | `animate` (CSS and WAAPI first), `choreograph` | `gestures`, `remove-animations`, `improve-animations`, `find-animation-opportunities`, `animation-vocabulary`, `review-animations`, `animation-performance` |
+| Animation | `animate` (CSS and WAAPI first), `choreograph` | `gestures`, `remove-animations`, `improve-animations`, `find-animation-opportunities`, `animation-vocabulary`, `review-animations`, `animation-performance`, LottieFiles MCP (icons, loaders) |
 | Scroll and timelines with GSAP | `gsap-scrolltrigger`, `gsap-timeline`, `gsap-core` | `gsap-plugins`, `gsap-utils`, `gsap-react`, `gsap-performance` |
 | 3D assets | | BlendRelay MCP (Blender), Hugging Face MCP (TRELLIS.2 and Hunyuan3D on free Spaces) |
 | Images and video | | Pollinations MCP, Hugging Face MCP |
