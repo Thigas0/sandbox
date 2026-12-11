@@ -125,9 +125,10 @@ if (foto && reserva) {
   else foto.addEventListener('error', falhou);
 }
 
-// Filtro por ramo em /trabalhos/. Sem JavaScript, os filtros ficam ocultos e todos os sites aparecem.
+// Filtro por ramo em /trabalhos/. Sem JavaScript, os filtros ficam ocultos e todos os sites aparecem. O
+// palco do portfólio (src/portfolio.js) mostra só os clientes do filtro escolhido.
 const filtros = document.querySelector('[data-filtros]');
-const sites = document.querySelector('[data-sites]');
+const sites = document.querySelector('[data-indice]');
 if (filtros && sites) {
   filtros.hidden = false;
   filtros.addEventListener('click', (evento) => {

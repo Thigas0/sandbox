@@ -40,6 +40,10 @@ window.addEventListener(
 window.addEventListener('resize', medir);
 medir();
 
+// O portfólio de /trabalhos/ (índice e palco) carrega já: o índice é o primeiro conteúdo da página.
+const indice = document.querySelector('[data-indice]');
+if (indice) import('./portfolio.js').then(({ montarPortfolio }) => montarPortfolio(indice));
+
 // A vitrine (src/vitrine.js) só carrega quando chega a uma tela e meia de distância.
 const vitrines = document.querySelectorAll('[data-vitrine]');
 if (vitrines.length && 'IntersectionObserver' in window) {

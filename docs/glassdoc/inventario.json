@@ -2523,9 +2523,9 @@
     "id": "trabalhos-topo-03",
     "pagina": "/trabalhos/",
     "tipo": "texto",
-    "valor": "Role a página e veja cada site no computador e no celular. Cada um foi feito do zero, com a cara de quem atende.",
+    "valor": "Escolha um negócio e veja o site dele no computador e no celular. Cada um foi feito do zero, com a cara de quem atende.",
     "origem": "glassdoc@474f508:components/trabalhos/TrabalhosConteudo.tsx:49",
-    "observacao": ". reescrito na reformulação (a vitrine nova rola em vez de abrir pelo toque); original \"Toca no celular da frente pra abrir o site de verdade. Cada um foi feito do zero, com a cara de quem atende.\""
+    "observacao": ". reescrito na reformulação (a página virou um índice que abre cada site num palco); original \"Toca no celular da frente pra abrir o site de verdade. Cada um foi feito do zero, com a cara de quem atende.\""
   },
   {
     "id": "trabalhos-vitrine-01",
@@ -2541,7 +2541,7 @@
     "tipo": "outro",
     "valor": "Cliente anterior",
     "origem": "glassdoc@474f508:components/ui/VitrineClientes.tsx:134",
-    "observacao": "aria-label da seta"
+    "observacao": "aria-label da seta. verif:codigo. as setas do palco do portfólio são criadas por src/portfolio.js (aria-label no JavaScript gerado, dist/assets/portfolio-*.js)"
   },
   {
     "id": "trabalhos-vitrine-03",
@@ -2549,7 +2549,7 @@
     "tipo": "outro",
     "valor": "Próximo cliente",
     "origem": "glassdoc@474f508:components/ui/VitrineClientes.tsx:143",
-    "observacao": "aria-label da seta"
+    "observacao": "aria-label da seta. verif:codigo. as setas do palco do portfólio são criadas por src/portfolio.js (aria-label no JavaScript gerado, dist/assets/portfolio-*.js)"
   },
   {
     "id": "trabalhos-vitrine-04",
@@ -2563,9 +2563,9 @@
     "id": "trabalhos-vitrine-05",
     "pagina": "/trabalhos/",
     "tipo": "texto",
-    "valor": "ver site ↗",
+    "valor": "Ver o site",
     "origem": "glassdoc@474f508:components/ui/VitrineClientes.tsx:165",
-    "observacao": "link na legenda da vitrine e em cada card"
+    "observacao": "link na legenda da vitrine e em cada card. reescrito na reformulação (a seta de texto virou ícone, como nos outros links externos); original \"ver site ↗\""
   },
   {
     "id": "trabalhos-sites-01",
@@ -4397,7 +4397,7 @@
     "tipo": "outro",
     "valor": "Mostrar Barbearia do Campus",
     "origem": "glassdoc@474f508:components/ui/VitrineClientes.tsx:178",
-    "observacao": "aria-label do marcador da vitrine"
+    "observacao": "aria-label do marcador da vitrine. reformulacao: marcador por cliente tirado: em /trabalhos/ cada nome do índice é o botão que abre aquele cliente no palco"
   },
   {
     "id": "trabalhos-vitrine-18",
@@ -4405,7 +4405,7 @@
     "tipo": "outro",
     "valor": "Mostrar Choupana",
     "origem": "glassdoc@474f508:components/ui/VitrineClientes.tsx:178",
-    "observacao": "aria-label do marcador da vitrine"
+    "observacao": "aria-label do marcador da vitrine. reformulacao: marcador por cliente tirado: em /trabalhos/ cada nome do índice é o botão que abre aquele cliente no palco"
   },
   {
     "id": "trabalhos-vitrine-19",
@@ -4413,7 +4413,7 @@
     "tipo": "outro",
     "valor": "Mostrar Fazenda Cafezal",
     "origem": "glassdoc@474f508:components/ui/VitrineClientes.tsx:178",
-    "observacao": "aria-label do marcador da vitrine"
+    "observacao": "aria-label do marcador da vitrine. reformulacao: marcador por cliente tirado: em /trabalhos/ cada nome do índice é o botão que abre aquele cliente no palco"
   },
   {
     "id": "trabalhos-vitrine-20",
@@ -4421,7 +4421,7 @@
     "tipo": "outro",
     "valor": "Mostrar Lu Froes Presentes",
     "origem": "glassdoc@474f508:components/ui/VitrineClientes.tsx:178",
-    "observacao": "aria-label do marcador da vitrine"
+    "observacao": "aria-label do marcador da vitrine. reformulacao: marcador por cliente tirado: em /trabalhos/ cada nome do índice é o botão que abre aquele cliente no palco"
   },
   {
     "id": "trabalhos-vitrine-21",
@@ -4429,7 +4429,7 @@
     "tipo": "outro",
     "valor": "Mostrar KéQueijo",
     "origem": "glassdoc@474f508:components/ui/VitrineClientes.tsx:178",
-    "observacao": "aria-label do marcador da vitrine"
+    "observacao": "aria-label do marcador da vitrine. reformulacao: marcador por cliente tirado: em /trabalhos/ cada nome do índice é o botão que abre aquele cliente no palco"
   },
   {
     "id": "trabalhos-vitrine-22",
@@ -4437,7 +4437,7 @@
     "tipo": "outro",
     "valor": "Mostrar Kadu Santana",
     "origem": "glassdoc@474f508:components/ui/VitrineClientes.tsx:178",
-    "observacao": "aria-label do marcador da vitrine"
+    "observacao": "aria-label do marcador da vitrine. reformulacao: marcador por cliente tirado: em /trabalhos/ cada nome do índice é o botão que abre aquele cliente no palco"
   },
   {
     "id": "trabalhos-vitrine-23",
@@ -4445,7 +4445,7 @@
     "tipo": "outro",
     "valor": "Mostrar Giordano Colatto",
     "origem": "glassdoc@474f508:components/ui/VitrineClientes.tsx:178",
-    "observacao": "aria-label do marcador da vitrine"
+    "observacao": "aria-label do marcador da vitrine. reformulacao: marcador por cliente tirado: em /trabalhos/ cada nome do índice é o botão que abre aquele cliente no palco"
   },
   {
     "id": "trabalhos-vitrine-24",
@@ -4453,7 +4453,7 @@
     "tipo": "outro",
     "valor": "Mostrar Gustavo Mello",
     "origem": "glassdoc@474f508:components/ui/VitrineClientes.tsx:178",
-    "observacao": "aria-label do marcador da vitrine"
+    "observacao": "aria-label do marcador da vitrine. reformulacao: marcador por cliente tirado: em /trabalhos/ cada nome do índice é o botão que abre aquele cliente no palco"
   },
   {
     "id": "trabalhos-vitrine-25",
@@ -4461,7 +4461,7 @@
     "tipo": "outro",
     "valor": "Mostrar Fernando Uoya",
     "origem": "glassdoc@474f508:components/ui/VitrineClientes.tsx:178",
-    "observacao": "aria-label do marcador da vitrine"
+    "observacao": "aria-label do marcador da vitrine. reformulacao: marcador por cliente tirado: em /trabalhos/ cada nome do índice é o botão que abre aquele cliente no palco"
   },
   {
     "id": "trabalhos-vitrine-26",
@@ -4469,7 +4469,7 @@
     "tipo": "outro",
     "valor": "Mostrar VIP View",
     "origem": "glassdoc@474f508:components/ui/VitrineClientes.tsx:178",
-    "observacao": "aria-label do marcador da vitrine"
+    "observacao": "aria-label do marcador da vitrine. reformulacao: marcador por cliente tirado: em /trabalhos/ cada nome do índice é o botão que abre aquele cliente no palco"
   },
   {
     "id": "trabalhos-vitrine-27",
@@ -4477,7 +4477,7 @@
     "tipo": "outro",
     "valor": "Mostrar Eduarda Lucena",
     "origem": "glassdoc@474f508:components/ui/VitrineClientes.tsx:178",
-    "observacao": "aria-label do marcador da vitrine"
+    "observacao": "aria-label do marcador da vitrine. reformulacao: marcador por cliente tirado: em /trabalhos/ cada nome do índice é o botão que abre aquele cliente no palco"
   },
   {
     "id": "trabalhos-vitrine-28",
@@ -4485,6 +4485,6 @@
     "tipo": "outro",
     "valor": "Mostrar Luiz Soares",
     "origem": "glassdoc@474f508:components/ui/VitrineClientes.tsx:178",
-    "observacao": "aria-label do marcador da vitrine"
+    "observacao": "aria-label do marcador da vitrine. reformulacao: marcador por cliente tirado: em /trabalhos/ cada nome do índice é o botão que abre aquele cliente no palco"
   }
 ]

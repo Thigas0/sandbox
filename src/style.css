@@ -979,7 +979,7 @@ summary:focus-visible,
    src/vitrine.js: --e (0 a 1, a entrada do cliente pela cortina diagonal) e --r (o site rolando). */
 .vitrine--viva {
   position: relative;
-  height: calc(var(--n) * 85svh + 100svh);
+  height: calc(var(--n) * 75svh + 100svh);
   margin-inline: calc(50% - 50vw);
   max-width: none;
 }
@@ -1788,7 +1788,7 @@ summary:focus-visible,
   font-size: 0.95rem;
 }
 
-/* Grade de sites */
+/* Filtros por ramo */
 .filtros {
   display: flex;
   flex-wrap: wrap;
@@ -1818,66 +1818,503 @@ summary:focus-visible,
   font-weight: 700;
 }
 
-.sites {
+/* Portfólio (/trabalhos/): sem JavaScript, uma grade de cartões com as capturas e o link de cada site.
+   Com src/portfolio.js, o nome abre o palco; no computador com mouse, a grade vira um índice de nomes
+   grandes e o site aparece num celular que segue o ponteiro. */
+.portfolio__topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.5rem 2rem;
+  margin-bottom: 3rem;
+}
+
+.portfolio__topo h2 {
+  margin: 0;
+}
+
+.portfolio__filtros {
+  justify-content: flex-start;
+  margin: 0;
+}
+
+/* No celular, os filtros correm numa linha só, de lado, em vez de ocupar quatro linhas. */
+@media (max-width: 51.25em) {
+  .portfolio__topo {
+    display: block;
+  }
+
+  .portfolio__topo h2 {
+    margin-bottom: 1.25rem;
+  }
+
+  .portfolio__filtros {
+    flex-wrap: nowrap;
+    margin-inline: -1.25rem;
+    padding: 0.25rem 1.25rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .portfolio__filtros::-webkit-scrollbar {
+    display: none;
+  }
+
+  .portfolio__filtros .filtro {
+    flex: none;
+  }
+}
+
+.indice {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
-  gap: 3rem 2rem;
+  gap: 3.5rem 2rem;
   margin: 0 auto;
   padding: 0;
   list-style: none;
 }
 
-.site-cartao a {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  color: var(--texto);
-  text-decoration: none;
+.indice__item {
+  scroll-margin-top: 7rem;
 }
 
 .par--mini {
   position: relative;
   display: block;
-  margin-bottom: 1.5rem;
+  margin: 0 0 1.75rem;
 }
 
 .par--mini .notebook {
   width: 84%;
 }
 
-.par--mini .notebook__site {
+.par--mini .par__celular {
+  position: absolute;
+  right: 0;
+  bottom: -10%;
+  width: 28%;
+  margin: 0;
+}
+
+.indice__item .notebook__site {
   transition: translate 1.6s var(--saida);
 }
 
-.site-cartao a:hover .notebook__site,
-.site-cartao a:focus-visible .notebook__site {
+.indice__item:hover .notebook__site {
   translate: 0 -40%;
 }
 
-.par--mini .par__celular {
-  position: absolute;
-  margin: 0;
-  left: auto;
-  right: 0;
-  top: auto;
-  bottom: -10%;
-  width: 28%;
+.indice__texto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
 }
 
-.site-cartao .rotulo {
+.indice__nome {
   margin: 0;
-}
-
-.site-cartao__nome {
   font-family: var(--fonte-titulo);
-  font-weight: 700;
-  font-size: 1.3rem;
+  font-size: 1.35rem;
   font-stretch: 90%;
+  font-weight: 700;
+  line-height: 1.15;
+  text-wrap: balance;
 }
 
-.site-cartao__tipo {
+.indice__ramo {
+  margin: 0;
+  color: var(--acento-forte);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.indice__tipo {
+  margin: 0;
   color: var(--apagado);
   font-size: 0.95rem;
+  text-wrap: pretty;
+}
+
+.indice__site {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  color: var(--texto);
+  font-weight: 600;
+  text-decoration-thickness: from-font;
+  text-underline-offset: 0.3em;
+}
+
+.indice__site .icone {
+  width: 1em;
+  height: 1em;
+}
+
+.indice__abrir {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.indice__abrir:focus-visible {
+  outline: 2px solid var(--ouro);
+  outline-offset: 4px;
+  border-radius: 0.25rem;
+}
+
+.indice--vivo .indice__midia {
+  cursor: pointer;
+}
+
+@media (pointer: fine) and (min-width: 62.5em) {
+  .indice--vivo {
+    display: block;
+    border-top: 1px solid var(--linha);
+  }
+
+  .indice--vivo .indice__midia {
+    display: none;
+  }
+
+  .indice--vivo .indice__item {
+    border-bottom: 1px solid var(--linha);
+  }
+
+  .indice--vivo .indice__texto {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 11rem 17rem 8rem;
+    align-items: center;
+    gap: 2rem;
+    padding-block: 1.25rem;
+  }
+
+  .indice--vivo .indice__nome {
+    font-size: clamp(2rem, 4.2vw, 3.6rem);
+    font-stretch: 84%;
+    letter-spacing: -0.035em;
+    line-height: 1;
+  }
+
+  .indice--vivo .indice__abrir {
+    transition:
+      translate 0.5s var(--saida),
+      color 0.3s ease;
+  }
+
+  .indice--vivo .indice__item:hover .indice__abrir,
+  .indice--vivo .indice__abrir:focus-visible {
+    translate: 0.75rem 0;
+    color: var(--ouro-claro);
+  }
+
+  /* Com o mouse sobre um nome, os outros recuam. */
+  .indice--vivo:has(.indice__item:hover) .indice__item:not(:hover) .indice__abrir {
+    color: rgb(242 240 236 / 0.4);
+  }
+
+  .indice--vivo .indice__site {
+    justify-self: end;
+  }
+}
+
+/* O celular que segue o ponteiro sobre o índice (o mesmo modelo de celular do site todo). */
+.previa {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 30;
+  width: 10.5rem;
+  pointer-events: none;
+  translate: calc(var(--px, 0px) + 2.5rem) calc(var(--py, 0px) - 50%);
+  rotate: var(--giro, 0deg);
+  scale: 0.85;
+  opacity: 0;
+  transition:
+    opacity 0.25s ease,
+    scale 0.45s var(--saida);
+}
+
+.previa--ativa {
+  scale: 1;
+  opacity: 1;
+}
+
+@media not ((pointer: fine) and (min-width: 62.5em)) {
+  .previa {
+    display: none;
+  }
+}
+
+/* O palco: os clientes lado a lado num trilho com scroll-snap, em tela cheia. */
+html.palco-aberto {
+  overflow: hidden;
+}
+
+.palco {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: radial-gradient(120% 90% at 70% 0%, #141a33, var(--bg) 60%);
+  color: var(--texto);
+}
+
+.palco::backdrop {
+  background: rgb(5 7 15 / 0.6);
+}
+
+.palco[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.palco__barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem clamp(1rem, 3vw, 2rem);
+}
+
+.palco__contador {
+  margin: 0;
+  color: var(--apagado);
+  font-variant-numeric: tabular-nums;
+}
+
+.palco__contador [data-atual] {
+  color: var(--texto);
+  font-weight: 700;
+}
+
+.palco__fechar,
+.palco__seta {
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 999px;
+  color: var(--texto);
+  cursor: pointer;
+}
+
+.palco__fechar {
+  width: 3rem;
+  height: 3rem;
+}
+
+.palco__fechar .icone {
+  width: 1.3rem;
+  height: 1.3rem;
+  rotate: 45deg;
+}
+
+.palco__trilho {
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  outline: none;
+}
+
+.palco__trilho::-webkit-scrollbar {
+  display: none;
+}
+
+.palco__slide {
+  display: grid;
+  flex: 0 0 100%;
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, 21rem);
+  align-items: center;
+  gap: 3rem;
+  min-height: 0;
+  padding: 0 clamp(4.5rem, 8vw, 7rem) 2.5rem;
+  overflow-y: auto;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+.palco__aparelhos {
+  position: relative;
+  display: grid;
+}
+
+.palco__notebook {
+  grid-area: 1 / 1;
+  width: 88%;
+}
+
+.palco__celular {
+  z-index: 2;
+  grid-area: 1 / 1;
+  justify-self: end;
+  align-self: end;
+  width: 22%;
+  margin: 0 0 -4%;
+}
+
+/* No palco, a tela do notebook rola o site de verdade. */
+.palco__rolagem {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.palco__rolagem .notebook__site {
+  display: block;
+  translate: none;
+}
+
+.palco__rolagem:focus-visible {
+  outline: 2px solid var(--ouro);
+  outline-offset: 3px;
+}
+
+.palco__legenda {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+
+.palco__nome {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-size: clamp(2.25rem, 4.4vw, 3.9rem);
+  font-stretch: 84%;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.palco__ramo {
+  margin: 0.4rem 0 0;
+  color: var(--acento-forte);
+  font-weight: 600;
+}
+
+.palco__tipo {
+  margin: 0 0 1.25rem;
+  color: var(--apagado);
+  text-wrap: pretty;
+}
+
+.palco__dica {
+  order: 1;
+  margin: 1.25rem 0 0;
+  color: var(--apagado);
+  font-size: 0.875rem;
+}
+
+@media not (pointer: fine) {
+  .palco__dica {
+    display: none;
+  }
+}
+
+.palco__seta {
+  position: absolute;
+  top: 55%;
+  z-index: 3;
+  width: 3.25rem;
+  height: 3.25rem;
+  translate: 0 -50%;
+}
+
+.palco__seta--anterior {
+  left: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.palco__seta--proxima {
+  right: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.palco__seta:disabled {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .palco[open] .palco__aparelhos {
+    animation: palco-entra 0.6s var(--saida);
+  }
+
+  .palco[open] .palco__legenda {
+    animation: palco-entra 0.6s 0.08s var(--saida) backwards;
+  }
+}
+
+@keyframes palco-entra {
+  from {
+    translate: 0 1.5rem;
+  }
+}
+
+/* No celular, o palco vira uma folha: o celular grande em cima, o nome, e o notebook embaixo; as
+   setas descem para o pé da tela e o dedo desliza para os lados. */
+@media (max-width: 51.25em) {
+  .palco__slide {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    align-items: start;
+    gap: 1.75rem;
+    padding: 0.5rem 1.25rem 6.5rem;
+  }
+
+  /* Os aparelhos e a legenda viram itens do mesmo slide: celular, nome e, por último, o notebook. */
+  .palco__aparelhos {
+    display: contents;
+  }
+
+  .palco__celular,
+  .palco__notebook {
+    grid-area: auto;
+  }
+
+  .palco__celular {
+    order: 1;
+    width: min(50%, 13rem);
+    margin: 0;
+    justify-self: center;
+  }
+
+  .palco__legenda {
+    order: 2;
+  }
+
+  .palco__notebook {
+    order: 3;
+    width: 92%;
+    justify-self: center;
+    margin-bottom: 1rem;
+  }
+
+  .palco__seta {
+    top: auto;
+    bottom: 1rem;
+    translate: none;
+  }
+
+  .palco__seta--anterior {
+    left: 1rem;
+  }
+
+  .palco__seta--proxima {
+    right: 1rem;
+  }
 }
 
 /* Reels */

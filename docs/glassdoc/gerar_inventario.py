@@ -514,6 +514,8 @@ APROVADAS = {
 # Reformulação: o dono liberou reordenar e reescrever mantendo os fatos (docs/glassdoc/textos-reescritos.md).
 # Tirados: rótulos acima dos títulos (o título já diz o assunto) e um botão repetido.
 ROTULO = "rótulo acima do título tirado; o título da seção diz o mesmo"
+MARCADOR = ("marcador por cliente tirado: em /trabalhos/ cada nome do índice é o botão que abre aquele cliente"
+            " no palco")
 REFORMULACAO = {
     "home-trabalhos-02": ROTULO,
     "home-como-funciona-02": ROTULO,
@@ -536,6 +538,18 @@ REFORMULACAO = {
     "videos-duvidas-01": ROTULO,
     "home-indicacao-05": "etiqueta tirada; o texto do card já diz que não precisa ser cliente",
     "home-indicacao-10": "etiqueta tirada; o texto do card já diz 'Vira parceiro GlassDoc'",
+    "trabalhos-vitrine-17": MARCADOR,
+    "trabalhos-vitrine-18": MARCADOR,
+    "trabalhos-vitrine-19": MARCADOR,
+    "trabalhos-vitrine-20": MARCADOR,
+    "trabalhos-vitrine-21": MARCADOR,
+    "trabalhos-vitrine-22": MARCADOR,
+    "trabalhos-vitrine-23": MARCADOR,
+    "trabalhos-vitrine-24": MARCADOR,
+    "trabalhos-vitrine-25": MARCADOR,
+    "trabalhos-vitrine-26": MARCADOR,
+    "trabalhos-vitrine-27": MARCADOR,
+    "trabalhos-vitrine-28": MARCADOR,
     "home-como-funciona-16": "botão repetido tirado; o mesmo botão (mesma mensagem) fica no hero, depois dos planos e no fim",
 }
 # Reescritos: o item passa a procurar o texto novo e guarda o original na observação.
@@ -545,9 +559,10 @@ REESCRITOS = {
     "home-antes-depois-15": ("Antes", "a seta virou ícone"),
     "home-antes-depois-16": ("Depois", "a seta virou ícone"),
     "trabalhos-topo-03": (
-        "Role a página e veja cada site no computador e no celular. Cada um foi feito do zero, com a cara de quem atende.",
-        "a vitrine nova rola em vez de abrir pelo toque",
+        "Escolha um negócio e veja o site dele no computador e no celular. Cada um foi feito do zero, com a cara de quem atende.",
+        "a página virou um índice que abre cada site num palco",
     ),
+    "trabalhos-vitrine-05": ("Ver o site", "a seta de texto virou ícone, como nos outros links externos"),
     "trabalhos-vitrine-04": ("Site Barbearia do Campus", "a vitrine nova não tem aparelho 'em destaque'; o nome vira o alt da tela"),
 }
 for item in ITENS:
@@ -563,6 +578,9 @@ for item in ITENS:
         item["observacao"] += ". Q12: a remontagem manda /previa-gratis para a home (redirect temporário)"
     if item["id"] in APROVADAS:
         item["observacao"] += ". ausencia-aprovada: " + APROVADAS[item["id"]]
+    if item["id"] in ("trabalhos-vitrine-02", "trabalhos-vitrine-03"):
+        item["observacao"] += (". verif:codigo. as setas do palco do portfólio são criadas por src/portfolio.js"
+                               " (aria-label no JavaScript gerado, dist/assets/portfolio-*.js)")
     if item["id"] == "global-fonte-01":
         item["observacao"] += (". verif:codigo. na reformulação a Bricolage Grotesque volta nos títulos: está no CSS"
                                " gerado (dist/assets/*.css, font-family) e o arquivo da fonte é pré-carregado no head")

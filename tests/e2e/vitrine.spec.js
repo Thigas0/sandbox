@@ -1,14 +1,12 @@
 import { test, expect } from '@playwright/test';
 import { PAGINAS as PAGINAS_DO_SITE } from '../../paginas.config.js';
 
-// A vitrine de trabalhos (src/vitrine.js): pares de notebook e celular com o site de cada cliente. Com
-// JavaScript ela prende na tela e o scroll troca de cliente; com menos movimento ou sem JavaScript é uma
-// lista comum; a lupa de vidro só existe com mouse. O fundo da página fica fixo atrás de tudo.
+// A vitrine de trabalhos da home (src/vitrine.js): três pares de notebook e celular, e o link para os 12
+// em /trabalhos/ (tests/e2e/portfolio.spec.js). Com JavaScript ela prende na tela e o scroll troca de
+// cliente; com menos movimento ou sem JavaScript é uma lista comum; a lupa de vidro só existe com mouse.
+// O fundo da página fica fixo atrás de tudo.
 
-const PAGINAS = [
-  { caminho: '/', clientes: 6 },
-  { caminho: '/trabalhos/', clientes: 12 },
-];
+const PAGINAS = [{ caminho: '/', clientes: 3 }];
 
 for (const { caminho, clientes } of PAGINAS) {
   test(`cada cliente da vitrine tem a tela do computador e a do celular, com texto alternativo: ${caminho}`, async ({
@@ -88,18 +86,15 @@ test('com menos movimento, a vitrine é uma lista comum, sem prender a tela', as
     .locator('.vitrine__palco')
     .evaluate((el) => getComputedStyle(el).position);
   expect(palco).not.toBe('sticky');
-  await expect(trilho.locator('.vitrine__item').nth(5)).toBeVisible();
+  await expect(trilho.locator('.vitrine__item').nth(2)).toBeVisible();
 });
 
-test.describe('sem JavaScript', () => {
-  test.use({ javaScriptEnabled: false });
-
-  test('a vitrine mostra todos os clientes em lista', async ({ page }) => {
-    await page.goto('/trabalhos/');
-    const itens = page.locator('[data-vitrine] .vitrine__item');
-    await expect(itens).toHaveCount(12);
-    await expect(itens.nth(11)).toBeVisible();
-  });
+test('a home mostra três clientes e leva aos doze em /trabalhos/', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('[data-vitrine] .vitrine__item')).toHaveCount(3);
+  await expect(
+    page.locator('#trabalhos').getByRole('link', { name: 'Ver todos os trabalhos' }),
+  ).toHaveAttribute('href', '/trabalhos/');
 });
 
 test('a lupa de vidro só aparece com mouse, sobre a tela do notebook', async ({
@@ -125,15 +120,33 @@ test('na tela de toque não existe lupa', async ({ page }, testInfo) => {
   await expect(page.locator('.lupa')).toHaveCount(0);
 });
 
+// As linhas de relevo (public/fundo/, geradas por scripts/gerar-relevo.mjs) ficam em duas camadas fixas;
+// com menos movimento elas continuam lá, paradas.
 test('o fundo da página fica fixo atrás de tudo, também com menos movimento', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   const fundo = await page.evaluate(() => {
     const estilo = getComputedStyle(document.body, '::before');
-    return { posicao: estilo.position, imagem: estilo.backgroundImage };
+    const relevo = document.querySelector('.relevo');
+    const camadas = [...relevo.querySelectorAll('.relevo__camada')].map((c) => {
+      const e = getComputedStyle(c);
+      return { imagem: e.backgroundImage, animacao: e.animationName };
+    });
+    return {
+      posicao: estilo.position,
+      imagem: estilo.backgroundImage,
+      relevo: getComputedStyle(relevo).position,
+      camadas,
+    };
   });
   expect(fundo.posicao).toBe('fixed');
   expect(fundo.imagem).toContain('gradient');
+  expect(fundo.relevo).toBe('fixed');
+  expect(fundo.camadas.map((c) => c.imagem)).toEqual([
+    expect.stringContaining('/fundo/relevo-longe.svg'),
+    expect.stringContaining('/fundo/relevo-meio.svg'),
+  ]);
+  for (const camada of fundo.camadas) expect(camada.animacao).toBe('none');
 });
 
 // Um cliente que ainda não entrou fica deslocado para o lado dentro do palco; sem corte, ele alargava
