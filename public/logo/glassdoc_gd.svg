@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="141.5 138.5 288 288" width="288" height="288">
+  <!-- Monograma GD da GlassDoc, redesenhado em vetor a partir da arte do Gui (18/11/2026) -->
+  <rect x="141.5" y="138.5" width="288" height="288" fill="#04060F"/>
+  <g fill="none" stroke="#7997C0" stroke-width="12">
+    <!-- G: arco de 315 graus, abre em cima à direita -->
+    <path d="M287.5 282.5 A51.5 51.5 0 1 1 272.42 246.08"/>
+    <!-- D -->
+    <path d="M297 231 H334.5 A51.5 51.5 0 0 1 334.5 334 H304"/>
+  </g>
+  <!-- barra do G -->
+  <rect x="240" y="279" width="53.5" height="12" fill="#7997C0"/>
+</svg>

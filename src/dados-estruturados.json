@@ -1,0 +1,68 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://www.glassdoc.com.br/#empresa",
+      "name": "GlassDoc",
+      "url": "https://www.glassdoc.com.br",
+      "logo": "https://www.glassdoc.com.br/logo/logopng.png",
+      "image": "https://www.glassdoc.com.br/logo/logopng.png",
+      "description": "Criação de site, perfil no Google e sistema pra restaurante, café, oficina e comércio de Campinas e região, com prévia sem custo antes de pagar.",
+      "telephone": "+55 19 99223-4764",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Campinas",
+        "addressRegion": "SP",
+        "addressCountry": "BR"
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "09:00",
+          "closes": "18:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Saturday",
+          "opens": "09:00",
+          "closes": "12:00"
+        }
+      ],
+      "areaServed": [
+        { "@type": "City", "name": "Campinas" },
+        { "@type": "City", "name": "Paulínia" },
+        { "@type": "City", "name": "Hortolândia" },
+        { "@type": "City", "name": "Sumaré" },
+        { "@type": "City", "name": "Valinhos" },
+        { "@type": "City", "name": "Vinhedo" },
+        { "@type": "City", "name": "Jaguariúna" },
+        { "@type": "City", "name": "Pedreira" },
+        { "@type": "City", "name": "Amparo" },
+        { "@type": "City", "name": "Serra Negra" },
+        { "@type": "City", "name": "Águas de Lindóia" },
+        { "@type": "City", "name": "Lindóia" },
+        { "@type": "City", "name": "Socorro" },
+        { "@type": "Place", "name": "Barão Geraldo, Campinas" }
+      ],
+      "knowsAbout": [
+        "Criação de sites",
+        "Cardápio digital",
+        "Agendamento online",
+        "Google Meu Negócio",
+        "Sistemas sob medida",
+        "Instagram"
+      ],
+      "sameAs": ["https://www.instagram.com/glassdoc.co/"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.glassdoc.com.br/#site",
+      "url": "https://www.glassdoc.com.br",
+      "name": "GlassDoc",
+      "inLanguage": "pt-BR",
+      "publisher": { "@id": "https://www.glassdoc.com.br/#empresa" }
+    }
+  ]
+}

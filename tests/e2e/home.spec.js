@@ -1,8 +1,8 @@
 import { test, expect } from '@playwright/test';
 
-// A home do starter: um hero com a cena (skill depth-scene) atrás do texto, um header sólido e
-// justo, e as garantias que todo site novo herda (sem JavaScript, menos movimento, cena só depois da
-// primeira interação, base de SEO). Ao trocar a página pelo site real, troque os textos esperados.
+// A home da GlassDoc: um hero com a cena (skill depth-scene) atrás do texto, um header sólido e
+// justo, e as garantias do sandbox (sem JavaScript, menos movimento, cena só depois da primeira
+// interação, base de SEO). Os textos esperados são os do site original (docs/glassdoc/inventario.json).
 
 const temWebGL = (page) =>
   page.evaluate(() => {
@@ -13,8 +13,10 @@ const chunkDaCena = (caminho) => /\/assets\/montar-[^/]+\.js$/.test(caminho);
 
 test('a página inicial tem título, cabeçalho e navegação', async ({ page }) => {
   await page.goto('/');
-  await expect(page).toHaveTitle('Site novo');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Site novo');
+  await expect(page).toHaveTitle('GlassDoc | Site, Google e sistema pra negócio em Campinas');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'Seu negócio merece mais que um link na bio.',
+  );
   await expect(page.getByRole('navigation', { name: 'Principal' })).toBeVisible();
 });
 
@@ -99,15 +101,19 @@ test('o header é sólido, sem desfoque, e abraça o conteúdo', async ({ page }
 test('a base de SEO está no build: robots.txt, Open Graph e JSON-LD', async ({ page, request }) => {
   const robots = await request.get('/robots.txt');
   expect(robots.ok()).toBe(true);
-  expect(await robots.text()).toContain('User-agent: *');
+  expect(await robots.text()).toContain('User-Agent: *');
   await page.goto('/');
-  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'Site novo');
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
+    'content',
+    'GlassDoc | Site, Google e sistemas pro seu negócio',
+  );
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
     'content',
-    /\/cena\/cena-1440\.webp$/,
+    /\/opengraph-image\.png$/,
   );
   const jsonLd = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
-  expect(jsonLd['@type']).toBe('WebSite');
+  const tipos = jsonLd['@graph'].map((item) => item['@type']);
+  expect(tipos).toContain('WebSite');
 });
 
 // O axe não mede texto sobre imagem. Este teste lê os pixels da imagem estática atrás do título (com

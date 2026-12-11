@@ -1,4 +1,5 @@
 import { progresso } from './cena/progresso.js';
+import './interacoes.js';
 
 // Scroll: atualiza o progresso uma vez por quadro. O CSS lê --hero e --pagina; a cena lê `progresso`.
 const raiz = document.documentElement;

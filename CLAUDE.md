@@ -8,19 +8,28 @@ map and commands below in the same change.
 
 ## Map
 
-- `index.html`, `src/`, `public/`: the starter site. `public/` is served as is (favicon, images).
-  The shared head, header and footer live in `src/partials/` and replace `<!-- parcial:nome -->` at
-  build time, so a new page reuses them. `src/main.js` handles scroll progress and the header, and
-  loads `src/cena/montar.js` on the first real interaction: plain three.js, an example scene that
-  follows the `depth-scene` rules (a placeholder subject, far, mid and close layers, one light, a
-  scroll-linked camera, on-demand rendering). `src/cena/progresso.js` is the scroll state the page and
-  the scene share. `public/cena/` holds the still of the scene's first frame (the fallback and the
-  Open Graph image); `public/assets/assunto/` is where the real subject's files go.
-  `vite.config.js` adds the partials, the font preload, the production headers for `vite preview`,
-  and the SEO base (robots.txt, sitemap and absolute URLs from `SITE_URL`; see `.env.example`).
-- `PRODUCT.md` and `DESIGN.md` do not exist in the starter: each new site writes its own (see
-  "Design defaults").
-- `vercel.json`: Vercel settings (trailing slash, long cache for `/assets/`, security headers).
+- `index.html`, `trabalhos/`, `videos/`, `404.html`, `src/`, `public/`: the GlassDoc site, rebuilt
+  from packlyloja/glassdoc (Next.js) on this stack; the migration record is in `docs/glassdoc/`
+  (inventory, security findings, plan, open questions). `public/` is served as is (favicon, logos,
+  client captures in `trabalhos/`, Reels in `reels/`, the Open Graph PNG).
+  The shared head, header, footer and mobile bar live in `src/partials/` (with `-videos` variants for
+  `/videos/`) and replace `<!-- parcial:nome -->` at build time; `<!-- dados-estruturados -->` becomes
+  the JSON-LD in `src/dados-estruturados.json`, and `%ANO%` the current year. `src/main.js` handles
+  scroll progress and the header, imports `src/interacoes.js` (mobile menu, sticky bar, before/after
+  slider, Reels, filters, showcase), and loads `src/cena/montar.js` on the first real interaction:
+  plain three.js following the `depth-scene` rules (the subject is a phone showing a client's site,
+  far, mid and close layers, one light, a scroll-linked camera, on-demand rendering).
+  `src/cena/progresso.js` is the scroll state the page and the scene share. `public/cena/` holds the
+  stills of the scene's first frame at 1440, 768 and 390 px (the fallback); `public/assets/assunto/`
+  holds the subject's files. `vite.config.js` adds the partials, the font preload, the production
+  headers for `vite preview`, and the SEO base (robots.txt, sitemap with the per-page values in
+  `paginas.config.js`, and absolute URLs from `SITE_URL`; see `.env.example`).
+- `PRODUCT.md`: the GlassDoc brief, facts from the original site only. `DESIGN.md` is not written yet
+  (`/impeccable document`).
+- `scripts/paridade.mjs`: content parity, looks for every value of `docs/glassdoc/inventario.json` in
+  `dist/` (`node scripts/paridade.mjs`).
+- `vercel.json`: Vercel settings (trailing slash, the `/opengraph-image` redirect, long cache for
+  `/assets/`, security headers).
 - `docs/templates/PRODUCT.md`: the brief every new project starts from.
 - `paginas.config.js`: the list of pages. The build, the sitemap, Lighthouse and the tests that walk
   every page read it; add a page there when you add its HTML.

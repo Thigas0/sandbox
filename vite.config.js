@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, loadEnv } from 'vite';
-import { PAGINAS } from './paginas.config.js';
+import { PAGINAS, SITEMAP } from './paginas.config.js';
 
 const raiz = fileURLToPath(new URL('.', import.meta.url));
 
@@ -13,19 +13,31 @@ const paginas = Object.fromEntries(
     `${raiz}${caminho.slice(1)}index.html`,
   ]),
 );
+// A página de erro não entra no sitemap: a Vercel serve o 404.html para qualquer endereço que não existe.
+paginas['404'] = `${raiz}404.html`;
 
 // Partes repetidas (head, header e rodapé) ficam em src/partials/ e entram no lugar de
 // <!-- parcial:nome --> antes de o Vite processar o HTML, então os links e o CSS delas também
-// passam pelo build.
+// passam pelo build. %ANO% vira o ano do build (o rodapé), e <!-- dados-estruturados --> vira o
+// JSON-LD de src/dados-estruturados.json, serializado numa linha só (o Google lê os dois jeitos).
 function parciais() {
+  const jsonLd = JSON.stringify(
+    JSON.parse(readFileSync(`${raiz}src/dados-estruturados.json`, 'utf8')),
+  );
   return {
     name: 'parciais',
     transformIndexHtml: {
       order: 'pre',
       handler(html) {
-        return html.replace(/[ \t]*<!-- parcial:([a-z-]+) -->\n?/g, (_, nome) =>
-          readFileSync(`${raiz}src/partials/${nome}.html`, 'utf8'),
-        );
+        return html
+          .replace(/[ \t]*<!-- parcial:([a-z-]+) -->\n?/g, (_, nome) =>
+            readFileSync(`${raiz}src/partials/${nome}.html`, 'utf8'),
+          )
+          .replace(
+            '<!-- dados-estruturados -->',
+            `<script type="application/ld+json">${jsonLd}</script>`,
+          )
+          .replaceAll('%ANO%', String(new Date().getFullYear()));
       },
     },
   };
@@ -51,13 +63,15 @@ function seoBase(siteUrl) {
       return html.replaceAll('%SITE_URL%', base);
     },
     generateBundle() {
-      const robots = ['User-agent: *', 'Allow: /'];
+      const robots = ['User-Agent: *', 'Allow: /'];
       if (base) {
         robots.push('', `Sitemap: ${base}/sitemap.xml`);
         const hoje = new Date().toISOString().slice(0, 10);
-        const urls = PAGINAS.map(
-          (caminho) => `  <url><loc>${base}${caminho}</loc><lastmod>${hoje}</lastmod></url>`,
-        ).join('\n');
+        const urls = PAGINAS.map((caminho) => {
+          const { changefreq, priority } = SITEMAP[caminho] ?? {};
+          const extra = `${changefreq ? `<changefreq>${changefreq}</changefreq>` : ''}${priority ? `<priority>${priority}</priority>` : ''}`;
+          return `  <url><loc>${base}${caminho}</loc><lastmod>${hoje}</lastmod>${extra}</url>`;
+        }).join('\n');
         this.emitFile({
           type: 'asset',
           fileName: 'sitemap.xml',

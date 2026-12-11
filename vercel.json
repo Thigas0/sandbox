@@ -1,6 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "trailingSlash": true,
+  "redirects": [
+    { "source": "/opengraph-image", "destination": "/opengraph-image.png", "permanent": true },
+    { "source": "/opengraph-image/", "destination": "/opengraph-image.png", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",

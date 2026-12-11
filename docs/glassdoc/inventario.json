@@ -1,0 +1,4490 @@
+[
+  {
+    "id": "global-meta-01",
+    "pagina": "todas",
+    "tipo": "meta",
+    "valor": "pt-BR",
+    "origem": "glassdoc@474f508:app/layout.tsx:50",
+    "observacao": "atributo lang do <html>"
+  },
+  {
+    "id": "global-meta-02",
+    "pagina": "todas",
+    "tipo": "meta",
+    "valor": "width=device-width, initial-scale=1",
+    "origem": "glassdoc@474f508:app/layout.tsx:24",
+    "observacao": "viewport"
+  },
+  {
+    "id": "global-meta-03",
+    "pagina": "todas",
+    "tipo": "meta",
+    "valor": "https://www.glassdoc.com.br",
+    "origem": "glassdoc@474f508:app/layout.tsx:29",
+    "observacao": "metadataBase: base das URLs absolutas"
+  },
+  {
+    "id": "global-meta-04",
+    "pagina": "todas",
+    "tipo": "meta",
+    "valor": "ghCQM9rVY7zPmV7nsTipVaEGzd7GDTQ5lxEvvlg1B5E",
+    "origem": "glassdoc@474f508:app/layout.tsx:30",
+    "observacao": "google-site-verification (público por natureza, não é segredo)"
+  },
+  {
+    "id": "global-og-01",
+    "pagina": "todas",
+    "tipo": "og",
+    "valor": "summary_large_image",
+    "origem": "glassdoc@474f508:app/layout.tsx:42",
+    "observacao": "twitter:card; definido só no layout, então vale para as 3 páginas"
+  },
+  {
+    "id": "global-og-02",
+    "pagina": "todas",
+    "tipo": "og",
+    "valor": "GlassDoc | Site, Google e sistemas pro seu negócio",
+    "origem": "glassdoc@474f508:app/layout.tsx:35",
+    "observacao": "twitter:title; herdado também por /trabalhos/ e /videos/ (comportamento atual do Next)"
+  },
+  {
+    "id": "global-og-03",
+    "pagina": "todas",
+    "tipo": "og",
+    "valor": "Site, Google e sistemas sob medida. Prévia sem custo antes de pagar.",
+    "origem": "glassdoc@474f508:app/layout.tsx:36",
+    "observacao": "twitter:description; herdado pelas 3 páginas"
+  },
+  {
+    "id": "global-og-04",
+    "pagina": "/",
+    "tipo": "og",
+    "valor": "/opengraph-image",
+    "origem": "glassdoc@474f508:app/opengraph-image.tsx:5",
+    "observacao": "og:image e twitter:image (PNG 1200x630 de app/opengraph-image.tsx). Produção confirmou: só a home tem imagem de compartilhamento; /trabalhos/ e /videos/ não têm"
+  },
+  {
+    "id": "global-og-05",
+    "pagina": "/",
+    "tipo": "alt",
+    "valor": "GlassDoc | Landing pages premium para profissionais e negócios",
+    "origem": "glassdoc@474f508:app/opengraph-image.tsx:4",
+    "observacao": "og:image:alt (texto antigo, diferente do posicionamento atual: ver perguntas)"
+  },
+  {
+    "id": "global-og-05b",
+    "pagina": "/",
+    "tipo": "alt",
+    "valor": "GlassDoc | Landing pages premium para profissionais e negócios",
+    "origem": "glassdoc@474f508:app/opengraph-image.tsx:4",
+    "observacao": "twitter:image:alt (só na home)"
+  },
+  {
+    "id": "global-og-06",
+    "pagina": "todas",
+    "tipo": "imagem",
+    "valor": "GlassDoc",
+    "origem": "glassdoc@474f508:app/opengraph-image.tsx:34",
+    "observacao": "texto desenhado na imagem OG (linha 1); verif:manual (texto dentro do PNG)"
+  },
+  {
+    "id": "global-og-07",
+    "pagina": "todas",
+    "tipo": "imagem",
+    "valor": "Sua presença digital, do jeito que você merece.",
+    "origem": "glassdoc@474f508:app/opengraph-image.tsx:46",
+    "observacao": "texto desenhado na imagem OG (título); verif:manual (texto dentro do PNG)"
+  },
+  {
+    "id": "global-og-08",
+    "pagina": "todas",
+    "tipo": "imagem",
+    "valor": "Landing pages premium para profissionais e negócios",
+    "origem": "glassdoc@474f508:app/opengraph-image.tsx:57",
+    "observacao": "texto desenhado na imagem OG (subtítulo); verif:manual (texto dentro do PNG)"
+  },
+  {
+    "id": "global-og-09",
+    "pagina": "todas",
+    "tipo": "og",
+    "valor": "image/png",
+    "origem": "glassdoc@474f508:vercel.json:5",
+    "observacao": "verif:manual. og:image 1200x630; tamanho e tipo da imagem OG; vercel.json força Content-Type image/png em /opengraph-image"
+  },
+  {
+    "id": "global-icone-01",
+    "pagina": "todas",
+    "tipo": "imagem",
+    "valor": "/favicon.ico",
+    "origem": "glassdoc@474f508:app/favicon.ico:1",
+    "observacao": "favicon (app/favicon.ico, 3733 bytes)"
+  },
+  {
+    "id": "global-icone-02",
+    "pagina": "todas",
+    "tipo": "imagem",
+    "valor": "/icon.png",
+    "origem": "glassdoc@474f508:app/icon.png:1",
+    "observacao": "ícone 480x480 (app/icon.png)"
+  },
+  {
+    "id": "global-icone-03",
+    "pagina": "todas",
+    "tipo": "imagem",
+    "valor": "/apple-icon.png",
+    "origem": "glassdoc@474f508:app/apple-icon.png:1",
+    "observacao": "apple-touch-icon 180x180 (app/apple-icon.png)"
+  },
+  {
+    "id": "global-fonte-01",
+    "pagina": "todas",
+    "tipo": "fonte",
+    "valor": "Bricolage Grotesque",
+    "origem": "glassdoc@474f508:app/layout.tsx:9",
+    "observacao": "pesos 400, 600, 700, 800; subset latin; display swap; usada como fonte de títulos (--font-display)"
+  },
+  {
+    "id": "global-fonte-02",
+    "pagina": "todas",
+    "tipo": "fonte",
+    "valor": "DM Sans",
+    "origem": "glassdoc@474f508:app/layout.tsx:16",
+    "observacao": "pesos 300, 400, 500; subset latin; display swap; texto corrido (--font-sans)"
+  },
+  {
+    "id": "global-jsonld-01",
+    "pagina": "todas",
+    "tipo": "jsonld",
+    "valor": "ProfessionalService",
+    "origem": "glassdoc@474f508:lib/seo.ts:32",
+    "observacao": "@type do bloco da empresa, @id https://www.glassdoc.com.br/#empresa"
+  },
+  {
+    "id": "global-jsonld-02",
+    "pagina": "todas",
+    "tipo": "jsonld",
+    "valor": "GlassDoc",
+    "origem": "glassdoc@474f508:lib/seo.ts:34",
+    "observacao": "name (ProfessionalService e WebSite)"
+  },
+  {
+    "id": "global-jsonld-03",
+    "pagina": "todas",
+    "tipo": "jsonld",
+    "valor": "https://www.glassdoc.com.br/logo/logopng.png",
+    "origem": "glassdoc@474f508:lib/seo.ts:36",
+    "observacao": "logo e image"
+  },
+  {
+    "id": "global-jsonld-04",
+    "pagina": "todas",
+    "tipo": "jsonld",
+    "valor": "Criação de site, perfil no Google e sistema pra restaurante, café, oficina e comércio de Campinas e região, com prévia sem custo antes de pagar.",
+    "origem": "glassdoc@474f508:lib/seo.ts:39",
+    "observacao": "description"
+  },
+  {
+    "id": "global-jsonld-05",
+    "pagina": "todas",
+    "tipo": "contato",
+    "valor": "+55 19 99223-4764",
+    "origem": "glassdoc@474f508:lib/seo.ts:40",
+    "observacao": "telephone (bate com o rodapé, NÃO bate com o número do WhatsApp: ver perguntas)"
+  },
+  {
+    "id": "global-jsonld-06",
+    "pagina": "todas",
+    "tipo": "jsonld",
+    "valor": "Campinas",
+    "origem": "glassdoc@474f508:lib/seo.ts:43",
+    "observacao": "address.addressLocality (sem rua, de propósito)"
+  },
+  {
+    "id": "global-jsonld-07",
+    "pagina": "todas",
+    "tipo": "jsonld",
+    "valor": "SP",
+    "origem": "glassdoc@474f508:lib/seo.ts:44",
+    "observacao": "address.addressRegion"
+  },
+  {
+    "id": "global-jsonld-08",
+    "pagina": "todas",
+    "tipo": "jsonld",
+    "valor": "BR",
+    "origem": "glassdoc@474f508:lib/seo.ts:45",
+    "observacao": "address.addressCountry"
+  },
+  {
+    "id": "global-jsonld-09",
+    "pagina": "todas",
+    "tipo": "jsonld",
+    "valor": "\"dayOfWeek\":[\"Monday\",\"Tuesday\",\"Wednesday\",\"Thursday\",\"Friday\"],\"opens\":\"09:00\",\"closes\":\"18:00\"",
+    "origem": "glassdoc@474f508:lib/seo.ts:51",
+    "observacao": "openingHoursSpecification 1 (seg a sex), fragmento literal do JSON serializado"
+  },
+  {
+    "id": "global-jsonld-10",
+    "pagina": "todas",
+    "tipo": "jsonld",
+    "valor": "\"dayOfWeek\":\"Saturday\",\"opens\":\"09:00\",\"closes\":\"12:00\"",
+    "origem": "glassdoc@474f508:lib/seo.ts:54",
+    "observacao": "openingHoursSpecification 2 (sábado), fragmento literal do JSON serializado"
+  },
+  {
+    "id": "global-jsonld-11",
+    "pagina": "todas",
+    "tipo": "jsonld",
+    "valor": "Campinas",
+    "origem": "glassdoc@474f508:lib/seo.ts:13",
+    "observacao": "areaServed (City)"
+  },
+  {
+    "id": "global-jsonld-12",
+    "pagina": "todas",
+    "tipo": "jsonld",
+    "valor": "Paulínia",
+    "origem": "glassdoc@474f508:lib/seo.ts:14",
+    "observacao": "areaServed (City)"
+  },
+  {
+    "id": "global-jsonld-13",
+    "pagina": "todas",
+    "tipo": "jsonld",
+    "valor": "Hortolândia",
+    "origem": "glassdoc@474f508:lib/seo.ts:15",
+    "observacao": "areaServed (City)"
+  },
+  {
+    "id": "global-jsonld-14",
+    "pagina": "todas",
+    "tipo": "jsonld",
+    "valor": "Sumaré",
+    "origem": "glassdoc@474f508:lib/seo.ts:16",
+    "observacao": "areaServed (City)"
+  },
+  {
+    "id": "global-jsonld-15",
+    "pagina": "todas",
+    "tipo": "jsonld",
+    "valor": "Valinhos",
+    "origem": "glassdoc@474f508:lib/seo.ts:17",
+    "observacao": "areaServed (City)"
+  },
+  {
+    "id": "global-jsonld-16",
+    "pagina": "todas",
+    "tipo": "jsonld",
+    "valor": "Vinhedo",
+    "origem": "glassdoc@474f508:lib/seo.ts:18",
+    "observacao": "areaServed (City)"
+  },
+  {
+    "id": "global-jsonld-17",
+    "pagina": "todas",
+    "tipo": "jsonld",
+    "valor": "Jaguariúna",
+    "origem": "glassdoc@474f508:lib/seo.ts:19",
+    "observacao": "areaServed (City)"
+  },
+  {
+    "id": "global-jsonld-18",
+    "pagina": "todas",
+    "tipo": "jsonld",
+    "valor": "Pedreira",
+    "origem": "glassdoc@474f508:lib/seo.ts:20",
+    "observacao": "areaServed (City)"
+  },
+  {
+    "id": "global-jsonld-19",
+    "pagina": "todas",
+    "tipo": "jsonld",
+    "valor": "Amparo",
+    "origem": "glassdoc@474f508:lib/seo.ts:21",
+    "observacao": "areaServed (City)"
+  },
+  {
+    "id": "global-jsonld-20",
+    "pagina": "todas",
+    "tipo": "jsonld",
+    "valor": "Serra Negra",
+    "origem": "glassdoc@474f508:lib/seo.ts:22",
+    "observacao": "areaServed (City)"
+  },
+  {
+    "id": "global-jsonld-21",
+    "pagina": "todas",
+    "tipo": "jsonld",
+    "valor": "Águas de Lindóia",
+    "origem": "glassdoc@474f508:lib/seo.ts:23",
+    "observacao": "areaServed (City)"
+  },
+  {
+    "id": "global-jsonld-22",
+    "pagina": "todas",
+    "tipo": "jsonld",
+    "valor": "Lindóia",
+    "origem": "glassdoc@474f508:lib/seo.ts:24",
+    "observacao": "areaServed (City)"
+  },
+  {
+    "id": "global-jsonld-23",
+    "pagina": "todas",
+    "tipo": "jsonld",
+    "valor": "Socorro",
+    "origem": "glassdoc@474f508:lib/seo.ts:25",
+    "observacao": "areaServed (City)"
+  },
+  {
+    "id": "global-jsonld-24",
+    "pagina": "todas",
+    "tipo": "jsonld",
+    "valor": "Barão Geraldo, Campinas",
+    "origem": "glassdoc@474f508:lib/seo.ts:58",
+    "observacao": "areaServed (Place)"
+  },
+  {
+    "id": "global-jsonld-25",
+    "pagina": "todas",
+    "tipo": "jsonld",
+    "valor": "Criação de sites",
+    "origem": "glassdoc@474f508:lib/seo.ts:61",
+    "observacao": "knowsAbout"
+  },
+  {
+    "id": "global-jsonld-26",
+    "pagina": "todas",
+    "tipo": "jsonld",
+    "valor": "Cardápio digital",
+    "origem": "glassdoc@474f508:lib/seo.ts:62",
+    "observacao": "knowsAbout"
+  },
+  {
+    "id": "global-jsonld-27",
+    "pagina": "todas",
+    "tipo": "jsonld",
+    "valor": "Agendamento online",
+    "origem": "glassdoc@474f508:lib/seo.ts:63",
+    "observacao": "knowsAbout"
+  },
+  {
+    "id": "global-jsonld-28",
+    "pagina": "todas",
+    "tipo": "jsonld",
+    "valor": "Google Meu Negócio",
+    "origem": "glassdoc@474f508:lib/seo.ts:64",
+    "observacao": "knowsAbout"
+  },
+  {
+    "id": "global-jsonld-29",
+    "pagina": "todas",
+    "tipo": "jsonld",
+    "valor": "Sistemas sob medida",
+    "origem": "glassdoc@474f508:lib/seo.ts:65",
+    "observacao": "knowsAbout"
+  },
+  {
+    "id": "global-jsonld-30",
+    "pagina": "todas",
+    "tipo": "jsonld",
+    "valor": "Instagram",
+    "origem": "glassdoc@474f508:lib/seo.ts:66",
+    "observacao": "knowsAbout"
+  },
+  {
+    "id": "global-jsonld-31",
+    "pagina": "todas",
+    "tipo": "jsonld",
+    "valor": "https://www.instagram.com/glassdoc.co/",
+    "origem": "glassdoc@474f508:lib/constants.ts:4",
+    "observacao": "sameAs"
+  },
+  {
+    "id": "global-jsonld-32",
+    "pagina": "todas",
+    "tipo": "jsonld",
+    "valor": "WebSite",
+    "origem": "glassdoc@474f508:lib/seo.ts:71",
+    "observacao": "segundo bloco: WebSite, @id #site, inLanguage pt-BR, publisher #empresa"
+  },
+  {
+    "id": "site-rota-01",
+    "pagina": "site",
+    "tipo": "rota",
+    "valor": "/",
+    "origem": "glassdoc@474f508:app/page.tsx:20",
+    "observacao": "home"
+  },
+  {
+    "id": "site-rota-02",
+    "pagina": "site",
+    "tipo": "rota",
+    "valor": "/trabalhos/",
+    "origem": "glassdoc@474f508:app/sitemap.ts:11",
+    "observacao": "página Trabalhos (trailingSlash: true)"
+  },
+  {
+    "id": "site-rota-03",
+    "pagina": "site",
+    "tipo": "rota",
+    "valor": "/videos/",
+    "origem": "glassdoc@474f508:app/sitemap.ts:10",
+    "observacao": "página Edição de Reels (trailingSlash: true)"
+  },
+  {
+    "id": "site-rota-04",
+    "pagina": "site",
+    "tipo": "rota",
+    "valor": "trailingSlash: true",
+    "origem": "glassdoc@474f508:next.config.ts:5",
+    "observacao": "verif:manual. todas as URLs terminam em barra"
+  },
+  {
+    "id": "site-robots-01",
+    "pagina": "site",
+    "tipo": "meta",
+    "valor": "User-Agent: *",
+    "origem": "glassdoc@474f508:app/robots.ts:8",
+    "observacao": "robots.txt: libera tudo"
+  },
+  {
+    "id": "site-robots-02",
+    "pagina": "site",
+    "tipo": "meta",
+    "valor": "Allow: /",
+    "origem": "glassdoc@474f508:app/robots.ts:8",
+    "observacao": "robots.txt"
+  },
+  {
+    "id": "site-robots-03",
+    "pagina": "site",
+    "tipo": "meta",
+    "valor": "Sitemap: https://www.glassdoc.com.br/sitemap.xml",
+    "origem": "glassdoc@474f508:app/robots.ts:9",
+    "observacao": "robots.txt"
+  },
+  {
+    "id": "site-sitemap-01",
+    "pagina": "site",
+    "tipo": "rota",
+    "valor": "https://www.glassdoc.com.br/",
+    "origem": "glassdoc@474f508:app/sitemap.ts:9",
+    "observacao": "sitemap: changefreq weekly, priority 1"
+  },
+  {
+    "id": "site-sitemap-02",
+    "pagina": "site",
+    "tipo": "rota",
+    "valor": "https://www.glassdoc.com.br/videos/",
+    "origem": "glassdoc@474f508:app/sitemap.ts:10",
+    "observacao": "sitemap: changefreq monthly, priority 0.6"
+  },
+  {
+    "id": "site-sitemap-03",
+    "pagina": "site",
+    "tipo": "rota",
+    "valor": "https://www.glassdoc.com.br/trabalhos/",
+    "origem": "glassdoc@474f508:app/sitemap.ts:11",
+    "observacao": "sitemap: changefreq monthly, priority 0.7"
+  },
+  {
+    "id": "site-404-01",
+    "pagina": "site",
+    "tipo": "rota",
+    "valor": "/404.html",
+    "origem": "glassdoc@474f508:next.config.ts:4",
+    "observacao": "não há not-found.tsx: o export gera a 404 padrão do Next, em inglês (\"404: This page could not be found.\"). Conteúdo não está no repositório: ver perguntas"
+  },
+  {
+    "id": "site-redirect-01",
+    "pagina": "site",
+    "tipo": "redirect",
+    "valor": "(nenhum)",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:3",
+    "observacao": "verif:manual. nenhum redirect em vercel.json nem em next.config; o comentário em lib/trabalhos.ts cita /previa-gratis, rota que nunca existiu neste repositório (ver perguntas)"
+  },
+  {
+    "id": "site-terceiro-01",
+    "pagina": "site",
+    "tipo": "script-terceiro",
+    "valor": "Meta Pixel (connect.facebook.net/en_US/fbevents.js)",
+    "origem": "glassdoc@474f508:components/ui/MetaPixel.tsx:36",
+    "observacao": "verif:codigo. DESATIVADO: META_PIXEL_ID vazio, nada carrega. Se ligado, carrega para todos sem consentimento e dispara 'Lead' em clique de link wa.me. Não aparece no dist enquanto desligado"
+  },
+  {
+    "id": "site-terceiro-02",
+    "pagina": "site",
+    "tipo": "outro",
+    "valor": "META_PIXEL_ID = \"\"",
+    "origem": "glassdoc@474f508:lib/constants.ts:15",
+    "observacao": "verif:codigo. configuração no código (não é variável de ambiente)"
+  },
+  {
+    "id": "site-env-01",
+    "pagina": "site",
+    "tipo": "env-var-nome",
+    "valor": "(nenhuma)",
+    "origem": "glassdoc@474f508:next.config.ts:3",
+    "observacao": "verif:manual. o site não lê nenhuma variável de ambiente (sem process.env)"
+  },
+  {
+    "id": "global-cabecalho-01",
+    "pagina": "todas",
+    "tipo": "imagem",
+    "valor": "/logo/glassdoc_wordmark.svg",
+    "origem": "glassdoc@474f508:components/layout/Navbar.tsx:35",
+    "observacao": "logo do cabeçalho, do rodapé e da cortina de entrada"
+  },
+  {
+    "id": "global-cabecalho-02",
+    "pagina": "todas",
+    "tipo": "alt",
+    "valor": "GlassDoc",
+    "origem": "glassdoc@474f508:components/layout/Navbar.tsx:38",
+    "observacao": "alt do logo (cabeçalho, rodapé, cortina) e aria-label do link para /"
+  },
+  {
+    "id": "global-cabecalho-03",
+    "pagina": "todas",
+    "tipo": "link",
+    "valor": "/",
+    "origem": "glassdoc@474f508:components/layout/Navbar.tsx:33",
+    "observacao": "logo leva à home"
+  },
+  {
+    "id": "global-cabecalho-04",
+    "pagina": "todas",
+    "tipo": "texto",
+    "valor": "Como funciona",
+    "origem": "glassdoc@474f508:lib/constants.ts:18",
+    "observacao": "item do menu (cabeçalho, menu do celular e rodapé)"
+  },
+  {
+    "id": "global-cabecalho-05",
+    "pagina": "todas",
+    "tipo": "link",
+    "valor": "#como-funciona",
+    "origem": "glassdoc@474f508:lib/constants.ts:18",
+    "observacao": "destino do item; fora da home as âncoras viram /#..."
+  },
+  {
+    "id": "global-cabecalho-06",
+    "pagina": "todas",
+    "tipo": "texto",
+    "valor": "Serviços",
+    "origem": "glassdoc@474f508:lib/constants.ts:19",
+    "observacao": "item do menu (cabeçalho, menu do celular e rodapé)"
+  },
+  {
+    "id": "global-cabecalho-07",
+    "pagina": "todas",
+    "tipo": "link",
+    "valor": "#servicos",
+    "origem": "glassdoc@474f508:lib/constants.ts:19",
+    "observacao": "destino do item; fora da home as âncoras viram /#..."
+  },
+  {
+    "id": "global-cabecalho-08",
+    "pagina": "todas",
+    "tipo": "texto",
+    "valor": "Trabalhos",
+    "origem": "glassdoc@474f508:lib/constants.ts:20",
+    "observacao": "item do menu (cabeçalho, menu do celular e rodapé)"
+  },
+  {
+    "id": "global-cabecalho-09",
+    "pagina": "todas",
+    "tipo": "link",
+    "valor": "/trabalhos/",
+    "origem": "glassdoc@474f508:lib/constants.ts:20",
+    "observacao": "destino do item; fora da home as âncoras viram /#..."
+  },
+  {
+    "id": "global-cabecalho-10",
+    "pagina": "todas",
+    "tipo": "texto",
+    "valor": "Vídeos",
+    "origem": "glassdoc@474f508:lib/constants.ts:21",
+    "observacao": "item do menu (cabeçalho, menu do celular e rodapé)"
+  },
+  {
+    "id": "global-cabecalho-11",
+    "pagina": "todas",
+    "tipo": "link",
+    "valor": "/videos/",
+    "origem": "glassdoc@474f508:lib/constants.ts:21",
+    "observacao": "destino do item; fora da home as âncoras viram /#..."
+  },
+  {
+    "id": "global-cabecalho-12",
+    "pagina": "todas",
+    "tipo": "texto",
+    "valor": "Sistemas",
+    "origem": "glassdoc@474f508:lib/constants.ts:22",
+    "observacao": "item do menu (cabeçalho, menu do celular e rodapé)"
+  },
+  {
+    "id": "global-cabecalho-13",
+    "pagina": "todas",
+    "tipo": "link",
+    "valor": "#sistemas",
+    "origem": "glassdoc@474f508:lib/constants.ts:22",
+    "observacao": "destino do item; fora da home as âncoras viram /#..."
+  },
+  {
+    "id": "global-cabecalho-14",
+    "pagina": "todas",
+    "tipo": "texto",
+    "valor": "Dúvidas",
+    "origem": "glassdoc@474f508:lib/constants.ts:23",
+    "observacao": "item do menu (cabeçalho, menu do celular e rodapé)"
+  },
+  {
+    "id": "global-cabecalho-15",
+    "pagina": "todas",
+    "tipo": "link",
+    "valor": "#duvidas",
+    "origem": "glassdoc@474f508:lib/constants.ts:23",
+    "observacao": "destino do item; fora da home as âncoras viram /#..."
+  },
+  {
+    "id": "global-cabecalho-16",
+    "pagina": "/,/trabalhos/",
+    "tipo": "texto",
+    "valor": "Prévia sem custo",
+    "origem": "glassdoc@474f508:components/layout/Navbar.tsx:62",
+    "observacao": "botão do cabeçalho no computador (home e /trabalhos/)"
+  },
+  {
+    "id": "global-cabecalho-17",
+    "pagina": "/,/trabalhos/",
+    "tipo": "texto",
+    "valor": "Quero minha prévia sem custo",
+    "origem": "glassdoc@474f508:components/layout/Navbar.tsx:108",
+    "observacao": "botão do menu no celular (home e /trabalhos/); também é o texto do botão principal do site"
+  },
+  {
+    "id": "global-cabecalho-18",
+    "pagina": "/,/trabalhos/",
+    "tipo": "link",
+    "valor": "https://wa.me/5519998957098?text=Oi!%20Vi%20o%20site%20da%20GlassDoc%20e%20quero%20ver%20a%20pr%C3%A9via%20do%20meu%20site%20sem%20custo.",
+    "origem": "glassdoc@474f508:components/layout/Navbar.tsx:7",
+    "observacao": "destino: WhatsApp +55 19 99895-7098 com mensagem pronta"
+  },
+  {
+    "id": "global-cabecalho-19",
+    "pagina": "todas",
+    "tipo": "outro",
+    "valor": "Abrir menu",
+    "origem": "glassdoc@474f508:components/layout/Navbar.tsx:69",
+    "observacao": "aria-label do botão do menu"
+  },
+  {
+    "id": "global-cabecalho-20",
+    "pagina": "todas",
+    "tipo": "outro",
+    "valor": "Fechar menu",
+    "origem": "glassdoc@474f508:components/layout/Navbar.tsx:69",
+    "observacao": "aria-label do botão do menu aberto"
+  },
+  {
+    "id": "global-rodape-01",
+    "pagina": "todas",
+    "tipo": "outro",
+    "valor": "Rodapé",
+    "origem": "glassdoc@474f508:components/layout/Footer.tsx:16",
+    "observacao": "aria-label da navegação do rodapé"
+  },
+  {
+    "id": "global-rodape-02",
+    "pagina": "todas",
+    "tipo": "contato",
+    "valor": "WhatsApp",
+    "origem": "glassdoc@474f508:components/layout/Footer.tsx:23",
+    "observacao": "link do rodapé para o WhatsApp sem mensagem"
+  },
+  {
+    "id": "global-rodape-03",
+    "pagina": "todas",
+    "tipo": "link",
+    "valor": "https://wa.me/5519998957098",
+    "origem": "glassdoc@474f508:lib/constants.ts:1",
+    "observacao": "WhatsApp +55 19 99895-7098 (diferente do telefone exibido: ver perguntas)"
+  },
+  {
+    "id": "global-rodape-04",
+    "pagina": "todas",
+    "tipo": "contato",
+    "valor": "Instagram",
+    "origem": "glassdoc@474f508:components/layout/Footer.tsx:26",
+    "observacao": "link do rodapé"
+  },
+  {
+    "id": "global-rodape-05",
+    "pagina": "todas",
+    "tipo": "link",
+    "valor": "https://www.instagram.com/glassdoc.co/",
+    "origem": "glassdoc@474f508:lib/constants.ts:4",
+    "observacao": "Instagram da GlassDoc"
+  },
+  {
+    "id": "global-rodape-06",
+    "pagina": "todas",
+    "tipo": "texto",
+    "valor": "© ",
+    "origem": "glassdoc@474f508:components/layout/Footer.tsx:31",
+    "observacao": "ano gerado na hora do build (new Date().getFullYear())"
+  },
+  {
+    "id": "global-rodape-07",
+    "pagina": "todas",
+    "tipo": "texto",
+    "valor": "GlassDoc. Criação de sites, Google e sistemas em Campinas e região, SP.",
+    "origem": "glassdoc@474f508:components/layout/Footer.tsx:31",
+    "observacao": ""
+  },
+  {
+    "id": "global-rodape-08",
+    "pagina": "todas",
+    "tipo": "contato",
+    "valor": "(19) 99223-4764",
+    "origem": "glassdoc@474f508:lib/constants.ts:3",
+    "observacao": "telefone exibido no rodapé (mesmo do perfil do Google, segundo comentário)"
+  },
+  {
+    "id": "global-barra-01",
+    "pagina": "/,/trabalhos/",
+    "tipo": "texto",
+    "valor": "Quero minha prévia sem custo",
+    "origem": "glassdoc@474f508:components/ui/StickyCTA.tsx:11",
+    "observacao": "barra fixa do celular (aparece após rolar 600px; some no rodapé e no CTA final). Em /videos/ o texto muda"
+  },
+  {
+    "id": "home-meta-01",
+    "pagina": "/",
+    "tipo": "titulo",
+    "valor": "GlassDoc | Site, Google e sistema pra negócio em Campinas",
+    "origem": "glassdoc@474f508:app/layout.tsx:31",
+    "observacao": "<title> (vem do layout)"
+  },
+  {
+    "id": "home-meta-02",
+    "pagina": "/",
+    "tipo": "meta",
+    "valor": "Criação de site, perfil no Google e sistema pra restaurante, café, oficina e comércio de Campinas e região. Você vê uma prévia pronta do seu site antes de pagar.",
+    "origem": "glassdoc@474f508:app/layout.tsx:33",
+    "observacao": "meta description"
+  },
+  {
+    "id": "home-meta-03",
+    "pagina": "/",
+    "tipo": "meta",
+    "valor": "/",
+    "origem": "glassdoc@474f508:app/page.tsx:18",
+    "observacao": "canonical (https://www.glassdoc.com.br/)"
+  },
+  {
+    "id": "home-og-01",
+    "pagina": "/",
+    "tipo": "og",
+    "valor": "GlassDoc | Site, Google e sistemas pro seu negócio",
+    "origem": "glassdoc@474f508:app/layout.tsx:35",
+    "observacao": "og:title"
+  },
+  {
+    "id": "home-og-02",
+    "pagina": "/",
+    "tipo": "og",
+    "valor": "Site, Google e sistemas sob medida. Prévia sem custo antes de pagar.",
+    "origem": "glassdoc@474f508:app/layout.tsx:36",
+    "observacao": "og:description"
+  },
+  {
+    "id": "home-og-03",
+    "pagina": "/",
+    "tipo": "og",
+    "valor": "website",
+    "origem": "glassdoc@474f508:app/layout.tsx:37",
+    "observacao": "og:type"
+  },
+  {
+    "id": "home-og-04",
+    "pagina": "/",
+    "tipo": "og",
+    "valor": "pt_BR",
+    "origem": "glassdoc@474f508:app/layout.tsx:38",
+    "observacao": "og:locale"
+  },
+  {
+    "id": "home-og-05",
+    "pagina": "/",
+    "tipo": "og",
+    "valor": "GlassDoc",
+    "origem": "glassdoc@474f508:app/layout.tsx:39",
+    "observacao": "og:site_name"
+  },
+  {
+    "id": "home-hero-01",
+    "pagina": "/",
+    "tipo": "titulo",
+    "valor": "Seu negócio merece",
+    "origem": "glassdoc@474f508:components/sections/Hero.tsx:78",
+    "observacao": "h1, linha 1"
+  },
+  {
+    "id": "home-hero-02",
+    "pagina": "/",
+    "tipo": "titulo",
+    "valor": "mais que um link na bio.",
+    "origem": "glassdoc@474f508:components/sections/Hero.tsx:80",
+    "observacao": "h1, linha 2"
+  },
+  {
+    "id": "home-hero-03",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Site, Google e sistema pro seu negócio.",
+    "origem": "glassdoc@474f508:components/sections/Hero.tsx:87",
+    "observacao": ""
+  },
+  {
+    "id": "home-hero-04",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Você vê a prévia pronta antes de pagar.",
+    "origem": "glassdoc@474f508:components/sections/Hero.tsx:88",
+    "observacao": "em destaque"
+  },
+  {
+    "id": "home-hero-05",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Quero minha prévia sem custo",
+    "origem": "glassdoc@474f508:components/ui/BotaoPrevia.tsx:16",
+    "observacao": "botão principal (BotaoPrevia) com ícone do WhatsApp"
+  },
+  {
+    "id": "home-hero-06",
+    "pagina": "/",
+    "tipo": "link",
+    "valor": "https://wa.me/5519998957098?text=Oi!%20Vi%20o%20site%20da%20GlassDoc%20e%20quero%20ver%20a%20pr%C3%A9via%20do%20meu%20site%20sem%20custo.",
+    "origem": "glassdoc@474f508:components/ui/BotaoPrevia.tsx:5",
+    "observacao": "destino: WhatsApp +55 19 99895-7098 com mensagem pronta"
+  },
+  {
+    "id": "home-hero-07",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Como funciona",
+    "origem": "glassdoc@474f508:components/sections/Hero.tsx:97",
+    "observacao": "botão secundário"
+  },
+  {
+    "id": "home-hero-08",
+    "pagina": "/",
+    "tipo": "link",
+    "valor": "#como-funciona",
+    "origem": "glassdoc@474f508:components/sections/Hero.tsx:94",
+    "observacao": ""
+  },
+  {
+    "id": "home-hero-09",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "+20 negócios",
+    "origem": "glassdoc@474f508:components/sections/Hero.tsx:105",
+    "observacao": "em negrito"
+  },
+  {
+    "id": "home-hero-10",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "de Campinas e região já estão no ar com a GlassDoc",
+    "origem": "glassdoc@474f508:components/sections/Hero.tsx:105",
+    "observacao": ""
+  },
+  {
+    "id": "home-faixa-01",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Barbearia do Campus",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:18",
+    "observacao": "faixa de clientes que corre na Hero (lista duplicada, a 2ª cópia aria-hidden)"
+  },
+  {
+    "id": "home-faixa-02",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Choupana",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:19",
+    "observacao": "faixa de clientes que corre na Hero (lista duplicada, a 2ª cópia aria-hidden)"
+  },
+  {
+    "id": "home-faixa-03",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Fazenda Cafezal",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:20",
+    "observacao": "faixa de clientes que corre na Hero (lista duplicada, a 2ª cópia aria-hidden)"
+  },
+  {
+    "id": "home-faixa-04",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Lu Froes Presentes",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:21",
+    "observacao": "faixa de clientes que corre na Hero (lista duplicada, a 2ª cópia aria-hidden)"
+  },
+  {
+    "id": "home-faixa-05",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "KéQueijo",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:22",
+    "observacao": "faixa de clientes que corre na Hero (lista duplicada, a 2ª cópia aria-hidden)"
+  },
+  {
+    "id": "home-faixa-06",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Kadu Santana",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:23",
+    "observacao": "faixa de clientes que corre na Hero (lista duplicada, a 2ª cópia aria-hidden)"
+  },
+  {
+    "id": "home-faixa-07",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Giordano Colatto",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:24",
+    "observacao": "faixa de clientes que corre na Hero (lista duplicada, a 2ª cópia aria-hidden)"
+  },
+  {
+    "id": "home-faixa-08",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Gustavo Mello",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:25",
+    "observacao": "faixa de clientes que corre na Hero (lista duplicada, a 2ª cópia aria-hidden)"
+  },
+  {
+    "id": "home-faixa-09",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Fernando Uoya",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:26",
+    "observacao": "faixa de clientes que corre na Hero (lista duplicada, a 2ª cópia aria-hidden)"
+  },
+  {
+    "id": "home-faixa-10",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "VIP View",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:27",
+    "observacao": "faixa de clientes que corre na Hero (lista duplicada, a 2ª cópia aria-hidden)"
+  },
+  {
+    "id": "home-faixa-11",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Eduarda Lucena",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:28",
+    "observacao": "faixa de clientes que corre na Hero (lista duplicada, a 2ª cópia aria-hidden)"
+  },
+  {
+    "id": "home-faixa-12",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Luiz Soares",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:29",
+    "observacao": "faixa de clientes que corre na Hero (lista duplicada, a 2ª cópia aria-hidden)"
+  },
+  {
+    "id": "home-trabalhos-01",
+    "pagina": "/",
+    "tipo": "outro",
+    "valor": "trabalhos",
+    "origem": "glassdoc@474f508:components/sections/TrabalhosChamada.tsx:21",
+    "observacao": "id da seção (âncora #trabalhos)"
+  },
+  {
+    "id": "home-trabalhos-02",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Trabalhos",
+    "origem": "glassdoc@474f508:components/sections/TrabalhosChamada.tsx:45",
+    "observacao": "rótulo da seção"
+  },
+  {
+    "id": "home-trabalhos-03",
+    "pagina": "/",
+    "tipo": "titulo",
+    "valor": "Sites de verdade,",
+    "origem": "glassdoc@474f508:components/sections/TrabalhosChamada.tsx:47",
+    "observacao": "h2, linha 1"
+  },
+  {
+    "id": "home-trabalhos-04",
+    "pagina": "/",
+    "tipo": "titulo",
+    "valor": "de negócios daqui.",
+    "origem": "glassdoc@474f508:components/sections/TrabalhosChamada.tsx:49",
+    "observacao": "h2, linha 2"
+  },
+  {
+    "id": "home-trabalhos-05",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Barbearia, restaurante, fazenda de casamento, loja, consultor. Todos no ar, com o nome do negócio no endereço.",
+    "origem": "glassdoc@474f508:components/sections/TrabalhosChamada.tsx:52",
+    "observacao": ""
+  },
+  {
+    "id": "home-trabalhos-06",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Cada site feito do zero, com a cara do negócio",
+    "origem": "glassdoc@474f508:components/sections/TrabalhosChamada.tsx:10",
+    "observacao": "item da lista"
+  },
+  {
+    "id": "home-trabalhos-07",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Botão direto pro WhatsApp de quem atende",
+    "origem": "glassdoc@474f508:components/sections/TrabalhosChamada.tsx:11",
+    "observacao": "item da lista"
+  },
+  {
+    "id": "home-trabalhos-08",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Domínio próprio e pronto pra aparecer no Google",
+    "origem": "glassdoc@474f508:components/sections/TrabalhosChamada.tsx:12",
+    "observacao": "item da lista"
+  },
+  {
+    "id": "home-trabalhos-09",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Ver todos os trabalhos",
+    "origem": "glassdoc@474f508:components/sections/TrabalhosChamada.tsx:69",
+    "observacao": "botão (seguido de →)"
+  },
+  {
+    "id": "home-trabalhos-10",
+    "pagina": "/",
+    "tipo": "link",
+    "valor": "/trabalhos/",
+    "origem": "glassdoc@474f508:components/sections/TrabalhosChamada.tsx:29",
+    "observacao": "botão e celular levam à página Trabalhos"
+  },
+  {
+    "id": "home-trabalhos-11",
+    "pagina": "/",
+    "tipo": "outro",
+    "valor": "Ver todos os trabalhos",
+    "origem": "glassdoc@474f508:components/sections/TrabalhosChamada.tsx:30",
+    "observacao": "aria-label do celular clicável"
+  },
+  {
+    "id": "home-trabalhos-12",
+    "pagina": "/",
+    "tipo": "imagem",
+    "valor": "/trabalhos/barbearia.webp",
+    "origem": "glassdoc@474f508:components/ui/CelularTrabalhos.tsx:40",
+    "observacao": "celular que troca de site a cada 3,2 s; o HTML inicial mostra o 1º (Barbearia do Campus); os outros vêm das mesmas imagens da página Trabalhos"
+  },
+  {
+    "id": "home-trabalhos-13",
+    "pagina": "/",
+    "tipo": "alt",
+    "valor": "Site Barbearia do Campus",
+    "origem": "glassdoc@474f508:components/ui/CelularTrabalhos.tsx:41",
+    "observacao": "alt da imagem da vez (alt = \"Site <nome>\")"
+  },
+  {
+    "id": "home-trabalhos-14",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Barbearia",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:18",
+    "observacao": "segmento exibido sob o celular (1º da rotação)"
+  },
+  {
+    "id": "home-como-funciona-01",
+    "pagina": "/",
+    "tipo": "outro",
+    "valor": "como-funciona",
+    "origem": "glassdoc@474f508:components/sections/ComoFunciona.tsx:37",
+    "observacao": "id da seção"
+  },
+  {
+    "id": "home-como-funciona-02",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Como funciona",
+    "origem": "glassdoc@474f508:components/sections/ComoFunciona.tsx:46",
+    "observacao": "rótulo"
+  },
+  {
+    "id": "home-como-funciona-03",
+    "pagina": "/",
+    "tipo": "titulo",
+    "valor": "Você vê seu site pronto antes de pagar.",
+    "origem": "glassdoc@474f508:components/sections/ComoFunciona.tsx:49",
+    "observacao": "h2"
+  },
+  {
+    "id": "home-como-funciona-04",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "01",
+    "origem": "glassdoc@474f508:components/sections/ComoFunciona.tsx:11",
+    "observacao": "número do passo"
+  },
+  {
+    "id": "home-como-funciona-05",
+    "pagina": "/",
+    "tipo": "titulo",
+    "valor": "Você me chama",
+    "origem": "glassdoc@474f508:components/sections/ComoFunciona.tsx:12",
+    "observacao": "h3 do passo"
+  },
+  {
+    "id": "home-como-funciona-06",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Me conta do seu negócio pelo WhatsApp. Só o nome e o seu Instagram já bastam.",
+    "origem": "glassdoc@474f508:components/sections/ComoFunciona.tsx:13",
+    "observacao": ""
+  },
+  {
+    "id": "home-como-funciona-07",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "02",
+    "origem": "glassdoc@474f508:components/sections/ComoFunciona.tsx:16",
+    "observacao": "número do passo"
+  },
+  {
+    "id": "home-como-funciona-08",
+    "pagina": "/",
+    "tipo": "titulo",
+    "valor": "Prévia sem custo",
+    "origem": "glassdoc@474f508:components/sections/ComoFunciona.tsx:17",
+    "observacao": "h3 do passo"
+  },
+  {
+    "id": "home-como-funciona-09",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Eu monto o seu site e te mando o link. Você vê no celular sem pagar nada.",
+    "origem": "glassdoc@474f508:components/sections/ComoFunciona.tsx:18",
+    "observacao": ""
+  },
+  {
+    "id": "home-como-funciona-10",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "03",
+    "origem": "glassdoc@474f508:components/sections/ComoFunciona.tsx:21",
+    "observacao": "número do passo"
+  },
+  {
+    "id": "home-como-funciona-11",
+    "pagina": "/",
+    "tipo": "titulo",
+    "valor": "Ajusta e vai pro ar",
+    "origem": "glassdoc@474f508:components/sections/ComoFunciona.tsx:22",
+    "observacao": "h3 do passo"
+  },
+  {
+    "id": "home-como-funciona-12",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Gostou? A gente ajusta junto e em até 5 dias úteis está no ar.",
+    "origem": "glassdoc@474f508:components/sections/ComoFunciona.tsx:23",
+    "observacao": ""
+  },
+  {
+    "id": "home-como-funciona-13",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "04",
+    "origem": "glassdoc@474f508:components/sections/ComoFunciona.tsx:26",
+    "observacao": "número do passo"
+  },
+  {
+    "id": "home-como-funciona-14",
+    "pagina": "/",
+    "tipo": "titulo",
+    "valor": "A gente cuida",
+    "origem": "glassdoc@474f508:components/sections/ComoFunciona.tsx:27",
+    "observacao": "h3 do passo"
+  },
+  {
+    "id": "home-como-funciona-15",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Mudou o cardápio, o horário ou o preço? Manda mensagem e a gente troca. Você não precisa mexer em nada.",
+    "origem": "glassdoc@474f508:components/sections/ComoFunciona.tsx:28",
+    "observacao": ""
+  },
+  {
+    "id": "home-como-funciona-16",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Quero minha prévia sem custo",
+    "origem": "glassdoc@474f508:components/ui/BotaoPrevia.tsx:16",
+    "observacao": "botão (BotaoPrevia, mesma mensagem do WhatsApp)"
+  },
+  {
+    "id": "home-servicos-01",
+    "pagina": "/",
+    "tipo": "outro",
+    "valor": "servicos",
+    "origem": "glassdoc@474f508:components/sections/Servicos.tsx:60",
+    "observacao": "id da seção"
+  },
+  {
+    "id": "home-servicos-02",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Os planos",
+    "origem": "glassdoc@474f508:components/sections/Servicos.tsx:68",
+    "observacao": "rótulo"
+  },
+  {
+    "id": "home-servicos-03",
+    "pagina": "/",
+    "tipo": "titulo",
+    "valor": "Escolhe o que combina com o seu negócio.",
+    "origem": "glassdoc@474f508:components/sections/Servicos.tsx:70",
+    "observacao": "h2"
+  },
+  {
+    "id": "home-servicos-04",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Cada plano inclui o anterior. Você começa onde faz sentido e cresce quando quiser.",
+    "origem": "glassdoc@474f508:components/sections/Servicos.tsx:73",
+    "observacao": ""
+  },
+  {
+    "id": "home-servicos-05",
+    "pagina": "/",
+    "tipo": "outro",
+    "valor": "plano-presenca",
+    "origem": "glassdoc@474f508:components/sections/Servicos.tsx:12",
+    "observacao": "id do card do plano (âncora)"
+  },
+  {
+    "id": "home-servicos-06",
+    "pagina": "/",
+    "tipo": "titulo",
+    "valor": "Presença",
+    "origem": "glassdoc@474f508:components/sections/Servicos.tsx:13",
+    "observacao": "h3 do plano"
+  },
+  {
+    "id": "home-servicos-07",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Seu negócio aparecendo direito na internet.",
+    "origem": "glassdoc@474f508:components/sections/Servicos.tsx:14",
+    "observacao": "resumo do plano"
+  },
+  {
+    "id": "home-servicos-08",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Site no ar com domínio próprio",
+    "origem": "glassdoc@474f508:components/sections/Servicos.tsx:16",
+    "observacao": "item do plano Presença"
+  },
+  {
+    "id": "home-servicos-09",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Hospedagem e manutenção por nossa conta",
+    "origem": "glassdoc@474f508:components/sections/Servicos.tsx:17",
+    "observacao": "item do plano Presença"
+  },
+  {
+    "id": "home-servicos-10",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Perfil do Google sempre em dia",
+    "origem": "glassdoc@474f508:components/sections/Servicos.tsx:18",
+    "observacao": "item do plano Presença"
+  },
+  {
+    "id": "home-servicos-11",
+    "pagina": "/",
+    "tipo": "outro",
+    "valor": "plano-movimento",
+    "origem": "glassdoc@474f508:components/sections/Servicos.tsx:23",
+    "observacao": "id do card do plano (âncora)"
+  },
+  {
+    "id": "home-servicos-12",
+    "pagina": "/",
+    "tipo": "titulo",
+    "valor": "Movimento",
+    "origem": "glassdoc@474f508:components/sections/Servicos.tsx:24",
+    "observacao": "h3 do plano"
+  },
+  {
+    "id": "home-servicos-13",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Tudo do Presença, mais o Instagram sempre rodando.",
+    "origem": "glassdoc@474f508:components/sections/Servicos.tsx:25",
+    "observacao": "resumo do plano"
+  },
+  {
+    "id": "home-servicos-14",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Tudo do Presença",
+    "origem": "glassdoc@474f508:components/sections/Servicos.tsx:27",
+    "observacao": "item do plano Movimento"
+  },
+  {
+    "id": "home-servicos-15",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "4 carrosséis e 1 vídeo por mês pro Instagram",
+    "origem": "glassdoc@474f508:components/sections/Servicos.tsx:28",
+    "observacao": "item do plano Movimento"
+  },
+  {
+    "id": "home-servicos-16",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Posts no Perfil do Google",
+    "origem": "glassdoc@474f508:components/sections/Servicos.tsx:29",
+    "observacao": "item do plano Movimento"
+  },
+  {
+    "id": "home-servicos-17",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Relatório do mês: quantas pessoas visitaram e quantas chamaram no WhatsApp",
+    "origem": "glassdoc@474f508:components/sections/Servicos.tsx:30",
+    "observacao": "item do plano Movimento"
+  },
+  {
+    "id": "home-servicos-18",
+    "pagina": "/",
+    "tipo": "outro",
+    "valor": "plano-temporada",
+    "origem": "glassdoc@474f508:components/sections/Servicos.tsx:35",
+    "observacao": "id do card do plano (âncora)"
+  },
+  {
+    "id": "home-servicos-19",
+    "pagina": "/",
+    "tipo": "titulo",
+    "valor": "Temporada",
+    "origem": "glassdoc@474f508:components/sections/Servicos.tsx:36",
+    "observacao": "h3 do plano"
+  },
+  {
+    "id": "home-servicos-20",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Tudo do Movimento, mais campanha nas datas que vendem.",
+    "origem": "glassdoc@474f508:components/sections/Servicos.tsx:37",
+    "observacao": "resumo do plano"
+  },
+  {
+    "id": "home-servicos-21",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Tudo do Movimento",
+    "origem": "glassdoc@474f508:components/sections/Servicos.tsx:39",
+    "observacao": "item do plano Temporada"
+  },
+  {
+    "id": "home-servicos-22",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Campanha pronta no Natal, Dia das Mães e nas férias",
+    "origem": "glassdoc@474f508:components/sections/Servicos.tsx:40",
+    "observacao": "item do plano Temporada"
+  },
+  {
+    "id": "home-servicos-23",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Vídeo e carrossel de cada campanha",
+    "origem": "glassdoc@474f508:components/sections/Servicos.tsx:41",
+    "observacao": "item do plano Temporada"
+  },
+  {
+    "id": "home-servicos-24",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "O mais escolhido",
+    "origem": "glassdoc@474f508:components/sections/Servicos.tsx:93",
+    "observacao": "selo do plano Movimento (sem preço em nenhum plano, de propósito)"
+  },
+  {
+    "id": "home-servicos-25",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Sites com painel e sistema (agenda, reservas, pedidos) a gente orça à parte.",
+    "origem": "glassdoc@474f508:components/sections/Servicos.tsx:118",
+    "observacao": ""
+  },
+  {
+    "id": "home-servicos-26",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Gostou da prévia? Você pode testar o site por 7 dias antes de decidir.",
+    "origem": "glassdoc@474f508:components/sections/Servicos.tsx:121",
+    "observacao": ""
+  },
+  {
+    "id": "home-servicos-27",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Quero minha prévia sem custo",
+    "origem": "glassdoc@474f508:components/ui/BotaoPrevia.tsx:16",
+    "observacao": "botão (BotaoPrevia)"
+  },
+  {
+    "id": "home-antes-depois-01",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Antes e depois",
+    "origem": "glassdoc@474f508:components/sections/Presenca.tsx:103",
+    "observacao": "rótulo"
+  },
+  {
+    "id": "home-antes-depois-02",
+    "pagina": "/",
+    "tipo": "titulo",
+    "valor": "Mesmo link na bio.",
+    "origem": "glassdoc@474f508:components/sections/Presenca.tsx:105",
+    "observacao": "h2, linha 1"
+  },
+  {
+    "id": "home-antes-depois-03",
+    "pagina": "/",
+    "tipo": "titulo",
+    "valor": "Outra primeira impressão.",
+    "origem": "glassdoc@474f508:components/sections/Presenca.tsx:107",
+    "observacao": "h2, linha 2 (\"primeira impressão.\" em dourado #C4A35A)"
+  },
+  {
+    "id": "home-antes-depois-04",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Arrasta pro lado e vê como era Luiz antes e como ele aparece hoje.",
+    "origem": "glassdoc@474f508:components/sections/Presenca.tsx:110",
+    "observacao": ""
+  },
+  {
+    "id": "home-antes-depois-05",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Com Linktree",
+    "origem": "glassdoc@474f508:components/sections/Presenca.tsx:116",
+    "observacao": "título da lista da esquerda"
+  },
+  {
+    "id": "home-antes-depois-06",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Igual ao de todo mundo",
+    "origem": "glassdoc@474f508:components/sections/Presenca.tsx:16",
+    "observacao": "lista Com Linktree"
+  },
+  {
+    "id": "home-antes-depois-07",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Propaganda do Linktree no seu link",
+    "origem": "glassdoc@474f508:components/sections/Presenca.tsx:17",
+    "observacao": "lista Com Linktree"
+  },
+  {
+    "id": "home-antes-depois-08",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Não explica o que você faz",
+    "origem": "glassdoc@474f508:components/sections/Presenca.tsx:18",
+    "observacao": "lista Com Linktree"
+  },
+  {
+    "id": "home-antes-depois-09",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Não aparece no Google",
+    "origem": "glassdoc@474f508:components/sections/Presenca.tsx:19",
+    "observacao": "lista Com Linktree"
+  },
+  {
+    "id": "home-antes-depois-10",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Com site próprio",
+    "origem": "glassdoc@474f508:components/sections/Presenca.tsx:180",
+    "observacao": "título da lista da direita"
+  },
+  {
+    "id": "home-antes-depois-11",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Seu nome no endereço",
+    "origem": "glassdoc@474f508:components/sections/Presenca.tsx:22",
+    "observacao": "lista Com site próprio"
+  },
+  {
+    "id": "home-antes-depois-12",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Mostra quem você é antes do primeiro oi",
+    "origem": "glassdoc@474f508:components/sections/Presenca.tsx:23",
+    "observacao": "lista Com site próprio"
+  },
+  {
+    "id": "home-antes-depois-13",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Botão de agendar logo de cara",
+    "origem": "glassdoc@474f508:components/sections/Presenca.tsx:24",
+    "observacao": "lista Com site próprio"
+  },
+  {
+    "id": "home-antes-depois-14",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Aparece quando te procuram no Google",
+    "origem": "glassdoc@474f508:components/sections/Presenca.tsx:25",
+    "observacao": "lista Com site próprio"
+  },
+  {
+    "id": "home-antes-depois-15",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "← Antes",
+    "origem": "glassdoc@474f508:components/sections/Presenca.tsx:127",
+    "observacao": "etiqueta sobre o celular"
+  },
+  {
+    "id": "home-antes-depois-16",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Depois →",
+    "origem": "glassdoc@474f508:components/sections/Presenca.tsx:128",
+    "observacao": "etiqueta sobre o celular (dourado)"
+  },
+  {
+    "id": "home-antes-depois-17",
+    "pagina": "/",
+    "tipo": "imagem",
+    "valor": "/antes-depois/antes.webp",
+    "origem": "glassdoc@474f508:components/sections/Presenca.tsx:12",
+    "observacao": "captura do Linktree do Luiz; alt vazio (decorativa, o slider tem aria-label)"
+  },
+  {
+    "id": "home-antes-depois-18",
+    "pagina": "/",
+    "tipo": "imagem",
+    "valor": "/antes-depois/depois.webp",
+    "origem": "glassdoc@474f508:components/sections/Presenca.tsx:13",
+    "observacao": "captura do site do Luiz; alt vazio"
+  },
+  {
+    "id": "home-antes-depois-19",
+    "pagina": "/",
+    "tipo": "outro",
+    "valor": "Comparar Linktree e site próprio",
+    "origem": "glassdoc@474f508:components/sections/Presenca.tsx:135",
+    "observacao": "aria-label do slider (role=slider, setas do teclado movem 8%)"
+  },
+  {
+    "id": "home-antes-depois-20",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Sua página diz quem você é antes mesmo de você falar.",
+    "origem": "glassdoc@474f508:components/sections/Presenca.tsx:190",
+    "observacao": "frase final (\"antes mesmo de você falar.\" em dourado)"
+  },
+  {
+    "id": "home-videos-01",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Vídeos pro Instagram",
+    "origem": "glassdoc@474f508:components/sections/VideosChamada.tsx:35",
+    "observacao": "rótulo"
+  },
+  {
+    "id": "home-videos-02",
+    "pagina": "/",
+    "tipo": "titulo",
+    "valor": "O site passa confiança.",
+    "origem": "glassdoc@474f508:components/sections/VideosChamada.tsx:37",
+    "observacao": "h2, linha 1"
+  },
+  {
+    "id": "home-videos-03",
+    "pagina": "/",
+    "tipo": "titulo",
+    "valor": "O Reels traz gente nova.",
+    "origem": "glassdoc@474f508:components/sections/VideosChamada.tsx:39",
+    "observacao": "h2, linha 2"
+  },
+  {
+    "id": "home-videos-04",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "A gente também edita os seus vídeos pro Instagram, do jeito que prende quem está rolando o feed.",
+    "origem": "glassdoc@474f508:components/sections/VideosChamada.tsx:42",
+    "observacao": ""
+  },
+  {
+    "id": "home-videos-05",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Você grava no celular, a gente edita",
+    "origem": "glassdoc@474f508:components/sections/VideosChamada.tsx:11",
+    "observacao": "item da lista"
+  },
+  {
+    "id": "home-videos-06",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Gancho, cortes no ritmo, legenda e música",
+    "origem": "glassdoc@474f508:components/sections/VideosChamada.tsx:12",
+    "observacao": "item da lista"
+  },
+  {
+    "id": "home-videos-07",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Ou um vídeo animado, sem ninguém aparecer",
+    "origem": "glassdoc@474f508:components/sections/VideosChamada.tsx:13",
+    "observacao": "item da lista"
+  },
+  {
+    "id": "home-videos-08",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Conhecer a edição de vídeo",
+    "origem": "glassdoc@474f508:components/sections/VideosChamada.tsx:59",
+    "observacao": "botão (seguido de →)"
+  },
+  {
+    "id": "home-videos-09",
+    "pagina": "/",
+    "tipo": "link",
+    "valor": "/videos/",
+    "origem": "glassdoc@474f508:components/sections/VideosChamada.tsx:56",
+    "observacao": "botão e celular levam à página de vídeos"
+  },
+  {
+    "id": "home-videos-10",
+    "pagina": "/",
+    "tipo": "outro",
+    "valor": "Ver a página de edição de vídeo",
+    "origem": "glassdoc@474f508:components/sections/VideosChamada.tsx:66",
+    "observacao": "aria-label do celular clicável"
+  },
+  {
+    "id": "home-videos-11",
+    "pagina": "/",
+    "tipo": "outro",
+    "valor": "/reels/giordano-corte.mp4",
+    "origem": "glassdoc@474f508:lib/videos.ts:13",
+    "observacao": "vídeo no celular, mudo e em loop, só toca quando aparece"
+  },
+  {
+    "id": "home-videos-12",
+    "pagina": "/",
+    "tipo": "imagem",
+    "valor": "/reels/giordano-corte.webp",
+    "origem": "glassdoc@474f508:lib/videos.ts:14",
+    "observacao": "capa (poster) do vídeo"
+  },
+  {
+    "id": "home-videos-13",
+    "pagina": "/",
+    "tipo": "outro",
+    "valor": "Reels de Giordano Colatto",
+    "origem": "glassdoc@474f508:components/ui/CelularVideo.tsx:39",
+    "observacao": "aria-label do vídeo"
+  },
+  {
+    "id": "home-sistemas-01",
+    "pagina": "/",
+    "tipo": "outro",
+    "valor": "sistemas",
+    "origem": "glassdoc@474f508:components/sections/Sistemas.tsx:37",
+    "observacao": "id da seção"
+  },
+  {
+    "id": "home-sistemas-02",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Sistemas",
+    "origem": "glassdoc@474f508:components/sections/Sistemas.tsx:45",
+    "observacao": "rótulo"
+  },
+  {
+    "id": "home-sistemas-03",
+    "pagina": "/",
+    "tipo": "titulo",
+    "valor": "Não é só site. A gente organiza o seu dia a dia também.",
+    "origem": "glassdoc@474f508:components/sections/Sistemas.tsx:47",
+    "observacao": "h2"
+  },
+  {
+    "id": "home-sistemas-04",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Além do site, a gente monta sistemas simples que tiram trabalho das suas costas. Esses são os mais pedidos.",
+    "origem": "glassdoc@474f508:components/sections/Sistemas.tsx:50",
+    "observacao": ""
+  },
+  {
+    "id": "home-sistemas-05",
+    "pagina": "/",
+    "tipo": "titulo",
+    "valor": "Agendamento online",
+    "origem": "glassdoc@474f508:components/sections/Sistemas.tsx:22",
+    "observacao": "h3 do sistema (com ícone de traço)"
+  },
+  {
+    "id": "home-sistemas-06",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "O cliente marca o horário sozinho.",
+    "origem": "glassdoc@474f508:components/sections/Sistemas.tsx:22",
+    "observacao": ""
+  },
+  {
+    "id": "home-sistemas-07",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Barbearia, salão, estética, clínica",
+    "origem": "glassdoc@474f508:components/sections/Sistemas.tsx:22",
+    "observacao": "onde se usa"
+  },
+  {
+    "id": "home-sistemas-08",
+    "pagina": "/",
+    "tipo": "titulo",
+    "valor": "Cartão fidelidade",
+    "origem": "glassdoc@474f508:components/sections/Sistemas.tsx:23",
+    "observacao": "h3 do sistema (com ícone de traço)"
+  },
+  {
+    "id": "home-sistemas-09",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Junta visitas no celular e ganha brinde.",
+    "origem": "glassdoc@474f508:components/sections/Sistemas.tsx:23",
+    "observacao": ""
+  },
+  {
+    "id": "home-sistemas-10",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Café, barbearia, lava-rápido",
+    "origem": "glassdoc@474f508:components/sections/Sistemas.tsx:23",
+    "observacao": "onde se usa"
+  },
+  {
+    "id": "home-sistemas-11",
+    "pagina": "/",
+    "tipo": "titulo",
+    "valor": "Cardápio e pedido na mesa",
+    "origem": "glassdoc@474f508:components/sections/Sistemas.tsx:24",
+    "observacao": "h3 do sistema (com ícone de traço)"
+  },
+  {
+    "id": "home-sistemas-12",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "QR code na mesa, pedido sem papel.",
+    "origem": "glassdoc@474f508:components/sections/Sistemas.tsx:24",
+    "observacao": ""
+  },
+  {
+    "id": "home-sistemas-13",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Restaurante, lanchonete, bar",
+    "origem": "glassdoc@474f508:components/sections/Sistemas.tsx:24",
+    "observacao": "onde se usa"
+  },
+  {
+    "id": "home-sistemas-14",
+    "pagina": "/",
+    "tipo": "titulo",
+    "valor": "Painel da cozinha",
+    "origem": "glassdoc@474f508:components/sections/Sistemas.tsx:25",
+    "observacao": "h3 do sistema (com ícone de traço)"
+  },
+  {
+    "id": "home-sistemas-15",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Fila de pedidos na tela e resumo do dia.",
+    "origem": "glassdoc@474f508:components/sections/Sistemas.tsx:25",
+    "observacao": ""
+  },
+  {
+    "id": "home-sistemas-16",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Lanchonete, delivery, food truck",
+    "origem": "glassdoc@474f508:components/sections/Sistemas.tsx:25",
+    "observacao": "onde se usa"
+  },
+  {
+    "id": "home-sistemas-17",
+    "pagina": "/",
+    "tipo": "titulo",
+    "valor": "Catálogo com WhatsApp",
+    "origem": "glassdoc@474f508:components/sections/Sistemas.tsx:26",
+    "observacao": "h3 do sistema (com ícone de traço)"
+  },
+  {
+    "id": "home-sistemas-18",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "O cliente monta o pedido e te manda pronto.",
+    "origem": "glassdoc@474f508:components/sections/Sistemas.tsx:26",
+    "observacao": ""
+  },
+  {
+    "id": "home-sistemas-19",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Loja, floricultura, empório, doceria",
+    "origem": "glassdoc@474f508:components/sections/Sistemas.tsx:26",
+    "observacao": "onde se usa"
+  },
+  {
+    "id": "home-sistemas-20",
+    "pagina": "/",
+    "tipo": "titulo",
+    "valor": "Reservas",
+    "origem": "glassdoc@474f508:components/sections/Sistemas.tsx:27",
+    "observacao": "h3 do sistema (com ícone de traço)"
+  },
+  {
+    "id": "home-sistemas-21",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Calendário mostrando o que está livre.",
+    "origem": "glassdoc@474f508:components/sections/Sistemas.tsx:27",
+    "observacao": ""
+  },
+  {
+    "id": "home-sistemas-22",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Pousada, chalé, restaurante",
+    "origem": "glassdoc@474f508:components/sections/Sistemas.tsx:27",
+    "observacao": "onde se usa"
+  },
+  {
+    "id": "home-sistemas-23",
+    "pagina": "/",
+    "tipo": "titulo",
+    "valor": "Controle de clientes",
+    "origem": "glassdoc@474f508:components/sections/Sistemas.tsx:28",
+    "observacao": "h3 do sistema (com ícone de traço)"
+  },
+  {
+    "id": "home-sistemas-24",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Ficha e histórico de cada cliente.",
+    "origem": "glassdoc@474f508:components/sections/Sistemas.tsx:28",
+    "observacao": ""
+  },
+  {
+    "id": "home-sistemas-25",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Oficina, serviços, consultório",
+    "origem": "glassdoc@474f508:components/sections/Sistemas.tsx:28",
+    "observacao": "onde se usa"
+  },
+  {
+    "id": "home-sistemas-26",
+    "pagina": "/",
+    "tipo": "titulo",
+    "valor": "Escala da equipe",
+    "origem": "glassdoc@474f508:components/sections/Sistemas.tsx:29",
+    "observacao": "h3 do sistema (com ícone de traço)"
+  },
+  {
+    "id": "home-sistemas-27",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Quem trabalha em qual turno, num lugar só.",
+    "origem": "glassdoc@474f508:components/sections/Sistemas.tsx:29",
+    "observacao": ""
+  },
+  {
+    "id": "home-sistemas-28",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Equipes, eventos, comércio",
+    "origem": "glassdoc@474f508:components/sections/Sistemas.tsx:29",
+    "observacao": "onde se usa"
+  },
+  {
+    "id": "home-sistemas-29",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Não achou o seu? Quase todo sistema que a gente fez começou com alguém dizendo “eu queria um jeito de...”.",
+    "origem": "glassdoc@474f508:components/sections/Sistemas.tsx:80",
+    "observacao": "aspas curvas (&ldquo; &rdquo;)"
+  },
+  {
+    "id": "home-sistemas-30",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Contar minha ideia",
+    "origem": "glassdoc@474f508:components/sections/Sistemas.tsx:82",
+    "observacao": "botão (BotaoPrevia com outra mensagem)"
+  },
+  {
+    "id": "home-sistemas-31",
+    "pagina": "/",
+    "tipo": "link",
+    "valor": "https://wa.me/5519998957098?text=Oi!%20Tenho%20uma%20ideia%20de%20sistema%20pro%20meu%20neg%C3%B3cio%20e%20queria%20conversar.",
+    "origem": "glassdoc@474f508:components/sections/Sistemas.tsx:82",
+    "observacao": "destino: WhatsApp +55 19 99895-7098 com mensagem pronta"
+  },
+  {
+    "id": "home-fundador-01",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Quem faz",
+    "origem": "glassdoc@474f508:components/sections/Fundador.tsx:129",
+    "observacao": "rótulo"
+  },
+  {
+    "id": "home-fundador-02",
+    "pagina": "/",
+    "tipo": "titulo",
+    "valor": "Guilherme Dallari",
+    "origem": "glassdoc@474f508:components/sections/Fundador.tsx:9",
+    "observacao": "h2 (nome lido inteiro por leitor de tela; as palavras animadas são aria-hidden)"
+  },
+  {
+    "id": "home-fundador-03",
+    "pagina": "/",
+    "tipo": "imagem",
+    "valor": "/guilherme.webp",
+    "origem": "glassdoc@474f508:components/sections/Fundador.tsx:88",
+    "observacao": "foto 820x1232"
+  },
+  {
+    "id": "home-fundador-04",
+    "pagina": "/",
+    "tipo": "alt",
+    "valor": "Guilherme Dallari",
+    "origem": "glassdoc@474f508:components/sections/Fundador.tsx:95",
+    "observacao": "alt da foto"
+  },
+  {
+    "id": "home-fundador-05",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "GD",
+    "origem": "glassdoc@474f508:components/sections/Fundador.tsx:103",
+    "observacao": "reserva se a foto não carregar (monograma)"
+  },
+  {
+    "id": "home-fundador-06",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Sua foto aqui",
+    "origem": "glassdoc@474f508:components/sections/Fundador.tsx:106",
+    "observacao": "reserva se a foto não carregar: texto de rascunho visível ao público (ver perguntas)"
+  },
+  {
+    "id": "home-fundador-07",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Fundador da GlassDoc · Cursou Engenharia de Software na PUC-Campinas",
+    "origem": "glassdoc@474f508:components/sections/Fundador.tsx:156",
+    "observacao": ""
+  },
+  {
+    "id": "home-fundador-08",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Sou de Campinas. Criei a GlassDoc pra que o pequeno negócio tenha um site e um sistema do mesmo nível das grandes marcas. Quem te atende no WhatsApp sou eu mesmo, do começo ao fim.",
+    "origem": "glassdoc@474f508:components/sections/Fundador.tsx:165",
+    "observacao": ""
+  },
+  {
+    "id": "home-fundador-09",
+    "pagina": "/",
+    "tipo": "contato",
+    "valor": "@guilherme_dallari",
+    "origem": "glassdoc@474f508:components/sections/Fundador.tsx:182",
+    "observacao": "Instagram pessoal do fundador"
+  },
+  {
+    "id": "home-fundador-10",
+    "pagina": "/",
+    "tipo": "link",
+    "valor": "https://instagram.com/guilherme_dallari",
+    "origem": "glassdoc@474f508:components/sections/Fundador.tsx:7",
+    "observacao": ""
+  },
+  {
+    "id": "home-indicacao-01",
+    "pagina": "/",
+    "tipo": "outro",
+    "valor": "indicacao",
+    "origem": "glassdoc@474f508:components/sections/Indicacao.tsx:38",
+    "observacao": "id da seção (não está no menu)"
+  },
+  {
+    "id": "home-indicacao-02",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Indique e ganhe",
+    "origem": "glassdoc@474f508:components/sections/Indicacao.tsx:50",
+    "observacao": "rótulo (dourado)"
+  },
+  {
+    "id": "home-indicacao-03",
+    "pagina": "/",
+    "tipo": "titulo",
+    "valor": "Indicou, fechou, ganhou.",
+    "origem": "glassdoc@474f508:components/sections/Indicacao.tsx:52",
+    "observacao": "h2 (\"ganhou.\" em dourado)"
+  },
+  {
+    "id": "home-indicacao-04",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Conhece alguém que tem negócio e ainda não tem site? Manda pra gente. Se fechar, você ganha. E quem foi indicado também.",
+    "origem": "glassdoc@474f508:components/sections/Indicacao.tsx:55",
+    "observacao": ""
+  },
+  {
+    "id": "home-indicacao-05",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Qualquer pessoa",
+    "origem": "glassdoc@474f508:components/sections/Indicacao.tsx:12",
+    "observacao": "etiqueta do card"
+  },
+  {
+    "id": "home-indicacao-06",
+    "pagina": "/",
+    "tipo": "titulo",
+    "valor": "Indicou e fechou, você ganha",
+    "origem": "glassdoc@474f508:components/sections/Indicacao.tsx:13",
+    "observacao": "h3 do card"
+  },
+  {
+    "id": "home-indicacao-07",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Não precisa ser cliente. Se a pessoa que você indicou fechar, o Pix cai na sua conta. Já é cliente? Pode trocar o Pix por uma mensalidade sem custo.",
+    "origem": "glassdoc@474f508:components/sections/Indicacao.tsx:14",
+    "observacao": ""
+  },
+  {
+    "id": "home-indicacao-08",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Quero indicar alguém",
+    "origem": "glassdoc@474f508:components/sections/Indicacao.tsx:15",
+    "observacao": "botão do card"
+  },
+  {
+    "id": "home-indicacao-09",
+    "pagina": "/",
+    "tipo": "link",
+    "valor": "https://wa.me/5519998957098?text=Oi!%20Quero%20indicar%20um%20neg%C3%B3cio%20pra%20GlassDoc.%20Pode%20me%20mandar%20meu%20c%C3%B3digo%3F",
+    "origem": "glassdoc@474f508:components/sections/Indicacao.tsx:16",
+    "observacao": "destino: WhatsApp +55 19 99895-7098 com mensagem pronta"
+  },
+  {
+    "id": "home-indicacao-10",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Parceiro",
+    "origem": "glassdoc@474f508:components/sections/Indicacao.tsx:19",
+    "observacao": "etiqueta do card"
+  },
+  {
+    "id": "home-indicacao-11",
+    "pagina": "/",
+    "tipo": "titulo",
+    "valor": "Fala com dono de comércio todo dia?",
+    "origem": "glassdoc@474f508:components/sections/Indicacao.tsx:20",
+    "observacao": "h3 do card"
+  },
+  {
+    "id": "home-indicacao-12",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Contador, fotógrafo, gráfica, fornecedor. Vira parceiro GlassDoc e ganha por cada cliente que fechar. Tem balcão? A gente deixa uma plaquinha com QR code lá.",
+    "origem": "glassdoc@474f508:components/sections/Indicacao.tsx:21",
+    "observacao": ""
+  },
+  {
+    "id": "home-indicacao-13",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Quero ser parceiro",
+    "origem": "glassdoc@474f508:components/sections/Indicacao.tsx:22",
+    "observacao": "botão do card"
+  },
+  {
+    "id": "home-indicacao-14",
+    "pagina": "/",
+    "tipo": "link",
+    "valor": "https://wa.me/5519998957098?text=Oi!%20Quero%20ser%20parceiro%20da%20GlassDoc%20e%20indicar%20clientes.",
+    "origem": "glassdoc@474f508:components/sections/Indicacao.tsx:23",
+    "observacao": "destino: WhatsApp +55 19 99895-7098 com mensagem pronta"
+  },
+  {
+    "id": "home-indicacao-15",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Foi indicado por alguém?",
+    "origem": "glassdoc@474f508:components/sections/Indicacao.tsx:92",
+    "observacao": ""
+  },
+  {
+    "id": "home-indicacao-16",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Fala o código de quem te indicou na primeira mensagem. Você ganha desconto na entrada ou, no plano Presença, a primeira mensalidade sai sem custo.",
+    "origem": "glassdoc@474f508:components/sections/Indicacao.tsx:94",
+    "observacao": ""
+  },
+  {
+    "id": "home-indicacao-17",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "1",
+    "origem": "glassdoc@474f508:components/sections/Indicacao.tsx:28",
+    "observacao": "número do passo"
+  },
+  {
+    "id": "home-indicacao-18",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Pede seu código",
+    "origem": "glassdoc@474f508:components/sections/Indicacao.tsx:28",
+    "observacao": "título do passo"
+  },
+  {
+    "id": "home-indicacao-19",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Chama no WhatsApp. O código é o seu nome, fácil de passar adiante.",
+    "origem": "glassdoc@474f508:components/sections/Indicacao.tsx:28",
+    "observacao": ""
+  },
+  {
+    "id": "home-indicacao-20",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "2",
+    "origem": "glassdoc@474f508:components/sections/Indicacao.tsx:29",
+    "observacao": "número do passo"
+  },
+  {
+    "id": "home-indicacao-21",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Manda pra quem precisa",
+    "origem": "glassdoc@474f508:components/sections/Indicacao.tsx:29",
+    "observacao": "título do passo"
+  },
+  {
+    "id": "home-indicacao-22",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "A pessoa fala com a gente usando seu código ou o link que você recebe.",
+    "origem": "glassdoc@474f508:components/sections/Indicacao.tsx:29",
+    "observacao": ""
+  },
+  {
+    "id": "home-indicacao-23",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "3",
+    "origem": "glassdoc@474f508:components/sections/Indicacao.tsx:30",
+    "observacao": "número do passo"
+  },
+  {
+    "id": "home-indicacao-24",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Fechou, você recebe",
+    "origem": "glassdoc@474f508:components/sections/Indicacao.tsx:30",
+    "observacao": "título do passo"
+  },
+  {
+    "id": "home-indicacao-25",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Pagou, o Pix cai em até 7 dias. Você acompanha tudo com a gente.",
+    "origem": "glassdoc@474f508:components/sections/Indicacao.tsx:30",
+    "observacao": ""
+  },
+  {
+    "id": "home-indicacao-26",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "O valor do prêmio depende do formato que a pessoa fechar. A gente te passa certinho no WhatsApp. Vale pra quem ainda não estava conversando com a gente, e não vale indicar o próprio negócio.",
+    "origem": "glassdoc@474f508:components/sections/Indicacao.tsx:123",
+    "observacao": "regras do programa"
+  },
+  {
+    "id": "home-faq-01",
+    "pagina": "/",
+    "tipo": "outro",
+    "valor": "duvidas",
+    "origem": "glassdoc@474f508:components/sections/FAQ.tsx:96",
+    "observacao": "id da seção"
+  },
+  {
+    "id": "home-faq-02",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Dúvidas",
+    "origem": "glassdoc@474f508:components/sections/FAQ.tsx:104",
+    "observacao": "rótulo"
+  },
+  {
+    "id": "home-faq-03",
+    "pagina": "/",
+    "tipo": "titulo",
+    "valor": "O que todo mundo pergunta.",
+    "origem": "glassdoc@474f508:components/sections/FAQ.tsx:106",
+    "observacao": "h2"
+  },
+  {
+    "id": "home-faq-04",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Quanto custa?",
+    "origem": "glassdoc@474f508:components/sections/FAQ.tsx:8",
+    "observacao": "pergunta. No original a lista só é montada no navegador ao rolar até ela: não está no HTML entregue"
+  },
+  {
+    "id": "home-faq-05",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Depende do plano e do tamanho do que você precisa. Me conta do seu negócio no WhatsApp que eu te passo o valor na hora, sem enrolação. Antes disso você já vê a prévia do seu site, sem custo.",
+    "origem": "glassdoc@474f508:components/sections/FAQ.tsx:9",
+    "observacao": "resposta (só aparece ao abrir a pergunta)"
+  },
+  {
+    "id": "home-faq-06",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Preciso pagar pra ver a prévia?",
+    "origem": "glassdoc@474f508:components/sections/FAQ.tsx:12",
+    "observacao": "pergunta. No original a lista só é montada no navegador ao rolar até ela: não está no HTML entregue"
+  },
+  {
+    "id": "home-faq-07",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Não. A prévia é sem custo e sem compromisso. Se não gostar, tudo bem, ninguém vai ficar te cobrando.",
+    "origem": "glassdoc@474f508:components/sections/FAQ.tsx:13",
+    "observacao": "resposta (só aparece ao abrir a pergunta)"
+  },
+  {
+    "id": "home-faq-08",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Quanto tempo leva?",
+    "origem": "glassdoc@474f508:components/sections/FAQ.tsx:16",
+    "observacao": "pergunta. No original a lista só é montada no navegador ao rolar até ela: não está no HTML entregue"
+  },
+  {
+    "id": "home-faq-09",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "O site fica pronto em até 5 dias úteis depois que você aprova a prévia. Sistema depende do tamanho, e o prazo fica combinado antes de começar.",
+    "origem": "glassdoc@474f508:components/sections/FAQ.tsx:17",
+    "observacao": "resposta (só aparece ao abrir a pergunta)"
+  },
+  {
+    "id": "home-faq-10",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Hospedagem e domínio estão inclusos?",
+    "origem": "glassdoc@474f508:components/sections/FAQ.tsx:20",
+    "observacao": "pergunta. No original a lista só é montada no navegador ao rolar até ela: não está no HTML entregue"
+  },
+  {
+    "id": "home-faq-11",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Sim, em todos os planos. Você não precisa contratar nada por fora nem entender de nada técnico.",
+    "origem": "glassdoc@474f508:components/sections/FAQ.tsx:21",
+    "observacao": "resposta (só aparece ao abrir a pergunta)"
+  },
+  {
+    "id": "home-faq-12",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Tem fidelidade?",
+    "origem": "glassdoc@474f508:components/sections/FAQ.tsx:24",
+    "observacao": "pergunta. No original a lista só é montada no navegador ao rolar até ela: não está no HTML entregue"
+  },
+  {
+    "id": "home-faq-13",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Você testa o site por 7 dias antes de decidir. As condições do plano ficam combinadas por escrito antes de começar, sem letra miúda.",
+    "origem": "glassdoc@474f508:components/sections/FAQ.tsx:25",
+    "observacao": "resposta (só aparece ao abrir a pergunta)"
+  },
+  {
+    "id": "home-faq-14",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Preciso ter fotos e textos prontos?",
+    "origem": "glassdoc@474f508:components/sections/FAQ.tsx:28",
+    "observacao": "pergunta. No original a lista só é montada no navegador ao rolar até ela: não está no HTML entregue"
+  },
+  {
+    "id": "home-faq-15",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Ajuda, mas não precisa. Com o que já está no seu Instagram dá pra começar, e eu te oriento no que faltar.",
+    "origem": "glassdoc@474f508:components/sections/FAQ.tsx:29",
+    "observacao": "resposta (só aparece ao abrir a pergunta)"
+  },
+  {
+    "id": "home-faq-16",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Meu site vai aparecer no Google?",
+    "origem": "glassdoc@474f508:components/sections/FAQ.tsx:32",
+    "observacao": "pergunta. No original a lista só é montada no navegador ao rolar até ela: não está no HTML entregue"
+  },
+  {
+    "id": "home-faq-17",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Vai. A gente prepara o site pra aparecer quando procuram pelo seu nome e pelo que você faz na sua cidade.",
+    "origem": "glassdoc@474f508:components/sections/FAQ.tsx:33",
+    "observacao": "resposta (só aparece ao abrir a pergunta)"
+  },
+  {
+    "id": "home-faq-18",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Funciona com o que eu já uso?",
+    "origem": "glassdoc@474f508:components/sections/FAQ.tsx:36",
+    "observacao": "pergunta. No original a lista só é montada no navegador ao rolar até ela: não está no HTML entregue"
+  },
+  {
+    "id": "home-faq-19",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Sim. WhatsApp, Instagram, iFood, Doctoralia, agenda que você já tem. A ideia é somar, não te obrigar a trocar tudo.",
+    "origem": "glassdoc@474f508:components/sections/FAQ.tsx:37",
+    "observacao": "resposta (só aparece ao abrir a pergunta)"
+  },
+  {
+    "id": "home-faq-20",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Como funciona a indicação?",
+    "origem": "glassdoc@474f508:components/sections/FAQ.tsx:40",
+    "observacao": "pergunta. No original a lista só é montada no navegador ao rolar até ela: não está no HTML entregue"
+  },
+  {
+    "id": "home-faq-21",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Você pede seu código no WhatsApp e passa pra quem precisa de site. Se a pessoa fechar e pagar, você recebe em até 7 dias. Se já for cliente, pode trocar o Pix por uma mensalidade sem custo.",
+    "origem": "glassdoc@474f508:components/sections/FAQ.tsx:41",
+    "observacao": "resposta (só aparece ao abrir a pergunta)"
+  },
+  {
+    "id": "home-cta-final-01",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Bora começar?",
+    "origem": "glassdoc@474f508:components/sections/CTAFinal.tsx:33",
+    "observacao": "rótulo"
+  },
+  {
+    "id": "home-cta-final-02",
+    "pagina": "/",
+    "tipo": "titulo",
+    "valor": "Seu próximo cliente já está procurando por você.",
+    "origem": "glassdoc@474f508:components/sections/CTAFinal.tsx:36",
+    "observacao": "h2"
+  },
+  {
+    "id": "home-cta-final-03",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Me conta do seu negócio. A prévia é por minha conta e você só decide depois de ver.",
+    "origem": "glassdoc@474f508:components/sections/CTAFinal.tsx:39",
+    "observacao": ""
+  },
+  {
+    "id": "home-cta-final-04",
+    "pagina": "/",
+    "tipo": "texto",
+    "valor": "Quero minha prévia sem custo",
+    "origem": "glassdoc@474f508:components/ui/BotaoPrevia.tsx:16",
+    "observacao": "botão (BotaoPrevia)"
+  },
+  {
+    "id": "trabalhos-meta-01",
+    "pagina": "/trabalhos/",
+    "tipo": "titulo",
+    "valor": "Trabalhos | GlassDoc",
+    "origem": "glassdoc@474f508:app/trabalhos/page.tsx:9",
+    "observacao": "<title> e og:title"
+  },
+  {
+    "id": "trabalhos-meta-02",
+    "pagina": "/trabalhos/",
+    "tipo": "meta",
+    "valor": "Sites e vídeos que a GlassDoc fez pra negócios de Campinas e região: barbearia, restaurante, fazenda de casamento, loja, consultor e mais. Todos no ar.",
+    "origem": "glassdoc@474f508:app/trabalhos/page.tsx:11",
+    "observacao": "meta description"
+  },
+  {
+    "id": "trabalhos-meta-03",
+    "pagina": "/trabalhos/",
+    "tipo": "meta",
+    "valor": "/trabalhos/",
+    "origem": "glassdoc@474f508:app/trabalhos/page.tsx:12",
+    "observacao": "canonical"
+  },
+  {
+    "id": "trabalhos-og-01",
+    "pagina": "/trabalhos/",
+    "tipo": "og",
+    "valor": "Trabalhos | GlassDoc",
+    "origem": "glassdoc@474f508:app/trabalhos/page.tsx:14",
+    "observacao": "og:title"
+  },
+  {
+    "id": "trabalhos-og-02",
+    "pagina": "/trabalhos/",
+    "tipo": "og",
+    "valor": "Sites e vídeos de negócios de verdade, no ar com a GlassDoc.",
+    "origem": "glassdoc@474f508:app/trabalhos/page.tsx:15",
+    "observacao": "og:description"
+  },
+  {
+    "id": "trabalhos-og-03",
+    "pagina": "/trabalhos/",
+    "tipo": "og",
+    "valor": "website",
+    "origem": "glassdoc@474f508:app/trabalhos/page.tsx:16",
+    "observacao": "og:type (também og:locale pt_BR e og:site_name GlassDoc)"
+  },
+  {
+    "id": "trabalhos-topo-01",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Trabalhos",
+    "origem": "glassdoc@474f508:components/trabalhos/TrabalhosConteudo.tsx:44",
+    "observacao": "rótulo"
+  },
+  {
+    "id": "trabalhos-topo-02",
+    "pagina": "/trabalhos/",
+    "tipo": "titulo",
+    "valor": "Negócios de verdade, no ar com a GlassDoc.",
+    "origem": "glassdoc@474f508:components/trabalhos/TrabalhosConteudo.tsx:46",
+    "observacao": "h1"
+  },
+  {
+    "id": "trabalhos-topo-03",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Toca no celular da frente pra abrir o site de verdade. Cada um foi feito do zero, com a cara de quem atende.",
+    "origem": "glassdoc@474f508:components/trabalhos/TrabalhosConteudo.tsx:49",
+    "observacao": ""
+  },
+  {
+    "id": "trabalhos-vitrine-01",
+    "pagina": "/trabalhos/",
+    "tipo": "outro",
+    "valor": "trabalhos",
+    "origem": "glassdoc@474f508:components/ui/VitrineClientes.tsx:63",
+    "observacao": "id da vitrine 3D"
+  },
+  {
+    "id": "trabalhos-vitrine-02",
+    "pagina": "/trabalhos/",
+    "tipo": "outro",
+    "valor": "Cliente anterior",
+    "origem": "glassdoc@474f508:components/ui/VitrineClientes.tsx:134",
+    "observacao": "aria-label da seta"
+  },
+  {
+    "id": "trabalhos-vitrine-03",
+    "pagina": "/trabalhos/",
+    "tipo": "outro",
+    "valor": "Próximo cliente",
+    "origem": "glassdoc@474f508:components/ui/VitrineClientes.tsx:143",
+    "observacao": "aria-label da seta"
+  },
+  {
+    "id": "trabalhos-vitrine-04",
+    "pagina": "/trabalhos/",
+    "tipo": "outro",
+    "valor": "Site Barbearia do Campus, em destaque",
+    "origem": "glassdoc@474f508:components/ui/VitrineClientes.tsx:100",
+    "observacao": "aria-label do aparelho da frente (padrão \"Site <nome>, em destaque\"; vizinhos: \"Ver o site <nome>\"; marcadores: \"Mostrar <nome>\")"
+  },
+  {
+    "id": "trabalhos-vitrine-05",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "ver site ↗",
+    "origem": "glassdoc@474f508:components/ui/VitrineClientes.tsx:165",
+    "observacao": "link na legenda da vitrine e em cada card"
+  },
+  {
+    "id": "trabalhos-sites-01",
+    "pagina": "/trabalhos/",
+    "tipo": "outro",
+    "valor": "sites",
+    "origem": "glassdoc@474f508:components/trabalhos/TrabalhosConteudo.tsx:58",
+    "observacao": "id da seção"
+  },
+  {
+    "id": "trabalhos-sites-02",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Sites",
+    "origem": "glassdoc@474f508:components/trabalhos/TrabalhosConteudo.tsx:61",
+    "observacao": "rótulo"
+  },
+  {
+    "id": "trabalhos-sites-03",
+    "pagina": "/trabalhos/",
+    "tipo": "titulo",
+    "valor": "Todos os sites no ar.",
+    "origem": "glassdoc@474f508:components/trabalhos/TrabalhosConteudo.tsx:62",
+    "observacao": "h2"
+  },
+  {
+    "id": "trabalhos-sites-04",
+    "pagina": "/trabalhos/",
+    "tipo": "outro",
+    "valor": "Filtrar por ramo",
+    "origem": "glassdoc@474f508:components/trabalhos/TrabalhosConteudo.tsx:65",
+    "observacao": "aria-label do grupo de filtros"
+  },
+  {
+    "id": "trabalhos-sites-05",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Todos",
+    "origem": "glassdoc@474f508:components/trabalhos/TrabalhosConteudo.tsx:80",
+    "observacao": "filtro"
+  },
+  {
+    "id": "trabalhos-sites-06",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Beleza",
+    "origem": "glassdoc@474f508:components/trabalhos/TrabalhosConteudo.tsx:20",
+    "observacao": "filtro por ramo (\"outro\" não vira filtro)"
+  },
+  {
+    "id": "trabalhos-sites-07",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Saúde",
+    "origem": "glassdoc@474f508:components/trabalhos/TrabalhosConteudo.tsx:21",
+    "observacao": "filtro por ramo (\"outro\" não vira filtro)"
+  },
+  {
+    "id": "trabalhos-sites-08",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Comida",
+    "origem": "glassdoc@474f508:components/trabalhos/TrabalhosConteudo.tsx:22",
+    "observacao": "filtro por ramo (\"outro\" não vira filtro)"
+  },
+  {
+    "id": "trabalhos-sites-09",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Loja",
+    "origem": "glassdoc@474f508:components/trabalhos/TrabalhosConteudo.tsx:23",
+    "observacao": "filtro por ramo (\"outro\" não vira filtro)"
+  },
+  {
+    "id": "trabalhos-sites-10",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Hospedagem e eventos",
+    "origem": "glassdoc@474f508:components/trabalhos/TrabalhosConteudo.tsx:24",
+    "observacao": "filtro por ramo (\"outro\" não vira filtro)"
+  },
+  {
+    "id": "trabalhos-sites-11",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Profissional liberal",
+    "origem": "glassdoc@474f508:components/trabalhos/TrabalhosConteudo.tsx:25",
+    "observacao": "filtro por ramo (\"outro\" não vira filtro)"
+  },
+  {
+    "id": "trabalhos-sites-12",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Barbearia do Campus",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:18",
+    "observacao": "nome do cliente (card, vitrine e faixa)"
+  },
+  {
+    "id": "trabalhos-sites-13",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Barbearia",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:18",
+    "observacao": "segmento de Barbearia do Campus"
+  },
+  {
+    "id": "trabalhos-sites-14",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Agendamento online e cartão fidelidade",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:18",
+    "observacao": "descrição de Barbearia do Campus (no card fica oculta em telas < 640px)"
+  },
+  {
+    "id": "trabalhos-sites-15",
+    "pagina": "/trabalhos/",
+    "tipo": "link",
+    "valor": "https://barbeariadocampus.com.br/",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:18",
+    "observacao": "site de Barbearia do Campus, abre em nova aba"
+  },
+  {
+    "id": "trabalhos-sites-16",
+    "pagina": "/trabalhos/",
+    "tipo": "imagem",
+    "valor": "/trabalhos/barbearia.webp",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:18",
+    "observacao": "captura do site de Barbearia do Campus (tela de iPhone 15)"
+  },
+  {
+    "id": "trabalhos-sites-17",
+    "pagina": "/trabalhos/",
+    "tipo": "alt",
+    "valor": "Site Barbearia do Campus",
+    "origem": "glassdoc@474f508:components/trabalhos/TrabalhosConteudo.tsx:100",
+    "observacao": "alt da captura no card"
+  },
+  {
+    "id": "trabalhos-sites-18",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Choupana",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:19",
+    "observacao": "nome do cliente (card, vitrine e faixa)"
+  },
+  {
+    "id": "trabalhos-sites-19",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Restaurante",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:19",
+    "observacao": "segmento de Choupana"
+  },
+  {
+    "id": "trabalhos-sites-20",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Self-service a lenha em Pedreira, cardápio do dia no celular",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:19",
+    "observacao": "descrição de Choupana (no card fica oculta em telas < 640px)"
+  },
+  {
+    "id": "trabalhos-sites-21",
+    "pagina": "/trabalhos/",
+    "tipo": "link",
+    "valor": "https://choupanapedreira.com.br/",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:19",
+    "observacao": "site de Choupana, abre em nova aba"
+  },
+  {
+    "id": "trabalhos-sites-22",
+    "pagina": "/trabalhos/",
+    "tipo": "imagem",
+    "valor": "/trabalhos/choupana.webp",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:19",
+    "observacao": "captura do site de Choupana (tela de iPhone 15)"
+  },
+  {
+    "id": "trabalhos-sites-23",
+    "pagina": "/trabalhos/",
+    "tipo": "alt",
+    "valor": "Site Choupana",
+    "origem": "glassdoc@474f508:components/trabalhos/TrabalhosConteudo.tsx:100",
+    "observacao": "alt da captura no card"
+  },
+  {
+    "id": "trabalhos-sites-24",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Fazenda Cafezal",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:20",
+    "observacao": "nome do cliente (card, vitrine e faixa)"
+  },
+  {
+    "id": "trabalhos-sites-25",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Casamentos",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:20",
+    "observacao": "segmento de Fazenda Cafezal"
+  },
+  {
+    "id": "trabalhos-sites-26",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Fazenda de 1875 para casamentos em Jaguariúna, visita agendada pelo site",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:20",
+    "observacao": "descrição de Fazenda Cafezal (no card fica oculta em telas < 640px)"
+  },
+  {
+    "id": "trabalhos-sites-27",
+    "pagina": "/trabalhos/",
+    "tipo": "link",
+    "valor": "https://fazendacafezal.com/",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:20",
+    "observacao": "site de Fazenda Cafezal, abre em nova aba"
+  },
+  {
+    "id": "trabalhos-sites-28",
+    "pagina": "/trabalhos/",
+    "tipo": "imagem",
+    "valor": "/trabalhos/cafezal.webp",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:20",
+    "observacao": "captura do site de Fazenda Cafezal (tela de iPhone 15)"
+  },
+  {
+    "id": "trabalhos-sites-29",
+    "pagina": "/trabalhos/",
+    "tipo": "alt",
+    "valor": "Site Fazenda Cafezal",
+    "origem": "glassdoc@474f508:components/trabalhos/TrabalhosConteudo.tsx:100",
+    "observacao": "alt da captura no card"
+  },
+  {
+    "id": "trabalhos-sites-30",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Lu Froes Presentes",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:21",
+    "observacao": "nome do cliente (card, vitrine e faixa)"
+  },
+  {
+    "id": "trabalhos-sites-31",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Loja de presentes",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:21",
+    "observacao": "segmento de Lu Froes Presentes"
+  },
+  {
+    "id": "trabalhos-sites-32",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Loja de presentes em Socorro, monte seu presente pelo WhatsApp",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:21",
+    "observacao": "descrição de Lu Froes Presentes (no card fica oculta em telas < 640px)"
+  },
+  {
+    "id": "trabalhos-sites-33",
+    "pagina": "/trabalhos/",
+    "tipo": "link",
+    "valor": "https://lufroespresentes.com.br/",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:21",
+    "observacao": "site de Lu Froes Presentes, abre em nova aba"
+  },
+  {
+    "id": "trabalhos-sites-34",
+    "pagina": "/trabalhos/",
+    "tipo": "imagem",
+    "valor": "/trabalhos/lufroes.webp",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:21",
+    "observacao": "captura do site de Lu Froes Presentes (tela de iPhone 15)"
+  },
+  {
+    "id": "trabalhos-sites-35",
+    "pagina": "/trabalhos/",
+    "tipo": "alt",
+    "valor": "Site Lu Froes Presentes",
+    "origem": "glassdoc@474f508:components/trabalhos/TrabalhosConteudo.tsx:100",
+    "observacao": "alt da captura no card"
+  },
+  {
+    "id": "trabalhos-sites-36",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "KéQueijo",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:22",
+    "observacao": "nome do cliente (card, vitrine e faixa)"
+  },
+  {
+    "id": "trabalhos-sites-37",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Empório",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:22",
+    "observacao": "segmento de KéQueijo"
+  },
+  {
+    "id": "trabalhos-sites-38",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Empório em Serra Negra, catálogo em 3 idiomas",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:22",
+    "observacao": "descrição de KéQueijo (no card fica oculta em telas < 640px)"
+  },
+  {
+    "id": "trabalhos-sites-39",
+    "pagina": "/trabalhos/",
+    "tipo": "link",
+    "valor": "https://kequeijo.com.br/",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:22",
+    "observacao": "site de KéQueijo, abre em nova aba"
+  },
+  {
+    "id": "trabalhos-sites-40",
+    "pagina": "/trabalhos/",
+    "tipo": "imagem",
+    "valor": "/trabalhos/kequeijo.webp",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:22",
+    "observacao": "captura do site de KéQueijo (tela de iPhone 15)"
+  },
+  {
+    "id": "trabalhos-sites-41",
+    "pagina": "/trabalhos/",
+    "tipo": "alt",
+    "valor": "Site KéQueijo",
+    "origem": "glassdoc@474f508:components/trabalhos/TrabalhosConteudo.tsx:100",
+    "observacao": "alt da captura no card"
+  },
+  {
+    "id": "trabalhos-sites-42",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Kadu Santana",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:23",
+    "observacao": "nome do cliente (card, vitrine e faixa)"
+  },
+  {
+    "id": "trabalhos-sites-43",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Professor de dança",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:23",
+    "observacao": "segmento de Kadu Santana"
+  },
+  {
+    "id": "trabalhos-sites-44",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Professor de dança de salão em São Paulo, aula marcada pelo WhatsApp",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:23",
+    "observacao": "descrição de Kadu Santana (no card fica oculta em telas < 640px)"
+  },
+  {
+    "id": "trabalhos-sites-45",
+    "pagina": "/trabalhos/",
+    "tipo": "link",
+    "valor": "https://kadusantanadancas.com.br/",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:23",
+    "observacao": "site de Kadu Santana, abre em nova aba"
+  },
+  {
+    "id": "trabalhos-sites-46",
+    "pagina": "/trabalhos/",
+    "tipo": "imagem",
+    "valor": "/trabalhos/kadusantana.webp",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:23",
+    "observacao": "captura do site de Kadu Santana (tela de iPhone 15)"
+  },
+  {
+    "id": "trabalhos-sites-47",
+    "pagina": "/trabalhos/",
+    "tipo": "alt",
+    "valor": "Site Kadu Santana",
+    "origem": "glassdoc@474f508:components/trabalhos/TrabalhosConteudo.tsx:100",
+    "observacao": "alt da captura no card"
+  },
+  {
+    "id": "trabalhos-sites-48",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Giordano Colatto",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:24",
+    "observacao": "nome do cliente (card, vitrine e faixa)"
+  },
+  {
+    "id": "trabalhos-sites-49",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Consultoria",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:24",
+    "observacao": "segmento de Giordano Colatto"
+  },
+  {
+    "id": "trabalhos-sites-50",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Consultor financeiro, site com diagnóstico e painel de contatos",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:24",
+    "observacao": "descrição de Giordano Colatto (no card fica oculta em telas < 640px)"
+  },
+  {
+    "id": "trabalhos-sites-51",
+    "pagina": "/trabalhos/",
+    "tipo": "link",
+    "valor": "https://giordanocolattoconsultor.com.br/",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:24",
+    "observacao": "site de Giordano Colatto, abre em nova aba"
+  },
+  {
+    "id": "trabalhos-sites-52",
+    "pagina": "/trabalhos/",
+    "tipo": "imagem",
+    "valor": "/trabalhos/giordano.webp",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:24",
+    "observacao": "captura do site de Giordano Colatto (tela de iPhone 15)"
+  },
+  {
+    "id": "trabalhos-sites-53",
+    "pagina": "/trabalhos/",
+    "tipo": "alt",
+    "valor": "Site Giordano Colatto",
+    "origem": "glassdoc@474f508:components/trabalhos/TrabalhosConteudo.tsx:100",
+    "observacao": "alt da captura no card"
+  },
+  {
+    "id": "trabalhos-sites-54",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Gustavo Mello",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:25",
+    "observacao": "nome do cliente (card, vitrine e faixa)"
+  },
+  {
+    "id": "trabalhos-sites-55",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Consórcio",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:25",
+    "observacao": "segmento de Gustavo Mello"
+  },
+  {
+    "id": "trabalhos-sites-56",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Consultor de consórcio em Campinas, simulador consórcio x financiamento",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:25",
+    "observacao": "descrição de Gustavo Mello (no card fica oculta em telas < 640px)"
+  },
+  {
+    "id": "trabalhos-sites-57",
+    "pagina": "/trabalhos/",
+    "tipo": "link",
+    "valor": "https://gustavomelloconsorcios.com.br/",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:25",
+    "observacao": "site de Gustavo Mello, abre em nova aba"
+  },
+  {
+    "id": "trabalhos-sites-58",
+    "pagina": "/trabalhos/",
+    "tipo": "imagem",
+    "valor": "/trabalhos/gustavomello.webp",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:25",
+    "observacao": "captura do site de Gustavo Mello (tela de iPhone 15)"
+  },
+  {
+    "id": "trabalhos-sites-59",
+    "pagina": "/trabalhos/",
+    "tipo": "alt",
+    "valor": "Site Gustavo Mello",
+    "origem": "glassdoc@474f508:components/trabalhos/TrabalhosConteudo.tsx:100",
+    "observacao": "alt da captura no card"
+  },
+  {
+    "id": "trabalhos-sites-60",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Fernando Uoya",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:26",
+    "observacao": "nome do cliente (card, vitrine e faixa)"
+  },
+  {
+    "id": "trabalhos-sites-61",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Aulas de bateria",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:26",
+    "observacao": "segmento de Fernando Uoya"
+  },
+  {
+    "id": "trabalhos-sites-62",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Professor de bateria em Atibaia, aula experimental pelo WhatsApp",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:26",
+    "observacao": "descrição de Fernando Uoya (no card fica oculta em telas < 640px)"
+  },
+  {
+    "id": "trabalhos-sites-63",
+    "pagina": "/trabalhos/",
+    "tipo": "link",
+    "valor": "https://fernandouoya.com.br/",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:26",
+    "observacao": "site de Fernando Uoya, abre em nova aba"
+  },
+  {
+    "id": "trabalhos-sites-64",
+    "pagina": "/trabalhos/",
+    "tipo": "imagem",
+    "valor": "/trabalhos/fernandouoya.webp",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:26",
+    "observacao": "captura do site de Fernando Uoya (tela de iPhone 15)"
+  },
+  {
+    "id": "trabalhos-sites-65",
+    "pagina": "/trabalhos/",
+    "tipo": "alt",
+    "valor": "Site Fernando Uoya",
+    "origem": "glassdoc@474f508:components/trabalhos/TrabalhosConteudo.tsx:100",
+    "observacao": "alt da captura no card"
+  },
+  {
+    "id": "trabalhos-sites-66",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "VIP View",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:27",
+    "observacao": "nome do cliente (card, vitrine e faixa)"
+  },
+  {
+    "id": "trabalhos-sites-67",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Portal de notícias",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:27",
+    "observacao": "segmento de VIP View"
+  },
+  {
+    "id": "trabalhos-sites-68",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Portal de eventos e notícias de São José dos Campos, com painel da redação",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:27",
+    "observacao": "descrição de VIP View (no card fica oculta em telas < 640px)"
+  },
+  {
+    "id": "trabalhos-sites-69",
+    "pagina": "/trabalhos/",
+    "tipo": "link",
+    "valor": "https://vipview.com.br/",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:27",
+    "observacao": "site de VIP View, abre em nova aba"
+  },
+  {
+    "id": "trabalhos-sites-70",
+    "pagina": "/trabalhos/",
+    "tipo": "imagem",
+    "valor": "/trabalhos/vipview.webp",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:27",
+    "observacao": "captura do site de VIP View (tela de iPhone 15)"
+  },
+  {
+    "id": "trabalhos-sites-71",
+    "pagina": "/trabalhos/",
+    "tipo": "alt",
+    "valor": "Site VIP View",
+    "origem": "glassdoc@474f508:components/trabalhos/TrabalhosConteudo.tsx:100",
+    "observacao": "alt da captura no card"
+  },
+  {
+    "id": "trabalhos-sites-72",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Eduarda Lucena",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:28",
+    "observacao": "nome do cliente (card, vitrine e faixa)"
+  },
+  {
+    "id": "trabalhos-sites-73",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Estética",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:28",
+    "observacao": "segmento de Eduarda Lucena"
+  },
+  {
+    "id": "trabalhos-sites-74",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Estética, sobrancelha e nanopigmentação",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:28",
+    "observacao": "descrição de Eduarda Lucena (no card fica oculta em telas < 640px)"
+  },
+  {
+    "id": "trabalhos-sites-75",
+    "pagina": "/trabalhos/",
+    "tipo": "link",
+    "valor": "https://duda-flame.vercel.app/",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:28",
+    "observacao": "site de Eduarda Lucena, abre em nova aba"
+  },
+  {
+    "id": "trabalhos-sites-76",
+    "pagina": "/trabalhos/",
+    "tipo": "imagem",
+    "valor": "/trabalhos/eduarda.webp",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:28",
+    "observacao": "captura do site de Eduarda Lucena (tela de iPhone 15)"
+  },
+  {
+    "id": "trabalhos-sites-77",
+    "pagina": "/trabalhos/",
+    "tipo": "alt",
+    "valor": "Site Eduarda Lucena",
+    "origem": "glassdoc@474f508:components/trabalhos/TrabalhosConteudo.tsx:100",
+    "observacao": "alt da captura no card"
+  },
+  {
+    "id": "trabalhos-sites-78",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Luiz Soares",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:29",
+    "observacao": "nome do cliente (card, vitrine e faixa)"
+  },
+  {
+    "id": "trabalhos-sites-79",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Psicólogo",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:29",
+    "observacao": "segmento de Luiz Soares"
+  },
+  {
+    "id": "trabalhos-sites-80",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Psicólogo, site com agendamento",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:29",
+    "observacao": "descrição de Luiz Soares (no card fica oculta em telas < 640px)"
+  },
+  {
+    "id": "trabalhos-sites-81",
+    "pagina": "/trabalhos/",
+    "tipo": "link",
+    "valor": "https://www.luizsoarespsico.com.br/",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:29",
+    "observacao": "site de Luiz Soares, abre em nova aba"
+  },
+  {
+    "id": "trabalhos-sites-82",
+    "pagina": "/trabalhos/",
+    "tipo": "imagem",
+    "valor": "/trabalhos/luiz.webp",
+    "origem": "glassdoc@474f508:lib/trabalhos.ts:29",
+    "observacao": "captura do site de Luiz Soares (tela de iPhone 15)"
+  },
+  {
+    "id": "trabalhos-sites-83",
+    "pagina": "/trabalhos/",
+    "tipo": "alt",
+    "valor": "Site Luiz Soares",
+    "origem": "glassdoc@474f508:components/trabalhos/TrabalhosConteudo.tsx:100",
+    "observacao": "alt da captura no card"
+  },
+  {
+    "id": "trabalhos-videos-01",
+    "pagina": "/trabalhos/",
+    "tipo": "outro",
+    "valor": "videos",
+    "origem": "glassdoc@474f508:components/trabalhos/TrabalhosConteudo.tsx:116",
+    "observacao": "id da seção"
+  },
+  {
+    "id": "trabalhos-videos-02",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Vídeos",
+    "origem": "glassdoc@474f508:components/trabalhos/TrabalhosConteudo.tsx:119",
+    "observacao": "rótulo"
+  },
+  {
+    "id": "trabalhos-videos-03",
+    "pagina": "/trabalhos/",
+    "tipo": "titulo",
+    "valor": "Reels que a gente editou.",
+    "origem": "glassdoc@474f508:components/trabalhos/TrabalhosConteudo.tsx:120",
+    "observacao": "h2"
+  },
+  {
+    "id": "trabalhos-videos-04",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Toca pra assistir com som.",
+    "origem": "glassdoc@474f508:components/trabalhos/TrabalhosConteudo.tsx:122",
+    "observacao": ""
+  },
+  {
+    "id": "trabalhos-videos-05",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Ver como funciona a edição",
+    "origem": "glassdoc@474f508:components/trabalhos/TrabalhosConteudo.tsx:122",
+    "observacao": "link"
+  },
+  {
+    "id": "trabalhos-videos-06",
+    "pagina": "/trabalhos/",
+    "tipo": "link",
+    "valor": "/videos/",
+    "origem": "glassdoc@474f508:components/trabalhos/TrabalhosConteudo.tsx:122",
+    "observacao": ""
+  },
+  {
+    "id": "trabalhos-reels-01",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Giordano Colatto",
+    "origem": "glassdoc@474f508:lib/videos.ts:15",
+    "observacao": "nome no cartão do Reels"
+  },
+  {
+    "id": "trabalhos-reels-02",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Corte de podcast",
+    "origem": "glassdoc@474f508:lib/videos.ts:16",
+    "observacao": "segmento do Reels"
+  },
+  {
+    "id": "trabalhos-reels-03",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Trecho do podcast virou Reels: gancho no começo, legenda palavra por palavra e nome na tela",
+    "origem": "glassdoc@474f508:lib/videos.ts:17",
+    "observacao": "descrição do Reels"
+  },
+  {
+    "id": "trabalhos-reels-04",
+    "pagina": "/trabalhos/",
+    "tipo": "outro",
+    "valor": "/reels/giordano-corte.mp4",
+    "origem": "glassdoc@474f508:lib/videos.ts:13",
+    "observacao": "vídeo MP4 720x1280; toque toca com som e pausa os outros"
+  },
+  {
+    "id": "trabalhos-reels-05",
+    "pagina": "/trabalhos/",
+    "tipo": "imagem",
+    "valor": "/reels/giordano-corte.webp",
+    "origem": "glassdoc@474f508:lib/videos.ts:14",
+    "observacao": "capa do vídeo (poster)"
+  },
+  {
+    "id": "trabalhos-reels-06",
+    "pagina": "/trabalhos/",
+    "tipo": "outro",
+    "valor": "Assistir o vídeo de Giordano Colatto",
+    "origem": "glassdoc@474f508:components/ui/GaleriaReels.tsx:32",
+    "observacao": "aria-label do botão de play (tocando: \"Pausar o vídeo de <nome>\")"
+  },
+  {
+    "id": "trabalhos-reels-07",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Pedro · Cars and Trips",
+    "origem": "glassdoc@474f508:lib/videos.ts:22",
+    "observacao": "nome no cartão do Reels"
+  },
+  {
+    "id": "trabalhos-reels-08",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Vídeo de viagem",
+    "origem": "glassdoc@474f508:lib/videos.ts:23",
+    "observacao": "segmento do Reels"
+  },
+  {
+    "id": "trabalhos-reels-09",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Episódio de Roma com mapa, linha do tempo e colagem animados",
+    "origem": "glassdoc@474f508:lib/videos.ts:24",
+    "observacao": "descrição do Reels"
+  },
+  {
+    "id": "trabalhos-reels-10",
+    "pagina": "/trabalhos/",
+    "tipo": "outro",
+    "valor": "/reels/pedro-roma.mp4",
+    "origem": "glassdoc@474f508:lib/videos.ts:20",
+    "observacao": "vídeo MP4 720x1280; toque toca com som e pausa os outros"
+  },
+  {
+    "id": "trabalhos-reels-11",
+    "pagina": "/trabalhos/",
+    "tipo": "imagem",
+    "valor": "/reels/pedro-roma.webp",
+    "origem": "glassdoc@474f508:lib/videos.ts:21",
+    "observacao": "capa do vídeo (poster)"
+  },
+  {
+    "id": "trabalhos-reels-12",
+    "pagina": "/trabalhos/",
+    "tipo": "outro",
+    "valor": "Assistir o vídeo de Pedro · Cars and Trips",
+    "origem": "glassdoc@474f508:components/ui/GaleriaReels.tsx:32",
+    "observacao": "aria-label do botão de play (tocando: \"Pausar o vídeo de <nome>\")"
+  },
+  {
+    "id": "trabalhos-reels-13",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "GlassDoc",
+    "origem": "glassdoc@474f508:lib/videos.ts:29",
+    "observacao": "nome no cartão do Reels"
+  },
+  {
+    "id": "trabalhos-reels-14",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Vídeo animado",
+    "origem": "glassdoc@474f508:lib/videos.ts:30",
+    "observacao": "segmento do Reels"
+  },
+  {
+    "id": "trabalhos-reels-15",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Vídeo animado do nosso serviço, sem ninguém precisar aparecer",
+    "origem": "glassdoc@474f508:lib/videos.ts:31",
+    "observacao": "descrição do Reels"
+  },
+  {
+    "id": "trabalhos-reels-16",
+    "pagina": "/trabalhos/",
+    "tipo": "outro",
+    "valor": "/reels/glassdoc-institucional.mp4",
+    "origem": "glassdoc@474f508:lib/videos.ts:27",
+    "observacao": "vídeo MP4 720x1280; toque toca com som e pausa os outros"
+  },
+  {
+    "id": "trabalhos-reels-17",
+    "pagina": "/trabalhos/",
+    "tipo": "imagem",
+    "valor": "/reels/glassdoc-institucional.webp",
+    "origem": "glassdoc@474f508:lib/videos.ts:28",
+    "observacao": "capa do vídeo (poster)"
+  },
+  {
+    "id": "trabalhos-reels-18",
+    "pagina": "/trabalhos/",
+    "tipo": "outro",
+    "valor": "Assistir o vídeo de GlassDoc",
+    "origem": "glassdoc@474f508:components/ui/GaleriaReels.tsx:32",
+    "observacao": "aria-label do botão de play (tocando: \"Pausar o vídeo de <nome>\")"
+  },
+  {
+    "id": "videos-reels-01",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "Giordano Colatto",
+    "origem": "glassdoc@474f508:lib/videos.ts:15",
+    "observacao": "nome no cartão do Reels"
+  },
+  {
+    "id": "videos-reels-02",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "Corte de podcast",
+    "origem": "glassdoc@474f508:lib/videos.ts:16",
+    "observacao": "segmento do Reels"
+  },
+  {
+    "id": "videos-reels-03",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "Trecho do podcast virou Reels: gancho no começo, legenda palavra por palavra e nome na tela",
+    "origem": "glassdoc@474f508:lib/videos.ts:17",
+    "observacao": "descrição do Reels"
+  },
+  {
+    "id": "videos-reels-04",
+    "pagina": "/videos/",
+    "tipo": "outro",
+    "valor": "/reels/giordano-corte.mp4",
+    "origem": "glassdoc@474f508:lib/videos.ts:13",
+    "observacao": "vídeo MP4 720x1280; toque toca com som e pausa os outros"
+  },
+  {
+    "id": "videos-reels-05",
+    "pagina": "/videos/",
+    "tipo": "imagem",
+    "valor": "/reels/giordano-corte.webp",
+    "origem": "glassdoc@474f508:lib/videos.ts:14",
+    "observacao": "capa do vídeo (poster)"
+  },
+  {
+    "id": "videos-reels-06",
+    "pagina": "/videos/",
+    "tipo": "outro",
+    "valor": "Assistir o vídeo de Giordano Colatto",
+    "origem": "glassdoc@474f508:components/ui/GaleriaReels.tsx:32",
+    "observacao": "aria-label do botão de play (tocando: \"Pausar o vídeo de <nome>\")"
+  },
+  {
+    "id": "videos-reels-07",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "Pedro · Cars and Trips",
+    "origem": "glassdoc@474f508:lib/videos.ts:22",
+    "observacao": "nome no cartão do Reels"
+  },
+  {
+    "id": "videos-reels-08",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "Vídeo de viagem",
+    "origem": "glassdoc@474f508:lib/videos.ts:23",
+    "observacao": "segmento do Reels"
+  },
+  {
+    "id": "videos-reels-09",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "Episódio de Roma com mapa, linha do tempo e colagem animados",
+    "origem": "glassdoc@474f508:lib/videos.ts:24",
+    "observacao": "descrição do Reels"
+  },
+  {
+    "id": "videos-reels-10",
+    "pagina": "/videos/",
+    "tipo": "outro",
+    "valor": "/reels/pedro-roma.mp4",
+    "origem": "glassdoc@474f508:lib/videos.ts:20",
+    "observacao": "vídeo MP4 720x1280; toque toca com som e pausa os outros"
+  },
+  {
+    "id": "videos-reels-11",
+    "pagina": "/videos/",
+    "tipo": "imagem",
+    "valor": "/reels/pedro-roma.webp",
+    "origem": "glassdoc@474f508:lib/videos.ts:21",
+    "observacao": "capa do vídeo (poster)"
+  },
+  {
+    "id": "videos-reels-12",
+    "pagina": "/videos/",
+    "tipo": "outro",
+    "valor": "Assistir o vídeo de Pedro · Cars and Trips",
+    "origem": "glassdoc@474f508:components/ui/GaleriaReels.tsx:32",
+    "observacao": "aria-label do botão de play (tocando: \"Pausar o vídeo de <nome>\")"
+  },
+  {
+    "id": "videos-reels-13",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "GlassDoc",
+    "origem": "glassdoc@474f508:lib/videos.ts:29",
+    "observacao": "nome no cartão do Reels"
+  },
+  {
+    "id": "videos-reels-14",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "Vídeo animado",
+    "origem": "glassdoc@474f508:lib/videos.ts:30",
+    "observacao": "segmento do Reels"
+  },
+  {
+    "id": "videos-reels-15",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "Vídeo animado do nosso serviço, sem ninguém precisar aparecer",
+    "origem": "glassdoc@474f508:lib/videos.ts:31",
+    "observacao": "descrição do Reels"
+  },
+  {
+    "id": "videos-reels-16",
+    "pagina": "/videos/",
+    "tipo": "outro",
+    "valor": "/reels/glassdoc-institucional.mp4",
+    "origem": "glassdoc@474f508:lib/videos.ts:27",
+    "observacao": "vídeo MP4 720x1280; toque toca com som e pausa os outros"
+  },
+  {
+    "id": "videos-reels-17",
+    "pagina": "/videos/",
+    "tipo": "imagem",
+    "valor": "/reels/glassdoc-institucional.webp",
+    "origem": "glassdoc@474f508:lib/videos.ts:28",
+    "observacao": "capa do vídeo (poster)"
+  },
+  {
+    "id": "videos-reels-18",
+    "pagina": "/videos/",
+    "tipo": "outro",
+    "valor": "Assistir o vídeo de GlassDoc",
+    "origem": "glassdoc@474f508:components/ui/GaleriaReels.tsx:32",
+    "observacao": "aria-label do botão de play (tocando: \"Pausar o vídeo de <nome>\")"
+  },
+  {
+    "id": "trabalhos-fechamento-01",
+    "pagina": "/trabalhos/",
+    "tipo": "titulo",
+    "valor": "O próximo pode ser o seu.",
+    "origem": "glassdoc@474f508:components/trabalhos/TrabalhosConteudo.tsx:133",
+    "observacao": "h2"
+  },
+  {
+    "id": "trabalhos-fechamento-02",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Me conta do seu negócio. A prévia é por minha conta e você só decide depois de ver.",
+    "origem": "glassdoc@474f508:components/trabalhos/TrabalhosConteudo.tsx:135",
+    "observacao": ""
+  },
+  {
+    "id": "trabalhos-fechamento-03",
+    "pagina": "/trabalhos/",
+    "tipo": "texto",
+    "valor": "Quero minha prévia sem custo",
+    "origem": "glassdoc@474f508:components/ui/BotaoPrevia.tsx:16",
+    "observacao": "botão (BotaoPrevia)"
+  },
+  {
+    "id": "trabalhos-fechamento-04",
+    "pagina": "/trabalhos/",
+    "tipo": "link",
+    "valor": "https://wa.me/5519998957098?text=Oi!%20Vi%20o%20site%20da%20GlassDoc%20e%20quero%20ver%20a%20pr%C3%A9via%20do%20meu%20site%20sem%20custo.",
+    "origem": "glassdoc@474f508:components/ui/BotaoPrevia.tsx:5",
+    "observacao": "destino: WhatsApp +55 19 99895-7098 com mensagem pronta"
+  },
+  {
+    "id": "videos-meta-01",
+    "pagina": "/videos/",
+    "tipo": "titulo",
+    "valor": "Edição de Reels | GlassDoc",
+    "origem": "glassdoc@474f508:app/videos/page.tsx:10",
+    "observacao": "<title> e og:title"
+  },
+  {
+    "id": "videos-meta-02",
+    "pagina": "/videos/",
+    "tipo": "meta",
+    "valor": "Você grava no celular e a gente transforma em Reels: gancho, cortes no ritmo, legenda, música e efeitos. Também fazemos vídeo animado do seu negócio.",
+    "origem": "glassdoc@474f508:app/videos/page.tsx:12",
+    "observacao": "meta description"
+  },
+  {
+    "id": "videos-meta-03",
+    "pagina": "/videos/",
+    "tipo": "meta",
+    "valor": "/videos/",
+    "origem": "glassdoc@474f508:app/videos/page.tsx:13",
+    "observacao": "canonical"
+  },
+  {
+    "id": "videos-og-01",
+    "pagina": "/videos/",
+    "tipo": "og",
+    "valor": "Edição de Reels | GlassDoc",
+    "origem": "glassdoc@474f508:app/videos/page.tsx:15",
+    "observacao": "og:title"
+  },
+  {
+    "id": "videos-og-02",
+    "pagina": "/videos/",
+    "tipo": "og",
+    "valor": "Você grava. A gente transforma em Reels.",
+    "origem": "glassdoc@474f508:app/videos/page.tsx:16",
+    "observacao": "og:description"
+  },
+  {
+    "id": "videos-og-03",
+    "pagina": "/videos/",
+    "tipo": "og",
+    "valor": "website",
+    "origem": "glassdoc@474f508:app/videos/page.tsx:17",
+    "observacao": "og:type (também og:locale pt_BR e og:site_name GlassDoc)"
+  },
+  {
+    "id": "videos-cabecalho-01",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "Editar um vídeo",
+    "origem": "glassdoc@474f508:app/videos/page.tsx:27",
+    "observacao": "botão do cabeçalho nesta página (computador e celular)"
+  },
+  {
+    "id": "videos-cabecalho-02",
+    "pagina": "/videos/",
+    "tipo": "link",
+    "valor": "https://wa.me/5519998957098?text=Oi!%20Vi%20o%20site%20da%20GlassDoc%20e%20quero%20editar%20um%20v%C3%ADdeo%20pro%20Instagram.",
+    "origem": "glassdoc@474f508:lib/constants.ts:11",
+    "observacao": "destino: WhatsApp +55 19 99895-7098 com mensagem pronta (cabeçalho, topo, fechamento e barra fixa)"
+  },
+  {
+    "id": "videos-barra-01",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "Quero editar um vídeo",
+    "origem": "glassdoc@474f508:app/videos/page.tsx:32",
+    "observacao": "barra fixa do celular nesta página"
+  },
+  {
+    "id": "videos-topo-01",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "Vídeos pro Instagram",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:111",
+    "observacao": "rótulo"
+  },
+  {
+    "id": "videos-topo-02",
+    "pagina": "/videos/",
+    "tipo": "titulo",
+    "valor": "Você grava.",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:114",
+    "observacao": "h1, linha 1"
+  },
+  {
+    "id": "videos-topo-03",
+    "pagina": "/videos/",
+    "tipo": "titulo",
+    "valor": "A gente transforma em Reels.",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:116",
+    "observacao": "h1, linha 2"
+  },
+  {
+    "id": "videos-topo-04",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "Manda o vídeo cru do celular que a gente devolve editado: gancho logo no começo, cortes no ritmo, legenda, música e efeito no volume certo. Pronto pra postar.",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:119",
+    "observacao": ""
+  },
+  {
+    "id": "videos-topo-05",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "Quero editar um vídeo",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:128",
+    "observacao": "botão (seguido de →)"
+  },
+  {
+    "id": "videos-topo-06",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "Ver o que entra",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:134",
+    "observacao": "botão secundário"
+  },
+  {
+    "id": "videos-topo-07",
+    "pagina": "/videos/",
+    "tipo": "link",
+    "valor": "#o-que-entra",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:131",
+    "observacao": ""
+  },
+  {
+    "id": "videos-topo-08",
+    "pagina": "/videos/",
+    "tipo": "outro",
+    "valor": "/reels/giordano-corte.mp4",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:139",
+    "observacao": "vídeo no celular do topo (mudo, loop)"
+  },
+  {
+    "id": "videos-topo-09",
+    "pagina": "/videos/",
+    "tipo": "outro",
+    "valor": "Reels de Giordano Colatto",
+    "origem": "glassdoc@474f508:components/ui/CelularVideo.tsx:39",
+    "observacao": "aria-label do vídeo do topo"
+  },
+  {
+    "id": "videos-exemplos-01",
+    "pagina": "/videos/",
+    "tipo": "outro",
+    "valor": "exemplos",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:145",
+    "observacao": "id da seção"
+  },
+  {
+    "id": "videos-exemplos-02",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "Exemplos",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:146",
+    "observacao": "rótulo"
+  },
+  {
+    "id": "videos-exemplos-03",
+    "pagina": "/videos/",
+    "tipo": "titulo",
+    "valor": "Alguns que a gente editou.",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:146",
+    "observacao": "h2"
+  },
+  {
+    "id": "videos-exemplos-04",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "Toca pra assistir com som.",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:146",
+    "observacao": ""
+  },
+  {
+    "id": "videos-jeitos-01",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "Dois jeitos",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:150",
+    "observacao": "rótulo"
+  },
+  {
+    "id": "videos-jeitos-02",
+    "pagina": "/videos/",
+    "tipo": "titulo",
+    "valor": "Com você na câmera ou sem ninguém aparecer.",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:152",
+    "observacao": "h2"
+  },
+  {
+    "id": "videos-jeitos-03",
+    "pagina": "/videos/",
+    "tipo": "titulo",
+    "valor": "Edição do seu vídeo",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:19",
+    "observacao": "h3 do card"
+  },
+  {
+    "id": "videos-jeitos-04",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "Você grava do seu jeito: viagem, bastidor, atendimento, uma dica. Manda tudo cru que a gente monta o Reels.",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:20",
+    "observacao": ""
+  },
+  {
+    "id": "videos-jeitos-05",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "Criador de conteúdo, comércio, profissional que grava dica",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:21",
+    "observacao": "pra quem"
+  },
+  {
+    "id": "videos-jeitos-06",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "Quero esse",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:165",
+    "observacao": "botão do card"
+  },
+  {
+    "id": "videos-jeitos-07",
+    "pagina": "/videos/",
+    "tipo": "link",
+    "valor": "https://wa.me/5519998957098?text=Oi!%20Quero%20editar%20um%20v%C3%ADdeo%20que%20eu%20gravei.",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:22",
+    "observacao": "destino: WhatsApp +55 19 99895-7098 com mensagem pronta"
+  },
+  {
+    "id": "videos-jeitos-08",
+    "pagina": "/videos/",
+    "tipo": "titulo",
+    "valor": "Vídeo animado",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:25",
+    "observacao": "h3 do card"
+  },
+  {
+    "id": "videos-jeitos-09",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "Sem gravar nada. A gente anima seu cardápio, seu site, seu produto ou sua promoção, com narração.",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:26",
+    "observacao": ""
+  },
+  {
+    "id": "videos-jeitos-10",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "Quem não quer aparecer ou não tem tempo de gravar",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:27",
+    "observacao": "pra quem"
+  },
+  {
+    "id": "videos-jeitos-11",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "Quero esse",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:165",
+    "observacao": "botão do card"
+  },
+  {
+    "id": "videos-jeitos-12",
+    "pagina": "/videos/",
+    "tipo": "link",
+    "valor": "https://wa.me/5519998957098?text=Oi!%20Quero%20um%20v%C3%ADdeo%20animado%20do%20meu%20neg%C3%B3cio.",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:28",
+    "observacao": "destino: WhatsApp +55 19 99895-7098 com mensagem pronta"
+  },
+  {
+    "id": "videos-o-que-entra-01",
+    "pagina": "/videos/",
+    "tipo": "outro",
+    "valor": "o-que-entra",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:173",
+    "observacao": "id da seção"
+  },
+  {
+    "id": "videos-o-que-entra-02",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "O que entra",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:174",
+    "observacao": "rótulo"
+  },
+  {
+    "id": "videos-o-que-entra-03",
+    "pagina": "/videos/",
+    "tipo": "titulo",
+    "valor": "O que faz alguém assistir até o fim.",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:174",
+    "observacao": "h2"
+  },
+  {
+    "id": "videos-o-que-entra-04",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "01",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:178",
+    "observacao": "número da linha"
+  },
+  {
+    "id": "videos-o-que-entra-05",
+    "pagina": "/videos/",
+    "tipo": "titulo",
+    "valor": "Gancho logo no começo",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:33",
+    "observacao": "título da linha"
+  },
+  {
+    "id": "videos-o-que-entra-06",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "Os primeiros segundos decidem se a pessoa fica. A gente abre com a parte mais forte.",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:33",
+    "observacao": ""
+  },
+  {
+    "id": "videos-o-que-entra-07",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "02",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:178",
+    "observacao": "número da linha"
+  },
+  {
+    "id": "videos-o-que-entra-08",
+    "pagina": "/videos/",
+    "tipo": "titulo",
+    "valor": "Cortes no ritmo",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:34",
+    "observacao": "título da linha"
+  },
+  {
+    "id": "videos-o-que-entra-09",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "Tira as pausas, o \"ééé\" e o que não acrescenta. Fica só o que prende.",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:34",
+    "observacao": ""
+  },
+  {
+    "id": "videos-o-que-entra-10",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "03",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:178",
+    "observacao": "número da linha"
+  },
+  {
+    "id": "videos-o-que-entra-11",
+    "pagina": "/videos/",
+    "tipo": "titulo",
+    "valor": "Legenda palavra por palavra",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:35",
+    "observacao": "título da linha"
+  },
+  {
+    "id": "videos-o-que-entra-12",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "Muita gente assiste sem som. Com legenda, a mensagem chega do mesmo jeito.",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:35",
+    "observacao": ""
+  },
+  {
+    "id": "videos-o-que-entra-13",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "04",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:178",
+    "observacao": "número da linha"
+  },
+  {
+    "id": "videos-o-que-entra-14",
+    "pagina": "/videos/",
+    "tipo": "titulo",
+    "valor": "Música e efeito na medida",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:36",
+    "observacao": "título da linha"
+  },
+  {
+    "id": "videos-o-que-entra-15",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "Som que acompanha sem abafar a sua voz.",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:36",
+    "observacao": ""
+  },
+  {
+    "id": "videos-o-que-entra-16",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "05",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:178",
+    "observacao": "número da linha"
+  },
+  {
+    "id": "videos-o-que-entra-17",
+    "pagina": "/videos/",
+    "tipo": "titulo",
+    "valor": "Cor corrigida",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:37",
+    "observacao": "título da linha"
+  },
+  {
+    "id": "videos-o-que-entra-18",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "Vídeo de iPhone às vezes fica lavado no Instagram. A gente acerta antes de postar.",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:37",
+    "observacao": ""
+  },
+  {
+    "id": "videos-o-que-entra-19",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "06",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:178",
+    "observacao": "número da linha"
+  },
+  {
+    "id": "videos-o-que-entra-20",
+    "pagina": "/videos/",
+    "tipo": "titulo",
+    "valor": "Mapa, texto e arte quando ajuda",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:38",
+    "observacao": "título da linha"
+  },
+  {
+    "id": "videos-o-que-entra-21",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "Um mapa da viagem, um preço na tela, um detalhe ampliado. Só onde a história pede.",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:38",
+    "observacao": ""
+  },
+  {
+    "id": "videos-como-funciona-01",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "Como funciona",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:190",
+    "observacao": "rótulo"
+  },
+  {
+    "id": "videos-como-funciona-02",
+    "pagina": "/videos/",
+    "tipo": "titulo",
+    "valor": "Do vídeo cru ao post em quatro passos.",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:190",
+    "observacao": "h2"
+  },
+  {
+    "id": "videos-como-funciona-03",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "1",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:42",
+    "observacao": "número do passo"
+  },
+  {
+    "id": "videos-como-funciona-04",
+    "pagina": "/videos/",
+    "tipo": "titulo",
+    "valor": "Manda os vídeos",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:42",
+    "observacao": "título do passo"
+  },
+  {
+    "id": "videos-como-funciona-05",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "Pelo WhatsApp mesmo, como documento, que assim não perde qualidade.",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:42",
+    "observacao": ""
+  },
+  {
+    "id": "videos-como-funciona-06",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "2",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:43",
+    "observacao": "número do passo"
+  },
+  {
+    "id": "videos-como-funciona-07",
+    "pagina": "/videos/",
+    "tipo": "titulo",
+    "valor": "Combina o estilo",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:43",
+    "observacao": "título do passo"
+  },
+  {
+    "id": "videos-como-funciona-08",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "Me manda um Reels que você gosta. Cada perfil tem a sua cara, nada de modelo pronto.",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:43",
+    "observacao": ""
+  },
+  {
+    "id": "videos-como-funciona-09",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "3",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:44",
+    "observacao": "número do passo"
+  },
+  {
+    "id": "videos-como-funciona-10",
+    "pagina": "/videos/",
+    "tipo": "titulo",
+    "valor": "Recebe e ajusta",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:44",
+    "observacao": "título do passo"
+  },
+  {
+    "id": "videos-como-funciona-11",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "Você vê a primeira versão e pede o que quiser mudar.",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:44",
+    "observacao": ""
+  },
+  {
+    "id": "videos-como-funciona-12",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "4",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:45",
+    "observacao": "número do passo"
+  },
+  {
+    "id": "videos-como-funciona-13",
+    "pagina": "/videos/",
+    "tipo": "titulo",
+    "valor": "Posta",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:45",
+    "observacao": "título do passo"
+  },
+  {
+    "id": "videos-como-funciona-14",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "Sai no formato certo pro Reels e pro TikTok.",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:45",
+    "observacao": ""
+  },
+  {
+    "id": "videos-duvidas-01",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "Dúvidas",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:207",
+    "observacao": "rótulo"
+  },
+  {
+    "id": "videos-duvidas-02",
+    "pagina": "/videos/",
+    "tipo": "titulo",
+    "valor": "Antes de mandar o vídeo.",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:208",
+    "observacao": "h2"
+  },
+  {
+    "id": "videos-duvidas-03",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "Vai viralizar?",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:49",
+    "observacao": "pergunta"
+  },
+  {
+    "id": "videos-duvidas-04",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "Ninguém pode prometer isso. O que a gente faz é o vídeo segurar a pessoa até o fim, que é o que mais pesa pro Instagram mostrar ele pra mais gente.",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:49",
+    "observacao": "resposta (só aparece ao abrir; no original não está no HTML entregue)"
+  },
+  {
+    "id": "videos-duvidas-05",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "Preciso aparecer no vídeo?",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:50",
+    "observacao": "pergunta"
+  },
+  {
+    "id": "videos-duvidas-06",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "Não. No vídeo animado ninguém precisa aparecer. A gente usa o seu site, as suas fotos e uma narração.",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:50",
+    "observacao": "resposta (só aparece ao abrir; no original não está no HTML entregue)"
+  },
+  {
+    "id": "videos-duvidas-07",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "Quanto custa?",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:51",
+    "observacao": "pergunta"
+  },
+  {
+    "id": "videos-duvidas-08",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "Dá pra pedir por vídeo ou fechar um pacote por mês. O vídeo animado sai avulso ou em pacote de 3. Me conta o que você quer que eu te passo o valor.",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:51",
+    "observacao": "resposta (só aparece ao abrir; no original não está no HTML entregue)"
+  },
+  {
+    "id": "videos-duvidas-09",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "Posso gravar com o celular?",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:52",
+    "observacao": "pergunta"
+  },
+  {
+    "id": "videos-duvidas-10",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "Pode e deve. Celular de hoje grava muito bem. Só manda pelo WhatsApp como documento, não como vídeo.",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:52",
+    "observacao": "resposta (só aparece ao abrir; no original não está no HTML entregue)"
+  },
+  {
+    "id": "videos-duvidas-11",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "Quem escolhe a música?",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:53",
+    "observacao": "pergunta"
+  },
+  {
+    "id": "videos-duvidas-12",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "A gente sugere, você aprova. Se preferir, deixa sem música e coloca a que estiver em alta na hora de postar.",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:53",
+    "observacao": "resposta (só aparece ao abrir; no original não está no HTML entregue)"
+  },
+  {
+    "id": "videos-fechamento-01",
+    "pagina": "/videos/",
+    "tipo": "titulo",
+    "valor": "Tem vídeo parado na galeria?",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:217",
+    "observacao": "h2"
+  },
+  {
+    "id": "videos-fechamento-02",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "Manda um que a gente te mostra o que dá pra fazer com ele.",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:218",
+    "observacao": ""
+  },
+  {
+    "id": "videos-fechamento-03",
+    "pagina": "/videos/",
+    "tipo": "texto",
+    "valor": "Quero editar um vídeo",
+    "origem": "glassdoc@474f508:components/videos/VideosConteudo.tsx:128",
+    "observacao": "botão do fechamento (seguido de →)"
+  },
+  {
+    "id": "site-producao-01",
+    "pagina": "site",
+    "tipo": "redirect",
+    "valor": "https://glassdoc.com.br/ -> 308 https://www.glassdoc.com.br/",
+    "origem": "glassdoc@474f508:producao:https://glassdoc.com.br/",
+    "observacao": "so-em-producao. verif:manual. domínio sem www redireciona para o www (configuração de domínio na Vercel)"
+  },
+  {
+    "id": "site-producao-02",
+    "pagina": "site",
+    "tipo": "redirect",
+    "valor": "http://www.glassdoc.com.br/ -> 308 https://www.glassdoc.com.br/",
+    "origem": "glassdoc@474f508:producao:http://www.glassdoc.com.br/",
+    "observacao": "so-em-producao. verif:manual. HTTP redireciona para HTTPS (padrão da Vercel)"
+  },
+  {
+    "id": "site-producao-03",
+    "pagina": "site",
+    "tipo": "outro",
+    "valor": "strict-transport-security: max-age=63072000",
+    "origem": "glassdoc@474f508:producao:https://www.glassdoc.com.br/",
+    "observacao": "so-em-producao. verif:manual. HSTS enviado pela Vercel em todas as respostas"
+  },
+  {
+    "id": "site-producao-04",
+    "pagina": "site",
+    "tipo": "rota",
+    "valor": "/opengraph-image?29a5953ecb845939",
+    "origem": "glassdoc@474f508:producao:https://www.glassdoc.com.br/",
+    "observacao": "so-em-producao. verif:manual. URL servida no og:image; links já compartilhados apontam para /opengraph-image"
+  },
+  {
+    "id": "trabalhos-vitrine-06",
+    "pagina": "/trabalhos/",
+    "tipo": "outro",
+    "valor": "Ver o site Choupana",
+    "origem": "glassdoc@474f508:components/ui/VitrineClientes.tsx:100",
+    "observacao": "aria-label do aparelho vizinho na vitrine"
+  },
+  {
+    "id": "trabalhos-vitrine-07",
+    "pagina": "/trabalhos/",
+    "tipo": "outro",
+    "valor": "Ver o site Fazenda Cafezal",
+    "origem": "glassdoc@474f508:components/ui/VitrineClientes.tsx:100",
+    "observacao": "aria-label do aparelho vizinho na vitrine"
+  },
+  {
+    "id": "trabalhos-vitrine-08",
+    "pagina": "/trabalhos/",
+    "tipo": "outro",
+    "valor": "Ver o site Lu Froes Presentes",
+    "origem": "glassdoc@474f508:components/ui/VitrineClientes.tsx:100",
+    "observacao": "aria-label do aparelho vizinho na vitrine"
+  },
+  {
+    "id": "trabalhos-vitrine-09",
+    "pagina": "/trabalhos/",
+    "tipo": "outro",
+    "valor": "Ver o site KéQueijo",
+    "origem": "glassdoc@474f508:components/ui/VitrineClientes.tsx:100",
+    "observacao": "aria-label do aparelho vizinho na vitrine"
+  },
+  {
+    "id": "trabalhos-vitrine-10",
+    "pagina": "/trabalhos/",
+    "tipo": "outro",
+    "valor": "Ver o site Kadu Santana",
+    "origem": "glassdoc@474f508:components/ui/VitrineClientes.tsx:100",
+    "observacao": "aria-label do aparelho vizinho na vitrine"
+  },
+  {
+    "id": "trabalhos-vitrine-11",
+    "pagina": "/trabalhos/",
+    "tipo": "outro",
+    "valor": "Ver o site Giordano Colatto",
+    "origem": "glassdoc@474f508:components/ui/VitrineClientes.tsx:100",
+    "observacao": "aria-label do aparelho vizinho na vitrine"
+  },
+  {
+    "id": "trabalhos-vitrine-12",
+    "pagina": "/trabalhos/",
+    "tipo": "outro",
+    "valor": "Ver o site Gustavo Mello",
+    "origem": "glassdoc@474f508:components/ui/VitrineClientes.tsx:100",
+    "observacao": "aria-label do aparelho vizinho na vitrine"
+  },
+  {
+    "id": "trabalhos-vitrine-13",
+    "pagina": "/trabalhos/",
+    "tipo": "outro",
+    "valor": "Ver o site Fernando Uoya",
+    "origem": "glassdoc@474f508:components/ui/VitrineClientes.tsx:100",
+    "observacao": "aria-label do aparelho vizinho na vitrine"
+  },
+  {
+    "id": "trabalhos-vitrine-14",
+    "pagina": "/trabalhos/",
+    "tipo": "outro",
+    "valor": "Ver o site VIP View",
+    "origem": "glassdoc@474f508:components/ui/VitrineClientes.tsx:100",
+    "observacao": "aria-label do aparelho vizinho na vitrine"
+  },
+  {
+    "id": "trabalhos-vitrine-15",
+    "pagina": "/trabalhos/",
+    "tipo": "outro",
+    "valor": "Ver o site Eduarda Lucena",
+    "origem": "glassdoc@474f508:components/ui/VitrineClientes.tsx:100",
+    "observacao": "aria-label do aparelho vizinho na vitrine"
+  },
+  {
+    "id": "trabalhos-vitrine-16",
+    "pagina": "/trabalhos/",
+    "tipo": "outro",
+    "valor": "Ver o site Luiz Soares",
+    "origem": "glassdoc@474f508:components/ui/VitrineClientes.tsx:100",
+    "observacao": "aria-label do aparelho vizinho na vitrine"
+  },
+  {
+    "id": "trabalhos-vitrine-17",
+    "pagina": "/trabalhos/",
+    "tipo": "outro",
+    "valor": "Mostrar Barbearia do Campus",
+    "origem": "glassdoc@474f508:components/ui/VitrineClientes.tsx:178",
+    "observacao": "aria-label do marcador da vitrine"
+  },
+  {
+    "id": "trabalhos-vitrine-18",
+    "pagina": "/trabalhos/",
+    "tipo": "outro",
+    "valor": "Mostrar Choupana",
+    "origem": "glassdoc@474f508:components/ui/VitrineClientes.tsx:178",
+    "observacao": "aria-label do marcador da vitrine"
+  },
+  {
+    "id": "trabalhos-vitrine-19",
+    "pagina": "/trabalhos/",
+    "tipo": "outro",
+    "valor": "Mostrar Fazenda Cafezal",
+    "origem": "glassdoc@474f508:components/ui/VitrineClientes.tsx:178",
+    "observacao": "aria-label do marcador da vitrine"
+  },
+  {
+    "id": "trabalhos-vitrine-20",
+    "pagina": "/trabalhos/",
+    "tipo": "outro",
+    "valor": "Mostrar Lu Froes Presentes",
+    "origem": "glassdoc@474f508:components/ui/VitrineClientes.tsx:178",
+    "observacao": "aria-label do marcador da vitrine"
+  },
+  {
+    "id": "trabalhos-vitrine-21",
+    "pagina": "/trabalhos/",
+    "tipo": "outro",
+    "valor": "Mostrar KéQueijo",
+    "origem": "glassdoc@474f508:components/ui/VitrineClientes.tsx:178",
+    "observacao": "aria-label do marcador da vitrine"
+  },
+  {
+    "id": "trabalhos-vitrine-22",
+    "pagina": "/trabalhos/",
+    "tipo": "outro",
+    "valor": "Mostrar Kadu Santana",
+    "origem": "glassdoc@474f508:components/ui/VitrineClientes.tsx:178",
+    "observacao": "aria-label do marcador da vitrine"
+  },
+  {
+    "id": "trabalhos-vitrine-23",
+    "pagina": "/trabalhos/",
+    "tipo": "outro",
+    "valor": "Mostrar Giordano Colatto",
+    "origem": "glassdoc@474f508:components/ui/VitrineClientes.tsx:178",
+    "observacao": "aria-label do marcador da vitrine"
+  },
+  {
+    "id": "trabalhos-vitrine-24",
+    "pagina": "/trabalhos/",
+    "tipo": "outro",
+    "valor": "Mostrar Gustavo Mello",
+    "origem": "glassdoc@474f508:components/ui/VitrineClientes.tsx:178",
+    "observacao": "aria-label do marcador da vitrine"
+  },
+  {
+    "id": "trabalhos-vitrine-25",
+    "pagina": "/trabalhos/",
+    "tipo": "outro",
+    "valor": "Mostrar Fernando Uoya",
+    "origem": "glassdoc@474f508:components/ui/VitrineClientes.tsx:178",
+    "observacao": "aria-label do marcador da vitrine"
+  },
+  {
+    "id": "trabalhos-vitrine-26",
+    "pagina": "/trabalhos/",
+    "tipo": "outro",
+    "valor": "Mostrar VIP View",
+    "origem": "glassdoc@474f508:components/ui/VitrineClientes.tsx:178",
+    "observacao": "aria-label do marcador da vitrine"
+  },
+  {
+    "id": "trabalhos-vitrine-27",
+    "pagina": "/trabalhos/",
+    "tipo": "outro",
+    "valor": "Mostrar Eduarda Lucena",
+    "origem": "glassdoc@474f508:components/ui/VitrineClientes.tsx:178",
+    "observacao": "aria-label do marcador da vitrine"
+  },
+  {
+    "id": "trabalhos-vitrine-28",
+    "pagina": "/trabalhos/",
+    "tipo": "outro",
+    "valor": "Mostrar Luiz Soares",
+    "origem": "glassdoc@474f508:components/ui/VitrineClientes.tsx:178",
+    "observacao": "aria-label do marcador da vitrine"
+  }
+]

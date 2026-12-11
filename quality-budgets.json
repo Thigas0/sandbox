@@ -3,7 +3,8 @@
     "entryJsGzipKB": 15,
     "cssGzipKB": 15,
     "lazyJsGzipKB": 360,
-    "imagesKB": 600
+    "imagesKB": 1300,
+    "_nota": "imagesKB went from 600 to 1300 on 2026-12-11 with the owner's agreement: the GlassDoc migration brings the client's real images (12 site captures, Reels covers, the founder's photo, the logo PNG used in JSON-LD and the Open Graph PNG), about 1 MB, almost all lazy-loaded. Videos (.mp4) are not counted."
   },
   "lighthouse": {
     "performance": 0.9,
