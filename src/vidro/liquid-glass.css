@@ -10,13 +10,13 @@
  */
 :root {
   --lg-lens: var(--lg-lens-dark);
-  --lg-fill: rgb(8 11 24 / 0.5);
+  --lg-fill: rgb(8 11 24 / 0.34);
   --lg-fill-strong: rgb(8 11 24 / 0.82);
   --lg-fill-dark: rgb(5 7 15 / 0.88);
   --lg-fill-flat: rgb(16 20 42 / 0.92);
   --lg-blur: 2px;
   --lg-sat: 140%;
-  --lg-bright: 1.08;
+  --lg-bright: 1.18;
   --lg-border: rgb(255 255 255 / 0.1);
   --lg-radius: 999px;
   --lg-rim-top: rgb(255 255 255 / 0.1);

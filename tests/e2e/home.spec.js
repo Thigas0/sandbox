@@ -199,3 +199,27 @@ test('o título do hero tem contraste sobre a imagem da cena', async ({ page }) 
   });
   expect(pior).toBeGreaterThanOrEqual(3);
 });
+
+// Curvatura no padrão da Apple: botões são cápsulas de verdade e, onde o navegador desenha cantos
+// contínuos, cartões e aparelhos usam o canto contínuo (squircle).
+test('botões são cápsulas e cartões usam o canto contínuo', async ({ page }) => {
+  await page.goto('/');
+  const botao = await page
+    .locator('.hero .botao')
+    .first()
+    .evaluate((el) => ({
+      raio: parseFloat(getComputedStyle(el).borderTopLeftRadius),
+      altura: el.offsetHeight,
+    }));
+  expect(botao.raio).toBeGreaterThanOrEqual(botao.altura / 2);
+  const suporta = await page.evaluate(() => CSS.supports('corner-shape', 'squircle'));
+  test.skip(!suporta, 'Este navegador não desenha cantos contínuos.');
+  for (const seletor of ['.plano', '.celular', '.notebook__tela']) {
+    const forma = await page
+      .locator(seletor)
+      .first()
+      .evaluate((el) => getComputedStyle(el).getPropertyValue('corner-shape').trim());
+    // O valor computado de squircle é superellipse(2).
+    expect(forma, seletor).toMatch(/^(squircle|superellipse\(2\))$/);
+  }
+});

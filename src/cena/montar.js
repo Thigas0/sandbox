@@ -37,25 +37,45 @@ const JANELA = 1218 / 4000;
 const limitar = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const suave = (t) => t * t * (3 - 2 * t);
 
-function retanguloArredondado(largura, altura, raio) {
-  const x = -largura / 2;
-  const y = -altura / 2;
+// Retângulo arredondado. Com `continuo`, cada canto é um quarto de superelipse |x|^4 + |y|^4 = 1, a mesma
+// curva do corner-shape: squircle do CSS; sem ele, um quarto de círculo, como o border-radius comum.
+function retanguloArredondado(largura, altura, raio, continuo = false) {
+  const x0 = -largura / 2;
+  const y0 = -altura / 2;
+  const expoente = continuo ? 0.5 : 1;
+  const passos = 12;
   const forma = new Shape();
-  forma.moveTo(x + raio, y);
-  forma.lineTo(x + largura - raio, y);
-  forma.quadraticCurveTo(x + largura, y, x + largura, y + raio);
-  forma.lineTo(x + largura, y + altura - raio);
-  forma.quadraticCurveTo(x + largura, y + altura, x + largura - raio, y + altura);
-  forma.lineTo(x + raio, y + altura);
-  forma.quadraticCurveTo(x, y + altura, x, y + altura - raio);
-  forma.lineTo(x, y + raio);
-  forma.quadraticCurveTo(x, y, x + raio, y);
+  // Centros dos cantos e a direção de cada um, em sentido anti-horário a partir do canto de baixo à direita.
+  const cantos = [
+    [x0 + largura - raio, y0 + raio, 1, -1, -Math.PI / 2],
+    [x0 + largura - raio, y0 + altura - raio, 1, 1, 0],
+    [x0 + raio, y0 + altura - raio, -1, 1, Math.PI / 2],
+    [x0 + raio, y0 + raio, -1, -1, Math.PI],
+  ];
+  let primeiro = true;
+  for (const [cx, cy, sx, sy, inicio] of cantos) {
+    for (let i = 0; i <= passos; i++) {
+      const a = inicio + (i / passos) * (Math.PI / 2);
+      const c = Math.cos(a);
+      const s = Math.sin(a);
+      const px = cx + sx * raio * Math.abs(c) ** expoente;
+      const py = cy + sy * raio * Math.abs(s) ** expoente;
+      if (primeiro) {
+        forma.moveTo(px, py);
+        primeiro = false;
+      } else forma.lineTo(px, py);
+    }
+  }
+  forma.closePath();
   return forma;
 }
 
 // Um retângulo arredondado com UV de 0 a 1, para a captura ocupar a tela inteira.
 function geometriaTela(largura, altura, raio) {
-  const geometria = new ShapeGeometry(retanguloArredondado(largura, altura, raio), 12);
+  const geometria = new ShapeGeometry(
+    retanguloArredondado(largura, altura, raio, CELULAR.continuo),
+    12,
+  );
   const pos = geometria.attributes.position;
   const uv = geometria.attributes.uv;
   for (let i = 0; i < pos.count; i++) {
@@ -87,7 +107,7 @@ function celular(aoCarregar) {
   const { largura, altura, raio, borda, raioTela, espessura } = CELULAR;
   const grupo = new Group();
   const corpo = new Mesh(
-    new ExtrudeGeometry(retanguloArredondado(largura, altura, raio), {
+    new ExtrudeGeometry(retanguloArredondado(largura, altura, raio, CELULAR.continuo), {
       depth: espessura,
       bevelEnabled: true,
       bevelThickness: 0.025,

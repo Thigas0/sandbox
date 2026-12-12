@@ -3,7 +3,8 @@
 // vidro, gerado no tamanho dele, com
 // - mapa de deslocamento de um retângulo arredondado de verdade (normal do contorno, perfil convexo que
 //   puxa mais na borda e zera no meio), 1 px de mapa por px de CSS e no máximo 1024 no lado maior;
-// - dispersão: o fundo separado em R, G e B, cada canal deslocado numa escala (proporção 26/18/10);
+// - realce: o fundo atrás do vidro ganha brilho nos tons médios, para as linhas acenderem dentro dele;
+// - dispersão: o fundo separado em R, G e B, cada canal deslocado numa escala (proporção 40/28/16);
 // - borda: o próprio fundo refratado, clareado e recortado num anel que acende do lado da luz (em cima
 //   à direita, a mesma luz da cena), nunca uma cor pintada.
 // Só liga quando o teste de pintura de liquid-glass.js marca data-lg-refraction="backdrop" (Chromium);
@@ -23,11 +24,16 @@ function no(nome, atributos) {
   return n;
 }
 
-// Distância com sinal até a borda de um retângulo arredondado centrado (negativa dentro).
-function distancia(px, py, meiaL, meiaA, raio) {
+// Distância com sinal até a borda de um retângulo arredondado centrado (negativa dentro). Com `n` = 4, o
+// canto é a superelipse do corner-shape: squircle (norma L4 em vez da euclidiana); com 2, um círculo.
+function distancia(px, py, meiaL, meiaA, raio, n = 2) {
   const qx = Math.abs(px) - meiaL + raio;
   const qy = Math.abs(py) - meiaA + raio;
-  return Math.min(Math.max(qx, qy), 0) + Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) - raio;
+  const fora =
+    n === 2
+      ? Math.hypot(Math.max(qx, 0), Math.max(qy, 0))
+      : (Math.max(qx, 0) ** n + Math.max(qy, 0) ** n) ** (1 / n);
+  return Math.min(Math.max(qx, qy), 0) + fora - raio;
 }
 
 // Perfil da lente: 1 na borda, 0 no fim do bisel; monotônico e suavizado (04 §2).
@@ -44,7 +50,7 @@ function perfil(n) {
   return a;
 }
 
-function mapas(largura, altura, raio, bisel) {
+function mapas(largura, altura, raio, bisel, n) {
   const fator = Math.min(1, 1024 / Math.max(largura, altura));
   const w = Math.max(8, Math.round(largura * fator));
   const h = Math.max(8, Math.round(altura * fator));
@@ -65,13 +71,13 @@ function mapas(largura, altura, raio, bisel) {
     for (let x = 0; x < w; x++) {
       const px = (x + 0.5) / fator - meiaL;
       const py = (y + 0.5) / fator - meiaA;
-      const d = -distancia(px, py, meiaL, meiaA, raio);
+      const d = -distancia(px, py, meiaL, meiaA, raio, n);
       const o = (y * w + x) * 4;
       // Normal para fora, pelo gradiente da distância.
       let nx =
-        distancia(px + e, py, meiaL, meiaA, raio) - distancia(px - e, py, meiaL, meiaA, raio);
+        distancia(px + e, py, meiaL, meiaA, raio, n) - distancia(px - e, py, meiaL, meiaA, raio, n);
       let ny =
-        distancia(px, py + e, meiaL, meiaA, raio) - distancia(px, py - e, meiaL, meiaA, raio);
+        distancia(px, py + e, meiaL, meiaA, raio, n) - distancia(px, py - e, meiaL, meiaA, raio, n);
       const t = Math.hypot(nx, ny) || 1;
       nx /= t;
       ny /= t;
@@ -107,11 +113,16 @@ function construir(elemento) {
   if (anterior && anterior.largura === largura && anterior.altura === altura) return;
   const estilo = getComputedStyle(elemento);
   const raio = Math.min(parseFloat(estilo.borderTopLeftRadius) || 0, altura / 2, largura / 2);
-  // O bisel cresce com o elemento, mas fica fino: 35% da altura, até 22 px.
-  const bisel = Math.min(22, altura * 0.35, largura * 0.35);
+  // O valor computado de squircle é superellipse(2): o expoente da curva é 2^2 = 4.
+  const n = /^(squircle|superellipse\(2\))$/.test(estilo.getPropertyValue('corner-shape').trim())
+    ? 4
+    : 2;
+  // Lente larga, como a da referência: o bisel ocupa 45% do lado menor (até 64 px), então a refração
+  // cobre quase o vidro todo, e não só um filete na borda.
+  const bisel = Math.min(64, altura * 0.45, largura * 0.45);
   const forca = parseFloat(estilo.getPropertyValue('--lg-forca')) || 1;
-  const escala = Math.round(Math.min(44, bisel * 2.1) * forca);
-  const { desloc, anel } = mapas(largura, altura, raio, bisel);
+  const escala = Math.round(Math.min(72, bisel * 1.9) * forca);
+  const { desloc, anel } = mapas(largura, altura, raio, bisel, n);
   const idFiltro = `lg-optica-${++seq}`;
   const filtro = no('filter', {
     id: idFiltro,
@@ -134,16 +145,24 @@ function construir(elemento) {
     return n;
   };
   filtro.append(imagem(desloc, 'mapa'));
-  // Dispersão (04 §1): cada canal num deslocamento, recombinados por screen.
+  // Realce só atrás do vidro: as linhas apagadas da página (13 a 16% de opacidade) acendem dentro dele,
+  // e o azul-noite fica até um pouco mais escuro (curva gama: os tons baixos descem, os médios sobem),
+  // sem puxar o fundo para o azul.
+  const realce = no('feComponentTransfer', { in: 'SourceGraphic', result: 'realce' });
+  for (const f of ['feFuncR', 'feFuncG', 'feFuncB']) {
+    realce.append(no(f, { type: 'gamma', amplitude: '4.5', exponent: '1.7', offset: '0' }));
+  }
+  filtro.append(realce);
+  // Dispersão (04 §1): cada canal num deslocamento, recombinados por screen (proporção 40/28/16).
   const canais = [
     ['r', '1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0', 1],
-    ['g', '0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0', 18 / 26],
-    ['b', '0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0', 10 / 26],
+    ['g', '0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0', 28 / 40],
+    ['b', '0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0', 16 / 40],
   ];
   for (const [c, valores, proporcao] of canais) {
     filtro.append(
       no('feColorMatrix', {
-        in: 'SourceGraphic',
+        in: 'realce',
         type: 'matrix',
         values: valores,
         result: `so-${c}`,

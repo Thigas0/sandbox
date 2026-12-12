@@ -36,7 +36,15 @@
   --ouro: #c4a35a;
   --ouro-claro: #d9bd7a;
   --linha: rgb(242 240 236 / 0.12);
+  /* Curvatura no padrão da Apple: botões, chips e controles são cápsulas de verdade (raio = metade da
+     altura); cartões têm um raio só; um canto dentro de outro é concêntrico (raio interno = externo menos
+     o espaço entre eles). Onde o navegador desenha cantos contínuos (corner-shape: squircle), os cartões
+     e os aparelhos usam o canto contínuo com o raio 1,3x maior, para parecer do mesmo tamanho. */
+  --raio-capsula: 999px;
   --raio: 1.25rem;
+  --raio-foto: 1.5rem;
+  --raio-notebook: 1rem;
+  --raio-celular: 19%;
   --largura: 74rem;
   --saida: cubic-bezier(0.16, 1, 0.3, 1);
   /* Progresso do scroll, escrito por src/main.js (0 a 1). */
@@ -268,7 +276,7 @@ summary:focus-visible,
   min-height: 3rem;
   padding: 0.75rem 1.4rem;
   border: 1px solid var(--texto);
-  border-radius: 999px;
+  border-radius: var(--raio-capsula);
   background: var(--texto);
   color: var(--bg);
   font-weight: 700;
@@ -350,8 +358,8 @@ summary:focus-visible,
   width: fit-content;
   max-width: 100%;
   padding: 0.4rem 0.4rem 0.4rem 1.35rem;
-  --lg-fill: rgb(8 11 24 / 0.42);
-  --lg-blur: 1.5px;
+  --lg-fill: rgb(8 11 24 / 0.3);
+  --lg-blur: 1px;
   --lg-forca: 1.2;
 }
 
@@ -399,7 +407,7 @@ summary:focus-visible,
   width: 2.75rem;
   height: 2.75rem;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--raio-capsula);
   background: transparent;
   color: var(--texto);
   cursor: pointer;
@@ -756,7 +764,8 @@ summary:focus-visible,
   max-width: 17rem;
   margin-inline: auto;
   padding: 0;
-  border-radius: 19% / calc(19% / (0.912 * var(--proporcao) + 0.088));
+  border-radius: var(--raio-celular) /
+    calc(var(--raio-celular) / (0.912 * var(--proporcao) + 0.088));
   background: linear-gradient(150deg, #3a4160, #1c2033 38%, #12152a 70%, #262c45);
   box-shadow:
     inset 0 0 0 1px rgb(242 240 236 / 0.16),
@@ -772,7 +781,7 @@ summary:focus-visible,
   width: 27%;
   aspect-ratio: 4.6;
   translate: -50% 0;
-  border-radius: 999px;
+  border-radius: var(--raio-capsula);
   background: #05070f;
 }
 
@@ -785,7 +794,8 @@ summary:focus-visible,
   aspect-ratio: 600 / 1218;
   object-fit: cover;
   object-position: top;
-  border-radius: 16% / calc(16% / var(--proporcao));
+  --raio-tela: calc((var(--raio-celular) - 4.4%) / 0.912);
+  border-radius: var(--raio-tela) / calc(var(--raio-tela) / var(--proporcao));
 }
 
 .celular--video,
@@ -819,7 +829,7 @@ summary:focus-visible,
   position: absolute;
   inset: 0 0 -1.2%;
   border: 1px solid rgb(242 240 236 / 0.16);
-  border-radius: 1rem 1rem 0.35rem 0.35rem;
+  border-radius: var(--raio-notebook) var(--raio-notebook) 0.35rem 0.35rem;
   background: linear-gradient(180deg, #1b2036, #0b0e1c);
   box-shadow: 0 40px 80px -20px rgb(0 0 0 / 0.65);
 }
@@ -843,7 +853,8 @@ summary:focus-visible,
   display: block;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  border-radius: 0.45rem 0.45rem 0 0;
+  /* Concêntrico à moldura: o raio dela menos o aro. */
+  border-radius: calc(var(--raio-notebook) - 0.55rem) calc(var(--raio-notebook) - 0.55rem) 0 0;
   background: #05070f;
 }
 
@@ -1108,7 +1119,7 @@ summary:focus-visible,
   width: 2.75rem;
   height: 2.75rem;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--raio-capsula);
   background: transparent;
   color: var(--texto);
   cursor: pointer;
@@ -1147,7 +1158,7 @@ summary:focus-visible,
 .vitrine__marcador span {
   width: 0.45rem;
   height: 0.45rem;
-  border-radius: 999px;
+  border-radius: var(--raio-capsula);
   background: rgb(242 240 236 / 0.3);
   transition:
     width 300ms var(--saida),
@@ -1219,7 +1230,7 @@ summary:focus-visible,
   height: 3rem;
   margin-bottom: 1.25rem;
   border: 1px solid rgb(196 163 90 / 0.5);
-  border-radius: 999px;
+  border-radius: var(--raio-capsula);
   background: var(--bg);
   color: var(--ouro);
   font-weight: 700;
@@ -1339,7 +1350,7 @@ summary:focus-visible,
 .plano__selo {
   margin: 0;
   padding: 0.2rem 0.75rem;
-  border-radius: 999px;
+  border-radius: var(--raio-capsula);
   background: var(--ouro);
   color: var(--bg) !important;
   font-size: 0.8rem;
@@ -1454,7 +1465,7 @@ summary:focus-visible,
 .fundador__foto img {
   width: 100%;
   height: auto;
-  border-radius: 1.5rem;
+  border-radius: var(--raio-foto);
   box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.7);
 }
 
@@ -1464,7 +1475,7 @@ summary:focus-visible,
   gap: 0.5rem;
   aspect-ratio: 820 / 1232;
   border: 1px dashed var(--linha);
-  border-radius: 1.5rem;
+  border-radius: var(--raio-foto);
   text-align: center;
 }
 
@@ -1690,7 +1701,7 @@ summary:focus-visible,
   min-height: 2.75rem;
   padding: 0.4rem 1.1rem;
   border: 1px solid var(--lg-border);
-  border-radius: 999px;
+  border-radius: var(--raio-capsula);
   color: var(--texto);
   font: inherit;
   cursor: pointer;
@@ -2007,7 +2018,7 @@ html.palco-aberto {
   display: grid;
   place-items: center;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--raio-capsula);
   color: var(--texto);
   cursor: pointer;
 }
@@ -2584,4 +2595,28 @@ html.palco-aberto {
   opacity: 0;
   translate: 14% 0;
   scale: 0.96;
+}
+
+/* Cantos contínuos (squircle) onde o navegador sabe desenhar: só nos cartões e aparelhos; as cápsulas
+   continuam semicírculos, como nos botões da Apple. O celular 3D (src/cena/celular.js) usa a mesma forma. */
+@supports (corner-shape: squircle) {
+  :root {
+    --raio: 1.625rem;
+    --raio-foto: 1.95rem;
+    --raio-notebook: 1.3rem;
+    --raio-celular: 24.7%;
+  }
+
+  .plano,
+  .indicado,
+  .cartao,
+  .menu-celular,
+  .fundador__foto img,
+  .fundador__reserva,
+  .celular,
+  .celular__tela,
+  .notebook::before,
+  .notebook__tela {
+    corner-shape: squircle;
+  }
 }
