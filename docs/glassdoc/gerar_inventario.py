@@ -514,7 +514,7 @@ APROVADAS = {
 # Reformulação: o dono liberou reordenar e reescrever mantendo os fatos (docs/glassdoc/textos-reescritos.md).
 # Tirados: rótulos acima dos títulos (o título já diz o assunto) e um botão repetido.
 ROTULO = "rótulo acima do título tirado; o título da seção diz o mesmo"
-MARCADOR = ("marcador por cliente tirado: em /trabalhos/ cada nome do índice é o botão que abre aquele cliente"
+MARCADOR = ("marcador por cliente tirado: em /trabalhos/ cada tela do mural é o botão que abre aquele cliente"
             " no palco")
 REFORMULACAO = {
     "home-trabalhos-02": ROTULO,
@@ -568,7 +568,7 @@ REESCRITOS = {
     "home-antes-depois-16": ("Depois", "a seta virou ícone"),
     "trabalhos-topo-03": (
         "Escolha um negócio e veja o site dele no computador e no celular. Cada um foi feito do zero, com a cara de quem atende.",
-        "a página virou um índice que abre cada site num palco",
+        "a página virou um mural que abre cada site num palco",
     ),
     "trabalhos-vitrine-05": ("Ver o site", "a seta de texto virou ícone, como nos outros links externos"),
     "trabalhos-vitrine-04": ("Site Barbearia do Campus", "a vitrine nova não tem aparelho 'em destaque'; o nome vira o alt da tela"),

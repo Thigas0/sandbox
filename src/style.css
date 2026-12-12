@@ -1866,103 +1866,159 @@ summary:focus-visible,
   height: 1em;
 }
 
-.indice__abrir {
+/* O mural de /trabalhos/ (src/portfolio.js): telas de celular e de computador em colunas desencontradas,
+   que se arrastam em qualquer direção. Ocupa a largura toda; as bordas somem num degradê. */
+.mural {
+  position: relative;
+  height: min(82svh, 52rem);
+  margin-inline: calc(50% - 50vw);
+  max-width: none;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  mask-image:
+    linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent),
+    linear-gradient(180deg, transparent, #000 8%, #000 92%, transparent);
+  mask-composite: intersect;
+}
+
+.mural--arrastando {
+  cursor: grabbing;
+}
+
+.mural__plano {
+  position: absolute;
+  inset: 0;
+}
+
+.mural__tela {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: var(--w);
+  height: var(--h);
   padding: 0;
   border: 0;
   background: none;
   color: inherit;
   font: inherit;
-  letter-spacing: inherit;
-  text-align: start;
-  cursor: pointer;
+  cursor: inherit;
+  will-change: transform;
 }
 
-.indice__abrir:focus-visible {
+.mural__tela > .celular,
+.mural__tela > .notebook {
+  max-width: none;
+  transition:
+    scale 0.45s var(--saida),
+    opacity 0.3s ease,
+    filter 0.3s ease;
+}
+
+.mural__tela > .notebook {
+  margin-top: 0.4rem;
+}
+
+.mural__tela--ativa {
+  z-index: 2;
+}
+
+.mural__tela--ativa > :is(.celular, .notebook) {
+  scale: 1.06;
+}
+
+.mural__tela:focus-visible {
   outline: 2px solid var(--ouro);
-  outline-offset: 4px;
-  border-radius: 0.25rem;
+  outline-offset: 8px;
+  border-radius: var(--raio);
 }
 
-.indice--vivo .indice__midia {
-  cursor: pointer;
-}
-
-@media (pointer: fine) and (min-width: 62.5em) {
-  .indice--vivo {
-    display: block;
-    border-top: 1px solid var(--linha);
-  }
-
-  .indice--vivo .indice__midia {
-    display: none;
-  }
-
-  .indice--vivo .indice__item {
-    border-bottom: 1px solid var(--linha);
-  }
-
-  .indice--vivo .indice__texto {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 11rem 17rem 8rem;
-    align-items: center;
-    gap: 2rem;
-    padding-block: 1.25rem;
-  }
-
-  .indice--vivo .indice__nome {
-    font-size: clamp(2rem, 4.2vw, 3.6rem);
-    font-stretch: 84%;
-    letter-spacing: -0.035em;
-    line-height: 1;
-  }
-
-  .indice--vivo .indice__abrir {
-    transition:
-      translate 0.5s var(--saida),
-      color 0.3s ease;
-  }
-
-  .indice--vivo .indice__item:hover .indice__abrir,
-  .indice--vivo .indice__abrir:focus-visible {
-    translate: 0.75rem 0;
-    color: var(--ouro-claro);
-  }
-
-  /* Com o mouse sobre um nome, os outros recuam. */
-  .indice--vivo:has(.indice__item:hover) .indice__item:not(:hover) .indice__abrir {
-    color: rgb(242 240 236 / 0.4);
-  }
-
-  .indice--vivo .indice__site {
-    justify-self: end;
-  }
-}
-
-/* O celular que segue o ponteiro sobre o índice (o mesmo modelo de celular do site todo). */
-.previa {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 30;
-  width: 10.5rem;
-  pointer-events: none;
-  translate: calc(var(--px, 0px) + 2.5rem) calc(var(--py, 0px) - 50%);
-  rotate: var(--giro, 0deg);
-  scale: 0.85;
+/* O nome e o ramo aparecem numa pílula de vidro sobre a tela aproximada. */
+.mural__legenda {
+  position: absolute;
+  left: 50%;
+  bottom: 0.75rem;
+  display: grid;
+  gap: 0.1rem;
+  width: max-content;
+  max-width: calc(var(--w) + 4rem);
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--raio);
+  font-size: 0.8rem;
+  line-height: 1.25;
+  text-align: center;
+  white-space: normal;
+  translate: -50% 0.4rem;
   opacity: 0;
+  pointer-events: none;
   transition:
     opacity 0.25s ease,
-    scale 0.45s var(--saida);
+    translate 0.4s var(--saida);
+  --lg-fill: rgb(8 11 24 / 0.78);
 }
 
-.previa--ativa {
-  scale: 1;
+.mural__legenda strong {
+  font-family: var(--fonte-titulo);
+  font-size: 0.95rem;
+}
+
+.mural__legenda span {
+  color: var(--acento-forte);
+}
+
+.mural__tela--ativa .mural__legenda {
   opacity: 1;
+  translate: -50% 0;
 }
 
-@media not ((pointer: fine) and (min-width: 62.5em)) {
-  .previa {
-    display: none;
+.mural__tela--fora {
+  pointer-events: none;
+}
+
+.mural__tela--fora > :is(.celular, .notebook) {
+  opacity: 0.16;
+  filter: grayscale(1);
+}
+
+.mural__dica {
+  position: absolute;
+  left: 50%;
+  bottom: 1.25rem;
+  z-index: 3;
+  width: max-content;
+  max-width: calc(100% - 2rem);
+  margin: 0;
+  padding: 0.6rem 1.1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-align: center;
+  pointer-events: none;
+  translate: -50% 0;
+  transition:
+    opacity 0.4s ease,
+    translate 0.5s var(--saida);
+}
+
+.mural__dica--usada {
+  opacity: 0;
+  translate: -50% 0.75rem;
+}
+
+@media (max-width: 51.25em) {
+  .mural {
+    height: 75svh;
+    /* Um respiro em cima e embaixo, para o dedo rolar a página sem pegar o mural. */
+    margin-block: 1rem 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mural__tela > :is(.celular, .notebook),
+  .mural__legenda,
+  .mural__dica {
+    transition: none;
   }
 }
 

@@ -1,18 +1,22 @@
-// O portfólio em /trabalhos/: um índice dos clientes e um palco em tela cheia. Sem JavaScript, o índice é
-// uma lista com as capturas e o link de cada site. Com este módulo:
-// - cada nome vira um botão que abre o palco (<dialog>) naquele cliente;
+// O portfólio em /trabalhos/: um mural que se arrasta e um palco em tela cheia. Sem JavaScript, o índice
+// (<ol data-indice>) é uma lista com as capturas e o link de cada site. Com este módulo:
+// - o índice vira a fonte de dados e some; no lugar dele entra um mural com as 24 telas (o celular e o
+//   computador de cada cliente) em colunas desencontradas, que se arrasta com o mouse ou o dedo, com
+//   inércia, em qualquer direção e sem fim (cada tela dá a volta quando sai por um lado);
+// - passar o mouse (ou tocar uma vez) numa tela aproxima e mostra o nome; clicar (ou tocar de novo) abre
+//   o palco (<dialog>) naquele cliente. Um arraste não conta como clique;
 // - no palco, os clientes ficam lado a lado num trilho com scroll-snap: desliza com o dedo, as setas e
 //   as teclas ← → trocam, Esc fecha, e a tela do notebook rola o site de verdade;
 // - cada cliente tem endereço próprio (/trabalhos/#barbearia), que abre o palco direto; o botão voltar
 //   do navegador fecha;
-// - com mouse, passar sobre um nome mostra o site num celular que segue o ponteiro (sem ele com menos
-//   movimento).
+// - o Tab percorre os clientes (o mural vai até o focado) e as setas movem o mural; os filtros por ramo
+//   apagam as telas de fora e limitam o palco;
+// - com menos movimento, sem inércia nem aproximação animada; o arraste continua, porque só anda com a mão.
 // Os valores dinâmicos vão por setProperty (a CSP bloqueia style inline).
 
 import { observarVidro } from './vidro/optica.js';
 
 const menosMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const comMouse = window.matchMedia('(pointer: fine) and (min-width: 62.5em)');
 
 const icone = (id) =>
   `<svg class="icone" aria-hidden="true" focusable="false"><use href="#${id}"></use></svg>`;
@@ -95,67 +99,353 @@ function slide(d, k, n) {
   return s;
 }
 
-// Um celular pequeno que segue o ponteiro com mola e inclina conforme a velocidade.
-function montarPrevia(lista) {
-  const previa = document.createElement('div');
-  previa.className = 'previa';
-  previa.setAttribute('aria-hidden', 'true');
-  previa.innerHTML = '<div class="celular"><img class="celular__tela" alt="" /></div>';
-  document.body.append(previa);
-  const img = previa.querySelector('img');
-  let alvo = { x: 0, y: 0 };
-  let pos = null;
-  let rodando = false;
-  let ativo = false;
-  const passo = () => {
-    const dx = alvo.x - pos.x;
-    pos.x += dx * 0.18;
-    pos.y += (alvo.y - pos.y) * 0.18;
-    previa.style.setProperty('--px', `${pos.x.toFixed(1)}px`);
-    previa.style.setProperty('--py', `${pos.y.toFixed(1)}px`);
-    previa.style.setProperty('--giro', `${Math.max(-12, Math.min(12, dx * 0.12)).toFixed(2)}deg`);
-    if (ativo || Math.abs(dx) > 0.5) requestAnimationFrame(passo);
-    else rodando = false;
-  };
-  lista.addEventListener('pointermove', (evento) => {
-    if (evento.pointerType !== 'mouse' || !comMouse.matches) return;
-    const item = evento.target.closest('.indice__item');
-    const nome = evento.target.closest('.indice__abrir');
-    // O celular acompanha a altura do ponteiro, mas fica à direita do nome, sem cobrir o texto.
-    const direita = nome ? nome.getBoundingClientRect().right : 0;
-    alvo = { x: Math.max(evento.clientX, direita), y: evento.clientY };
-    ativo = Boolean(item && nome);
-    previa.classList.toggle('previa--ativa', ativo);
-    if (!ativo) return;
-    const src = item.querySelector('.celular__tela').getAttribute('src');
-    if (img.getAttribute('src') !== src) img.src = src;
-    if (!pos) pos = { ...alvo };
-    if (!rodando) {
-      rodando = true;
-      requestAnimationFrame(passo);
+// O mural: colunas de telas que dão a volta nas duas direções. Cada tela tem uma posição-base no "mundo"
+// (largura = colunas x passo; altura = a da própria coluna) e é desenhada na posição-base mais o
+// deslocamento do arraste, módulo o tamanho do mundo. O mundo é sempre maior que a área visível mais uma
+// tela, então nunca aparece emenda. As primeiras 24 telas (uma por aparelho de cada cliente) são botões;
+// as repetições que completam as colunas ficam fora do Tab e dos leitores de tela.
+const GAP = 28;
+const mod = (a, n) => ((a % n) + n) % n;
+
+function montarMural(mural, clientes, aoAbrir) {
+  const plano = mural.querySelector('[data-plano]');
+  const dica = mural.querySelector('[data-dica]');
+  let telas = [];
+  let mundo = { largura: 1, colunas: [] };
+  let ox = 0;
+  let oy = 0;
+  let vx = 0;
+  let vy = 0;
+  let rodando = 0;
+  let ultimoQuadro = 0;
+  let ativa = null;
+
+  const criarTela = (entrada, primeira) => {
+    const { c, tipo } = entrada;
+    const botao = document.createElement('button');
+    botao.type = 'button';
+    botao.className = `mural__tela mural__tela--${tipo}`;
+    botao.dataset.id = c.id;
+    if (primeira) {
+      botao.dataset.abrir = c.id;
+      botao.setAttribute(
+        'aria-label',
+        `Abrir ${c.nome}, ${c.ramo}${tipo === 'pc' ? ', versão para computador' : ''}`,
+      );
+    } else {
+      botao.tabIndex = -1;
+      botao.setAttribute('aria-hidden', 'true');
     }
+    botao.innerHTML =
+      tipo === 'cel'
+        ? '<span class="celular"><img class="celular__tela" alt="" width="600" height="1218" loading="lazy" decoding="async" draggable="false" /></span>'
+        : '<span class="notebook"><span class="notebook__tela"><img class="notebook__site" alt="" width="1200" height="3000" loading="lazy" decoding="async" draggable="false" /></span></span>';
+    botao.querySelector('img').src = tipo === 'cel' ? c.cel.src : c.pc.src;
+    const legenda = document.createElement('span');
+    legenda.className = 'mural__legenda lg';
+    legenda.setAttribute('aria-hidden', 'true');
+    legenda.innerHTML = '<strong></strong><span></span>';
+    legenda.querySelector('strong').textContent = c.nome;
+    legenda.querySelector('span').textContent = c.ramo;
+    botao.append(legenda);
+    return botao;
+  };
+
+  // Monta as colunas para o tamanho atual: quantas couberem mais duas, cada uma alta o bastante para
+  // cobrir a área visível mais a tela mais alta.
+  const montar = () => {
+    const vw = mural.clientWidth;
+    const vh = mural.clientHeight;
+    const largura = vw < 600 ? 132 : 200;
+    const altura = (tipo) => (tipo === 'cel' ? largura * 2.06 : largura * 0.66);
+    const passo = largura + GAP;
+    const nColunas = Math.max(4, Math.ceil((vw + passo) / passo) + 1);
+    const maisAlta = altura('cel') + GAP;
+    // Cada coluna começa numa altura diferente, como tijolos desencontrados.
+    const colunas = Array.from({ length: nColunas }, (_, k) => ({
+      x: k * passo,
+      y: -mod(k * 0.37, 1) * altura('cel'),
+      altura: 0,
+      telas: [],
+    }));
+    // Celular e computador se alternam na coluna e entre colunas vizinhas (em xadrez); os clientes andam
+    // de 5 em 5 (primo com 12), e o computador começa 6 clientes adiante, para os dois aparelhos do mesmo
+    // cliente não ficarem juntos. A primeira vez de cada tela é o botão; as repetições completam o mundo.
+    const vistos = new Set();
+    const conta = { cel: 0, pc: 0 };
+    let linha = 0;
+    const precisa = () =>
+      vistos.size < clientes.length * 2 || colunas.some((col) => col.altura < vh + maisAlta * 1.2);
+    while (precisa()) {
+      colunas.forEach((col, k) => {
+        const tipo = (k + linha) % 2 ? 'pc' : 'cel';
+        const n = conta[tipo]++;
+        const c = clientes[(n * 5 + (tipo === 'pc' ? 6 : 0)) % clientes.length];
+        const chave = `${c.id}-${tipo}`;
+        const primeira = !vistos.has(chave);
+        vistos.add(chave);
+        col.telas.push({ entrada: { c, tipo }, y: col.altura, h: altura(tipo), primeira });
+        col.altura += altura(tipo) + GAP;
+      });
+      linha += 1;
+    }
+    for (const t of telas) t.el.remove();
+    telas = [];
+    for (const col of colunas) {
+      for (const t of col.telas) {
+        const el = criarTela(t.entrada, t.primeira);
+        el.style.setProperty('--w', `${largura}px`);
+        el.style.setProperty('--h', `${t.h}px`);
+        telas.push({ el, x: col.x, y: col.y + t.y, h: t.h, col, id: t.entrada.c.id });
+      }
+    }
+    plano.replaceChildren(...telas.map((t) => t.el));
+    mundo = { largura: nColunas * passo, passo, maisAlta };
+    marcarFiltro();
+    desenhar();
+  };
+
+  const posicao = (t) => ({
+    x: mod(t.x + ox + mundo.passo, mundo.largura) - mundo.passo,
+    y: mod(t.y + oy + mundo.maisAlta, t.col.altura) - mundo.maisAlta,
   });
-  lista.addEventListener('pointerleave', () => {
-    ativo = false;
-    previa.classList.remove('previa--ativa');
+  const desenhar = () => {
+    for (const t of telas) {
+      const { x, y } = posicao(t);
+      t.el.style.setProperty('transform', `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`);
+    }
+  };
+
+  // Inércia: a velocidade do arraste continua e cai pela metade a cada ~120 ms.
+  const quadro = (agora) => {
+    const dt = Math.min(0.05, (agora - (ultimoQuadro || agora)) / 1000) || 1 / 60;
+    ultimoQuadro = agora;
+    ox += vx * dt;
+    oy += vy * dt;
+    const atrito = Math.pow(0.003, dt);
+    vx *= atrito;
+    vy *= atrito;
+    desenhar();
+    if (Math.hypot(vx, vy) > 8) rodando = requestAnimationFrame(quadro);
+    else {
+      rodando = 0;
+      ultimoQuadro = 0;
+    }
+  };
+  const parar = () => {
+    if (rodando) cancelAnimationFrame(rodando);
+    rodando = 0;
+    ultimoQuadro = 0;
+    vx = vy = 0;
+  };
+  const soltar = (velX, velY) => {
+    if (menosMovimento) return;
+    vx = velX;
+    vy = velY;
+    if (!rodando && Math.hypot(vx, vy) > 8) rodando = requestAnimationFrame(quadro);
+  };
+  // Um deslocamento até um alvo, com a mesma curva de saída do site (ou na hora, com menos movimento).
+  let animacao = 0;
+  const deslizar = (dx, dy) => {
+    parar();
+    cancelAnimationFrame(animacao);
+    if (menosMovimento) {
+      ox += dx;
+      oy += dy;
+      desenhar();
+      return;
+    }
+    const de = { x: ox, y: oy };
+    const inicio = performance.now();
+    const passo = (agora) => {
+      const t = Math.min(1, (agora - inicio) / 550);
+      const k = 1 - Math.pow(1 - t, 4);
+      ox = de.x + dx * k;
+      oy = de.y + dy * k;
+      desenhar();
+      if (t < 1) animacao = requestAnimationFrame(passo);
+    };
+    animacao = requestAnimationFrame(passo);
+  };
+
+  const usou = () => dica?.classList.add('mural__dica--usada');
+  const ativar = (el) => {
+    if (ativa === el) return;
+    ativa?.classList.remove('mural__tela--ativa');
+    ativa = el;
+    el?.classList.add('mural__tela--ativa');
+  };
+
+  // Arrastar: o ponteiro é capturado pelo mural; passou de 6 px, é arraste e o clique seguinte é ignorado.
+  let arraste = null;
+  let ignorarClique = false;
+  let tipoPonteiro = 'mouse';
+  mural.addEventListener('pointerdown', (evento) => {
+    if (evento.button !== 0) return;
+    tipoPonteiro = evento.pointerType;
+    parar();
+    cancelAnimationFrame(animacao);
+    arraste = {
+      id: evento.pointerId,
+      x: evento.clientX,
+      y: evento.clientY,
+      t: evento.timeStamp,
+      vx: 0,
+      vy: 0,
+      andou: false,
+    };
   });
+  mural.addEventListener('pointermove', (evento) => {
+    if (!arraste || evento.pointerId !== arraste.id) {
+      if (evento.pointerType === 'mouse' && !arraste) ativar(evento.target.closest('.mural__tela'));
+      return;
+    }
+    const dx = evento.clientX - arraste.x;
+    const dy = evento.clientY - arraste.y;
+    if (!arraste.andou && Math.hypot(dx, dy) < 6) return;
+    if (!arraste.andou) {
+      arraste.andou = true;
+      mural.setPointerCapture(evento.pointerId);
+      mural.classList.add('mural--arrastando');
+      ativar(null);
+      usou();
+    }
+    const dt = Math.max(1, evento.timeStamp - arraste.t) / 1000;
+    arraste.vx = arraste.vx * 0.6 + (dx / dt) * 0.4;
+    arraste.vy = arraste.vy * 0.6 + (dy / dt) * 0.4;
+    ox += dx;
+    oy += dy;
+    arraste.x = evento.clientX;
+    arraste.y = evento.clientY;
+    arraste.t = evento.timeStamp;
+    desenhar();
+  });
+  const fim = (evento) => {
+    if (!arraste || evento.pointerId !== arraste.id) return;
+    if (arraste.andou) {
+      ignorarClique = true;
+      mural.classList.remove('mural--arrastando');
+      // Parado há mais de 80 ms antes de soltar, não joga.
+      if (evento.timeStamp - arraste.t < 80) soltar(arraste.vx, arraste.vy);
+    }
+    arraste = null;
+  };
+  mural.addEventListener('pointerup', fim);
+  mural.addEventListener('pointercancel', fim);
+  mural.addEventListener('pointerleave', (evento) => {
+    if (evento.pointerType === 'mouse' && !arraste) ativar(null);
+  });
+  mural.addEventListener(
+    'click',
+    (evento) => {
+      if (ignorarClique) {
+        ignorarClique = false;
+        evento.preventDefault();
+        evento.stopPropagation();
+        return;
+      }
+      const tela = evento.target.closest('.mural__tela');
+      if (!tela || tela.classList.contains('mural__tela--fora')) return;
+      // No toque, o primeiro toque mostra o nome; o segundo abre.
+      if (tipoPonteiro === 'touch' && ativa !== tela) {
+        ativar(tela);
+        return;
+      }
+      aoAbrir(tela.dataset.id);
+    },
+    true,
+  );
+
+  // Trackpad e roda na horizontal movem o mural; a roda vertical continua rolando a página.
+  mural.addEventListener(
+    'wheel',
+    (evento) => {
+      if (Math.abs(evento.deltaX) <= Math.abs(evento.deltaY)) return;
+      evento.preventDefault();
+      parar();
+      ox -= evento.deltaX;
+      desenhar();
+      usou();
+    },
+    { passive: false },
+  );
+
+  // Teclado: o foco numa tela traz ela para o meio; as setas movem o mural.
+  mural.addEventListener('focusin', (evento) => {
+    const tela = evento.target.closest('.mural__tela');
+    const t = telas.find((x) => x.el === tela);
+    // Só o foco do teclado move o mural; o clique do mouse também foca o botão, e aí ele fica onde está.
+    if (!t || !tela.matches(':focus-visible')) return;
+    ativar(tela);
+    const { x, y } = posicao(t);
+    const largura = tela.offsetWidth;
+    deslizar(mural.clientWidth / 2 - (x + largura / 2), mural.clientHeight / 2 - (y + t.h / 2));
+  });
+  mural.addEventListener('focusout', (evento) => {
+    if (!mural.contains(evento.relatedTarget)) ativar(null);
+  });
+  mural.addEventListener('keydown', (evento) => {
+    const passos = {
+      ArrowLeft: [160, 0],
+      ArrowRight: [-160, 0],
+      ArrowUp: [0, 160],
+      ArrowDown: [0, -160],
+    };
+    const passo = passos[evento.key];
+    if (!passo) return;
+    evento.preventDefault();
+    deslizar(...passo);
+    usou();
+  });
+
+  // Filtros: as telas de fora do ramo escolhido apagam e saem do Tab.
+  const fora = new Set();
+  const marcarFiltro = () => {
+    for (const t of telas) {
+      const apagada = fora.has(t.id);
+      t.el.classList.toggle('mural__tela--fora', apagada);
+      if (t.el.dataset.abrir) {
+        t.el.tabIndex = apagada ? -1 : 0;
+        if (apagada) t.el.setAttribute('aria-hidden', 'true');
+        else t.el.removeAttribute('aria-hidden');
+      }
+    }
+  };
+  const filtrar = (ocultos) => {
+    fora.clear();
+    for (const id of ocultos) fora.add(id);
+    marcarFiltro();
+  };
+
+  let medida = 0;
+  new ResizeObserver(() => {
+    cancelAnimationFrame(medida);
+    medida = requestAnimationFrame(montar);
+  }).observe(mural);
+  montar();
+
+  return {
+    filtrar,
+    focar: (id) => mural.querySelector(`[data-abrir="${CSS.escape(id)}"]`),
+  };
 }
 
 export function montarPortfolio(lista) {
   const itens = [...lista.querySelectorAll('.indice__item')];
   if (!itens.length) return;
-  lista.classList.add('indice--vivo');
-
-  // O nome vira o botão que abre o palco; o link "Ver o site" continua indo direto ao site.
-  for (const item of itens) {
-    const titulo = item.querySelector('[data-nome]');
-    const botao = document.createElement('button');
-    botao.type = 'button';
-    botao.className = 'indice__abrir';
-    botao.dataset.abrir = item.id;
-    botao.textContent = titulo.textContent.trim();
-    titulo.replaceChildren(botao);
-  }
+  // O índice fica no HTML (é a versão sem JavaScript e a fonte dos dados) e dá lugar ao mural.
+  const clientes = itens.map(dadosDe);
+  const mural = document.createElement('div');
+  mural.className = 'mural';
+  mural.dataset.mural = '';
+  mural.setAttribute('role', 'group');
+  mural.setAttribute('aria-label', 'Mural de trabalhos');
+  mural.innerHTML = `
+    <div class="mural__plano" data-plano></div>
+    <p class="mural__dica lg lg--backdrop" data-dica>Arraste para explorar. Toque num site para abrir.</p>`;
+  lista.before(mural);
+  lista.hidden = true;
+  observarVidro(mural);
 
   const palco = criarPalco();
   const trilho = palco.querySelector('[data-trilho]');
@@ -225,15 +515,19 @@ export function montarPortfolio(lista) {
       history.replaceState(history.state, '', location.pathname + location.search);
     }
     // O foco volta ao nome do cliente que estava no palco (ou ao que abriu).
-    const destino = lista.querySelector(`[data-abrir="${id}"]`) ?? origem;
+    const destino = (id && painel.focar(id)) ?? origem;
     destino?.focus({ preventScroll: false });
   });
 
-  // O nome (botão) abre o palco; no toque, a imagem do cartão também.
-  lista.addEventListener('click', (evento) => {
-    const alvo = evento.target.closest('[data-abrir], .indice__midia');
-    if (alvo) abrir(alvo.closest('.indice__item'));
+  const painel = montarMural(mural, clientes, (id) => {
+    const item = itens.find((x) => x.id === id);
+    if (item) abrir(item);
   });
+  // O filtro (src/interacoes.js) esconde itens do índice; o mural apaga as telas deles.
+  new MutationObserver(() =>
+    painel.filtrar(itens.filter((x) => x.hidden).map((x) => x.id)),
+  ).observe(lista, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
+
   palco.addEventListener('click', (evento) => {
     if (evento.target.closest('[data-fechar]')) fechar();
     const seta = evento.target.closest('[data-passo]');
@@ -278,6 +572,4 @@ export function montarPortfolio(lista) {
   });
   const inicial = doHash();
   if (inicial) abrir(inicial, { empurrar: false });
-
-  if (!menosMovimento) montarPrevia(lista);
 }
