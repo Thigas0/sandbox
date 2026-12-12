@@ -2575,11 +2575,13 @@ html.palco-aberto {
    cena nunca passa por trás dele. */
 .vitrine__item:first-child .notebook {
   transition:
-    opacity 450ms cubic-bezier(0.22, 1, 0.36, 1),
-    translate 450ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 1100ms var(--saida) 150ms,
+    translate 1100ms var(--saida) 150ms,
+    scale 1100ms var(--saida) 150ms;
 }
 
 .cena-viva:not(.cena-entregue) .vitrine__item:first-child .notebook {
   opacity: 0;
-  translate: 8% 0;
+  translate: 14% 0;
+  scale: 0.96;
 }

@@ -225,6 +225,33 @@ export function montarCena(host) {
 
   const inclinaX = mola();
   const inclinaY = mola();
+  // A roda do mouse rola em degraus de ~100 px: ligado direto ao scroll, o celular andaria aos saltos.
+  // Cada grandeza da pose persegue o valor do scroll numa mola criticamente amortecida (~80 ms), então
+  // os degraus viram movimento contínuo. A entrega à vitrine só acontece quando as molas assentam.
+  const suaves = {
+    p: mola(170, 26),
+    t: mola(170, 26),
+    x: mola(170, 26),
+    y: mola(170, 26),
+    escala: mola(170, 26),
+    rx: mola(170, 26),
+    ry: mola(170, 26),
+  };
+  let iniciada = false;
+  const seguir = (alvos, dt) => {
+    let anda = false;
+    for (const [nome, valor] of Object.entries(alvos)) {
+      const m = suaves[nome];
+      m.alvo = valor;
+      if (!iniciada) {
+        m.x = valor;
+        m.v = 0;
+      }
+      anda = m.passo(dt) || anda;
+    }
+    iniciada = true;
+    return anda;
+  };
   const raiz = document.documentElement;
   const alvoMundo = new Vector3();
 
@@ -242,7 +269,14 @@ export function montarCena(host) {
     ultimo = agora;
     const largura = window.innerWidth;
     const altura = window.innerHeight;
-    const p = progresso.hero;
+    const pAlvo = progresso.hero;
+    if (!iniciada) {
+      suaves.p.x = pAlvo;
+      suaves.p.v = 0;
+    }
+    suaves.p.alvo = pAlvo;
+    const andaP = suaves.p.passo(dt);
+    const p = suaves.p.x;
     const dpr = renderer.getPixelRatio();
     if (
       renderer.domElement.width !== Math.round(largura * dpr) ||
@@ -318,7 +352,10 @@ export function montarCena(host) {
           ry: MathUtils.lerp(hero.ry, 0, k),
         }
       : hero;
-    const entregue = larga ? t >= 0.999 : window.scrollY > altura * 1.2;
+    const andaPose = seguir({ t, ...pose }, dt);
+    const kSuave = suave(limitar(suaves.t.x));
+    const assentou = !andaP && !andaPose;
+    const entregue = larga ? t >= 0.999 && assentou : window.scrollY > altura * 1.2;
     raiz.classList.toggle('cena-entregue', entregue || !larga);
     // Depois da entrega o canvas some e para de desenhar; volta quando a página sobe de novo.
     host.classList.toggle('cena--parada', entregue);
@@ -328,16 +365,20 @@ export function montarCena(host) {
     }
 
     const ponteiro = progresso.ponteiro;
-    inclinaX.alvo = ponteiro ? -ponteiro.y * 0.14 * (1 - k) : 0;
-    inclinaY.alvo = ponteiro ? ponteiro.x * 0.14 * (1 - k) : 0;
-    const andando = inclinaX.passo(dt) | inclinaY.passo(dt);
+    inclinaX.alvo = ponteiro ? -ponteiro.y * 0.14 * (1 - kSuave) : 0;
+    inclinaY.alvo = ponteiro ? ponteiro.x * 0.14 * (1 - kSuave) : 0;
+    const andando = inclinaX.passo(dt) | inclinaY.passo(dt) | !assentou;
 
-    assunto.grupo.scale.setScalar(pose.escala);
-    assunto.grupo.position.set(pose.x, pose.y, 0);
-    assunto.grupo.rotation.set(pose.rx + inclinaX.x, pose.ry + inclinaY.x, 0.04 * (1 - k));
-    assunto.rolar(limitar(p * 0.75) * (1 - k));
+    assunto.grupo.scale.setScalar(suaves.escala.x);
+    assunto.grupo.position.set(suaves.x.x, suaves.y.x, 0);
+    assunto.grupo.rotation.set(
+      suaves.rx.x + inclinaX.x,
+      suaves.ry.x + inclinaY.x,
+      0.04 * (1 - kSuave),
+    );
+    assunto.rolar(limitar(p * 0.75) * (1 - kSuave));
     assunto.reflexo.material.uniforms.faixa.value = 0.15 + p * 0.9 + inclinaY.x * 1.5;
-    assunto.sombra.material.uniforms.forca.value = 1 - k;
+    assunto.sombra.material.uniforms.forca.value = 1 - kSuave;
 
     renderer.render(cena, camera);
     if (pronta && !host.classList.contains('cena--pronta')) {
