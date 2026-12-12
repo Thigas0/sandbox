@@ -11,6 +11,14 @@ const temWebGL = (page) =>
   });
 const chunkDaCena = (caminho) => /\/assets\/montar-[^/]+\.js$/.test(caminho);
 
+test('a home não tem mais a faixa de clientes nem a seção antes e depois', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.faixa, [data-faixa]')).toHaveCount(0);
+  await expect(page.locator('[data-comparacao], .comparador')).toHaveCount(0);
+  await expect(page.getByText('Mesmo link na bio.')).toHaveCount(0);
+  await expect(page.getByText('Sua página diz quem você é')).toHaveCount(0);
+});
+
 test('a página inicial tem título, cabeçalho e navegação', async ({ page }) => {
   await page.goto('/');
   await expect(page).toHaveTitle('GlassDoc | Site, Google e sistema pra negócio em Campinas');

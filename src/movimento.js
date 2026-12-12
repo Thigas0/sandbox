@@ -1,42 +1,12 @@
 import { progresso } from './cena/progresso.js';
 
-// O movimento da página que não cabe no CSS: a faixa de clientes andando com o scroll, o ponteiro (as
-// etiquetas do hero e a cena 3D seguem o mouse) e os botões principais "magnéticos". Tudo some com o
+// O movimento da página que não cabe no CSS: o ponteiro (as etiquetas do hero e a cena 3D seguem o
+// mouse) e os botões principais "magnéticos". Tudo some com o
 // pedido de menos movimento; ponteiro e ímã só existem com mouse de verdade.
 
 const raiz = document.documentElement;
 const menosMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const comMouse = window.matchMedia('(pointer: fine)').matches;
-
-// Faixa de clientes: uma cópia dos nomes (escondida dos leitores de tela) fecha o laço, e o scroll
-// empurra a fileira para o lado. Sem scroll, ela fica parada.
-const faixa = document.querySelector('[data-faixa]');
-if (faixa && !menosMovimento) {
-  for (const item of [...faixa.children]) {
-    const copia = item.cloneNode(true);
-    copia.setAttribute('aria-hidden', 'true');
-    faixa.append(copia);
-  }
-  faixa.parentElement.classList.add('faixa--viva');
-  let agendado = false;
-  const mover = () => {
-    agendado = false;
-    const metade = faixa.scrollWidth / 2 || 1;
-    const x = -((window.scrollY * 0.45) % metade);
-    faixa.style.setProperty('--faixa', `${x.toFixed(1)}px`);
-  };
-  window.addEventListener(
-    'scroll',
-    () => {
-      if (!agendado) {
-        agendado = true;
-        requestAnimationFrame(mover);
-      }
-    },
-    { passive: true },
-  );
-  mover();
-}
 
 if (comMouse && !menosMovimento) {
   // Ponteiro: suavizado num laço que para sozinho quando ele chega no lugar.

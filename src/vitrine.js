@@ -1,5 +1,6 @@
 // A vitrine de trabalhos: pares de notebook e celular com o site de cada cliente. Sem JavaScript, ou com
-// pedido de menos movimento, ela é uma lista de pares. Com este módulo, a seção prende na tela e o
+// pedido de menos movimento, ela é uma lista de pares; na tela estreita, um trilho que desliza para o
+// lado. Na tela larga, com este módulo, a seção prende na tela e o
 // scroll conduz: cada cliente entra por uma cortina diagonal, o nome aparece letra a letra e o site rola
 // dentro do notebook. Setas, marcadores e o foco do teclado levam a cada cliente. Com mouse, uma lupa de
 // vidro amplia o site do notebook em 2x. Os valores dinâmicos vão por setProperty (a CSP bloqueia style
@@ -80,10 +81,62 @@ function montarLupa(telas) {
   return atualizar;
 }
 
+// Na tela estreita a vitrine não prende a página: os clientes ficam lado a lado num trilho que o dedo
+// desliza (scroll-snap no CSS). Setas, marcadores e o contador acompanham o cliente que está na frente.
+function montarDeslizante(trilho, itens) {
+  const lista = trilho.querySelector('.vitrine__lista');
+  const controles = trilho.querySelector('[data-controles]');
+  const contador = trilho.querySelector('[data-contador]');
+  const marcadores = [...trilho.querySelectorAll('.vitrine__marcador')];
+  const n = itens.length;
+  trilho.classList.add('vitrine--deslizante');
+  if (controles) controles.hidden = false;
+  let atual = -1;
+  const marcar = () => {
+    const k = limitar(Math.round(lista.scrollLeft / Math.max(1, lista.clientWidth)), 0, n - 1);
+    if (k === atual) return;
+    atual = k;
+    if (contador) contador.textContent = String(k + 1).padStart(2, '0');
+    marcadores.forEach((m, i) => {
+      if (i === k) m.setAttribute('aria-current', 'true');
+      else m.removeAttribute('aria-current');
+    });
+  };
+  const irPara = (k) =>
+    lista.scrollTo({
+      left: limitar(k, 0, n - 1) * lista.clientWidth,
+      behavior: menosMovimento ? 'auto' : 'smooth',
+    });
+  let agendado = false;
+  lista.addEventListener(
+    'scroll',
+    () => {
+      if (agendado) return;
+      agendado = true;
+      requestAnimationFrame(() => {
+        agendado = false;
+        marcar();
+      });
+    },
+    { passive: true },
+  );
+  controles?.addEventListener('click', (evento) => {
+    const seta = evento.target.closest('[data-passo]');
+    if (seta) irPara(atual + Number(seta.dataset.passo));
+    const marcador = evento.target.closest('[data-ir]');
+    if (marcador) irPara(Number(marcador.dataset.ir));
+  });
+  marcar();
+}
+
 export function montarVitrine(trilho) {
   const itens = [...trilho.querySelectorAll('.vitrine__item')];
   const n = itens.length;
   if (!n) return;
+  if (window.matchMedia('(max-width: 820px)').matches) {
+    montarDeslizante(trilho, itens);
+    return;
+  }
   const atualizarLupa = comMouse ? montarLupa(trilho.querySelectorAll('[data-lupa]')) : () => {};
   if (menosMovimento) return;
 

@@ -2,8 +2,9 @@ import { test, expect } from '@playwright/test';
 import { PAGINAS as PAGINAS_DO_SITE } from '../../paginas.config.js';
 
 // A vitrine de trabalhos da home (src/vitrine.js): três pares de notebook e celular, e o link para os 12
-// em /trabalhos/ (tests/e2e/portfolio.spec.js). Com JavaScript ela prende na tela e o scroll troca de
-// cliente; com menos movimento ou sem JavaScript é uma lista comum; a lupa de vidro só existe com mouse.
+// em /trabalhos/ (tests/e2e/portfolio.spec.js). Na tela larga, com JavaScript, ela prende na tela e o scroll
+// troca de cliente; na estreita, é um trilho que desliza para o lado; com menos movimento (tela larga) ou sem
+// JavaScript é uma lista comum; a lupa de vidro só existe com mouse.
 // O fundo da página fica fixo atrás de tudo.
 
 const PAGINAS = [{ caminho: '/', clientes: 3 }];
@@ -39,7 +40,8 @@ for (const { caminho, clientes } of PAGINAS) {
 
 test('com JavaScript, a vitrine prende na tela e os controles levam a cada cliente', async ({
   page,
-}) => {
+}, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'Na tela estreita a vitrine desliza para o lado.');
   await page.goto('/');
   const trilho = page.locator('[data-vitrine]');
   await trilho.scrollIntoViewIfNeeded();
@@ -75,7 +77,46 @@ test('com JavaScript, a vitrine prende na tela e os controles levam a cada clien
   );
 });
 
-test('com menos movimento, a vitrine é uma lista comum, sem prender a tela', async ({ page }) => {
+test('no celular, a vitrine desliza para o lado e não prende a tela', async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== 'celular', 'Só a tela estreita tem o trilho deslizante.');
+  await page.goto('/');
+  const trilho = page.locator('[data-vitrine]');
+  await trilho.scrollIntoViewIfNeeded();
+  await expect(trilho).toHaveClass(/vitrine--deslizante/);
+  await expect(trilho).not.toHaveClass(/vitrine--viva/);
+  const palco = await trilho
+    .locator('.vitrine__palco')
+    .evaluate((el) => getComputedStyle(el).position);
+  expect(palco).not.toBe('sticky');
+  // A vitrine ocupa no máximo uma tela e meia de altura (antes, presa, eram mais de três).
+  const altura = await trilho.evaluate((el) => el.offsetHeight / window.innerHeight);
+  expect(altura).toBeLessThan(1.5);
+  const contador = trilho.locator('[data-contador]');
+  await expect(contador).toHaveText('01');
+  await trilho.getByRole('button', { name: 'Próximo cliente' }).click();
+  await expect(contador).toHaveText('02', { timeout: 10000 });
+  // O dedo também passa: rolar o trilho para o lado troca o cliente da frente.
+  await trilho
+    .locator('.vitrine__lista')
+    .evaluate((el) => el.scrollTo({ left: el.clientWidth * 2, behavior: 'instant' }));
+  await expect(contador).toHaveText('03', { timeout: 10000 });
+  await expect(
+    trilho
+      .locator('.vitrine__item')
+      .nth(2)
+      .getByRole('link', { name: 'Ver o site Fazenda Cafezal' }),
+  ).toBeInViewport();
+});
+
+test('com menos movimento, a vitrine é uma lista comum, sem prender a tela', async ({
+  page,
+}, testInfo) => {
+  test.skip(
+    testInfo.project.name !== 'desktop',
+    'Na tela estreita o trilho deslizante não tem movimento.',
+  );
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   const trilho = page.locator('[data-vitrine]');

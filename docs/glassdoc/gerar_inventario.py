@@ -552,6 +552,14 @@ REFORMULACAO = {
     "trabalhos-vitrine-28": MARCADOR,
     "home-como-funciona-16": "botão repetido tirado; o mesmo botão (mesma mensagem) fica no hero, depois dos planos e no fim",
 }
+# Terceira rodada (2026-12-12): o dono pediu para tirar a faixa de clientes que corria com o scroll e a seção
+# "antes e depois" inteira, com a frase que a fechava. Os nomes continuam na vitrine e em /trabalhos/.
+PEDIDO_FAIXA = "faixa de clientes tirada a pedido do dono (terceira rodada); os 12 nomes estão em /trabalhos/"
+PEDIDO_ANTES_DEPOIS = "seção antes e depois tirada a pedido do dono (terceira rodada), com a frase que a fechava"
+for n in range(1, 13):
+    REFORMULACAO[f"home-faixa-{n:02d}"] = PEDIDO_FAIXA
+for n in range(1, 21):
+    REFORMULACAO[f"home-antes-depois-{n:02d}"] = PEDIDO_ANTES_DEPOIS
 # Reescritos: o item passa a procurar o texto novo e guarda o original na observação.
 REESCRITOS = {
     "home-hero-07": ("Ver os trabalhos", "o botão secundário leva à vitrine, logo abaixo"),
