@@ -245,6 +245,22 @@ test.describe('sem JavaScript', () => {
     await expect(itens).toHaveCount(12);
     await expect(itens.nth(11).locator('.indice__midia')).toBeVisible();
     await expect(page.locator('[data-filtros]')).toBeHidden();
-    await expect(page.locator('[data-mural]')).toHaveCount(0);
+    await expect(page.locator('[data-mural]')).toBeHidden();
   });
+});
+
+test('o mural não baixa as capturas inteiras: o notebook usa a miniatura e a lista sem JS fica escondida', async ({
+  page,
+}) => {
+  const pedidas = [];
+  page.on('request', (r) => {
+    const url = new URL(r.url()).pathname;
+    if (url.startsWith('/trabalhos/') && url.endsWith('.webp')) pedidas.push(url);
+  });
+  await irAoMural(page);
+  await expect(page.locator('.mural__tela img[src]').first()).toBeVisible();
+  await page.waitForLoadState('networkidle');
+  // Fora do palco, nenhuma captura inteira de computador: só as miniaturas do topo do site.
+  expect(pedidas.filter((u) => u.startsWith('/trabalhos/pc/'))).toEqual([]);
+  expect(pedidas.some((u) => u.startsWith('/trabalhos/mural/'))).toBe(true);
 });

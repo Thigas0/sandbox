@@ -12,8 +12,10 @@ map and commands below in the same change.
   from packlyloja/glassdoc (Next.js) on this stack; the migration record is in `docs/glassdoc/`
   (inventory, security findings, plan, open questions, and the text changes of the redesign in
   `textos-reescritos.md`). `public/` is served as is (favicon, logos,
-  client captures in `trabalhos/` (phone) and `trabalhos/pc/` (computer), Reels in `reels/`, the Open
+  client captures in `trabalhos/` (phone), `trabalhos/pc/` (computer) and `trabalhos/mural/` (small
+  phone captures and the top of each computer capture, for the mural), Reels in `reels/`, the Open
   Graph PNG). `scripts/capturar-trabalhos.mjs` retakes the client captures from the live sites.
+  `python3 scripts/miniaturas-mural.py` (needs Pillow) remakes the mural thumbnails after a retake.
   The shared head, header, footer and mobile bar live in `src/partials/` (with `-videos` variants for
   `/videos/`) and replace `<!-- parcial:nome -->` at build time; `<!-- dados-estruturados -->` becomes
   the JSON-LD in `src/dados-estruturados.json`, and `%ANO%` the current year. `src/main.js` handles

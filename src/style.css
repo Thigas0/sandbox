@@ -1148,7 +1148,7 @@ summary:focus-visible,
 .vitrine__marcador {
   display: grid;
   place-items: center;
-  width: 1.4rem;
+  width: 1.6rem;
   height: 2.75rem;
   border: 0;
   background: transparent;
@@ -1780,6 +1780,21 @@ summary:focus-visible,
   }
 }
 
+/* Com JavaScript, a lista vira o mural (src/portfolio.js); escondida desde o primeiro quadro, ela não chega
+   a baixar as capturas inteiras que só o palco usa, e o mural (vazio no HTML, com a altura final) segura o
+   lugar. Sem JavaScript, a lista é a versão da página e o mural some. */
+@media (scripting: enabled) {
+  .indice {
+    display: none !important;
+  }
+}
+
+@media (scripting: none) {
+  .mural {
+    display: none;
+  }
+}
+
 .indice {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
@@ -1890,6 +1905,19 @@ summary:focus-visible,
 .mural__plano {
   position: absolute;
   inset: 0;
+}
+
+/* A primeira tela, que vem no HTML: o mesmo tamanho que src/portfolio.js dá às telas de celular. */
+.mural__primeira {
+  --w: 200px;
+  --h: calc(200px * 2.06);
+}
+
+@media (max-width: 599px) {
+  .mural__primeira {
+    --w: 132px;
+    --h: calc(132px * 2.06);
+  }
 }
 
 .mural__tela {

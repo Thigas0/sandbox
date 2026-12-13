@@ -96,6 +96,37 @@
             </button>
           </div>
         </div>
+        <div class="mural" data-mural role="group" aria-label="Mural de trabalhos">
+          <div class="mural__plano" data-plano>
+            <!-- A primeira tela do mural já vem pronta, no lugar exato onde src/portfolio.js a põe (o celular
+                 do 1º cliente, no canto da primeira coluna): aparece sem esperar o JavaScript, que depois
+                 a adota como botão e monta o resto do mural em volta. -->
+            <button
+              type="button"
+              class="mural__tela mural__tela--cel mural__primeira"
+              data-id="barbearia"
+              tabindex="-1"
+              aria-hidden="true"
+            >
+              <span class="celular">
+                <img
+                  class="celular__tela"
+                  src="/trabalhos/mural/barbearia-cel.webp"
+                  srcset="/trabalhos/mural/barbearia-cel.webp 264w, /trabalhos/barbearia.webp 600w"
+                  sizes="(max-width: 599px) 132px, 200px"
+                  alt=""
+                  width="600"
+                  height="1218"
+                  fetchpriority="high"
+                  draggable="false"
+                />
+              </span>
+            </button>
+          </div>
+          <p class="mural__dica lg lg--backdrop" data-dica>
+            Arraste para explorar. Toque num site para abrir.
+          </p>
+        </div>
         <ol class="indice" data-indice>
           <li class="indice__item" id="barbearia" data-ramos="beleza">
             <figure class="par par--mini indice__midia">

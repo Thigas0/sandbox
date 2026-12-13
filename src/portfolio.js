@@ -119,9 +119,54 @@ function montarMural(mural, clientes, aoAbrir) {
   let rodando = 0;
   let ultimoQuadro = 0;
   let ativa = null;
+  const carregar = (tela) => {
+    const img = tela.querySelector('img');
+    if (!img?.dataset.src) return;
+    if (img.dataset.srcset) img.srcset = img.dataset.srcset;
+    img.src = img.dataset.src;
+    delete img.dataset.src;
+    delete img.dataset.srcset;
+  };
+  // Carrega a imagem de cada tela quando ela chega a 300 px da área do mural (os transform contam).
+  const perto = new IntersectionObserver(
+    (entradas) => {
+      for (const e of entradas) {
+        if (!e.isIntersecting) continue;
+        carregar(e.target);
+        perto.unobserve(e.target);
+      }
+    },
+    { root: mural, rootMargin: '300px' },
+  );
+
+  const legendaDe = (c) => {
+    const legenda = document.createElement('span');
+    legenda.className = 'mural__legenda lg';
+    legenda.setAttribute('aria-hidden', 'true');
+    legenda.innerHTML = '<strong></strong><span></span>';
+    legenda.querySelector('strong').textContent = c.nome;
+    legenda.querySelector('span').textContent = c.ramo;
+    return legenda;
+  };
 
   const criarTela = (entrada, primeira) => {
     const { c, tipo } = entrada;
+    // A primeira tela do mural já veio pronta no HTML (trabalhos/index.html): ela continua sendo o mesmo
+    // elemento, só ganha o papel de botão, e a imagem dela não é baixada nem pintada de novo.
+    const pronta =
+      primeira && tipo === 'cel'
+        ? plano.querySelector(`.mural__primeira[data-id="${CSS.escape(c.id)}"]`)
+        : null;
+    if (pronta) {
+      if (!pronta.dataset.abrir) {
+        pronta.dataset.abrir = c.id;
+        pronta.removeAttribute('tabindex');
+        pronta.removeAttribute('aria-hidden');
+        pronta.setAttribute('aria-label', `Abrir ${c.nome}, ${c.ramo}`);
+        pronta.append(legendaDe(c));
+      }
+      return pronta;
+    }
     const botao = document.createElement('button');
     botao.type = 'button';
     botao.className = `mural__tela mural__tela--${tipo}`;
@@ -138,16 +183,19 @@ function montarMural(mural, clientes, aoAbrir) {
     }
     botao.innerHTML =
       tipo === 'cel'
-        ? '<span class="celular"><img class="celular__tela" alt="" width="600" height="1218" loading="lazy" decoding="async" draggable="false" /></span>'
-        : '<span class="notebook"><span class="notebook__tela"><img class="notebook__site" alt="" width="1200" height="3000" loading="lazy" decoding="async" draggable="false" /></span></span>';
-    botao.querySelector('img').src = tipo === 'cel' ? c.cel.src : c.pc.src;
-    const legenda = document.createElement('span');
-    legenda.className = 'mural__legenda lg';
-    legenda.setAttribute('aria-hidden', 'true');
-    legenda.innerHTML = '<strong></strong><span></span>';
-    legenda.querySelector('strong').textContent = c.nome;
-    legenda.querySelector('span').textContent = c.ramo;
-    botao.append(legenda);
+        ? '<span class="celular"><img class="celular__tela" alt="" width="600" height="1218" decoding="async" draggable="false" /></span>'
+        : '<span class="notebook"><span class="notebook__tela"><img class="notebook__site" alt="" width="400" height="250" decoding="async" draggable="false" /></span></span>';
+    // O endereço só vira src quando a tela chega perto da área visível (o observador abaixo), e é o da
+    // miniatura (scripts/miniaturas-mural.py), não a captura inteira do palco. O celular deixa telas largas
+    // ou de alta densidade pegarem a captura de 600 px.
+    const img = botao.querySelector('img');
+    const arquivo = (tipo === 'cel' ? c.cel.src : c.pc.src).split('/').pop().replace('.webp', '');
+    img.dataset.src = `/trabalhos/mural/${arquivo}-${tipo}.webp`;
+    if (tipo === 'cel') {
+      img.dataset.srcset = `${img.dataset.src} 264w, ${c.cel.src} 600w`;
+      img.sizes = '(max-width: 599px) 132px, 200px';
+    }
+    botao.append(legendaDe(c));
     return botao;
   };
 
@@ -199,10 +247,26 @@ function montarMural(mural, clientes, aoAbrir) {
         telas.push({ el, x: col.x, y: col.y + t.y, h: t.h, col, id: t.entrada.c.id });
       }
     }
-    plano.replaceChildren(...telas.map((t) => t.el));
+    // Tira o que saiu e põe o que entrou, sem tirar e repor a tela que fica (a que veio no HTML).
+    const novas = new Set(telas.map((t) => t.el));
+    for (const filho of [...plano.children]) if (!novas.has(filho)) filho.remove();
+    plano.append(...telas.map((t) => t.el).filter((el) => el.parentNode !== plano));
     mundo = { largura: nColunas * passo, passo, maisAlta };
     marcarFiltro();
     desenhar();
+    perto.disconnect();
+    for (const t of telas) {
+      const { x, y } = posicao(t);
+      // As que já aparecem ganham a imagem agora, sem esperar o observador.
+      if (
+        x < mural.clientWidth &&
+        x > -mundo.passo &&
+        y < mural.clientHeight &&
+        y > -mundo.maisAlta
+      )
+        carregar(t.el);
+      else perto.observe(t.el);
+    }
   };
 
   const posicao = (t) => ({
@@ -417,12 +481,21 @@ function montarMural(mural, clientes, aoAbrir) {
     marcarFiltro();
   };
 
+  // Só refaz as colunas quando o tamanho do mural muda de verdade (o primeiro aviso repete a medida
+  // da montagem inicial).
   let medida = 0;
+  let tamanho = `${mural.clientWidth}x${mural.clientHeight}`;
   new ResizeObserver(() => {
+    const agora = `${mural.clientWidth}x${mural.clientHeight}`;
+    if (agora === tamanho) return;
+    tamanho = agora;
     cancelAnimationFrame(medida);
     medida = requestAnimationFrame(montar);
   }).observe(mural);
-  montar();
+  // Monta quando o navegador folga: a tela que vem no HTML aparece antes, sozinha, e o resto do mural (e as
+  // imagens dele) não disputa a primeira pintura.
+  if ('requestIdleCallback' in window) requestIdleCallback(montar, { timeout: 500 });
+  else setTimeout(montar, 100);
 
   return {
     filtrar,
@@ -435,15 +508,10 @@ export function montarPortfolio(lista) {
   if (!itens.length) return;
   // O índice fica no HTML (é a versão sem JavaScript e a fonte dos dados) e dá lugar ao mural.
   const clientes = itens.map(dadosDe);
-  const mural = document.createElement('div');
-  mural.className = 'mural';
-  mural.dataset.mural = '';
-  mural.setAttribute('role', 'group');
-  mural.setAttribute('aria-label', 'Mural de trabalhos');
-  mural.innerHTML = `
-    <div class="mural__plano" data-plano></div>
-    <p class="mural__dica lg lg--backdrop" data-dica>Arraste para explorar. Toque num site para abrir.</p>`;
-  lista.before(mural);
+  // O mural já vem no HTML, vazio e com a altura final (assim a página não pula quando ele monta); sem
+  // JavaScript ele fica escondido pelo CSS.
+  const mural = document.querySelector('[data-mural]');
+  if (!mural) return;
   lista.hidden = true;
   observarVidro(mural);
 
