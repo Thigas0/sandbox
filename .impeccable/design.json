@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-11T20:51:05+00:00",
+  "generatedAt": "2026-12-12T12:00:00+00:00",
   "title": "Design System: GlassDoc",
   "extensions": {
     "colorMeta": {
@@ -365,7 +365,7 @@
   ],
   "narrative": {
     "northStar": "A Vitrine da Prévia",
-    "overview": "O site é uma vitrine à noite em que nada se mostra sem prova. O fundo azul-noite fica quieto e contínuo\npara que o que brilha seja o trabalho de verdade: o site de cada cliente aberto num notebook e num\ncelular, os Reels editados, o antes e depois do link na bio. Cada trecho mostra antes de falar, e o\núnico gesto que ganha destaque é pedir a prévia pelo WhatsApp. É a promessa da marca (\"você vê a prévia\npronta antes de pagar\") traduzida em composição.\n\nA página é um espaço só, sem blocos de cor. Um fundo fixo fica atrás de tudo do primeiro ao último\npixel: linhas de relevo finas, como curvas de nível, em creme apagado com uma ou outra dourada, em duas\ncamadas que deslizam com o scroll. No hero, a cena 3D (skill `depth-scene`) põe o celular por cima\ndelas. O celular, com a tela da Barbearia do Campus, desce ao rolar e pousa no lugar do primeiro celular\nda vitrine, que assume a partir dali; entregue o celular, o 3D para de desenhar. Os trechos se ligam\npelo espaço, pelo alinhamento que alterna e pelo movimento, nunca por divisórias.",
+    "overview": "O site é uma vitrine à noite em que nada se mostra sem prova. O fundo azul-noite fica quieto e contínuo\npara que o que brilha seja o trabalho de verdade: o site de cada cliente aberto num notebook e num\ncelular, os Reels editados. Cada trecho mostra antes de falar, e o\núnico gesto que ganha destaque é pedir a prévia pelo WhatsApp. É a promessa da marca (\"você vê a prévia\npronta antes de pagar\") traduzida em composição.\n\nA página é um espaço só, sem blocos de cor. Um fundo fixo fica atrás de tudo do primeiro ao último\npixel: linhas de relevo finas, como curvas de nível, em creme apagado com uma ou outra dourada, em duas\ncamadas que deslizam com o scroll. No hero, a cena 3D (skill `depth-scene`) põe o celular por cima\ndelas. O celular, com a tela da Barbearia do Campus, desce ao rolar e pousa no lugar do primeiro celular\nda vitrine, que assume a partir dali; entregue o celular, o 3D para de desenhar. Os trechos se ligam\npelo espaço, pelo alinhamento que alterna e pelo movimento, nunca por divisórias.",
     "keyCharacteristics": [
       "Só tema escuro, com um fundo fixo e contínuo atrás da página inteira.",
       "O trabalho aparece sempre dentro de um aparelho: notebook e celular juntos na vitrine, celular nos",
@@ -398,6 +398,11 @@
         "name": "The Vidro Flutua Rule",
         "body": "Vidro só em controles que flutuam sobre o fundo: botões secundários, filtros, os controles da vitrine, o play dos Reels e as etiquetas do hero. Nunca em cartões de conteúdo nem no header, e nunca vidro dentro de vidro.",
         "section": "elevation"
+      },
+      {
+        "name": "The Curvatura Apple Rule",
+        "body": "Tudo que se clica é cápsula de verdade (raio = metade da altura); um canto dentro de outro é concêntrico (raio de dentro = o de fora menos o espaço entre eles); onde o navegador desenha cantos contínuos (corner-shape: squircle), cartões, foto, notebook e celular usam o canto contínuo com raio 1,3x maior, e o celular 3D e o mapa do vidro usam a mesma superelipse.",
+        "section": "colors"
       }
     ],
     "dos": [

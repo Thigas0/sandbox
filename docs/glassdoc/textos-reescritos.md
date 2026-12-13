@@ -69,7 +69,7 @@ fixa do celular.
 | Texto | Onde | De onde vem |
 | :- | :- | :- |
 | "Agendamento online", "Pronto pra aparecer no Google", "Botão direto pro WhatsApp" | etiquetas decorativas do hero, escondidas dos leitores de tela | trechos que já estão no site (um dos sistemas e dois itens da vitrine) |
-| Nomes dos 12 clientes | faixa que corre abaixo do hero | os mesmos nomes da vitrine |
+| Nomes dos 12 clientes | faixa que corria abaixo do hero (tirada na terceira rodada) | os mesmos nomes da vitrine |
 | "Cliente anterior", "Próximo cliente", "Mostrar X", "01 / 06" | controles da vitrine | rótulos de botão; "Cliente anterior" e "Próximo cliente" já existiam no carrossel de `/trabalhos/` |
 | "Versão para computador do site X" | texto alternativo das capturas novas de computador | descreve a imagem nova |
 | "Linktree", "Site próprio" | rótulos sobre a imagem do comparador, escondidos dos leitores de tela | os títulos das duas listas ao lado |
@@ -84,3 +84,24 @@ fixa do celular.
 | :- | :- | :- |
 | `/trabalhos/` | "Mostrar X" (um marcador por cliente) | cada nome do índice é o botão que abre aquele cliente no palco |
 | `/trabalhos/` | a vitrine presa e a grade repetida embaixo dela | viraram um índice só, com o palco; nenhum cliente, texto ou link saiu |
+
+## Terceira rodada (2026-12-12)
+
+O dono pediu para tirar a faixa de clientes e a seção "antes e depois" inteira. Os textos abaixo saíram
+do site; o inventário marca cada um como tirado (`home-faixa-*` e `home-antes-depois-*`). Nenhum fato
+de plano, preço, prazo, telefone ou cliente saiu: os 12 nomes continuam em `/trabalhos/`.
+
+| Onde | Tirado | Por quê |
+| :- | :- | :- |
+| `/`, abaixo do hero | a faixa com os nomes dos 12 clientes | pedido do dono; os nomes estão na vitrine e em `/trabalhos/` |
+| `/` | a seção "Mesmo link na bio. Outra primeira impressão.", com o comparador, as duas listas ("Com Linktree", "Com site próprio"), a frase "Arrasta pro lado e vê como era Luiz…" e os rótulos "Antes" e "Depois" | pedido do dono |
+| `/` | "Sua página diz quem você é antes mesmo de você falar." | fechava a seção tirada |
+| `/trabalhos/` | o índice de nomes e o celular que seguia o ponteiro | o portfólio virou um mural que se arrasta; o índice continua no HTML como a versão sem JavaScript |
+
+Entraram, sem fato novo:
+
+| Texto | Onde | De onde vem |
+| :- | :- | :- |
+| "Arraste para explorar. Toque num site para abrir." | dica do mural de `/trabalhos/`, some no primeiro uso | instrução de uso |
+| "Abrir X, ramo" e "Abrir X, ramo, versão para computador" | rótulo de cada tela do mural para leitores de tela | o nome e o ramo de cada cliente, que já estão no site |
+| "Mural de trabalhos" | rótulo do grupo do mural para leitores de tela | descreve o componente |

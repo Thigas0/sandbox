@@ -48,9 +48,10 @@ typography:
     letterSpacing: "0.12em"
 rounded:
   cartao: "1.25rem"
+  foto: "1.5rem"
+  notebook: "1rem"
   tela-notebook: "0.45rem"
-  tela: "1.9rem"
-  celular: "2.4rem"
+  celular: "19%"
   pilula: "999px"
 spacing:
   xs: "0.5rem"
@@ -58,7 +59,8 @@ spacing:
   md: "1.5rem"
   lg: "2rem"
   xl: "3rem"
-  secao: "clamp(4.5rem, 11vw, 8.5rem)"
+  secao: "clamp(3rem, 8vw, 6.5rem)"
+  secao-celular: "2.75rem"
   borda-pagina: "1.25rem"
 components:
   button-primary:
@@ -118,7 +120,7 @@ components:
 
 O site é uma vitrine à noite em que nada se mostra sem prova. O fundo azul-noite fica quieto e contínuo
 para que o que brilha seja o trabalho de verdade: o site de cada cliente aberto num notebook e num
-celular, os Reels editados, o antes e depois do link na bio. Cada trecho mostra antes de falar, e o
+celular, os Reels editados. Cada trecho mostra antes de falar, e o
 único gesto que ganha destaque é pedir a prévia pelo WhatsApp. É a promessa da marca ("você vê a prévia
 pronta antes de pagar") traduzida em composição.
 
@@ -132,8 +134,8 @@ pelo espaço, pelo alinhamento que alterna e pelo movimento, nunca por divisóri
 **Key Characteristics:**
 
 - Só tema escuro, com um fundo fixo e contínuo atrás da página inteira.
-- O trabalho aparece sempre dentro de um aparelho: notebook e celular juntos na vitrine, celular nos
-  Reels e no comparador.
+- O trabalho aparece sempre dentro de um aparelho: notebook e celular juntos na vitrine e no mural,
+  celular nos Reels.
 - Uma ação principal (creme, em pílula, magnética com mouse) por trecho; as secundárias são de vidro.
 - Dourado só para apontar, nunca para preencher.
 - Movimento ligado ao scroll, nunca a um relógio; com menos movimento, tudo fica parado no lugar.
@@ -157,8 +159,8 @@ envelhecido reservado para destaque.
 ### Tertiary
 
 - **Ouro Velho** (`ouro-velho`): números de passo e a linha que se enche em "Como funciona", checks,
-  selo "O mais escolhido", borda do plano em destaque, filtro ativo, marcador atual da vitrine, a alça do
-  comparador, o halo atrás do celular da cena, o trecho dourado de um título.
+  selo "O mais escolhido", borda do plano em destaque, filtro ativo, marcador atual da vitrine, o
+  contorno de foco das telas do mural, o halo atrás do celular da cena, o trecho dourado de um título.
 - **Ouro Claro** (`ouro-claro`): hover do botão de ação, borda do vidro no hover, contorno do foco do
   teclado e o "Você vê a prévia pronta antes de pagar" do hero.
 
@@ -169,8 +171,7 @@ envelhecido reservado para destaque.
 - **Noite da Barra** (`noite-barra`): menu do celular e barra fixa. O header é de vidro.
 - **Cartão Noite** (`cartao-noite`): planos e caminhos da indicação; translúcido, deixa o fundo passar.
 - **Névoa** (`nevoa`): texto de apoio, respostas do FAQ, rodapé.
-- **Linha** (`linha`): bordas de 1px de cartões, linhas da lista de sistemas, do FAQ e do índice de
-  `/trabalhos/`.
+- **Linha** (`linha`): bordas de 1px de cartões, linhas da lista de sistemas e do FAQ.
 - **Vidro** (`vidro`): o preenchimento dos controles de vidro (skill `liquid-glass`), sempre neutro.
 
 ### Named Rules
@@ -222,7 +223,8 @@ para deixar a metade direita livre para o voo do celular da cena. Em "Sistemas" 
 fica numa coluna presa ao lado da lista.
 
 Pontos de quebra observados: 1000px (links do header viram menu), 820px (duas colunas viram uma, a
-vitrine empilha notebook, celular e legenda, aparece a barra fixa de ação no rodapé da tela) e 440px (o
+vitrine deixa de prender a tela e vira um trilho que desliza para o lado, as seções ficam com 2.75rem
+em cima e embaixo, aparece a barra fixa de ação no rodapé da tela) e 440px (o
 botão do header some). O hero muda pela proporção: em retrato (`max-aspect-ratio: 1/1`) o celular sobe
 para o alto, o texto começa abaixo dele e o celular não voa até a vitrine; ele sobe com a página.
 
@@ -251,23 +253,34 @@ recebe só um tom rebatido azul-noite, e o halo dourado atrás do celular só so
 nada. Nada na página contradiz essa direção.
 
 **The Vidro Flutua Rule.** Vidro só no que flutua sobre o fundo: o header, botões secundários, filtros,
-os controles da vitrine e do palco, o puxador e os botões do comparador, o play dos Reels e as etiquetas
-do hero. Nunca em cartões de conteúdo, e nunca vidro dentro de vidro. No Chromium, o vidro refrata com
-dispersão de cor na borda (`src/vidro/optica.js`, skill `liquid-glass-optics`: um mapa por elemento,
-três canais com escalas 26/18/10 e o aro feito do próprio fundo refratado); Safari e Firefox ficam com
-desfoque e saturação.
+os controles da vitrine e do palco, a dica e as legendas do mural, o play dos Reels e as etiquetas do
+hero. Nunca em cartões de conteúdo, e nunca vidro dentro de vidro. No Chromium, o vidro refrata como uma
+lente larga (`src/vidro/optica.js`, skill `liquid-glass-optics`: um mapa por elemento, bisel de 45% do
+lado menor, três canais com escalas 40/28/16 e o aro feito do próprio fundo refratado), e realça o fundo
+só ali dentro: uma curva gama que escurece o azul-noite e acende as linhas de relevo, para elas
+aparecerem fortes e coloridas atrás do vidro, como na referência, sem mudar o resto da página. Safari e
+Firefox ficam com desfoque, saturação e brilho.
 
 **The Um Celular Rule.** Existe um modelo de celular só, igual no 3D (`src/cena/celular.js`) e no HTML
-(`.celular`): canto de 19% da largura, aro de 4,4%, alumínio escuro com brilho do lado da luz e a ilha
-no topo. Na entrega do hero para a vitrine, os dois são o mesmo desenho, na mesma tela.
+(`.celular`): canto de 19% da largura (24,7% em canto contínuo, onde o navegador desenha), aro de 4,4%,
+tela com raio concêntrico, alumínio escuro com brilho do lado da luz e a ilha no topo. Na entrega do hero
+para a vitrine, os dois são o mesmo desenho, na mesma tela: o 3D usa a mesma superelipse que o CSS.
+
+**The Curvatura Apple Rule.** Três ideias da Apple. Tudo que se clica é cápsula de verdade (raio igual à
+metade da altura, `--raio-capsula`). Um canto dentro de outro é concêntrico: o raio de dentro é o de
+fora menos o espaço entre eles (a tela do celular dentro do aro, a do notebook dentro da moldura, o CTA
+dentro do header, que também é cápsula). E onde o navegador desenha cantos contínuos
+(`corner-shape: squircle`), cartões, foto, notebook e celular usam o canto contínuo com raio 1,3x maior,
+para parecer do mesmo tamanho; as cápsulas continuam semicírculos. O mapa do vidro usa a mesma forma.
 
 ## Shapes
 
-Três famílias de forma, cada uma com um papel. **Pílula** (999px) para tudo que se clica: botões,
-header, filtros, controles da vitrine e do palco, botão de play, etiquetas. **Cartão** (1.25rem) para os poucos
+Três famílias de forma, cada uma com um papel (The Curvatura Apple Rule). **Cápsula**
+(`--raio-capsula`) para tudo que se clica: botões, header, filtros, controles da vitrine e do palco,
+botão de play, etiquetas. **Cartão** (`--raio`, 1.25rem; 1.625rem em canto contínuo) para os poucos
 blocos que agrupam conteúdo: planos e caminhos da indicação. **Aparelho** para as molduras: o celular
-único (canto de 19% da largura, tela com 16%); notebook de 1rem no alto e 0.35rem embaixo, tela de
-0.45rem. Bordas
+único (canto de 19% da largura, tela concêntrica); notebook de 1rem no alto e 0.35rem embaixo, tela
+concêntrica de 0.45rem. Bordas
 são sempre de 1px em `linha`; o plano em destaque e o bloco "Foi indicado" trocam a cor da borda
 inteira, nunca de um lado só.
 
@@ -277,7 +290,7 @@ inteira, nunca de um lado só.
 
 Sempre em pílula, com o ícone do WhatsApp quando abrem uma conversa.
 
-- **Shape:** pílula (999px), altura mínima de 3rem.
+- **Shape:** cápsula (`--raio-capsula`), altura mínima de 3rem.
 - **Primary:** fundo creme, texto noite, 700, padding 0.75rem por 1.4rem. Com mouse, o botão é
   magnético: puxa até 6px na direção do cursor (`translate`, sem mexer no layout).
 - **Hover / Focus:** o fundo vai para ouro claro em 160ms `ease-out`; ao pressionar, escala 0.98. O
@@ -321,50 +334,45 @@ O componente que define o sistema. Cada cliente é um par: um notebook desenhado
 site de computador (1200 por 3000) e, no canto de baixo à direita, um celular com a captura do celular.
 A legenda fica ao lado: ramo em azul-ardósia, nome do cliente, o que o site faz e "Ver o site".
 
-Com JavaScript e sem pedido de menos movimento, a vitrine prende na tela e o scroll conduz: o site rola
-dentro das duas telas, o próximo cliente entra por uma cortina diagonal enquanto o anterior sai pela
+Na tela larga, com JavaScript e sem pedido de menos movimento, a vitrine prende na tela e o scroll
+conduz: o site rola dentro das duas telas, o próximo cliente entra por uma cortina diagonal enquanto o anterior sai pela
 mesma diagonal, e o nome aparece letra a letra, sem quebrar palavra. Uma barra de vidro embaixo traz
-as setas, o contador "03 / 06" em algarismos de largura fixa e um marcador por cliente (só na tela
-larga). O foco do teclado num cliente leva a página até ele. Sem JavaScript ou com menos movimento, é
-uma lista comum de pares. A home mostra 3 clientes e o botão "Ver todos os trabalhos"; o notebook do
-primeiro só entra depois que o celular do hero pousa, para o celular nunca passar por trás dele.
+as setas, o contador "01 / 03" em algarismos de largura fixa e um marcador por cliente. O foco do
+teclado num cliente leva a página até ele. Na tela estreita (até 820px), a vitrine não prende a página:
+os clientes ficam lado a lado num trilho com scroll-snap, o dedo passa para o lado e a mesma barra de
+vidro fica embaixo do trilho. Sem JavaScript, ou na tela larga com menos movimento, é uma lista comum de
+pares. A home mostra 3 clientes e o botão "Ver todos os trabalhos"; o notebook do primeiro só entra
+depois que o celular do hero pousa, para o celular nunca passar por trás dele.
 
-### Índice e palco (`/trabalhos/`)
+### Mural e palco (`/trabalhos/`)
 
-Os 12 clientes num índice, com filtros por ramo em pílulas de vidro. No computador com mouse, cada
-cliente é uma linha: o nome grande em Bricolage, o ramo, o que o site faz e "Ver o site". Passar sobre um
-nome mostra o site num celular que segue o ponteiro com mola e inclina com a velocidade, à direita do
-nome; os outros nomes recuam. Clicar abre o palco: um `<dialog>` em tela cheia com notebook e celular,
-nome, ramo e "Ver o site"; a tela do notebook rola o site de verdade. Setas e as teclas ← → trocam de
-cliente, Esc fecha e devolve o foco ao nome, e cada cliente tem endereço próprio (`#barbearia`), que
-abre o palco direto e fecha com o botão voltar. O palco mostra só os clientes do filtro escolhido.
+Os 12 clientes num mural que ocupa a largura toda: as telas de celular e de computador de cada um, em
+colunas de tijolos desencontrados, celular e computador alternando em xadrez. O mural se arrasta com o
+mouse ou o dedo, em qualquer direção, com inércia, e não tem fim (cada tela dá a volta quando sai por um
+lado); o trackpad e a roda na horizontal também movem. Passar o mouse numa tela (ou o primeiro toque)
+aproxima ela em 6% e mostra o nome e o ramo numa pílula de vidro; clicar (ou o segundo toque) abre o
+palco. Um arraste de mais de 6 px não conta como clique. Uma dica de vidro ("Arraste para explorar.
+Toque num site para abrir.") some no primeiro uso. As bordas somem num degradê.
 
-No celular, o índice é uma lista de cartões (notebook e celular, nome, ramo); tocar abre o palco como
-uma folha: o celular grande em cima, o nome, e o notebook embaixo, deslizando para os lados com
-scroll-snap. Sem JavaScript, os cartões ficam com as capturas e o link de cada site; com menos
-movimento, não existe o celular que segue o ponteiro e o palco abre sem animação.
+Cada uma das 24 telas é um botão ("Abrir Choupana, Restaurante"); as repetições que completam o mural
+ficam fora do Tab e dos leitores de tela. O Tab percorre as telas e o mural desliza até a focada; as
+setas movem o mural. Os filtros por ramo apagam as telas de fora (16%, em cinza) e tiram elas do Tab.
+
+O palco é um `<dialog>` em tela cheia com notebook e celular, nome, ramo e "Ver o site"; a tela do
+notebook rola o site de verdade. Setas e as teclas ← → trocam de cliente, Esc fecha e devolve o foco à
+tela, e cada cliente tem endereço próprio (`#barbearia`), que abre o palco direto e fecha com o botão
+voltar. O palco mostra só os clientes do filtro escolhido. No celular, o palco é uma folha: o celular
+grande em cima, o nome, e o notebook embaixo, deslizando para os lados com scroll-snap.
+
+Sem JavaScript, o índice (`<ol data-indice>`, que também é a fonte do mural) é uma lista de cartões com
+as capturas e o link de cada site. Com menos movimento, o mural não tem inércia nem aproximação animada
+(o arraste continua, porque só anda com a mão) e o palco abre sem animação.
 
 ### Lupa de vidro
 
 Só com mouse (`pointer: fine`): sobre a tela do notebook, uma lente redonda de 11rem segue o cursor e
 amplia o site do cliente em 2x. Decorativa para leitores de tela; existe também com menos movimento,
 porque só se move quando a mão move.
-
-### Faixa de clientes
-
-Os nomes dos 12 clientes numa linha logo abaixo do hero, em Bricolage, alternando névoa e creme. Com
-JavaScript, a faixa anda para o lado conforme o scroll; sem ele, os nomes quebram em linhas.
-
-### Comparador antes e depois (signature)
-
-Um `role="slider"` dentro da moldura de celular: a imagem do "antes" é recortada por `clip-path` na
-posição `--corte`, com uma linha creme de 2px e um puxador redondo de vidro com as duas setas, que nas
-pontas para dentro da tela. Rótulos "Linktree" e "Site próprio" ficam sobre a imagem, e a dica "Arraste"
-some no primeiro uso. Embaixo, os botões de vidro "Antes" e "Depois" levam a alça a cada ponta. Quando a
-seção aparece, a alça faz uma demonstração uma vez (vai a um lado, ao outro e volta ao meio) e para se a
-pessoa tocar. As duas listas, alinhadas à esquerda com ✕ e ✓ em ícone, acendem conforme o lado que mais
-aparece (o lado apagado ainda passa de 4.5:1). Arrasta com o ponteiro e anda de 5 em 5 com as setas
-(Home e End nos extremos). No celular, o aparelho vem primeiro e as listas ficam lado a lado embaixo.
 
 ### FAQ
 
@@ -383,9 +391,12 @@ nada quando a pessoa pede menos movimento.
 - **A foto do fundador e o Reel** flutuam mais devagar que a página.
 - **As linhas de relevo** sobem com o scroll em duas velocidades (`animation-timeline: scroll()`); com
   menos movimento, ficam paradas.
-- **O palco** de `/trabalhos/` entra com os aparelhos e a legenda subindo 1.5rem; o celular que segue o
-  ponteiro usa mola (rAF).
-- **O comparador** faz a demonstração uma vez, com curva de saída.
+- **A cena 3D** segue o scroll por molas criticamente amortecidas (~80 ms): os degraus da roda do mouse
+  viram movimento contínuo, e o celular só é entregue à vitrine quando as molas assentam.
+- **O notebook do primeiro cliente** entra depois da entrega, em 1,1 s com 150 ms de atraso, deslizando
+  14% e crescendo de 0,96 a 1, na curva de saída.
+- **O palco** de `/trabalhos/` entra com os aparelhos e a legenda subindo 1.5rem; o mural tem inércia
+  (rAF só enquanto anda) e desliza até a tela focada pelo teclado.
 - **Nada que leve vidro anima a opacidade**: os caminhos da indicação entram por recorte.
 
 ## Do's and Don'ts
@@ -398,7 +409,7 @@ nada quando a pessoa pede menos movimento.
 - **Do** ligar os trechos por espaço, alinhamento e movimento, sem fundo próprio.
 - **Do** manter o contorno de foco de 3px em ouro claro em todo elemento interativo.
 - **Do** respeitar `prefers-reduced-motion`: sem cena 3D, sem vitrine presa, sem revelações, sem
-  demonstração no comparador; o degradê, as linhas paradas e a imagem estática ficam.
+  inércia no mural; o degradê, as linhas paradas e a imagem estática ficam.
 
 ### Don't:
 

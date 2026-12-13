@@ -17,16 +17,18 @@ map and commands below in the same change.
   The shared head, header, footer and mobile bar live in `src/partials/` (with `-videos` variants for
   `/videos/`) and replace `<!-- parcial:nome -->` at build time; `<!-- dados-estruturados -->` becomes
   the JSON-LD in `src/dados-estruturados.json`, and `%ANO%` the current year. `src/main.js` handles
-  scroll progress and the header, imports `src/interacoes.js` (mobile menu, sticky bar, before/after
-  slider, Reels, filters), `src/movimento.js` (the client strip, the pointer for the hero and the
-  magnetic buttons) and `src/vidro/` (the `liquid-glass` files, adapted to the CSP, plus `optica.js`:
+  scroll progress and the header, imports `src/interacoes.js` (mobile menu, sticky bar, Reels,
+  filters), `src/movimento.js` (the pointer for the hero and the magnetic buttons) and `src/vidro/` (the `liquid-glass` files, adapted to the CSP, plus `optica.js`:
   refraction with colour dispersion per glass element, from `liquid-glass-optics`), loads
-  `src/vitrine.js` (the pinned notebook-and-phone showcase of the home, 3 clients, and the glass lens)
-  when the showcase comes near, loads `src/portfolio.js` on `/trabalhos/` (the index of the 12 clients
-  and the full-screen stage, a `<dialog>` with keyboard, `#client` addresses and swipe on phones), and
+  `src/vitrine.js` (the notebook-and-phone showcase of the home, 3 clients: pinned on wide screens, a
+  scroll-snap track on phones, and the glass lens) when the showcase comes near, loads
+  `src/portfolio.js` on `/trabalhos/` (a draggable, endless mural of the 12 clients' phone and computer
+  screens, built from the `<ol data-indice>` list that stays as the no-JS version, and the full-screen
+  stage, a `<dialog>` with keyboard, `#client` addresses and swipe on phones), and
   loads `src/cena/montar.js` on the first real interaction: plain three.js following the `depth-scene`
   rules, transparent, only in the hero (the subject is a phone showing a client's site, which flies to
-  the first showcase phone and then stops drawing; one light, scroll-linked, on-demand rendering).
+  the first showcase phone and then stops drawing; one light, scroll-linked through critically damped
+  springs, on-demand rendering).
   `src/cena/celular.js` holds the measures of the single phone model, shared with `.celular` in the CSS.
   The page background is two layers of contour lines (`public/fundo/`, generated once by
   `node scripts/gerar-relevo.mjs`) moved by CSS scroll timelines. The fonts live in `src/fontes/` with
