@@ -69,6 +69,11 @@ map and commands below in the same change.
   three.js and shader tutorials), read during the brief and visual direction.
 - `.claude/settings.json`: enforced permission rules and sandbox settings, shared by everyone. It
   also declares the gstack and MotionSites plugins, both off.
+- `.claude/commands/previa.md` and `site.md`: the two stages of a client site. `/previa <pedido>` builds
+  and publishes a fast preview from the contract in `docs/pedido.md` (test cases in
+  `tests/fixtures/pedidos/`); `/site <aceite>` turns an accepted preview into the final site. Each step
+  names the skill it uses, so nobody has to remember them. `scripts/publicar-previa.sh` publishes a
+  preview on Vercel from outside the repository, with `vercel.json` and `public/previa.json`.
 - `scripts/verify.sh`: the single verification entry point. Stack checks get added here.
 - `scripts/medir-cena.mjs`: measures the hero scene's frame times while scrolling, in a browser with
   a real GPU (run it on your own computer; in the cloud it falls back to SwiftShader and says so).
@@ -114,6 +119,10 @@ reduced motion. Liquid glass is allowed on surfaces over the scene when the desi
 (`liquid-glass`). `impeccable` is the design engine for everything else (type, palette, spacing,
 copy, craft, audits). App screens and dashboards use `interface-design` instead of `depth-scene`.
 
+In a client repository the two stage commands come first: `/previa` follows its own MODO PRÉVIA (the
+top chosen by the niche, a real photo or type alone, the fast `verify.sh`, one critique round) and
+`/site` runs the full rules below. The `depth-scene` section "Preview mode" says how the two meet.
+
 Every new project starts from a brief: copy `docs/templates/PRODUCT.md` to the project root and fill
 it in (or run `/impeccable init`), and generate `DESIGN.md` with `/impeccable document` once there is
 code. Real subject files go in `public/assets/assunto/`.
@@ -130,6 +139,7 @@ level in `quality-budgets.json`.
 
 | Task | Automatic | Standby (the user runs `/name`) |
 | :- | :- | :- |
+| Client site: preview, then final | `/previa` (project command) uses `impeccable`, `better-typography`, `depth-scene`, `ux-copy`, `animate`; `/site` adds `schema-markup`, `condom`, `seo-audit`, `accessibility-review`, `web-perf`, `production-audit` | `/site` reads `security-audit` from its file; optional `hyperframes`, `earshot`, `cutaway` |
 | Start a project, write the brief | `impeccable` (`/impeccable init` writes `PRODUCT.md` from `docs/templates/PRODUCT.md`) | `grilling`, `user-research`, `research-synthesis`, `grill-with-docs`, `to-spec`, `to-tickets`, `wayfinder` |
 | Public page: composition, hero, scroll motion | `depth-scene`, `liquid-glass` (glass over the scene, when the design calls for it) | `hallmark`, MotionSites plugin |
 | Visual references, direction | `docs/referencias.md` and `docs/design-library/` (read when choosing a direction) | `web-teardown` (how a reference site is built: stack, motion, design system, as a blueprint report), Figma MCP |

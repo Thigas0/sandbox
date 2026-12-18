@@ -151,6 +151,47 @@ headers_case 'a missing CSP fails' 1 "${good_headers/Content-Security-Policy/X-O
 headers_case "script-src 'unsafe-inline' fails" 1 "${good_headers/script-src \'self\'/script-src \'self\' \'unsafe-inline\'}"
 headers_case 'no headers rule for every page fails' 1 '{"headers":[]}'
 
+# scripts/publicar-previa.sh, offline: a fake build and a fake Vercel CLI that records what it saw.
+# publish_case NAME EXPECTED_EXIT ARGS CLI_BODY CHECK
+# CHECK is evaluated with $d (fixture), $out (stdout+stderr) and $seen (the CLI's record).
+publish_case() {
+  local name="$1" expected="$2" args="$3" cli_body="$4" check="$5" d out status seen problem=""
+  d="$(mktemp -d)"
+  mkdir -p "$d/repo/scripts" "$d/bin"
+  cp "$repo/scripts/publicar-previa.sh" "$d/repo/scripts/"
+  printf '{"scripts":{"build":"mkdir -p dist && cp -R public/. dist/ && echo page > dist/index.html"}}\n' >"$d/repo/package.json"
+  printf '{"headers":[]}\n' >"$d/repo/vercel.json"
+  git -C "$d/repo" init -q
+  printf '#!/usr/bin/env bash\n%s\n' "$cli_body" >"$d/bin/vercel"
+  chmod +x "$d/bin/vercel"
+  out="$(cd "$d/repo" && VERCEL_TOKEN=tok-secret-123 VERCEL_CLI="$d/bin/vercel" SEEN="$d/seen" \
+    bash scripts/publicar-previa.sh $args 2>&1)"
+  status=$?
+  seen="$(cat "$d/seen" 2>/dev/null)"
+  if [ "$status" -ne "$expected" ]; then
+    problem="exit code $status, expected $expected"
+  elif [[ $out == *tok-secret-123* ]]; then
+    problem="output echoed the token"
+  elif ! eval "$check"; then
+    problem="check failed: $check"
+  fi
+  if [ -n "$problem" ]; then
+    printf 'FAIL  %s (%s)\n%s\n%s\n' "$name" "$problem" "$out" "$seen"
+    failed=$((failed + 1))
+  else
+    echo "PASS  $name"
+  fi
+  rm -rf "$d"
+}
+record='{ echo "cwd=$PWD"; echo "args=$*"; echo "telemetry=$VERCEL_TELEMETRY_DISABLED"; ls -a; cat previa.json; } >"$SEEN"; echo "https://x-123.vercel.app"'
+publish_case 'publish deploys from outside the repo with vercel.json and previa.json' 0 'baddogs --lead 1550' "$record" \
+  '[[ $out == *"https://previa-baddogs.vercel.app"* && $seen != *"cwd=$d/repo"* && $seen == *vercel.json* && $seen == *index.html* && $seen == *"{\"lead\":1550,\"slug\":\"baddogs\"}"* && $seen == *telemetry=1* && $seen == *"--name previa-baddogs"* ]]'
+publish_case 'publish honours --nome' 0 'baddogs --nome previa-baddogs-teste' "$record" \
+  '[[ $out == *"https://previa-baddogs-teste.vercel.app"* && $seen == *"--name previa-baddogs-teste"* ]]'
+publish_case 'publish refuses a slug with unsafe characters' 2 '../x' "$record" '[ -z "$seen" ]'
+publish_case 'a failed deploy exits 1 without echoing the token' 1 'baddogs' \
+  'echo "Error: token=$VERCEL_TOKEN is invalid" >&2; exit 1' '[[ $out == *"deploy failed"* ]]'
+
 if [ "$failed" -gt 0 ]; then
   printf '\n%s test(s) failed.\n' "$failed"
   exit 1

@@ -50,6 +50,12 @@ This repository is the template; each site lives in its own repository.
 6. Deploy with the `deploy-to-vercel` skill (or the Vercel CLI), building with
    `SITE_URL=https://<your-domain>`.
 
+For a GlassDoc client, steps 3 to 6 are two commands in a session on the new repository:
+`/previa` with the client's `<pedido>` (fields in `docs/pedido.md`, photos already in
+`public/assets/assunto/`) builds and publishes `https://previa-<slug>.vercel.app` in about 15
+minutes. When the client accepts, `/site` with what they asked for builds the final site and runs
+`./scripts/verify.sh --full`. Publishing needs a Vercel token in `VERCEL_TOKEN` (never in the chat).
+
 To bring later improvements to the tooling (skills, checks, CI) into a site:
 `git remote add sandbox https://github.com/Thigas0/sandbox.git`, `git fetch sandbox`, then
 `git merge sandbox/main` and keep the site's own files where they conflict.

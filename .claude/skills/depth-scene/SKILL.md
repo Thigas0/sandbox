@@ -33,6 +33,21 @@ Before choosing the subject, palette and motion, read `docs/referencias.md` (gal
 references, three.js and shader tutorials) and `docs/design-library/` if the brief names a feel.
 Take ideas from them, never layouts or assets.
 
+## Preview mode
+
+When `/previa` builds a client preview, these rules replace the build details below:
+
+- **The subject is a real photograph** of the client's product, place or work, cut out or softly
+  blurred into the three layers with CSS. No three.js unless it shows something the photo cannot.
+- **Food, drink and places to sit or stay** do not use this skill: their top is full-screen real
+  photos crossfading slowly under a dark veil (`/previa` step 4).
+- **No usable photo:** the top is type and colour alone, layered in CSS. Never a 3D object built
+  from primitives (a hot dog, a wheel, a hanger) and never an AI-generated image standing in for one.
+- **Contrast first:** on desktop the subject sits in the right third and nothing light sits behind
+  the h1; on phones it moves behind a veil. The h1 passes WCAG AA over its busiest backdrop.
+- The still, the sound and the full fallback set wait for `/site`; `prefers-reduced-motion` still
+  stops the motion.
+
 ## The five rules
 
 1. **One real subject.** The first screen is about one thing the visitor recognises: the actual
