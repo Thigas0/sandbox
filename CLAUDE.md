@@ -141,7 +141,7 @@ level in `quality-budgets.json`.
 | Animation | `animate` (CSS and WAAPI first), `choreograph` | `gestures`, `remove-animations`, `improve-animations`, `find-animation-opportunities`, `animation-vocabulary`, `review-animations`, `animation-performance`, LottieFiles MCP (icons, loaders) |
 | Scroll and timelines with GSAP | `gsap-scrolltrigger`, `gsap-timeline`, `gsap-core` | `gsap-plugins`, `gsap-utils`, `gsap-react`, `gsap-performance` |
 | 3D assets | | Sculta MCP (product and hard-surface subjects modeled in code, watertight GLB), BlendRelay MCP (Blender: organic shapes, textures, renders), Hugging Face MCP (TRELLIS.2 and Hunyuan3D on free Spaces) |
-| Images and video | | Hugging Face MCP (images; video from a still with Wan 2.2 on free Spaces), Pollinations MCP |
+| Images and video | | Hugging Face MCP (images), Pollinations MCP |
 | Screen recordings (demos, case videos) | | `cutaway` (scripted MP4 demo of a page), OBS MCP (live, manual recording) |
 | Code in this stack (Vite, plain JavaScript, three.js) | `vite-patterns`, `typescript-patterns` (its JavaScript rules apply too) | `error-handling` |
 | React sites (the React vs plain JS comparison) | | `react-patterns`, `composition-patterns`, `frontend-patterns`, `react-best-practices`, `react-view-transitions`, `gsap-react`, `pick-ui-library`, 21st MCP; Animate UI per site (`CONTRIBUTING.md`) |

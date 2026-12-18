@@ -150,6 +150,9 @@ Checked and not taken (2026-11-24):
   them from the same commit if a task needs them.
 - From mattpocock/skills, `code-review`, `triage`, `research` and `prototype` are left out: their
   names collide with commands this setup already has.
+- [Anil-matcha/Open-Generative-AI](https://github.com/Anil-matcha/Open-Generative-AI) (MIT) is not
+  added: it is a standalone image and video studio app (Next.js and Electron), not a skill or MCP. Its
+  cloud models run on paid MuAPI credits, and its local video engine (Wan2GP) needs an NVIDIA or AMD GPU.
 - ponytail ships hooks that record each turn's cost and tokens under `~/.config/ponytail` and can
   post them to a webhook. Only its skills are copied, not the hooks.
 - hallmark's optional `scripts/imagegen.mjs` calls api.together.xyz with `TOGETHER_API_KEY`;
@@ -182,9 +185,10 @@ Vercel, and Cloudflare's documentation server (no sign-in). `pollinations` (`@po
 MIT) generates images, video and audio with a key from enter.pollinations.ai read from the
 `POLLINATIONS_API_KEY` environment variable; it uploads results unlisted to media.pollinations.ai,
 so do not send private material. Both are the free-tier way to generate images and video here.
-Video replaces Higgsfield (paid, removed earlier) with Wan 2.2 (Apache-2.0), reached as a Hugging
-Face Space through the same MCP (`zerogpu-aoti/wan2-2-fp8da-aoti-faster`, added in the account's MCP
-settings). ZeroGPU Spaces refuse anonymous calls; a signed-in free account has a small daily quota.
+Wan 2.2 (Apache-2.0) was tested as the video replacement for Higgsfield (paid, removed earlier),
+through the same MCP and the Space `zerogpu-aoti/wan2-2-fp8da-aoti-faster`. It is out of the site
+workflow: the free account's daily ZeroGPU quota covers two or three 5 s clips, too few for producing
+sites in volume. It stays reachable by hand (see `CONTRIBUTING.md`).
 
 On standby (`scripts/mcp.sh ligar <name>`): `sculta` (`sculta-3d@0.4.7` from npm, GPL-3.0-or-later, run with npx and not vendored) models 3D subjects in code and exports watertight GLB with no Blender install. `blendrelay` (`blendrelay-mcp@0.7.9` from PyPI, MIT with a GPL-3.0 Blender add-on) drives an open
 Blender 4.5+ with its add-on connected. `21st` is 21st.dev's remote MCP (`https://21st.dev/api/mcp`,
