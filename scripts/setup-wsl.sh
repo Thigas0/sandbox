@@ -70,7 +70,7 @@ if [ "$node_major" -lt 22 ]; then
   fail "Node.js 22 or newer is required (found: $(node -v 2>/dev/null || echo none)). Install it with nvm (https://github.com/nvm-sh/nvm): 'nvm install 22', then run this script again."
 fi
 npm ci
-npx playwright install --with-deps chromium
+npx playwright install --with-deps chromium webkit
 
 step "Running the full verification"
 ./scripts/verify.sh --full

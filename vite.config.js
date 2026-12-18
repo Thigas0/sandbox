@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, loadEnv } from 'vite';
 import { PAGINAS } from './paginas.config.js';
+import { cabecalhosDoPreview } from './cabecalhos.config.js';
 
 const raiz = fileURLToPath(new URL('.', import.meta.url));
 
@@ -96,21 +97,12 @@ function preloadFontes() {
   };
 }
 
-// Os cabeçalhos de produção ficam em vercel.json. O `vite preview` (que os testes e o Lighthouse
-// usam) aplica os mesmos, então uma violação da CSP aparece nos testes antes de ir ao ar. O servidor
-// de desenvolvimento fica sem eles, porque o HMR do Vite precisa de websocket e scripts próprios.
-function cabecalhosDeProducao() {
-  const { headers } = JSON.parse(readFileSync(`${raiz}vercel.json`, 'utf8'));
-  const geral = headers.find((regra) => regra.source === '/(.*)');
-  return Object.fromEntries((geral?.headers ?? []).map(({ key, value }) => [key, value]));
-}
-
 // The site is static HTML. The 3D scene behind the hero (src/cena/, plain three.js) loads on demand.
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
   return {
     plugins: [parciais(), seoBase(process.env.SITE_URL || env.SITE_URL || ''), preloadFontes()],
     build: { rolldownOptions: { input: paginas } },
-    preview: { headers: cabecalhosDeProducao() },
+    preview: { headers: cabecalhosDoPreview() },
   };
 });

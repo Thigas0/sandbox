@@ -1,12 +1,12 @@
-import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 import { PAGINAS } from '../../paginas.config.js';
+import { cabecalhosDoPreview } from '../../cabecalhos.config.js';
 
-// Os cabeçalhos de produção (vercel.json) também valem no `vite preview` que roda os testes. Aqui cada
+// Os cabeçalhos de produção (vercel.json) também valem no `vite preview` que roda os testes (veja
+// cabecalhos.config.js para a única diferença). Aqui cada
 // página precisa recebê-los e abrir, rolar e montar a cena sem nenhuma violação da CSP nem erro no
 // console: um script, estilo ou recurso que a CSP bloquearia em produção falha aqui primeiro.
-const { headers } = JSON.parse(readFileSync(new URL('../../vercel.json', import.meta.url), 'utf8'));
-const ESPERADOS = headers.find((regra) => regra.source === '/(.*)').headers;
+const ESPERADOS = cabecalhosDoPreview();
 
 for (const caminho of PAGINAS) {
   test(`cabeçalhos de segurança e nenhuma violação da CSP: ${caminho}`, async ({ page }) => {
@@ -21,8 +21,8 @@ for (const caminho of PAGINAS) {
     });
 
     const resposta = await page.goto(caminho);
-    for (const { key, value } of ESPERADOS) {
-      expect(resposta.headers()[key.toLowerCase()], key).toBe(value);
+    for (const [chave, valor] of Object.entries(ESPERADOS)) {
+      expect(resposta.headers()[chave.toLowerCase()], chave).toBe(valor);
     }
 
     // Uma interação de verdade monta a cena 3D e a pintura de luz, e a rolagem passa pela página toda.

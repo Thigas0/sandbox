@@ -28,6 +28,8 @@ copy the folder again from a newer commit, read the diff, and update this table.
 | stripe-best-practices, stripe-docs, stripe-implementation-planner | [stripe/ai](https://github.com/stripe/ai) (`skills/`) | `f10dc33c434e1daf5e001ec1c50594a6cde1bdbb` | MIT |
 | deploy-to-vercel, react-best-practices, composition-patterns, react-view-transitions | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | `5a37a6329fbad3666c3207392a6a7c0110e92efb` | MIT |
 | hallmark | [Nutlope/hallmark](https://github.com/Nutlope/hallmark) (`skills/hallmark`) | `04977e1` | MIT |
+| web-teardown | [jasonsie/web-teardown](https://github.com/jasonsie/web-teardown) (`skills/web-teardown`) | `7e3c1b53daeec72834a22cda2fb05c48b588d5a6` | MIT |
+| cutaway (the recorder is in `tools/cutaway/`) | [half144/cutaway](https://github.com/half144/cutaway) (`skills/cutaway`) | `89b3f855d8793695e914fa734834ea0d5b25b21d` | MIT |
 | hue | [dominikmartn/hue](https://github.com/dominikmartn/hue) | `6bdb937` | MIT |
 | interface-design | [Dammyjay93/interface-design](https://github.com/Dammyjay93/interface-design) (`.claude/skills/interface-design`) | `2f9be32` | MIT |
 | better-typography | [boraoztunc/skills](https://github.com/boraoztunc/skills), vendored there from [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | `0c1752b` | MIT (Jakub Krehel) |
@@ -153,6 +155,19 @@ Checked and not taken (2026-11-24):
 - hallmark's optional `scripts/imagegen.mjs` calls api.together.xyz with `TOGETHER_API_KEY`;
   `scripts/install.mjs` (which copies the skill into `~/.claude`) is not needed here.
 
+`tools/cutaway/` holds [half144/cutaway](https://github.com/half144/cutaway) at `89b3f85` (MIT; its
+optional `ffmpeg-static` dependency ships an FFmpeg build under the GPL). Changed from upstream: the
+bundled macOS wallpaper (`assets/macos-wallpaper.png`, Apple artwork) and its importer
+(`scripts/import-wallpapers.mjs`, which downloads from Apple) are left out, so the default background
+is the `midnight` gradient; `docs/`, `install.sh` and `scripts/install-skill.mjs` are left out; the
+skill's `scripts/run.mjs` imports `tools/cutaway/src/cli.mjs` directly and skips upstream's daily
+`git fetch` self-update; two tests point at the new paths. Its own tests: `npm test --prefix tools/cutaway`.
+
+web-teardown is copied without `agents/openai.yaml` (Codex) and without upstream's `bin/` launcher;
+the skill runs `python3 scripts/web_teardown.py` instead. Its tools (agent-browser 0.45.0, wakaru
+1.17.0, har-to-openapi 3.0.1, Chrome for Testing) are pinned in `scripts/pins.json` and installed by
+the skill on first use, after the user confirms the list.
+
 `tools/liquid-logo/` holds [collidingScopes/liquid-logo](https://github.com/collidingScopes/liquid-logo)
 at `c733c38` (MIT) with the built `mp4-muxer` (MIT). The Umami analytics script, the example image
 and the trademarked demo logos are removed; see `tools/liquid-logo/README-sandbox.md`.
@@ -167,8 +182,11 @@ Vercel, and Cloudflare's documentation server (no sign-in). `pollinations` (`@po
 MIT) generates images, video and audio with a key from enter.pollinations.ai read from the
 `POLLINATIONS_API_KEY` environment variable; it uploads results unlisted to media.pollinations.ai,
 so do not send private material. Both are the free-tier way to generate images and video here.
+Video replaces Higgsfield (paid, removed earlier) with Wan 2.2 (Apache-2.0), reached as a Hugging
+Face Space through the same MCP (`zerogpu-aoti/wan2-2-fp8da-aoti-faster`, added in the account's MCP
+settings). ZeroGPU Spaces refuse anonymous calls; a signed-in free account has a small daily quota.
 
-On standby (`scripts/mcp.sh ligar <name>`): `blendrelay` (`blendrelay-mcp@0.7.9` from PyPI, MIT with a GPL-3.0 Blender add-on) drives an open
+On standby (`scripts/mcp.sh ligar <name>`): `sculta` (`sculta-3d@0.4.7` from npm, GPL-3.0-or-later, run with npx and not vendored) models 3D subjects in code and exports watertight GLB with no Blender install. `blendrelay` (`blendrelay-mcp@0.7.9` from PyPI, MIT with a GPL-3.0 Blender add-on) drives an open
 Blender 4.5+ with its add-on connected. `21st` is 21st.dev's remote MCP (`https://21st.dev/api/mcp`,
 key from `TWENTYFIRST_API_KEY`; search is free, code retrieval and generation use the free plan's
 monthly credits).

@@ -32,7 +32,14 @@ map and commands below in the same change.
   `verify.sh` prints a note).
 - `tools/liquid-logo/`: vendored browser tool that turns a logo into a liquid-metal animation
   (exports PNG or MP4 for `public/`). Not part of the build.
-- `tests/e2e/`: Playwright browser tests: an axe check on every page (desktop and phone), security
+- `tools/cutaway/`: vendored recorder that turns a JSON plan into a polished MP4 demo of a page
+  (zoom, cursor, browser window), run by the `/cutaway` skill. Not part of the build; install it once
+  with `npm ci --prefix tools/cutaway`.
+- `cabecalhos.config.js`: reads the production headers from `vercel.json` for `vite preview` and the
+  tests (the only local difference: no `upgrade-insecure-requests` over http://localhost).
+- `tests/e2e/`: Playwright browser tests in three projects: desktop and phone in Chromium, and
+  `iphone` in WebKit (Safari; everything except the reference screenshots and the scene budget). An
+  axe check on every page (desktop and phone), security
   headers and CSP violations (`seguranca.spec.js`), the scene's frame budget (`desempenho.spec.js`),
   and reference screenshots of every page at 1440 and 390 px (`visual.spec.js` and its `-snapshots/`
   folder). The reference screenshots run only inside the Playwright Docker image
@@ -74,7 +81,7 @@ map and commands below in the same change.
 
 - Fast check, after every meaningful change: `./scripts/verify.sh`
 - Full check, before a commit and in CI: `./scripts/verify.sh --full`
-- Install: `npm ci`, then `npx playwright install chromium` once.
+- Install: `npm ci`, then `npx playwright install chromium webkit` once.
 - Dev server: `npm run dev` (http://localhost:5173). Build: `npm run build` (to `dist/`).
 - Format: `npm run format`. Lint: `npm run lint`. Browser tests: `npm run test:e2e`.
 - `verify.sh` runs the guardrail, skill, MCP, format, lint, build, bundle-budget and security-header
@@ -125,7 +132,7 @@ level in `quality-budgets.json`.
 | :- | :- | :- |
 | Start a project, write the brief | `impeccable` (`/impeccable init` writes `PRODUCT.md` from `docs/templates/PRODUCT.md`) | `grilling`, `user-research`, `research-synthesis`, `grill-with-docs`, `to-spec`, `to-tickets`, `wayfinder` |
 | Public page: composition, hero, scroll motion | `depth-scene`, `liquid-glass` (glass over the scene, when the design calls for it) | `hallmark`, MotionSites plugin |
-| Visual references, direction | `docs/referencias.md` and `docs/design-library/` (read when choosing a direction) | Figma MCP |
+| Visual references, direction | `docs/referencias.md` and `docs/design-library/` (read when choosing a direction) | `web-teardown` (how a reference site is built: stack, motion, design system, as a blueprint report), Figma MCP |
 | Visual design, critique, audit, polish | `impeccable`, `web-design-guidelines`, `accessibility-review` | `break-ui`, `mobile-native`, `apple-design`, `frontend-design`, `soft-skill`, `minimalist-skill`, `brutalist-skill`, `redesign-skill`, `design-critique`, `emil-design-eng`, Figma MCP |
 | Glass effects | `liquid-glass`, `liquid-glass-debug` (Safari and iPhone bugs) | `liquid-glass-optics` (refraction, WebGL) |
 | App screens and dashboards | `interface-design` | `design-system`, `design-handoff` |
@@ -133,9 +140,9 @@ level in `quality-budgets.json`.
 | Interface copy | `ux-copy` | |
 | Animation | `animate` (CSS and WAAPI first), `choreograph` | `gestures`, `remove-animations`, `improve-animations`, `find-animation-opportunities`, `animation-vocabulary`, `review-animations`, `animation-performance`, LottieFiles MCP (icons, loaders) |
 | Scroll and timelines with GSAP | `gsap-scrolltrigger`, `gsap-timeline`, `gsap-core` | `gsap-plugins`, `gsap-utils`, `gsap-react`, `gsap-performance` |
-| 3D assets | | BlendRelay MCP (Blender), Hugging Face MCP (TRELLIS.2 and Hunyuan3D on free Spaces) |
-| Images and video | | Pollinations MCP, Hugging Face MCP |
-| Screen recordings (demos, case videos) | | OBS MCP |
+| 3D assets | | Sculta MCP (product and hard-surface subjects modeled in code, watertight GLB), BlendRelay MCP (Blender: organic shapes, textures, renders), Hugging Face MCP (TRELLIS.2 and Hunyuan3D on free Spaces) |
+| Images and video | | Hugging Face MCP (images; video from a still with Wan 2.2 on free Spaces), Pollinations MCP |
+| Screen recordings (demos, case videos) | | `cutaway` (scripted MP4 demo of a page), OBS MCP (live, manual recording) |
 | Code in this stack (Vite, plain JavaScript, three.js) | `vite-patterns`, `typescript-patterns` (its JavaScript rules apply too) | `error-handling` |
 | React sites (the React vs plain JS comparison) | | `react-patterns`, `composition-patterns`, `frontend-patterns`, `react-best-practices`, `react-view-transitions`, `gsap-react`, `pick-ui-library`, 21st MCP; Animate UI per site (`CONTRIBUTING.md`) |
 | How to write code here | `ponytail` | `karpathy-guidelines`, `codebase-design`, `domain-modeling`, `improve-codebase-architecture` |

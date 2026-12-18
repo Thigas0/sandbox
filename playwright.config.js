@@ -23,6 +23,13 @@ export default defineConfig({
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'], launchOptions: { executablePath } } },
     { name: 'celular', use: { ...devices['Pixel 7'], launchOptions: { executablePath } } },
+    // Safari do iPhone (WebKit): o que mais quebra em celular (viewport, fontes, CSP, foco).
+    // O visual e o orçamento da cena continuam só no Chromium, para não duplicar referências.
+    {
+      name: 'iphone',
+      use: { ...devices['iPhone 15'] },
+      testIgnore: ['**/visual.spec.js', '**/desempenho.spec.js'],
+    },
   ],
   webServer: {
     command: 'npm run build && npm run preview -- --strictPort',

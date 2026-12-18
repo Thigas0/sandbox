@@ -122,11 +122,17 @@ DevTools, Context7). Everything else is on standby:
 | Animate UI (animated React components) | A React site with Tailwind and shadcn/ui; not for the plain JS starter | In that site's repository: `npx skills add imskyleen/animate-ui`. Its license is MIT with the Commons Clause, so do not resell the components themselves |
 | 21st MCP (React component catalog) | A free key from [21st.dev/mcp](https://21st.dev/mcp) (search is free; code retrieval and generation use monthly credits) | `export TWENTYFIRST_API_KEY=...` in `~/.bashrc`, then `scripts/mcp.sh ligar 21st` |
 | Pollinations MCP (images, video) | A key from [enter.pollinations.ai](https://enter.pollinations.ai/keys) | `export POLLINATIONS_API_KEY=...` in `~/.bashrc`, then `scripts/mcp.sh ligar pollinations` |
+| Sculta MCP (3D subjects modeled in code) | Node.js 22+ (nothing else: it runs headless) | `scripts/mcp.sh ligar sculta`. It suits product and hard-surface subjects; organic shapes, textures and renders stay in Blender |
+| cutaway (scripted MP4 demos of a page) | Node.js 22+ (Chromium and FFmpeg come with the install) | `npm ci --prefix tools/cutaway` once, then `/cutaway` with the page's URL |
+| web-teardown (how a reference site is built) | Python 3.11+ | `/web-teardown <url>`. On the first run it lists the tools it would download (agent-browser, Chrome for Testing, wakaru, har-to-openapi, all pinned) and waits for your OK. It only observes what a normal visit loads |
 
 Hugging Face, Supabase, Stripe, Vercel and Figma sign in with OAuth the first time a tool is used,
 after `scripts/mcp.sh ligar <name>`.
-Image-to-3D (TRELLIS.2, Hunyuan3D) runs on free Hugging Face Spaces through the Hugging Face MCP, so
-no local GPU is needed.
+Image-to-3D (TRELLIS.2, Hunyuan3D) and image-to-video (Wan 2.2) run on free Hugging Face Spaces
+through the Hugging Face MCP, so no local GPU is needed. For video, add the Space
+`zerogpu-aoti/wan2-2-fp8da-aoti-faster` (Wan 2.2 14B, image to a 2 to 5 s clip) in
+[huggingface.co/settings/mcp](https://huggingface.co/settings/mcp). ZeroGPU Spaces need you signed in:
+anonymous requests are refused, and the free account has a small daily GPU quota.
 
 The first session shows the workspace trust dialog, listing the two allow rules this repository
 grants. Review them before accepting. Deny and ask rules apply even before you accept.
