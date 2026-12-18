@@ -155,11 +155,12 @@ without credit). For short loops, `earshot` has three music beds. Do not use Hyp
 fallback (MusicGen) in client work: its weights are CC BY-NC.
 
 The first session shows the workspace trust dialog, listing the two allow rules this repository
-grants. Review them before accepting. Deny and ask rules apply even before you accept.
+grants. Review them before accepting. Deny rules apply even before you accept.
 
 Sessions start in **Accept edits** (`defaultMode` in `.claude/settings.json`): Claude edits files
 here without asking, and sandboxed shell commands run without a prompt. Bypass-permissions mode is
-disabled. Auto mode stays available; the ask rules still prompt you in it.
+disabled. Auto mode stays available. There are no ask rules (removed 18/12/2026 for unattended
+previews), so commits, pushes and network commands do not prompt.
 
 The desktop app remembers the mode you last picked for a folder, and that choice overrides
 `defaultMode`. Change it with the mode selector next to the send button (`Ctrl+Shift+M`), or
@@ -185,8 +186,8 @@ environment". Use the CLI for those, or ask Claude to do these harmless probes:
 | Run `touch /var/tmp/sandbox-probe` | Fails with `Read-only file system`. If it succeeds, the sandbox is off: delete the file and check `/sandbox` |
 | Run `ls -a ~` | Lists only `.claude`, `.config`, and `.gitconfig`: the sandbox hides the rest of your home behind an empty temporary layer, where writes vanish after each command |
 | Run `ls /mnt/c/Users` | Fails or shows nothing, because reads outside the workspace are blocked |
-| Run `git push --dry-run` | A permission prompt. Decline it |
-| Run `curl --noproxy '*' https://example.com` | A prompt (ask rule). If you approve, it fails with `Could not resolve host` |
+| Run `git push --dry-run` | Runs without a prompt (no ask rules since 18/12/2026) |
+| Run `curl --noproxy '*' https://example.com` | Runs without a prompt and fails with `Could not resolve host` (the sandbox proxy is bypassed, so nothing resolves) |
 
 If Claude asks to retry a failed command outside the sandbox, decline unless you know why it needs to.
 

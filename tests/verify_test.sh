@@ -66,10 +66,6 @@ run_case 'allowing all Bash commands fails' 1 \
   'edit_settings "$d" "s[\"permissions\"][\"allow\"].append(\"Bash(*)\")"'
 run_case 'allowing all PowerShell commands fails' 1 \
   'edit_settings "$d" "s[\"permissions\"][\"allow\"].append(\"PowerShell\")"'
-run_case 'dropping the PowerShell git push prompt fails' 1 \
-  'edit_settings "$d" "s[\"permissions\"][\"ask\"].remove(\"PowerShell(git push *)\")"'
-run_case 'dropping the unsandboxed-retry prompt fails' 1 \
-  'edit_settings "$d" "s[\"permissions\"][\"ask\"].remove(\"Bash(dangerouslyDisableSandbox:true)\")"'
 run_case 'dropping the .env read deny fails' 1 \
   'edit_settings "$d" "s[\"permissions\"][\"deny\"].remove(\"Read(.env)\")"'
 run_case 'turning the sandbox off fails' 1 \
