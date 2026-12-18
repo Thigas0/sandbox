@@ -47,8 +47,8 @@ map and commands below in the same change.
 - `playwright.config.js`, `eslint.config.js`, `.prettierrc.json`: test, lint, and format config.
 - `.claude/skills/`, `.claude/commands/`, `.claude/agents/`: third-party tooling, vendored so
   plugin-less sessions load them. Design and motion (impeccable, liquid glass, Emil Kowalski's
-  skills, GSAP, hallmark and other manual alternatives), SEO (searchfit-seo), testing and
-  performance (e2e-test-generator, tdd, browser-qa, web-perf), security (Cloudflare's
+  skills, GSAP, hallmark, antialgorithm and other manual alternatives), video (HyperFrames), SEO
+  (searchfit-seo), testing and performance (e2e-test-generator, tdd, browser-qa, web-perf), security (Cloudflare's
   security-audit, condom, Trail of Bits, OWASP perimeter audit), backend and stack patterns
   (Supabase, Cloudflare, Prisma, Stripe, Vercel, and a web subset of ECC), design systems (hue,
   interface-design, better-typography), engineering habits (Matt Pocock's skills, ponytail,
@@ -133,7 +133,7 @@ level in `quality-budgets.json`.
 | Start a project, write the brief | `impeccable` (`/impeccable init` writes `PRODUCT.md` from `docs/templates/PRODUCT.md`) | `grilling`, `user-research`, `research-synthesis`, `grill-with-docs`, `to-spec`, `to-tickets`, `wayfinder` |
 | Public page: composition, hero, scroll motion | `depth-scene`, `liquid-glass` (glass over the scene, when the design calls for it) | `hallmark`, MotionSites plugin |
 | Visual references, direction | `docs/referencias.md` and `docs/design-library/` (read when choosing a direction) | `web-teardown` (how a reference site is built: stack, motion, design system, as a blueprint report), Figma MCP |
-| Visual design, critique, audit, polish | `impeccable`, `web-design-guidelines`, `accessibility-review` | `break-ui`, `mobile-native`, `apple-design`, `frontend-design`, `soft-skill`, `minimalist-skill`, `brutalist-skill`, `redesign-skill`, `design-critique`, `emil-design-eng`, Figma MCP |
+| Visual design, critique, audit, polish | `impeccable`, `web-design-guidelines`, `accessibility-review` | `break-ui`, `mobile-native`, `apple-design`, `frontend-design`, `soft-skill`, `minimalist-skill`, `brutalist-skill`, `redesign-skill`, `design-critique`, `emil-design-eng`, `antialgorithm` (steers names, copy, layout and style away from the first, average pick), Figma MCP |
 | Glass effects | `liquid-glass`, `liquid-glass-debug` (Safari and iPhone bugs) | `liquid-glass-optics` (refraction, WebGL) |
 | App screens and dashboards | `interface-design` | `design-system`, `design-handoff` |
 | Type, brand, tokens | `better-typography` | `hue`, `extract-design-md`, `design-system` |
@@ -141,7 +141,8 @@ level in `quality-budgets.json`.
 | Animation | `animate` (CSS and WAAPI first), `choreograph` | `gestures`, `remove-animations`, `improve-animations`, `find-animation-opportunities`, `animation-vocabulary`, `review-animations`, `animation-performance`, LottieFiles MCP (icons, loaders) |
 | Scroll and timelines with GSAP | `gsap-scrolltrigger`, `gsap-timeline`, `gsap-core` | `gsap-plugins`, `gsap-utils`, `gsap-react`, `gsap-performance` |
 | 3D assets | | Sculta MCP (product and hard-surface subjects modeled in code, watertight GLB), BlendRelay MCP (Blender: organic shapes, textures, renders), Hugging Face MCP (TRELLIS.2 and Hunyuan3D on free Spaces) |
-| Images and video | | Hugging Face MCP (images), Pollinations MCP |
+| Images | | Hugging Face MCP (images), Pollinations MCP |
+| Video (hero loops, launch films, motion graphics, social cuts) | | `hyperframes` (HTML, CSS and GSAP rendered to MP4 on this machine, free), `hyperframes-cli`, `hyperframes-registry` (about 450 ready blocks: titles, transitions, captions, charts, camera moves) |
 | Screen recordings (demos, case videos) | | `cutaway` (scripted MP4 demo of a page), OBS MCP (live, manual recording) |
 | Code in this stack (Vite, plain JavaScript, three.js) | `vite-patterns`, `typescript-patterns` (its JavaScript rules apply too) | `error-handling` |
 | React sites (the React vs plain JS comparison) | | `react-patterns`, `composition-patterns`, `frontend-patterns`, `react-best-practices`, `react-view-transitions`, `gsap-react`, `pick-ui-library`, 21st MCP; Animate UI per site (`CONTRIBUTING.md`) |

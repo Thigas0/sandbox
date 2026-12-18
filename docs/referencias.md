@@ -35,6 +35,7 @@ the links or screenshots they like.
 | Source | When to use it |
 | :- | :- |
 | [Codrops](https://tympanus.net/codrops/) | Tutorials with source for three.js, shaders and scroll, the closest match to the `depth-scene` work. For example [distortion and grain on scroll with shaders in three.js](https://tympanus.net/codrops/2024/07/18/how-to-create-distortion-and-grain-effects-on-scroll-with-shaders-in-three-js/). Check each demo's license before reusing code. |
+| [Poly Haven](https://polyhaven.com) | Free CC0 HDRIs, textures and models (commercial use included, no attribution needed). An HDRI is the quickest way to give the `depth-scene` subject real reflections and one believable light direction. Load it as the scene's environment map and keep it small (1K or 2K, compressed) for the bundle budget. BlendRelay fetches from it inside Blender; on the web, download the file into `public/assets/assunto/`. Its API is free and needs no key. |
 | Scroll-linked shaders: [curtains.js](https://www.curtainsjs.com/), [VFX-JS](https://tympanus.net/codrops/2025/01/20/vfx-js-webgl-effects-made-easy/) | Shader effects on HTML images and video tied to scroll. This starter already has three.js, so prefer a shader in the existing scene; add one of these only when an effect must live on page images outside it. |
 
 ## Prompts and templates

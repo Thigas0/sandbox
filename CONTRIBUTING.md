@@ -124,6 +124,8 @@ DevTools, Context7). Everything else is on standby:
 | Pollinations MCP (images, video) | A key from [enter.pollinations.ai](https://enter.pollinations.ai/keys) | `export POLLINATIONS_API_KEY=...` in `~/.bashrc`, then `scripts/mcp.sh ligar pollinations` |
 | Sculta MCP (3D subjects modeled in code) | Node.js 22+ (nothing else: it runs headless) | `scripts/mcp.sh ligar sculta`. It suits product and hard-surface subjects; organic shapes, textures and renders stay in Blender |
 | cutaway (scripted MP4 demos of a page) | Node.js 22+ (Chromium and FFmpeg come with the install) | `npm ci --prefix tools/cutaway` once, then `/cutaway` with the page's URL |
+| HyperFrames (videos made from HTML, CSS and GSAP) | Node.js 22.19+, FFmpeg, and Chrome (the CLI downloads its pinned chrome-headless-shell on first use, or set `HYPERFRAMES_BROWSER_PATH`) | `/hyperframes`, then render locally with `render --quality looks -o out.mp4`. The CLI version and the telemetry switch are set in `.claude/settings.json`. Skip `cloud render`, `share` and `publish`: they upload to HeyGen |
+| antialgorithm (avoid the average pick in names, copy and layout) | Python 3; `check.py` also needs numpy, Pillow and `rsvg-convert` | `/antialgorithm` while choosing a name, a tagline or a visual direction |
 | web-teardown (how a reference site is built) | Python 3.11+ | `/web-teardown <url>`. On the first run it lists the tools it would download (agent-browser, Chrome for Testing, wakaru, har-to-openapi, all pinned) and waits for your OK. It only observes what a normal visit loads |
 
 Hugging Face, Supabase, Stripe, Vercel and Figma sign in with OAuth the first time a tool is used,
