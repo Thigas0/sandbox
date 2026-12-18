@@ -18,3 +18,7 @@ node_modules/
 dist/
 playwright-report/
 test-results/
+
+# Python bytecode from running skill scripts
+__pycache__/
+*.pyc
