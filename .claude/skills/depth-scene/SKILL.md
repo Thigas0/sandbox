@@ -109,7 +109,8 @@ The page is silent unless the brief asks for sound. When it does:
 - Nothing plays before the first interaction, and a visible sound switch in the header turns it all
   off; remember the choice.
 - Short, quiet files (about -18 LUFS, well under a second) in `public/assets/som/`, as WebM (Opus) with
-  an MP3 fallback. `earshot` makes them (`earshot make --set ui --format webm,mp3`); the CSP already
+  an MP3 fallback. `earshot` makes them (`earshot make --set ui -o public/assets/som --format webm,mp3`
+  writes all 17 interface sounds, about 0.2 to 0.7 s each; keep the ones the page uses); the CSP already
   allows `media-src 'self'`.
 - The hero video stays muted: browsers only autoplay muted video.
 

@@ -254,3 +254,12 @@ and `audit.py --fetch` downloads a file it is auditing to compare bytes; it neve
 places licensed recordings from Freesound, Mixkit and Pixabay. It names the earshot repository's
 `docs/launch-video-sound.md`, which is not copied; read it upstream at the same tag. The MCP server is
 not set up: the skills use the command line.
+
+Tested here on 2026-12-18, on a 4-core CPU with no GPU: `earshot make --set ui` wrote the 17 interface
+sounds as WebM and MP3 in 10 s (-14 to -22 LUFS, 0.2 to 0.7 s); a desert-wind loop took 3 s. A full
+`real-sound` pass on a 10 s hero video (Freesound sourcing, `analyze.py`, `earshot realness`, `rank`
+and `find`, `mix.py`, `qa.py`, `audit.py`, `credits.py`, `mux.mjs`, `earshot timeline`) ran end to
+end. Its scripts need `pyloudnorm` (MIT), which the `listen` extra does not install. Its master always
+fades a film's first 3 ms and last 60 ms to silence, so it suits a film that ends, not a seamless
+loop: for a looping bed use `earshot make "a loop of ..."`, which reports a seamless loop. Mixkit
+answered an automated request with HTTP 429, so source from Freesound first.
