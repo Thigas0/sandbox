@@ -2,7 +2,7 @@
   "_nota": "Standby MCP servers. They do not load until you run scripts/mcp.sh ligar <name>, which adds the server to this project for you only (local scope, in ~/.claude.json).",
   "descricoes": {
     "figma": "Figma designs into code and back (OAuth)",
-    "huggingface": "Image generation and image-to-3D (TRELLIS.2, Hunyuan3D) on free Spaces (free account)",
+    "huggingface": "Image generation, image-to-video (Wan 2.2) and image-to-3D (TRELLIS.2, Hunyuan3D) on free Spaces (free account)",
     "pollinations": "Images, video and audio (POLLINATIONS_API_KEY, free tier)",
     "supabase": "Supabase database, auth and storage (OAuth)",
     "stripe": "Stripe payments (OAuth)",
@@ -11,7 +11,8 @@
     "blendrelay": "Blender scenes and edits (Blender 4.5+ open with the add-on connected)",
     "21st": "React component catalog (TWENTYFIRST_API_KEY, free key with monthly credits)",
     "obs": "OBS Studio recording and scenes (OBS WebSocket on; OBS_WEBSOCKET_URL and OBS_WEBSOCKET_PASSWORD)",
-    "lottiefiles": "LottieFiles: search and manage Lottie animations (official, OAuth with a free account)"
+    "lottiefiles": "LottieFiles: search and manage Lottie animations (official, OAuth with a free account)",
+    "sculta": "Headless 3D modeling from code to watertight GLB (product and hard-surface subjects; no Blender needed)"
   },
   "mcpServers": {
     "figma": {
@@ -67,6 +68,10 @@
     "lottiefiles": {
       "type": "http",
       "url": "https://mcp.lottiefiles.com/mcp"
+    },
+    "sculta": {
+      "command": "npx",
+      "args": ["-y", "-p", "sculta-3d@0.4.7", "sculta-mcp"]
     }
   }
 }

@@ -10,6 +10,14 @@ const temWebGL = (page) =>
     return Boolean(canvas.getContext('webgl2') || canvas.getContext('webgl'));
   });
 const chunkDaCena = (caminho) => /\/assets\/montar-[^/]+\.js$/.test(caminho);
+// O WebKit de celular (Safari do iPhone) não aceita roda do mouse; lá a rolagem vem do scroll.
+const rolar = async (page, y) => {
+  try {
+    await page.mouse.wheel(0, y);
+  } catch {
+    await page.evaluate((d) => window.scrollBy(0, d), y);
+  }
+};
 
 test('a página inicial tem título, cabeçalho e navegação', async ({ page }) => {
   await page.goto('/');
@@ -32,7 +40,7 @@ test.describe('sem JavaScript', () => {
 test('com menos movimento, a cena 3D não carrega e a imagem da cena fica', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  await page.mouse.wheel(0, 200);
+  await rolar(page, 200);
   await expect(page.locator('.cena__still')).toBeVisible();
   await expect(page.locator('#cena canvas')).toHaveCount(0);
   await expect(page.locator('#cena')).not.toHaveClass(/cena--3d/);
@@ -48,7 +56,7 @@ test('a cena só baixa o three.js depois da primeira interação e desenha num c
   expect(pedidos.filter(chunkDaCena)).toHaveLength(0);
   await expect(page.locator('#cena canvas')).toHaveCount(0);
 
-  await page.mouse.wheel(0, 100);
+  await rolar(page, 100);
   await expect(page.locator('#cena.cena--pronta')).toHaveCount(1, { timeout: 20000 });
   expect(pedidos.filter(chunkDaCena)).toHaveLength(1);
   await expect(page.locator('#cena canvas')).toHaveCount(1);
@@ -70,7 +78,7 @@ test('um pointermove sem movimento não carrega a cena; um scroll de verdade car
   expect(pedidos.filter(chunkDaCena)).toHaveLength(0);
   await expect(page.locator('#cena')).not.toHaveClass(/cena--3d/);
 
-  await page.mouse.wheel(0, 100);
+  await rolar(page, 100);
   await expect(page.locator('#cena')).toHaveClass(/cena--3d/);
 });
 
@@ -81,7 +89,7 @@ test('o scroll avança o progresso e compacta o header', async ({ page }) => {
       Number(getComputedStyle(document.documentElement).getPropertyValue('--hero')),
     );
   const antes = await hero();
-  await page.mouse.wheel(0, 600);
+  await rolar(page, 600);
   await expect(page.locator('.site-header')).toHaveClass(/site-header--rolado/);
   await expect.poll(hero).toBeGreaterThan(antes);
 });
