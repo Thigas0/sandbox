@@ -128,11 +128,16 @@ DevTools, Context7). Everything else is on standby:
 
 Hugging Face, Supabase, Stripe, Vercel and Figma sign in with OAuth the first time a tool is used,
 after `scripts/mcp.sh ligar <name>`.
-Image-to-3D (TRELLIS.2, Hunyuan3D) and image-to-video (Wan 2.2) run on free Hugging Face Spaces
-through the Hugging Face MCP, so no local GPU is needed. For video, add the Space
-`zerogpu-aoti/wan2-2-fp8da-aoti-faster` (Wan 2.2 14B, image to a 2 to 5 s clip) in
-[huggingface.co/settings/mcp](https://huggingface.co/settings/mcp). ZeroGPU Spaces need you signed in:
-anonymous requests are refused, and the free account has a small daily GPU quota.
+Image-to-3D (TRELLIS.2, Hunyuan3D) runs on free Hugging Face Spaces through the Hugging Face MCP, so
+no local GPU is needed. ZeroGPU Spaces need you signed in: anonymous requests are refused, and the free
+account has a small daily GPU quota.
+
+Video generation is not part of the site workflow. Wan 2.2 (the Space
+`zerogpu-aoti/wan2-2-fp8da-aoti-faster`, image to a 2 to 5 s clip) gives good results, but the free
+quota covers only two or three clips a day, so use it by hand for a one-off clip: add the Space in
+[huggingface.co/settings/mcp](https://huggingface.co/settings/mcp). It works best when the frame is
+built and lit in Blender and Wan only adds the motion; it can invent or deform details the frame
+does not show.
 
 The first session shows the workspace trust dialog, listing the two allow rules this repository
 grants. Review them before accepting. Deny and ask rules apply even before you accept.
