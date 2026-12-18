@@ -44,6 +44,14 @@ the links or screenshots they like.
 | :- | :- |
 | [Scrolltide](https://moge.ai/product/scrolltide) | A library of prompts and templates for animated sites. Useful to see how others describe a motion idea; the build itself follows `depth-scene` and `impeccable`. |
 
+## Sound
+
+| Source | When to use it |
+| :- | :- |
+| [Freesound](https://freesound.org) | Real recordings of almost anything. Use only CC0 and CC BY files (credit CC BY ones), never NC or Sampling+. `real-sound` reads each file's licence and audits it before export. |
+| [Mixkit](https://mixkit.co/free-sound-effects/) | Free sound effects and music under the Mixkit licence: use them in a video or site, but do not commit the files to a public repository or redistribute them alone. |
+| [Pixabay Music](https://pixabay.com/music/) | Free music for commercial use without credit. A few tracks are registered with YouTube Content ID (marked with a shield); avoid those for videos posted there. |
+
 ## Not set up
 
 - **Refero styles:** its MCP and skill need the paid Pro plan, and the community servers stopped

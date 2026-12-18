@@ -47,7 +47,7 @@ map and commands below in the same change.
 - `playwright.config.js`, `eslint.config.js`, `.prettierrc.json`: test, lint, and format config.
 - `.claude/skills/`, `.claude/commands/`, `.claude/agents/`: third-party tooling, vendored so
   plugin-less sessions load them. Design and motion (impeccable, liquid glass, Emil Kowalski's
-  skills, GSAP, hallmark, antialgorithm and other manual alternatives), video (HyperFrames), SEO
+  skills, GSAP, hallmark, antialgorithm and other manual alternatives), video (HyperFrames), audio (earshot), SEO
   (searchfit-seo), testing and performance (e2e-test-generator, tdd, browser-qa, web-perf), security (Cloudflare's
   security-audit, condom, Trail of Bits, OWASP perimeter audit), backend and stack patterns
   (Supabase, Cloudflare, Prisma, Stripe, Vercel, and a web subset of ECC), design systems (hue,
@@ -143,6 +143,7 @@ level in `quality-budgets.json`.
 | 3D assets | | Sculta MCP (product and hard-surface subjects modeled in code, watertight GLB), BlendRelay MCP (Blender: organic shapes, textures, renders), Hugging Face MCP (TRELLIS.2 and Hunyuan3D on free Spaces) |
 | Images | | Hugging Face MCP (images), Pollinations MCP |
 | Video (hero loops, launch films, motion graphics, social cuts) | | `hyperframes` (HTML, CSS and GSAP rendered to MP4 on this machine, free), `hyperframes-cli`, `hyperframes-registry` (about 450 ready blocks: titles, transitions, captions, charts, camera moves) |
+| Audio (sound effects, UI sounds, ambience, video soundtracks) | | `earshot` (sounds made on this machine's CPU, free, no account), `real-sound` (a film's soundtrack from licensed recordings, with a licence audit) |
 | Screen recordings (demos, case videos) | | `cutaway` (scripted MP4 demo of a page), OBS MCP (live, manual recording) |
 | Code in this stack (Vite, plain JavaScript, three.js) | `vite-patterns`, `typescript-patterns` (its JavaScript rules apply too) | `error-handling` |
 | React sites (the React vs plain JS comparison) | | `react-patterns`, `composition-patterns`, `frontend-patterns`, `react-best-practices`, `react-view-transitions`, `gsap-react`, `pick-ui-library`, 21st MCP; Animate UI per site (`CONTRIBUTING.md`) |
