@@ -31,6 +31,8 @@ copy the folder again from a newer commit, read the diff, and update this table.
 | web-teardown | [jasonsie/web-teardown](https://github.com/jasonsie/web-teardown) (`skills/web-teardown`) | `7e3c1b53daeec72834a22cda2fb05c48b588d5a6` | MIT |
 | cutaway (the recorder is in `tools/cutaway/`) | [half144/cutaway](https://github.com/half144/cutaway) (`skills/cutaway`) | `89b3f855d8793695e914fa734834ea0d5b25b21d` | MIT |
 | hue | [dominikmartn/hue](https://github.com/dominikmartn/hue) | `6bdb937` | MIT |
+| hyperframes, hyperframes-cli, hyperframes-registry | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) (`skills/`) | `69b2195868215db8c2cccd3202e31d735ae14e34` | Apache-2.0 |
+| antialgorithm | [mankidev/antialgorithm](https://github.com/mankidev/antialgorithm) | `c40b60225b07eae3b720c716f393820caae36bd6` | MIT |
 | interface-design | [Dammyjay93/interface-design](https://github.com/Dammyjay93/interface-design) (`.claude/skills/interface-design`) | `2f9be32` | MIT |
 | better-typography | [boraoztunc/skills](https://github.com/boraoztunc/skills), vendored there from [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | `0c1752b` | MIT (Jakub Krehel) |
 | find-skills | [vercel-labs/skills](https://github.com/vercel-labs/skills) | `e7fd0e9` | MIT |
@@ -150,6 +152,13 @@ Checked and not taken (2026-11-24):
   them from the same commit if a task needs them.
 - From mattpocock/skills, `code-review`, `triage`, `research` and `prototype` are left out: their
   names collide with commands this setup already has.
+- Evaluated for 3D and not added: [facebookresearch/map-anything](https://github.com/facebookresearch/map-anything)
+  (multi-view 3D reconstruction to point clouds and depth, a CUDA GPU, and non-commercial weights unless
+  the Apache variant is used), [VAST-AI-Research/UniRig](https://github.com/VAST-AI-Research/UniRig)
+  (MIT, automatic rigging on a CUDA GPU; superseded by SkinTokens) and a local Hunyuan3D 2.1 (10 to
+  29 GB of VRAM; its community license excludes the EU, UK and South Korea). Hunyuan3D stays reachable
+  through the Hugging Face MCP, within the free ZeroGPU quota. Poly Haven (CC0 HDRIs, textures and
+  models, free API) needs no new server: BlendRelay already fetches from it.
 - [Anil-matcha/Open-Generative-AI](https://github.com/Anil-matcha/Open-Generative-AI) (MIT) is not
   added: it is a standalone image and video studio app (Next.js and Electron), not a skill or MCP. Its
   cloud models run on paid MuAPI credits, and its local video engine (Wan2GP) needs an NVIDIA or AMD GPU.
@@ -165,6 +174,20 @@ bundled macOS wallpaper (`assets/macos-wallpaper.png`, Apple artwork) and its im
 is the `midnight` gradient; `docs/`, `install.sh` and `scripts/install-skill.mjs` are left out; the
 skill's `scripts/run.mjs` imports `tools/cutaway/src/cli.mjs` directly and skips upstream's daily
 `git fetch` self-update; two tests point at the new paths. Its own tests: `npm test --prefix tools/cutaway`.
+
+HyperFrames' three core skills are copied with `disable-model-invocation: true` and without their
+`*.test.mjs` files. The skill launcher runs the CLI with `npx hyperframes@<version>`; `.claude/settings.json`
+pins it with `HYPERFRAMES_STANDALONE_CLI_VERSION=0.10.49` and turns off its usage telemetry with
+`HYPERFRAMES_NO_TELEMETRY=1`. Rendering is local and free (Chrome and FFmpeg). Not copied: `media-use`
+(it steers music, voice, images and generated video to paid HeyGen credits), `reverse-any-video` and
+`style-sampling` (HyperFrames Pro), and `figma`, `slideshow`, `remotion-to-hyperframes`; the core skill
+still names them, so use them only if you install them. `cloud render`, `share` and `publish` upload to
+HeyGen; render locally instead.
+
+antialgorithm is copied without `docs/` (translated READMEs) and `images/`. Its scripts keep their seed
+and move history in the user's state folder (`~/.local/state/antialgorithm`), not in the repository.
+`check.py` needs numpy, Pillow and `rsvg-convert`. It defers to the project's own rules, so the
+`depth-scene` composition and `PRODUCT.md`/`DESIGN.md` choices win; it acts on what they leave open.
 
 web-teardown is copied without `agents/openai.yaml` (Codex) and without upstream's `bin/` launcher;
 the skill runs `python3 scripts/web_teardown.py` instead. Its tools (agent-browser 0.45.0, wakaru
