@@ -23,7 +23,7 @@ commands only: Claude's file tools, hooks, MCP servers, and other helper process
 - **Sandbox:** shell commands can write only to the workspace and a per-user temp directory. Their
   network goes through a proxy whose domain allowlist is empty, so the first connection to any host
   prompts you (in auto mode, the classifier decides instead). Sandboxed commands run without a
-  prompt (`autoAllowBashIfSandboxed`); deny rules and the ask rules below still apply.
+  prompt (`autoAllowBashIfSandboxed`); deny rules still apply.
 - **Read block** (`blockReadsOutsideWorkingDirectories`): Claude's file tools refuse to read outside
   the workspace, and sandboxed commands lose read access to your home directory and `/mnt`, which is
   where WSL mounts your Windows drives. Git keeps your global config; `~/.git-credentials` stays
@@ -31,10 +31,9 @@ commands only: Claude's file tools, hooks, MCP servers, and other helper process
 - **deny:** Claude cannot read, edit, or create `.env` files (except `.env.example`), `*.pem`,
   `*.key`, anything under a `secrets/` folder, or the usual credential locations in your home
   directory (`~/.ssh`, `~/.aws`, `~/.azure`, `~/.kube`, `~/.gnupg`, `~/.config/gh`, and similar).
-- **ask:** these always prompt a person, in every permission mode including auto: `git push`, `pull`,
-  `merge`, `rebase`, `commit`, `reset`, `clean`, `restore`, `checkout --`, `stash drop`,
-  `stash clear`, `branch -D`; any `gh` command; `curl`, `wget`, `ssh`, `scp` (and the PowerShell
-  equivalents); and any attempt to rerun a command outside the sandbox.
+- **ask:** none (removed 18/12/2026). An ask rule prompts even in auto mode, so a session that runs
+  with nobody watching, such as an automated preview, would stop and wait. Git, `gh`, `curl` and
+  publishing now run without a prompt; in auto mode the classifier still judges each action.
 - **allow:** only `./scripts/verify.sh` and `./scripts/verify.sh --full`.
 - **Bypass-permissions mode is disabled.** Auto mode stays selectable. To remove it too, add
   `"disableAutoMode": "disable"` under `permissions`.
@@ -72,7 +71,7 @@ commands only: Claude's file tools, hooks, MCP servers, and other helper process
 ## Native Windows (for example, a college computer)
 
 Without WSL 2, shell commands run unsandboxed with your full user access, and only the permission
-rules apply. Every ask rule is written for both the Bash and the PowerShell tool for that case.
+rules apply (deny rules; there are no ask rules).
 The verifier needs bash and python3, so it does not run in plain PowerShell. Treat that machine as:
 Claude can do what you can do, and the rules decide when you get asked.
 

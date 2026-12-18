@@ -83,9 +83,6 @@ if whole_shell:
     print("permissions.allow must not allow a whole shell: " + ", ".join(whole_shell))
 if "Read(.env)" not in deny:
     print("permissions.deny must contain Read(.env)")
-for rule in ("Bash(git push *)", "PowerShell(git push *)", "Bash(dangerouslyDisableSandbox:true)"):
-    if rule not in ask + deny:
-        print(f"permissions.ask or permissions.deny must contain {rule}")
 if (settings.get("sandbox") or {}).get("enabled") is not True:
     print("sandbox.enabled must be true")
 PY

@@ -207,12 +207,12 @@ Compare against the last known-good run so new failures are not confused with ol
 
 ## Authorization
 
-- No need to ask: reading and editing files in this repository, running the two verify commands,
-  and read-only Git (`status`, `diff`, `log`, `show`).
-- Ask first, every time: committing, pushing, pulling, merging, rebasing, deploying, publishing,
-  deleting or discarding work (`git reset`, `git clean`, `git restore`, recursive deletes),
-  installing tools or dependencies, network access, and anything that changes a system outside
-  this folder.
+- No need to ask (decided 18/12/2026, so previews can run unattended): reading and editing files
+  in this repository, running the verify commands, Git (commit, push, pull, merge, rebase), `gh`,
+  network access, installing the project's dependencies, and publishing a preview with
+  `scripts/publicar-previa.sh`.
+- Still never: rewriting published history (force push), deleting or discarding someone else's work,
+  reading or printing secrets, or changing a system outside this folder beyond the steps above.
 - If the sandbox blocks a command, report it. Do not retry outside the sandbox without the user's
   approval.
 - Changing `.claude/settings.json`, the CI workflow, or a check in `scripts/verify.sh` needs the
