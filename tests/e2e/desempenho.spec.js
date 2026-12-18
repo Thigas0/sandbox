@@ -94,3 +94,48 @@ test('rolar o hero até a vitrine não força recálculo de layout', async ({
   // Uma folga pequena para leituras pontuais (uma montagem, uma troca de cliente na vitrine).
   expect(forcados.length, `${medido}: ${[...new Set(forcados)].join(', ')}`).toBeLessThanOrEqual(6);
 });
+
+// Numa tela com escala do Windows (125%, 150%), largura × escala dá número quebrado. A cena não pode
+// achar que mudou de tamanho a cada quadro e redimensionar o canvas (o "set width" que somava 279 ms
+// numa gravação com Intel UHD): mudar a largura de um canvas recria o buffer de desenho da GPU.
+test('rolar com escala de tela fracionária não redimensiona canvas a cada quadro', async ({
+  browser,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'Uma medição basta.');
+  // 1227 × 1,25 = 1533,75 e 763 × 1,25 = 953,75: arredondar e truncar dão números diferentes.
+  const contexto = await browser.newContext({
+    viewport: { width: 1227, height: 763 },
+    deviceScaleFactor: 1.25,
+  });
+  const page = await contexto.newPage();
+  const temWebGL = await page.evaluate(() =>
+    Boolean(document.createElement('canvas').getContext('webgl2')),
+  );
+  test.skip(!temWebGL, 'Este navegador não tem WebGL; não há cena para medir.');
+  await page.addInitScript(() => {
+    const proto = HTMLCanvasElement.prototype;
+    const largura = Object.getOwnPropertyDescriptor(proto, 'width');
+    window.__larguras = 0;
+    Object.defineProperty(proto, 'width', {
+      ...largura,
+      set(valor) {
+        window.__larguras++;
+        largura.set.call(this, valor);
+      },
+    });
+  });
+  await page.goto('/');
+  await montarCena(page);
+  await page.waitForTimeout(500);
+  const antes = await page.evaluate(() => window.__larguras);
+  await page.evaluate(async () => {
+    const quadro = () => new Promise((r) => requestAnimationFrame(() => r()));
+    for (let i = 0; i < 40; i++) {
+      window.scrollBy(0, 12);
+      await quadro();
+    }
+  });
+  const durante = (await page.evaluate(() => window.__larguras)) - antes;
+  await contexto.close();
+  expect(durante, `${durante} mudanças de largura de canvas em 40 quadros`).toBeLessThanOrEqual(2);
+});

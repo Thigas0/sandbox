@@ -15,6 +15,7 @@ import {
   Shape,
   ShapeGeometry,
   TextureLoader,
+  Vector2,
   Vector3,
   WebGLRenderer,
 } from 'three';
@@ -222,6 +223,7 @@ export function montarCena(host) {
   const renderer = new WebGLRenderer({ antialias: true, alpha: true });
   renderer.setClearColor(0x000000, 0);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  const medida = new Vector2();
   renderer.domElement.className = 'cena__canvas';
   host.append(renderer.domElement);
   host.classList.add('cena--3d');
@@ -307,11 +309,10 @@ export function montarCena(host) {
     suaves.p.alvo = pAlvo;
     const andaP = suaves.p.passo(dt);
     const p = suaves.p.x;
-    const dpr = renderer.getPixelRatio();
-    if (
-      renderer.domElement.width !== Math.round(largura * dpr) ||
-      renderer.domElement.height !== Math.round(altura * dpr)
-    ) {
+    // Compara com o último tamanho pedido, não com o canvas: o three.js trunca largura × escala, e
+    // numa escala de 125% ou 150% o arredondado nunca batia, redimensionando o canvas a cada quadro.
+    const tamanho = renderer.getSize(medida);
+    if (tamanho.x !== largura || tamanho.y !== altura) {
       renderer.setSize(largura, altura, false);
       camera.aspect = largura / altura;
       camera.updateProjectionMatrix();
