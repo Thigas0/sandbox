@@ -99,6 +99,21 @@ Build and serve the site (`npm run build && npm run preview`). In a WebGL browse
 WebP in `public/cena/`. Then run `./scripts/verify.sh` and `npm run test:visual:update`, and check the
 new reference screenshots before committing.
 
+## Sound
+
+The page is silent unless the brief asks for sound. When it does:
+
+- Three to six sounds, only for things the visitor does on purpose and what comes of it (a button
+  pressed, a form sent, an error, a menu opened). None for scrolling, hovering, page load or the scene
+  moving.
+- Nothing plays before the first interaction, and a visible sound switch in the header turns it all
+  off; remember the choice.
+- Short, quiet files (about -18 LUFS, well under a second) in `public/assets/som/`, as WebM (Opus) with
+  an MP3 fallback. `earshot` makes them (`earshot make --set ui -o public/assets/som --format webm,mp3`
+  writes all 17 interface sounds, about 0.2 to 0.7 s each; keep the ones the page uses); the CSP already
+  allows `media-src 'self'`.
+- The hero video stays muted: browsers only autoplay muted video.
+
 ## Fallbacks (required)
 
 - `prefers-reduced-motion: reduce`: no 3D, the still stays put, the header tightens without transition.

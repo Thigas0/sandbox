@@ -33,6 +33,7 @@ copy the folder again from a newer commit, read the diff, and update this table.
 | hue | [dominikmartn/hue](https://github.com/dominikmartn/hue) | `6bdb937` | MIT |
 | hyperframes, hyperframes-cli, hyperframes-registry | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) (`skills/`) | `69b2195868215db8c2cccd3202e31d735ae14e34` | Apache-2.0 |
 | antialgorithm | [mankidev/antialgorithm](https://github.com/mankidev/antialgorithm) | `c40b60225b07eae3b720c716f393820caae36bd6` | MIT |
+| earshot, real-sound | [Leonxlnx/earshot](https://github.com/Leonxlnx/earshot) (`skills/`, tag `v1.0.0`) | `7a7f7c5c70d4a763a1eca4b3666af7c77e313f97` | MIT |
 | interface-design | [Dammyjay93/interface-design](https://github.com/Dammyjay93/interface-design) (`.claude/skills/interface-design`) | `2f9be32` | MIT |
 | better-typography | [boraoztunc/skills](https://github.com/boraoztunc/skills), vendored there from [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | `0c1752b` | MIT (Jakub Krehel) |
 | find-skills | [vercel-labs/skills](https://github.com/vercel-labs/skills) | `e7fd0e9` | MIT |
@@ -162,6 +163,13 @@ Checked and not taken (2026-11-24):
 - [Anil-matcha/Open-Generative-AI](https://github.com/Anil-matcha/Open-Generative-AI) (MIT) is not
   added: it is a standalone image and video studio app (Next.js and Electron), not a skill or MCP. Its
   cloud models run on paid MuAPI credits, and its local video engine (Wan2GP) needs an NVIDIA or AMD GPU.
+- Evaluated for audio and not added: ElevenLabs' `music` and `sound-effects` and Sonilo's skills (both
+  free plans are for non-commercial or personal use only), the `audiocraft` skill and MusicGen (weights
+  under CC BY-NC 4.0), barty-bart's `sound-effects` (the same job as `real-sound`, with a bundled CC0
+  kit), `ui-sound-design` (Web Audio code for sounds `earshot` already makes as files), and the Tone.js,
+  mochi-ui-sounds and joyco skills (no licence in their repositories). Stable Audio Open Small (short
+  loops on a CPU) needs a Hugging Face sign-in and the Stability Community License (free under US$1M
+  a year in revenue); add it only if a project needs generated loops beyond earshot's.
 - ponytail ships hooks that record each turn's cost and tokens under `~/.config/ponytail` and can
   post them to a webhook. Only its skills are copied, not the hooks.
 - hallmark's optional `scripts/imagegen.mjs` calls api.together.xyz with `TOGETHER_API_KEY`;
@@ -236,3 +244,22 @@ Google Fonts and SheetJS from a CDN.
 `security-audit` writes its reports to `~/security-audit-skill/<repo>/` and runs parallel subagents,
 so a full audit costs model usage in proportion to the codebase. `browser-qa` and
 `web-perimeter-owasp-2025-audit` make passive requests to the site or domain under test.
+
+earshot and real-sound are copied from the tag `v1.0.0` with `disable-model-invocation: true` and the
+repository's LICENSE. The skills are instructions; the tool is the `earshot` Python package, installed
+per machine from the same tag (`CONTRIBUTING.md`, "Optional tools"). Making sounds needs no model and
+no network, and runs on the CPU. `real-sound` also needs the `listen` extra (torch and two pinned
+listening models, about 2.2 GB, downloaded once from Hugging Face). Its scripts call ffmpeg and ffprobe,
+and `audit.py --fetch` downloads a file it is auditing to compare bytes; it never generates sound, it
+places licensed recordings from Freesound, Mixkit and Pixabay. It names the earshot repository's
+`docs/launch-video-sound.md`, which is not copied; read it upstream at the same tag. The MCP server is
+not set up: the skills use the command line.
+
+Tested here on 2026-12-18, on a 4-core CPU with no GPU: `earshot make --set ui` wrote the 17 interface
+sounds as WebM and MP3 in 10 s (-14 to -22 LUFS, 0.2 to 0.7 s); a desert-wind loop took 3 s. A full
+`real-sound` pass on a 10 s hero video (Freesound sourcing, `analyze.py`, `earshot realness`, `rank`
+and `find`, `mix.py`, `qa.py`, `audit.py`, `credits.py`, `mux.mjs`, `earshot timeline`) ran end to
+end. Its scripts need `pyloudnorm` (MIT), which the `listen` extra does not install. Its master always
+fades a film's first 3 ms and last 60 ms to silence, so it suits a film that ends, not a seamless
+loop: for a looping bed use `earshot make "a loop of ..."`, which reports a seamless loop. Mixkit
+answered an automated request with HTTP 429, so source from Freesound first.

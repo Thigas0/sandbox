@@ -125,6 +125,7 @@ DevTools, Context7). Everything else is on standby:
 | Sculta MCP (3D subjects modeled in code) | Node.js 22+ (nothing else: it runs headless) | `scripts/mcp.sh ligar sculta`. It suits product and hard-surface subjects; organic shapes, textures and renders stay in Blender |
 | cutaway (scripted MP4 demos of a page) | Node.js 22+ (Chromium and FFmpeg come with the install) | `npm ci --prefix tools/cutaway` once, then `/cutaway` with the page's URL |
 | HyperFrames (videos made from HTML, CSS and GSAP) | Node.js 22.19+, FFmpeg, and Chrome (the CLI downloads its pinned chrome-headless-shell on first use, or set `HYPERFRAMES_BROWSER_PATH`) | `/hyperframes`, then render locally with `render --quality looks -o out.mp4`. The CLI version and the telemetry switch are set in `.claude/settings.json`. Skip `cloud render`, `share` and `publish`: they upload to HeyGen |
+| earshot (sound effects, UI sounds, ambience) | Python 3.10+, and FFmpeg for ogg, webm and mp3. Install the pinned release in its own virtual environment: `pip install "earshot @ git+https://github.com/Leonxlnx/earshot@v1.0.0"` (the name `earshot` on PyPI is another project). `real-sound` also needs the `listen` extra and `pyloudnorm`: first `pip install torch --index-url https://download.pytorch.org/whl/cpu` (the default torch brings CUDA), then `pip install "earshot[listen] @ git+https://github.com/Leonxlnx/earshot@v1.0.0" pyloudnorm` and `earshot doctor --fetch` for the two listening models (measured: 1.5 GB of packages plus 1.1 GB of models) | `/earshot` for single sounds or a set (`earshot make --set ui`), `/real-sound` for a film's soundtrack |
 | antialgorithm (avoid the average pick in names, copy and layout) | Python 3; `check.py` also needs numpy, Pillow and `rsvg-convert` | `/antialgorithm` while choosing a name, a tagline or a visual direction |
 | web-teardown (how a reference site is built) | Python 3.11+ | `/web-teardown <url>`. On the first run it lists the tools it would download (agent-browser, Chrome for Testing, wakaru, har-to-openapi, all pinned) and waits for your OK. It only observes what a normal visit loads |
 
@@ -140,6 +141,12 @@ quota covers only two or three clips a day, so use it by hand for a one-off clip
 [huggingface.co/settings/mcp](https://huggingface.co/settings/mcp). It works best when the frame is
 built and lit in Blender and Wan only adds the motion; it can invent or deform details the frame
 does not show.
+
+Music is not generated locally. For a track, use ACE-Step 1.5 (MIT; its model card allows commercial
+use of what it makes) on its Hugging Face Space or [acemusic.ai](https://acemusic.ai), signed in, since
+anonymous ZeroGPU requests run out quickly, or take a ready track from Pixabay Music (commercial use
+without credit). For short loops, `earshot` has three music beds. Do not use HyperFrames' local music
+fallback (MusicGen) in client work: its weights are CC BY-NC.
 
 The first session shows the workspace trust dialog, listing the two allow rules this repository
 grants. Review them before accepting. Deny and ask rules apply even before you accept.
