@@ -19,7 +19,8 @@ map and commands below in the same change.
   The shared head, header, footer and mobile bar live in `src/partials/` (with `-videos` variants for
   `/videos/`) and replace `<!-- parcial:nome -->` at build time; `<!-- dados-estruturados -->` becomes
   the JSON-LD in `src/dados-estruturados.json`, and `%ANO%` the current year. `src/main.js` handles
-  scroll progress and the header, imports `src/interacoes.js` (mobile menu, sticky bar, Reels,
+  scroll progress and the header (through `src/quadro.js`, the one per-frame scheduler that runs every
+  layout read before any write, so scrolling never forces a reflow), imports `src/interacoes.js` (mobile menu, sticky bar, Reels,
   filters), `src/movimento.js` (the pointer for the hero and the magnetic buttons) and `src/vidro/` (the `liquid-glass` files, adapted to the CSP, plus `optica.js`:
   refraction with colour dispersion per glass element, from `liquid-glass-optics`), loads
   `src/vitrine.js` (the notebook-and-phone showcase of the home, 3 clients: pinned on wide screens, a

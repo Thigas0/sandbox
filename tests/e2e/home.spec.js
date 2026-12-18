@@ -104,7 +104,8 @@ test('o scroll avança o progresso e compacta o header', async ({ page }) => {
   await page.goto('/');
   const hero = () =>
     page.evaluate(() =>
-      Number(getComputedStyle(document.documentElement).getPropertyValue('--hero')),
+      // O main.js grava --hero só em #cena e .hero, os únicos que o leem (evita invalidar a página toda).
+      Number(getComputedStyle(document.querySelector('.hero')).getPropertyValue('--hero')),
     );
   const antes = await hero();
   await page.mouse.wheel(0, 600);

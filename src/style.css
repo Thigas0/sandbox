@@ -47,9 +47,8 @@
   --raio-celular: 19%;
   --largura: 74rem;
   --saida: cubic-bezier(0.16, 1, 0.3, 1);
-  /* Progresso do scroll, escrito por src/main.js (0 a 1). */
+  /* Quanto do hero já rolou (0 a 1). src/main.js grava o valor em #cena e .hero, os únicos que o leem. */
   --hero: 0;
-  --pagina: 0;
   --fonte-titulo: 'Bricolage Grotesque', 'Schibsted Grotesk', system-ui, sans-serif;
   --fonte-texto: 'Schibsted Grotesk', system-ui, sans-serif;
   color-scheme: dark;

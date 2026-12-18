@@ -19,6 +19,7 @@ import {
   WebGLRenderer,
 } from 'three';
 import { progresso } from './progresso.js';
+import { aCadaQuadro } from '../quadro.js';
 import { CELULAR } from './celular.js';
 
 // A cena do hero, nas regras da skill depth-scene. O assunto é real: um celular com o site de um
@@ -232,11 +233,22 @@ export function montarCena(host) {
   cena.add(luz);
 
   let pronta = false;
-  let pedido = 0;
   let ultimo = 0;
-  const agendar = () => {
-    pedido ||= requestAnimationFrame(desenhar);
+  // Leituras e escritas no ritmo único da página (src/quadro.js): a cena lê a janela, a rolagem e a caixa
+  // do celular-alvo junto com as outras leituras do quadro, e só depois desenha.
+  const ler = () => {
+    const largura = window.innerWidth;
+    const altura = window.innerHeight;
+    const alvo = largura > altura ? progresso.alvo : null;
+    return {
+      largura,
+      altura,
+      y: window.scrollY,
+      caixa: alvo?.getBoundingClientRect() ?? null,
+      palco: alvo?.closest('.vitrine__palco')?.getBoundingClientRect() ?? null,
+    };
   };
+  const agendar = aCadaQuadro(ler, (lido, agora) => desenhar(lido, agora));
   const assunto = celular(() => {
     pronta = true;
     agendar();
@@ -283,12 +295,10 @@ export function montarCena(host) {
     return alvoMundo.multiplyScalar(distancia).add(camera.position);
   }
 
-  function desenhar(agora) {
-    pedido = 0;
+  function desenhar(lido, agora) {
     const dt = ultimo ? Math.min(0.05, (agora - ultimo) / 1000) : 1 / 60;
     ultimo = agora;
-    const largura = window.innerWidth;
-    const altura = window.innerHeight;
+    const { largura, altura } = lido;
     const pAlvo = progresso.hero;
     if (!iniciada) {
       suaves.p.x = pAlvo;
@@ -337,14 +347,12 @@ export function montarCena(host) {
     // por trás dele. Na tela em pé não há voo: o celular sobe com a página e sai pelo topo.
     let t = 0;
     let destino = null;
-    const alvo = larga ? progresso.alvo : null;
+    const { caixa, palco } = lido;
     if (!larga) {
       const visivel = 2 * Math.tan((camera.fov * Math.PI) / 360) * camera.position.z;
-      hero.y += window.scrollY * (visivel / altura) * 0.9;
+      hero.y += lido.y * (visivel / altura) * 0.9;
     }
-    if (alvo) {
-      const caixa = alvo.getBoundingClientRect();
-      const palco = alvo.closest('.vitrine__palco')?.getBoundingClientRect();
+    if (larga && caixa) {
       const fim = palco ? caixa.top - palco.top : altura * 0.3;
       t = limitar(1 - (caixa.top - fim) / (altura * 1.4));
       if (t > 0 && caixa.height > 0) {
@@ -375,7 +383,7 @@ export function montarCena(host) {
     const andaPose = seguir({ t, ...pose }, dt);
     const kSuave = suave(limitar(suaves.t.x));
     const assentou = !andaP && !andaPose;
-    const entregue = larga ? t >= 0.999 && assentou : window.scrollY > altura * 1.2;
+    const entregue = larga ? t >= 0.999 && assentou : lido.y > altura * 1.2;
     raiz.classList.toggle('cena-entregue', entregue || !larga);
     // Depois da entrega o canvas some e para de desenhar; volta quando a página sobe de novo.
     host.classList.toggle('cena--parada', entregue);

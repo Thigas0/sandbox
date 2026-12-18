@@ -1,44 +1,48 @@
 import { progresso } from './cena/progresso.js';
+import { aCadaQuadro } from './quadro.js';
 import './vidro/liquid-glass.js';
 import './vidro/optica.js';
 import './interacoes.js';
 import './movimento.js';
 
-// Scroll: atualiza o progresso uma vez por quadro. O CSS lê --hero e --pagina; a cena lê `progresso`.
-const raiz = document.documentElement;
+// Rolagem, uma vez por quadro (src/quadro.js): lê a posição e atualiza `progresso`, que a cena lê, e
+// --hero, que só a cena e o hero usam. --hero é gravado neles, não na raiz, para não invalidar o estilo
+// da página inteira a cada quadro. A altura do hero fica guardada (muda com a janela, não com a rolagem).
 const header = document.querySelector('.site-header');
 const hero = document.querySelector('.hero');
-let agendado = false;
+const comHero = [document.getElementById('cena'), hero].filter(Boolean);
+let alturaHero = 1;
+let heroEscrito = '';
 
-function medir() {
-  agendado = false;
-  const maxScroll = Math.max(1, raiz.scrollHeight - window.innerHeight);
-  const pagina = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-  const alturaHero = hero ? hero.offsetHeight || window.innerHeight : 1;
-  const noHero = hero ? Math.min(1, Math.max(0, window.scrollY / alturaHero)) : 0;
-  if (pagina !== progresso.pagina || noHero !== progresso.hero) {
-    progresso.pagina = pagina;
-    progresso.hero = noHero;
-    raiz.style.setProperty('--pagina', pagina.toFixed(4));
-    raiz.style.setProperty('--hero', noHero.toFixed(4));
-  }
-  // A cena também acompanha o voo do celular até a vitrine, que depende de onde a vitrine está.
-  progresso.aoMudar?.();
-  header?.classList.toggle('site-header--rolado', window.scrollY > 8);
-}
-
-window.addEventListener(
-  'scroll',
+const agendar = aCadaQuadro(
   () => {
-    if (!agendado) {
-      agendado = true;
-      requestAnimationFrame(medir);
-    }
+    const y = window.scrollY;
+    progresso.hero = hero ? Math.min(1, Math.max(0, y / alturaHero)) : 0;
+    return y;
   },
-  { passive: true },
+  (y) => {
+    const valor = progresso.hero.toFixed(4);
+    if (valor !== heroEscrito) {
+      heroEscrito = valor;
+      for (const elemento of comHero) elemento.style.setProperty('--hero', valor);
+    }
+    header?.classList.toggle('site-header--rolado', y > 8);
+  },
 );
-window.addEventListener('resize', medir);
-medir();
+const aoRolar = () => {
+  agendar();
+  // A cena também acompanha o voo do celular até a vitrine; ela lê e desenha no mesmo quadro.
+  progresso.aoMudar?.();
+};
+window.addEventListener('scroll', aoRolar, { passive: true });
+if (hero) {
+  // O observador avisa depois do layout, quando ler a altura não custa nada.
+  new ResizeObserver(() => {
+    alturaHero = hero.offsetHeight || window.innerHeight;
+    aoRolar();
+  }).observe(hero);
+}
+agendar();
 
 // O portfólio de /trabalhos/ (índice e palco) carrega já: o índice é o primeiro conteúdo da página.
 const indice = document.querySelector('[data-indice]');

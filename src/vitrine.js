@@ -5,6 +5,7 @@
 // dentro do notebook. Setas, marcadores e o foco do teclado levam a cada cliente. Com mouse, uma lupa de
 // vidro amplia o site do notebook em 2x. Os valores dinâmicos vão por setProperty (a CSP bloqueia style
 // inline).
+import { aCadaQuadro } from './quadro.js';
 
 const menosMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const comMouse = window.matchMedia('(pointer: fine)').matches;
@@ -42,12 +43,18 @@ function montarLupa(telas) {
   lupa.setAttribute('aria-hidden', 'true');
   let tela = null;
   let ultimo = null;
-  const atualizar = () => {
-    if (!tela || !ultimo) return;
-    const img = tela.querySelector('img');
-    const caixaTela = tela.getBoundingClientRect();
-    const caixaImg = img.getBoundingClientRect();
-    const raio = lupa.offsetWidth / 2;
+  // Ler e escrever separados: na rolagem, a leitura vai junto com as outras leituras do quadro.
+  const ler = () => {
+    if (!tela || !ultimo) return null;
+    return {
+      caixaTela: tela.getBoundingClientRect(),
+      caixaImg: tela.querySelector('img').getBoundingClientRect(),
+      raio: lupa.offsetWidth / 2,
+    };
+  };
+  const escrever = (medida) => {
+    if (!medida || !ultimo) return;
+    const { caixaTela, caixaImg, raio } = medida;
     const x = ultimo.x - caixaTela.left;
     const y = ultimo.y - caixaTela.top;
     lupa.style.setProperty('--lx', `${x}px`);
@@ -58,6 +65,7 @@ function montarLupa(telas) {
       `${-((ultimo.x - caixaImg.left) * 2 - raio)}px ${-((ultimo.y - caixaImg.top) * 2 - raio)}px`,
     );
   };
+  const atualizar = () => escrever(ler());
   for (const t of telas) {
     t.addEventListener('pointerenter', (evento) => {
       if (evento.pointerType !== 'mouse') return;
@@ -78,7 +86,7 @@ function montarLupa(telas) {
       tela = null;
     });
   }
-  return atualizar;
+  return { ler, escrever };
 }
 
 // Na tela estreita a vitrine não prende a página: os clientes ficam lado a lado num trilho que o dedo
@@ -137,7 +145,7 @@ export function montarVitrine(trilho) {
     montarDeslizante(trilho, itens);
     return;
   }
-  const atualizarLupa = comMouse ? montarLupa(trilho.querySelectorAll('[data-lupa]')) : () => {};
+  const lupa = comMouse ? montarLupa(trilho.querySelectorAll('[data-lupa]')) : null;
   if (menosMovimento) return;
 
   const controles = trilho.querySelector('[data-controles]');
@@ -163,11 +171,7 @@ export function montarVitrine(trilho) {
   if (controles) controles.hidden = false;
 
   // Onde a página precisa estar para mostrar o cliente k já entrado (um pouco depois da cortina).
-  const posicao = (k) => {
-    const caixa = trilho.getBoundingClientRect();
-    const total = trilho.offsetHeight - window.innerHeight;
-    return window.scrollY + caixa.top + ((k + 0.15) / n) * total;
-  };
+  const posicao = (k) => topo + ((k + 0.15) / n) * total;
   const carregar = (k) => {
     for (const img of itens[k]?.querySelectorAll('img[data-src]') ?? []) {
       img.loading = 'eager';
@@ -182,12 +186,16 @@ export function montarVitrine(trilho) {
   };
 
   let atual = -1;
-  let agendado = false;
-  const medir = () => {
-    agendado = false;
-    const caixa = trilho.getBoundingClientRect();
-    const total = Math.max(1, trilho.offsetHeight - window.innerHeight);
-    const s = limitar(-caixa.top / total) * n;
+  // O trilho não prende na tela (só o palco dentro dele): o topo dele na página e a altura rolável
+  // ficam guardados e só mudam com o layout, então a rolagem não precisa perguntar nada ao navegador.
+  let topo = 0;
+  let total = 1;
+  const medirTrilho = () => {
+    topo = trilho.getBoundingClientRect().top + window.scrollY;
+    total = Math.max(1, trilho.offsetHeight - window.innerHeight);
+  };
+  const desenhar = ({ y, medidaLupa }) => {
+    const s = limitar((y - topo) / total) * n;
     let frente = 0;
     // e: a entrada do cliente k pela cortina; a saída dele é a entrada do próximo.
     const entrada = (k) => (k === 0 ? 1 : k >= n ? 0 : limitar((s - k + 0.35) / 0.45));
@@ -216,18 +224,21 @@ export function montarVitrine(trilho) {
         else m.removeAttribute('aria-current');
       });
     }
-    atualizarLupa();
+    lupa?.escrever(medidaLupa);
   };
-  const agendar = () => {
-    if (!agendado) {
-      agendado = true;
-      requestAnimationFrame(medir);
-    }
-  };
+  const agendar = aCadaQuadro(() => ({ y: window.scrollY, medidaLupa: lupa?.ler() }), desenhar);
   window.addEventListener('scroll', agendar, { passive: true });
-  window.addEventListener('resize', agendar);
+  // O observador avisa depois do layout (imagens que carregam acima, a janela que muda): medir aí não
+  // força nada.
+  const observador = new ResizeObserver(() => {
+    medirTrilho();
+    agendar();
+  });
+  observador.observe(trilho);
+  observador.observe(document.body);
   let carregada = document.readyState === 'complete';
-  medir();
+  medirTrilho();
+  agendar();
   if (!carregada)
     window.addEventListener(
       'load',
