@@ -74,6 +74,9 @@ map and commands below in the same change.
   `tests/fixtures/pedidos/`); `/site <aceite>` turns an accepted preview into the final site. Each step
   names the skill it uses, so nobody has to remember them. `scripts/publicar-previa.sh` publishes a
   preview on Vercel from outside the repository, with `vercel.json` and `public/previa.json`.
+- `scripts/fotos-google.mjs`: fetches a business's photos, hours, phone, site and reviews from the
+  Google Places API into `public/assets/assunto/` for `/previa` (needs `GOOGLE_PLACES_API_KEY`; tests
+  in `tests/fotos-google.test.mjs`, run by `tests/verify_test.sh`).
 - `scripts/verify.sh`: the single verification entry point. Stack checks get added here.
 - `scripts/medir-cena.mjs`: measures the hero scene's frame times while scrolling, in a browser with
   a real GPU (run it on your own computer; in the cloud it falls back to SwiftShader and says so).

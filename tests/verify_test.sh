@@ -192,6 +192,14 @@ publish_case 'publish refuses a slug with unsafe characters' 2 '../x' "$record" 
 publish_case 'a failed deploy exits 1 without echoing the token' 1 'baddogs' \
   'echo "Error: token=$VERCEL_TOKEN is invalid" >&2; exit 1' '[[ $out == *"deploy failed"* ]]'
 
+# scripts/fotos-google.mjs, with a fake Google (no network)
+if out="$(node --test "$repo/tests/fotos-google.test.mjs" 2>&1)"; then
+  echo "PASS  fotos-google.mjs tests"
+else
+  printf 'FAIL  fotos-google.mjs tests\n%s\n' "$out"
+  failed=$((failed + 1))
+fi
+
 if [ "$failed" -gt 0 ]; then
   printf '\n%s test(s) failed.\n' "$failed"
   exit 1
