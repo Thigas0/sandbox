@@ -37,7 +37,11 @@ Meta de 5 min. As fotos entram em `public/assets/assunto/` antes da sessão de g
 não depender de rede. Fontes, na ordem de valor por minuto:
 1. Conversa do WhatsApp com o lead (o quebra-gelo já tem): preenche `fala_do_cliente`.
 2. Google Maps pela Places API: categoria, horário, site, nota, até 5 avaliações e até 10 fotos.
-   Precisa de uma chave da API do Google e de liberar `lh3.googleusercontent.com` para as fotos.
+   `node scripts/fotos-google.mjs "<nome> <cidade>"` faz isso (o `/previa` roda sozinho quando o pedido
+   vem sem fotos). Precisa de `GOOGLE_PLACES_API_KEY` no ambiente e de liberar
+   `lh3.googleusercontent.com` para as fotos. As regras do Google proíbem guardar esse conteúdo; guardar
+   foi decisão do Thigas (18/12/2026). Se a chave for bloqueada, as fotos vêm do Instagram ou do
+   WhatsApp do próprio negócio.
 3. Perfil comercial do WhatsApp, pelo robô: foto de perfil e descrição.
 4. Instagram: bio, destaques e fotos. Exige login, então sai do Chrome logado, nunca da nuvem.
 5. Site antigo, Facebook e cardápio (iFood e afins).
